@@ -121,7 +121,7 @@ Objetivo: o Rubão não precisa mais baixar nada. O Claude varre as distribuidor
 ## ⚠️ REGRA DO DIA (Rubão, 14/11)
 - TODO DIA pelo menos UM conteúdo de CADA filme em cartaz/pré-estreia (pente fino diário: ele seleciona).
 - A PROGRAMAÇÃO é o primeiro post do dia (stories às 09:00, feitos por ele). NADA de post de filme antes dela.
-- À noite também vale postar (horário pela tabela ao vivo, regra TODO HORÁRIO É TESTE), de preferência trailer/pré-estreia. Lógica dele: depois das ~21h quem ia ao cinema já foi; o post da noite fala com quem está em casa e fomenta a ida NO DIA SEGUINTE. Testar ~2 semanas e comparar (retorno pedido — ver REGRAS 18/11).
+- À noite também vale postar (horário pela tabela ao vivo, regra TODO HORÁRIO É TESTE), de preferência trailer/pré-estreia. Lógica dele: depois das ~21h quem ia ao cinema já foi; o post da noite fala com quem está em casa e fomenta a ida NO DIA SEGUINTE.
 
 ## Varredura e feed — Edge Function (token da Meta NUNCA sai do servidor)
 - POST `https://gdtfwmqbvsqtxtccrydv.supabase.co/functions/v1/fila-admin` com o FILA_TOKEN (o mesmo do fila_push):
