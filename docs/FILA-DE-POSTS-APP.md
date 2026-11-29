@@ -99,18 +99,7 @@ Atualizado em: 28/11/2026, 03h — board **v77**, edge `fila-admin` **v21**.
 - RPCs (senha): `fila_list` (traz `postado_distribuidora` e `tem_peca` do `fila_vistos`), `fila_set_*`, `fila_novo_post`, `fila_novo_link`, `fila_mandar_reserva`, `fila_horarios`, `fila_filmes_list`, `fila_filme_set/add/del`, `fila_reservas_list`, `fila_reserva_quero`, `fila_reserva_rejeitar`, `fila_reservas_excluir_todas`, `fila_apagar`, `fila_set_legenda`, `fila_pedir_legenda`, `fila_pedir_ajuste`. Gatilhos: `fila_posts_agenda`, `fila_posts_nao_apaga`, `fila_posts_trava_afazer`.
 
 ## 3. Pendências
-- 4 rodadas (12h, 15h, 18h, 21h): só quando o Rubão mandar.
-- Conferir com o Rubão no iPhone: v66 (menu que expande, cards, aviso no rodapé, RESERVA na lixeira, abrir Instagram no modo app sem tela branca) e o + NOVO POST por link/microfone.
-- 1º post A FAZER de verdade: conferir que a varredura fez certo.
-- 1º post SEM FILME (v70) de verdade: conferir legenda (pedido > legenda original > arte/Whisper), selo dourado e que não entrou chamada de filme.
-- Vídeo deitado 16:9: confirmar que a API da Meta publica.
-- Troca da barra de rolagem do iPhone por uma nossa: DEPOIS, numa versão de teste (página rolando numa caixa; adaptar os 8 usos de scrollY — puxar pra atualizar, topo, chip, trava dos pop-ups). Não pode quebrar o puxar pra atualizar.
-- Conferir com o Rubão no iPhone: v71 (grade de horários, sem zoom, card de stories em ordem, setas de ordem no + NOVO POST).
-- 1ª sequência de stories de verdade (programação às 9h): conferir que saiu tudo, na ordem.
-- 1º Reels com capa `cover_url` de verdade: conferir a capa no grid.
-- Teste da noite: resultado entregue em 28/11 (21:30 fraco); esperar a decisão do Rubão.
-- Medir custo de 1 rodada da varredura (Configurações → Uso, antes/depois).
-- Ideias guardadas (ele ainda não pediu): marcar vários de uma vez; link sem senha pro cliente só ver/aprovar.
+- Nenhuma (29/11). Ideias guardadas (ele ainda não pediu): marcar vários de uma vez; link sem senha pro cliente só ver/aprovar.
 
 ## 4. Como testar visual sem a senha
 Playwright com dados falsos: `add_init_script` com `localStorage fila_sess = {pin:'x', exp: agora+1h}` e `fila_view`; interceptar `*supabase.co/**` — RPCs devolvem listas, `fila_horarios` devolve o json da tabela, a edge devolve `{}` (ou `{reservas:[…]}`). Print 360/393 (`is_mobile`, `has_touch`) e 1280 com `device_scale_factor=2`. Script de auditoria: mede `scrollWidth>clientWidth` em todo `button/[data-act]` e rolagem lateral.
