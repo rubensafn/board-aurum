@@ -3,7 +3,7 @@
 
 **ESTE DOC (projeto AURUM EDITS) É O LUGAR PRINCIPAL DAS REGRAS E DO ESTADO DO BOARD.** Regras da varredura/postagem: `claude/AUTO-POSTAGEM-AURUM.md`. Toda conversa nova lê os dois antes de mexer. Toda mudança termina atualizando AQUI. O CÓDIGO (index.html, edge function, tools) tem o principal no GitHub `rubensafn/board-aurum` (a Vercel publica de lá). O GitHub guarda também uma CÓPIA de segurança dos docs em `docs/` (ver Sincronização).
 
-Atualizado em: 29/11/2026, 21h — board **v78**, edge `fila-admin` **v21**.
+Atualizado em: 30/11/2026, 12h — board **v79**, edge `fila-admin` **v21**.
 
 ## 1. Regras do Rubão (não quebrar)
 
@@ -51,8 +51,8 @@ Atualizado em: 29/11/2026, 21h — board **v78**, edge `fila-admin` **v21**.
 - **Todo botão/aba colorido segue a MESMA receita de vidro (v41)**: cor forte translúcida em degradê + fundo escuro + contorno claro + neon, com **texto/ícone CLARO**. Nunca cor que obriga texto preto.
 - **CORES POR SIGNIFICADO**:
   - **Roxo `#a78bfa` = ação SUA**: APROVAR, + NOVO POST, aba APROVADOS, microfone.
-  - **Amarelo-laranja vivo** (`--hot` `#FFC21A`; vidro `rgba(255,204,20,.78) → rgba(255,140,0,.52)` sobre `#160e02`, contorno `#FFE082`, texto `#fff8e1`) = PENDENTE / HOJE / COPIAR.
-  - **Laranja `#FF8A1F` = atenção forte / pede ação sua**: ATRASO, avisos do card (VOCÊ POSTA, "Só FEED · story à mão").
+  - **Laranja vibrante** (v79; `--hot` `#FF9F1C`; vidro `rgba(255,170,40,.86) → rgba(255,92,0,.6)` sobre `#170a02`, contorno `#FFD1A3`, texto `#fff4e8`) = PENDENTE / HOJE / COPIAR. Número do post continua dourado `#FFC21A`.
+  - **Laranja-avermelhado `#FF6B35` (v79) = atenção forte / pede ação sua**: ATRASO, avisos do card (VOCÊ POSTA, "Só FEED · story à mão"), horário fraco, ⏱ 30·06. Tem que ficar diferente do laranja do PENDENTE e do vermelho de apagar.
   - **Vermelho `#FF3B3B` = apagar / erro**.
   - **Verde `#4ade80` = postado / ok** (aviso de baixo de sucesso).
   - **Ciano `#67e8f9` = baixar, ATUALIZAR, RESERVAS, FEED, COMPRIMIDO, FILMES, HORÁRIOS, MANDAR PRA RESERVA, A FAZER (info)**.
@@ -60,7 +60,7 @@ Atualizado em: 29/11/2026, 21h — board **v78**, edge `fila-admin` **v21**.
   - Contorno em degradê (ouro→rosa→roxo→ciano) é da marca. AU branco.
 - **Ícones**: traço claro (lucide, stroke 2), sem preenchimento grande. Testar no tamanho real.
 - **Ícone do app**: AU do mesmo tamanho/posição do ícone do Cortesias (~52% da largura), sem brilho interno.
-- Abas: PENDENTES amarelo-laranja · RESERVAS ciano · APROVADOS violeta · POSTADOS verde.
+- Abas: PENDENTES laranja vibrante · RESERVAS ciano · APROVADOS violeta · POSTADOS verde.
 - **Cards: altura MÍNIMA igual pra todos** (276 px celular / 330 px PC) e CRESCEM o quanto precisar pra caber tudo (v66) — nunca cortar botão/aviso. A prévia da legenda NÃO cresce junto: 2 linhas no celular / 4 no PC (v68); legenda inteira só no VER LEGENDA. Fim da página no celular: sem sobra (v75 — o último card encosta no fim, só 14 px + barra do iPhone). Pílulas (`.meta`) quebram em 2 linhas. Não usar a classe genérica `.on` em botão novo.
 
 ## 1b. JÁ CORRIGIDO — NÃO DESFAZER (conferir antes de mexer)
@@ -72,12 +72,13 @@ Atualizado em: 29/11/2026, 21h — board **v78**, edge `fila-admin` **v21**.
 - Erro "NÃO POSTOU" com LER/FECHAR que expande o card (v63). Data da PRODUTORA visível no celular (box magenta, v62).
 - Puxar pra atualizar (bolinha ciano, v59/v60). Ícone do app = AU do tamanho do Cortesias, sem brilho interno (v58/v61).
 - Cores por significado (seção 1) e receita de vidro com texto claro (v41/v56) — nunca amarelo com texto preto.
+- Fundo vai até o fim da tela no modo app (v79: `.bg` passa da barra do iPhone) — nunca faixa preta embaixo quando a lista é curta; o fim da página é o fim do último card.
 - Horário sempre 24 h com máscara HH:MM; FEED+STORY não volta pra só STORY; EDITAR do aprovado sem voltar pra pendente (v50).
 - Vídeo +60 s = só FEED + "Só FEED · story à mão" (v48), sem corte automático.
 - Horário = GRADE 09:00–22:00 de 30 em 30 (v71): tocar só MARCA e mostra o alcance embaixo; grava no ✓ fixo do pé do pop-up (v78; card e editar aprovado iguais). Nunca voltar pros 5 botões que gravavam no toque.
 - Vermelho único (v71): TODO botão de apagar/sair/rejeitar (SAIR do menu, EXCLUIR TODAS, APAGAR TODOS, lixeira, confirmar) usa o vermelho vivo da lixeira do card (`#FF3B3B`, camada v71 no fim do CSS). Botão vermelho novo entra nessa lista.
 - Pílula de horário do card (v73): SEMPRE numa linha só, na linha dela, cresce pra direita. Ordem no card: linha 1 = DIA + FORMATO (v78; cabe sempre: medido 360/393); linha 2 = HORÁRIO sozinho (ao lado do dia NÃO cabe quando tem aviso: AMANHÃ 78 px + horário até 188 px > 207/240 px) — nunca quebra o texto. Mostra o % do horário com ESCALA DE CORES (pílula inteira na cor): verde ≥ +15% · turquesa +5 a +15% · azul na média (−10 a +5%) · laranja −10 a −25% · vermelho abaixo de −25% (pedido do Rubão). Estimativa = contorno TRACEJADO + "EST" lilás. Menos de 1 h de outro post de feed do dia = ⏱ laranja `30 ·04` / `00 ·04` (v78, ver abaixo). Story não leva %.
-- DOCK do celular (v76, aprovado; v78 alça ROXA a pedido do Rubão 29/11): alça de vidro roxo (degradê vertical claro→escuro, seta centrada na alça) + box de vidro escuro com o mesmo contorno roxo. Não voltar bolinhas fixas, não abrir por toque, sem espiadinha, sem pulinho, sem mola, alça nunca dourada/bolinha redonda. Fim da página sem sobra (`main.wrap` 14 px + barra do iPhone).
+- DOCK do celular (v76, aprovado; v79 CIANO a pedido do Rubão 30/11): alça FIXA no canto (trocar de aba NUNCA mexe nela — o desenho é refeito por ResizeObserver quando o box muda), vidro ciano (claro em cima → escuro embaixo), seta no MEIO da alça recolhida (vertical e horizontal; medido no Playwright: centro da seta = centro da alça). Aberto: o box continua o ciano, mais escuro — nunca preto. Não voltar bolinhas fixas, não abrir por toque, sem espiadinha, sem pulinho, sem mola, alça nunca dourada/bolinha redonda. Fim da página sem sobra (`main.wrap` 14 px + barra do iPhone).
 - Sem zoom no iPhone (v71: viewport sem zoom + `touch-action` + bloqueio da pinça). Não tirar.
 - **v78 (Rubão 29/11):** pop-up de HORÁRIO e EDITAR do aprovado = ✕ (descarta, vermelho) e ✓ (salva, verde) FIXOS no pé do box, sem texto; só o conteúdo rola; sem ✕ no topo; sem USAR/SALVAR ALTERAÇÕES dentro. OUTRO HORÁRIO continua (o ✓ grava o que estiver no campo; tocar na grade preenche o campo).
 - Título do filme: UMA linha com "…" (nunca quebrar em 2 — come espaço); tocar no título expande ali mesmo, sem cara de botão.
@@ -91,7 +92,7 @@ Atualizado em: 29/11/2026, 21h — board **v78**, edge `fila-admin` **v21**.
 ## 2. O que existe hoje (no ar)
 - `index.html` — board inteiro (HTML/CSS/JS num arquivo). Camadas de CSS por versão no fim do `<style>` (… v62, v63, v64/v65 no final).
 - `manifest.webmanifest` + `icons/` — modo app no celular ("Board AU", sem service worker).
-- Abas: PENDENTES · RESERVAS · APROVADOS · POSTADOS (celular: PEND · RESV · APROV · POST). Topo no PC: HORÁRIOS, FILMES, + NOVO POST, SAIR. **Topo no celular (v66): AU + abas + UM botão (grade/X) que abre, animado pra baixo, HORÁRIOS · FILMES · SAIR** (fundo escurece; toque fora fecha). + NOVO POST e calendário no celular ficam num **DOCK** (v76, aprovado pelo Rubão em 28/11): ALÇA ROXA em vidro (v78: degradê VERTICAL só na alça, claro #c4b5fd em cima → #7c3aed → escuro #3b0d8f embaixo, translúcido; 46 px de altura, perto dos botões do card; a seta fica SEMPRE no meio da alça — a altura do desenho vem da altura do elemento, nunca fixa; alternativa pronta: classe `.dock.ciano`) alinhada no FIM do box, alça + box = UM SHAPE SÓ com UM contorno só (SVG desenhado no JS), claro lilás #ddd6fe com neon roxo (o mesmo no box); canto de baixo-esquerdo do box reto e curva CÔNCAVA ligando a alça à lateral do box. Fechada: colada no canto de baixo da tela, parada. Box = VIDRO ESCURO, solto 12 px da borda; bolinhas de 42 px. **SÓ ARRASTAR** (toque não abre). Abre/fecha fluido (desliza + fade, sem mola). Fecha ao rolar ou usar uma bolinha. Alça sempre visível. Filtro de dia ligado = número na alça. Sem espiadinha.
+- Abas: PENDENTES · RESERVAS · APROVADOS · POSTADOS (celular: PEND · RESV · APROV · POST). Topo no PC: HORÁRIOS, FILMES, + NOVO POST, SAIR. **Topo no celular (v66): AU + abas + UM botão (grade/X) que abre, animado pra baixo, HORÁRIOS · FILMES · SAIR** (fundo escurece; toque fora fecha). + NOVO POST e calendário no celular ficam num **DOCK** (v76, aprovado pelo Rubão em 28/11): ALÇA CIANO em vidro (v79: degradê vertical #a5f3fc em cima → #06b6d4 → #0b5566 embaixo; 46 px de altura; a seta fica SEMPRE no meio da alça — a altura do desenho vem do elemento e o shape é redesenhado quando o box muda; box aberto em ciano escuro `rgba(21,150,178)→rgba(9,78,96)`) alinhada no FIM do box, alça + box = UM SHAPE SÓ com UM contorno só (SVG desenhado no JS), claro #cffafe com neon ciano (o mesmo no box); canto de baixo-esquerdo do box reto e curva CÔNCAVA ligando a alça à lateral do box. Fechada: colada no canto de baixo da tela, parada. Box = vidro CIANO escuro (nunca preto), solto 12 px da borda; bolinhas de 42 px. **SÓ ARRASTAR** (toque não abre). Abre/fecha fluido (desliza + fade, sem mola). Fecha ao rolar ou usar uma bolinha. Alça sempre visível. Filtro de dia ligado = número na alça. Sem espiadinha.
 - **Card**: (v71) post com vários arquivos TODOS em pé (9:16) = **STORIES EM SEQUÊNCIA**: destino fixo STORY, pílula `N · STORIES` (v78); saem um depois do outro, na ordem dos arquivos.
 - **Card**: capa + número + filme + box PRODUTORA (data em que a distribuidora postou, quando o post veio da varredura) + DIA + FORMATO (v78, no lugar do FEED/STORY) + HORÁRIO + status do Instagram + avisos + prévia da legenda + APROVAR + copiar / baixar / PEDIR AJUSTE / postado / lixeira — **no máximo 5 botões**. A lixeira de pendente que veio da varredura abre pop-up com 3 opções: RESERVA (volta pra aba RESV) · CANCELAR · REJEITAR (v66).
 - **Horários (v71)**: GRADE rolável 09:00 até 22:00, de 30 em 30 min (4 por linha), cada um com o alcance × média (verde = acima, vermelho = abaixo, contorno verde = os melhores). Hora com menos de 5 posts mostra a ESTIMATIVA com "EST" (vem da edge v21: vizinhos com dado + curva de uso do Instagram no Brasil). Tocar só marca: o painel embaixo mostra alcance, interações e quantos posts; ‹ 30 MIN / 30 MIN › anda meia hora; o **✓ fixo do pé do pop-up** grava (v78; ✕ descarta). OUTRO HORÁRIO (digitar) continua pra minuto quebrado. A mesma grade está no + NOVO POST. Dados: TABELA AO VIVO (`fila_config.horarios`, RPC `fila_horarios`; sem ela, a fixa `HDADOS` de 14/11). Pop-up HORÁRIOS no topo: Reels, Estático e TESTE DA NOITE (7 dias).
@@ -99,7 +100,7 @@ Atualizado em: 29/11/2026, 21h — board **v78**, edge `fila-admin` **v21**.
   - ARTE PRONTA (v71): vários arquivos ganham número e setas ‹ › pra mudar a ORDEM. Vários em pé (9:16) = STORIES EM SEQUÊNCIA (aviso magenta embaixo).
   - ARTE PRONTA: arquivo próprio, filme, onde posta, legenda ou GERAR LEGENDA, dia/hora, selo AU ✓/✗ → PENDENTES.
   - LINK DO INSTAGRAM (v65): link do post + O QUE QUERO (texto ou microfone — reconhecimento de voz do navegador, pt-BR; sem suporte, usa o microfone do teclado) + SEGUIR NOSSO PADRÃO (vem marcado) + filme + onde posta (opcional) + legenda/GERAR + dia/hora → card A FAZER em PENDENTES. A próxima varredura baixa e faz (regra no AUTO-POSTAGEM). Não dá pra aprovar enquanto A FAZER (trava no banco).
-- **Avisos de baixo**: NO RODAPÉ (18–20 px acima da barra do iPhone — v66 corrigiu o v65 que tinha subido), pílula grande com contorno e brilho fortes na cor do significado (verde ok, vermelho erro, amarelo atenção), barrinha de tempo; 3,5 s (DESFAZER 6 s, erro 5 s). Arrastar pra baixo some na hora (v78).
+- **Avisos de baixo**: NO RODAPÉ (18–20 px acima da barra do iPhone — v66 corrigiu o v65 que tinha subido), pílula grande com contorno e brilho fortes na cor do significado (verde ok, vermelho erro, laranja atenção), barrinha de tempo; 3,5 s (DESFAZER 6 s, erro 5 s). Arrastar pra baixo some na hora (v78).
 - **Abrir post do Instagram (RESV e NO INSTAGRAM)**: no modo app do iPhone abre direto o app do Instagram (`instagram://media?id=` calculado do código do link) — com `window.open` ficava uma tela em branco por cima do board ao voltar (v66). No navegador normal: nova aba.
 - Vídeo +60 s: card mostra "Só FEED · story à mão" (a API só aceita story até 60 s). Sem corte automático (Rubão, 25/11).
 - `supabase/functions/fila-admin/index.ts` — edge v21 (v21: stories em sequência pelo `ig_seq`, um por vez, esperando cada um ficar pronto; erro para ali com "parou no story X de N" e TENTAR DE NOVO continua do mesmo; capa do Reels por `cover_url` quando o arquivo tem `capa`; tabela de horários 9h–22h com `est_alcance`/`est_inter`). Ações: sign/upsert/varrer/feed/set_meta (token), publicar (cron_key), delete/cleanup/upload_sign/filmes/reservas (senha). `cleanup` com cron_key também recalcula `fila_config.horarios` (90 dias, sem programação; nunca com a senha do board).
@@ -107,7 +108,7 @@ Atualizado em: 29/11/2026, 21h — board **v78**, edge `fila-admin` **v21**.
 - RPCs (senha): `fila_list` (traz `postado_distribuidora` e `tem_peca` do `fila_vistos`), `fila_set_*`, `fila_novo_post`, `fila_novo_link`, `fila_mandar_reserva`, `fila_horarios`, `fila_filmes_list`, `fila_filme_set/add/del`, `fila_reservas_list`, `fila_reserva_quero`, `fila_reserva_rejeitar`, `fila_reservas_excluir_todas`, `fila_apagar`, `fila_set_legenda`, `fila_pedir_legenda`, `fila_pedir_ajuste`, `fila_set_serie` (v78). Gatilhos: `fila_posts_agenda`, `fila_posts_nao_apaga`, `fila_posts_trava_afazer`.
 
 ## 3. Pendências
-- Nenhuma (29/11, v78). Ideia guardada (ele ainda não pediu): link sem senha pro cliente só ver/aprovar.
+- Nenhuma (30/11, v79). Ideia guardada (ele ainda não pediu): link sem senha pro cliente só ver/aprovar.
 
 ## 4. Como testar visual sem a senha
 Playwright com dados falsos: `add_init_script` com `localStorage fila_sess = {pin:'x', exp: agora+1h}` e `fila_view`; interceptar `*supabase.co/**` — RPCs devolvem listas, `fila_horarios` devolve o json da tabela, a edge devolve `{}` (ou `{reservas:[…]}`). Print 360/393 (`is_mobile`, `has_touch`) e 1280 com `device_scale_factor=2`. Script de auditoria: mede `scrollWidth>clientWidth` em todo `button/[data-act]` e rolagem lateral.
@@ -132,4 +133,4 @@ Entrega de lote feito em conversa: (1) subir no board, (2) mandar no chat cada a
 - ESCURO e minimalista, neon como identidade. Fundo com luz colorida difusa + grão + vinheta.
 - Vidro só em navegação e botões; nunca brilho que corta/vaza; nada de glow branco.
 - Cinzel em títulos/rótulos, Inter no texto.
-- Topo: AU volta pro topo; aba ativa com marcador que desliza; troca de aba desliza; recarregar mantém a aba. Todos os painéis abrem como pop-up no meio da tela, fundo travado. Celular: DOCK de arrastar (alça roxa, v78) na borda direita com o calendário (filtro por dia) e + NOVO POST (v76); puxar pra atualizar (bolinha ciano).
+- Topo: AU volta pro topo; aba ativa com marcador que desliza; troca de aba desliza; recarregar mantém a aba. Todos os painéis abrem como pop-up no meio da tela, fundo travado. Celular: DOCK de arrastar (alça ciano, v79) na borda direita com o calendário (filtro por dia) e + NOVO POST (v76); puxar pra atualizar (bolinha ciano).
