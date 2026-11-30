@@ -1480,6 +1480,10 @@ html body #dock #dockBox #fabNovo,html body #dock #dockBox #fab{bottom:auto!impo
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
   .serie-pop.abrindo>.row{animation:albAbre .5s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--i,0)*80ms)}
 }
+/* v86: série na seleção — marcada inteira (✓) ou em parte (contador 2/7) */
+[data-serie].selon{box-shadow:0 0 0 2px #a78bfa,0 0 22px rgba(167,139,250,.55)!important}
+[data-serie].selon::after,[data-serie].selparc::after{content:"✓";position:absolute;inset:auto;top:10px;left:10px;right:auto;bottom:auto;width:auto;margin:0;transform:none;opacity:1;min-width:28px;height:28px;padding:0 6px;box-sizing:border-box;border-radius:999px;display:grid;place-items:center;font:900 15px/1 var(--body);color:#fff;background:linear-gradient(160deg,#a78bfa,#7c3aed);box-shadow:0 0 0 1.5px #ddd6fe,0 0 12px rgba(167,139,250,.8);z-index:5}
+[data-serie].selparc::after{content:attr(data-seln);font-size:12px;background:rgba(30,20,50,.9)}
 </style>
 </head>
 <body>
@@ -2411,7 +2415,8 @@ function rodarVarredura(){
 }
 /* ---- eventos ---- */
 document.addEventListener('click',e=>{
-  if(S.sel&&!e.target.closest('.selbar')){ const r=e.target.closest('[data-row]'); if(r){ e.preventDefault(); e.stopPropagation(); selToggle(r.dataset.row); return; } }
+  if(S.sel&&!e.target.closest('.selbar')){ const r=e.target.closest('[data-row]'); if(r){ e.preventDefault(); e.stopPropagation(); selToggle(r.dataset.row); return; }
+    const sc=e.target.closest('[data-serie]'); if(sc&&!e.target.closest('[data-act="serie"]')){ e.preventDefault(); e.stopPropagation(); selSerie(sc.dataset.serie); return; } } /* v86: tocar na série = marca/desmarca TODOS os dias; VER DIAS continua abrindo pra marcar um por um */
   const b=e.target.closest('[data-act]'); if(!b) return; const id=b.dataset.id, a=b.dataset.act;
   if(a==='filtro'){ if(S.fsheet) closeFilterSheet(); S.filtros[S.view]=b.dataset.f; store.set(FKEY[S.view],b.dataset.f); render(); window.scrollTo({top:0}); }
   else if(a==='fsheet') openFilterSheet();
@@ -2628,11 +2633,14 @@ function dockSync(){ const tab=$('#dockTab'), dk=$('#dock'); if(!tab||!dk) retur
 S.sel=null;
 function selRender(){ document.body.classList.toggle('sel-on',!!S.sel);
   document.querySelectorAll('[data-row]').forEach(r=>r.classList.toggle('selon',!!(S.sel&&S.sel.has(r.dataset.row))));
+  document.querySelectorAll('[data-serie]').forEach(c=>{ const ids=S.sel?serieIds(c.dataset.serie):[], n=ids.filter(i=>S.sel.has(i)).length; c.classList.toggle('selon',!!ids.length&&n===ids.length); c.classList.toggle('selparc',n>0&&n<ids.length); c.dataset.seln=n?n+'/'+ids.length:''; });
   let bar=$('#selbar'); if(!S.sel){ if(bar) bar.remove(); return; }
   if(!bar){ bar=document.createElement('div'); bar.id='selbar'; bar.className='selbar'; document.body.appendChild(bar); }
   const n=S.sel.size, apr=S.view==='apr';
   bar.innerHTML=`<button class="sb-x" data-act="selsai" aria-label="Sair da seleção">${I.x}</button><span class="sb-n">${n}</span>${apr?`<button class="sb-go sb-des" data-act="seldes" ${n?'':'disabled'}>${I.undo} DESAPROVAR</button>`:`<button class="sb-go sb-apr" data-act="selapr" ${n?'':'disabled'}>${I.send} APROVAR</button>`}<button class="sb-go sb-rej" data-act="selrej" ${n?'':'disabled'} aria-label="Rejeitar">${I.trash}</button>`; }
-function selEntra(id){ if(!['pend','apr'].includes(S.view)) return; S.sel=new Set([id]); if(navigator.vibrate) navigator.vibrate(12); selRender(); }
+function selEntra(id){ if(!['pend','apr'].includes(S.view)) return; S.sel=new Set(Array.isArray(id)?id:[id]); if(navigator.vibrate) navigator.vibrate(12); selRender(); }
+const serieIds=k=>S.posts.filter(x=>x.serie===k&&!x.arquivado&&!x.postado&&(S.view==='apr'?x.aprovado:!x.aprovado)).map(x=>x.id);
+function selSerie(k){ const ids=serieIds(k), todos=ids.length&&ids.every(i=>S.sel.has(i)); ids.forEach(i=>todos?S.sel.delete(i):S.sel.add(i)); selRender(); }
 function selToggle(id){ S.sel.has(id)?S.sel.delete(id):S.sel.add(id); selRender(); }
 function selSair(){ S.sel=null; selRender(); }
 async function selAprovar(){ const ids=[...S.sel], ok=[], fora=[]; const agora=Date.now()+5*60e3;
@@ -2652,11 +2660,11 @@ function selRejeitar(){ const ids=[...S.sel]; confirmar('REJEITAR '+ids.length+(
   fetch(SB_URL+'/functions/v1/fila-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cleanup',pin:S.pin})}).catch(()=>{});
   S.sig=''; render(); toast(n+(n>1?' rejeitados':' rejeitado')+' · não voltam nas sugestões'); },true); }
 (()=>{ let tm=null,x0=0,y0=0;
-  document.addEventListener('touchstart',e=>{ const r=e.target.closest('[data-row]'); if(!r||S.sel||S.sheet||e.touches.length>1) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY;
-    tm=setTimeout(()=>{ tm=null; selEntra(r.dataset.row); },480); },{passive:true});
+  document.addEventListener('touchstart',e=>{ const r=e.target.closest('[data-row],[data-serie]'); if(!r||S.sel||S.sheet||e.touches.length>1) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY;
+    tm=setTimeout(()=>{ tm=null; selEntra(r.dataset.row||serieIds(r.dataset.serie)); },480); },{passive:true});
   document.addEventListener('touchmove',e=>{ if(tm&&Math.hypot(e.touches[0].clientX-x0,e.touches[0].clientY-y0)>8){ clearTimeout(tm); tm=null; } },{passive:true});
   ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{ if(tm){ clearTimeout(tm); tm=null; } }));
-  document.addEventListener('contextmenu',e=>{ if(e.target.closest('[data-row]')&&matchMedia('(pointer:coarse)').matches) e.preventDefault(); }); })();
+  document.addEventListener('contextmenu',e=>{ if(e.target.closest('[data-row],[data-serie]')&&matchMedia('(pointer:coarse)').matches) e.preventDefault(); }); })();
 </script>
 </body>
 </html>
