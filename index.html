@@ -1399,6 +1399,20 @@ html,body{background:#0a0a10}
   .dock-bg{background:linear-gradient(160deg,rgba(21,150,178,.86) 0%,rgba(14,110,135,.86) 50%,rgba(9,78,96,.9) 100%)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important}
   .dock-alca i{left:-2px!important}
 }
+/* v80 (Rubão 30/11): dock ROXO em glassmorphism, UM shape só (alça + box com o MESMO recheio, sem corte seco). Alça = a parte mais clara; o box continua o degradê, mais escuro. */
+@media (max-width:759px){
+  .dock,.dock.ciano{--dk-l:#ddd6fe;--dk-g:139,92,246}
+  .dk-s1{stop-color:#b9a3ff!important;stop-opacity:.9!important}
+  .dk-s2{stop-color:#7c3aed!important;stop-opacity:.82!important}
+  .dk-s3{stop-color:#3b1580!important;stop-opacity:.88!important}
+  /* recheio por BAIXO dos botões: o próprio fundo recortado pelo desenho (o SVG fica só com o contorno) */
+  #dkTagFill{display:none!important}
+  .dock-bg{opacity:1!important;background:linear-gradient(90deg,rgba(185,163,255,.9) 0,rgba(124,58,237,.82) 30%,rgba(59,21,128,.88) 100%)!important;
+    -webkit-backdrop-filter:blur(16px) saturate(1.5)!important;backdrop-filter:blur(16px) saturate(1.5)!important;filter:drop-shadow(0 0 8px rgba(139,92,246,.45))}
+  /* box SEMPRE do mesmo tamanho (cabe os 2 botões) — trocar de aba nunca muda o desenho nem tira a alça do lugar */
+  .dock-box{min-height:113px;justify-content:flex-start;box-sizing:border-box}
+}
+#dockBox .fabnovo,#dockBox #fab{bottom:auto!important;top:auto!important;left:auto!important} /* v80: o + não sobe em RESV (regra antiga do botão solto empurrava 16 px) */
 </style>
 </head>
 <body>
@@ -1430,7 +1444,7 @@ html,body{background:#0a0a10}
 <button class="fchip glass" id="fchip" data-act="fsheet" aria-label="Filtrar por dia"></button>
 <button class="fab" id="fab" data-act="fsheet" aria-label="Filtrar por dia" hidden></button>
 <button class="fabnovo" id="fabNovo" data-act="novo" aria-label="Novo post" hidden></button>
-<div class="dock" id="dock" hidden><div class="dock-alca" id="dockTab" aria-label="Arrasta pra abrir os atalhos (novo post e filtro)" role="button"><i></i><b hidden></b></div><div class="dock-bg" id="dockBg"></div><div class="dock-box" id="dockBox"></div><svg class="dock-linha" id="dockLinha" aria-hidden="true"><defs><linearGradient id="dockTagG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="46"><stop offset="0" class="dk-s1"/><stop offset=".55" class="dk-s2"/><stop offset="1" class="dk-s3"/></linearGradient></defs><path id="dkTagFill" fill="url(#dockTagG)"/><path id="dkBoxLine" class="dk-line dk-box-line"/><path id="dkTagLine" class="dk-line"/></svg></div>
+<div class="dock" id="dock" hidden><div class="dock-alca" id="dockTab" aria-label="Arrasta pra abrir os atalhos (novo post e filtro)" role="button"><i></i><b hidden></b></div><div class="dock-bg" id="dockBg"></div><div class="dock-box" id="dockBox"></div><svg class="dock-linha" id="dockLinha" aria-hidden="true"><defs><linearGradient id="dockTagG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="46"><stop offset="0" class="dk-s1"/><stop offset=".3" class="dk-s2"/><stop offset="1" class="dk-s3"/></linearGradient></defs><path id="dkTagFill" fill="url(#dockTagG)"/><path id="dkBoxLine" class="dk-line dk-box-line"/><path id="dkTagLine" class="dk-line"/></svg></div>
 <main class="wrap"><div class="list" id="list"></div></main>
 <div class="sheet-bg" id="sheetBg"></div>
 <section class="sheet glass" id="sheet" role="dialog" aria-modal="true" aria-label="Detalhes do post"></section>
@@ -2469,7 +2483,8 @@ start();
     $('#dkTagLine').setAttribute('d',`M${t+i} ${y1-f}Q${t+i} ${y1+i} ${t-f} ${y1+i}L${q} ${y1+i}A${q-i} ${q-i} 0 0 0 ${i} ${y1+q}L${i} ${H-q}A${q-i} ${q-i} 0 0 0 ${q} ${H-i}L${t+i} ${H-i}`);
     const bg=$('#dockBg'); if(bg){ bg.style.width=(t+W)+'px'; bg.style.height=H+'px';
       const d=`M${t} ${r}A${r} ${r} 0 0 1 ${t+r} 0L${t+W-r} 0A${r} ${r} 0 0 1 ${t+W} ${r}L${t+W} ${H-r}A${r} ${r} 0 0 1 ${t+W-r} ${H}L${q} ${H}A${q} ${q} 0 0 1 0 ${H-q}L0 ${y1+q}A${q} ${q} 0 0 1 ${q} ${y1}L${t-f} ${y1}Q${t} ${y1} ${t} ${y1-f}Z`;
-      bg.style.clipPath=`path('${d}')`; bg.style.webkitClipPath=`path('${d}')`; }
+      bg.style.clipPath=`path('${d}')`; bg.style.webkitClipPath=`path('${d}')`;
+      $('#dkTagFill').setAttribute('d',d); if(gg){ gg.setAttribute('x1',0); gg.setAttribute('y1',0); gg.setAttribute('x2',t+W); gg.setAttribute('y2',0); } } /* v80: UM shape só, sem emenda */
     /* aberta: contorno INTEIRO num traço só (sem emenda); fechada: só o da etiqueta. Um some enquanto o outro aparece. */
     $('#dkBoxLine').setAttribute('d',`M${t+i} ${r}A${r-i} ${r-i} 0 0 1 ${t+r} ${i}L${t+W-r} ${i}A${r-i} ${r-i} 0 0 1 ${t+W-i} ${r}L${t+W-i} ${H-r}A${r-i} ${r-i} 0 0 1 ${t+W-r} ${H-i}L${q} ${H-i}A${q-i} ${q-i} 0 0 1 ${i} ${H-q}L${i} ${y1+q}A${q-i} ${q-i} 0 0 1 ${q} ${y1+i}L${t-f} ${y1+i}Q${t+i} ${y1+i} ${t+i} ${y1-f}Z`); }
   const off=()=>{ linha(); const v=(box.offsetWidth||60)+12; dk.style.setProperty('--off',v+'px'); return v; };
