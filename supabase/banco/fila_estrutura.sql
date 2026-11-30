@@ -402,3 +402,13 @@ CREATE TRIGGER fila_posts_agenda AFTER INSERT OR UPDATE OF aprovado, dia, hora, 
 CREATE TRIGGER fila_posts_nao_apaga BEFORE DELETE ON public.fila_posts FOR EACH ROW EXECUTE FUNCTION fila_posts_arquiva_em_vez_de_apagar();
 CREATE TRIGGER fila_posts_trava_afazer BEFORE INSERT OR UPDATE OF aprovado, a_fazer ON public.fila_posts FOR EACH ROW EXECUTE FUNCTION fila_posts_trava_afazer();
 -- Permissões: as RPCs com senha têm execute para anon/authenticated; tabelas fechadas (só via RPC/service_role).
+
+-- v78 (29/11/2026): stories recorrentes — cada dia é um post; a coluna serie liga os dias da mesma série
+alter table public.fila_posts add column if not exists serie text;
+create or replace function public.fila_set_serie(p_pin text, p_id text, p_serie text) returns void
+language plpgsql security definer set search_path to 'public','extensions' as $$
+begin
+  if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode = '28000'; end if;
+  update public.fila_posts set serie = p_serie where id = p_id and not postado;
+end $$;
+grant execute on function public.fila_set_serie(text,text,text) to anon, authenticated;

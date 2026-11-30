@@ -1311,6 +1311,61 @@ button,a,label,input,textarea{touch-action:manipulation}
   .dock-box #fab{border:1.5px solid transparent!important;background:radial-gradient(circle at 35% 30%,rgba(167,139,250,.28),rgba(14,14,20,.94) 72%) padding-box,linear-gradient(135deg,#f3d977,#fb7185 35%,#a78bfa 68%,#67e8f9) border-box!important;box-shadow:0 0 12px rgba(167,139,250,.35)!important}
   body:has(.sheet.open) .dock,body:has(.cfm.show) .dock,body:has(.toast.show) .dock{opacity:0;pointer-events:none}
 }
+
+/* v78: pop-up de horário/editar — ✕ e ✓ fixos no pé do box */
+.sheet.sh-fixa .sh-head{margin-bottom:8px}
+.sh-foot{flex:none;display:flex;gap:12px;padding:12px 0 0;margin-top:4px;border-top:1px solid rgba(255,255,255,.08)}
+.sh-foot button{flex:1;height:52px;border-radius:999px;display:grid;place-items:center;color:#fff}
+.sh-foot svg{width:24px;height:24px}
+.sf-x{background:linear-gradient(160deg,rgba(255,59,59,.5),rgba(160,20,20,.3)),#1a0808;box-shadow:0 0 0 1.5px rgba(255,140,140,.9),0 0 14px rgba(255,59,59,.45)}
+.sf-ok{background:linear-gradient(160deg,rgba(74,222,128,.55),rgba(22,163,74,.32)),#07140c;box-shadow:0 0 0 1.5px rgba(134,239,172,.95),0 0 14px rgba(74,222,128,.5)}
+.sh-foot button:active{transform:scale(.96)}
+/* v78: pílula de FORMATO (neon igual à de horário) */
+.pill.fmt{--fc:#67e8f9;color:#fff!important;border:1px solid var(--fc)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 30%,transparent),color-mix(in srgb,var(--fc) 10%,transparent))!important;box-shadow:0 0 12px color-mix(in srgb,var(--fc) 40%,transparent)!important;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.pill.fmt.fst{--fc:#FF3FD2}
+.pill.fmt i{font-style:normal;color:#ffb3ef}
+.pill.fmt.ftg{cursor:pointer}.pill.fmt.ftg[disabled]{cursor:default;opacity:1}
+/* v78: ⏱ 30·06 — o número do post em destaque, toca e vai até ele */
+.pill.hora .hpct em{cursor:pointer}
+.pill.hora .hpct em u{text-decoration:none;margin-left:1px;padding:0 5px;border-radius:999px;color:#1a0d00;background:#FFB36B;font-weight:900}
+.row.achado{animation:achado 2s ease-out}
+@keyframes achado{0%,40%{box-shadow:0 0 0 2px #a78bfa,0 0 30px rgba(167,139,250,.7)}100%{box-shadow:none}}
+.film.tit-on{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:unset!important}
+/* v78: alça do dock ROXA (vidro, roxo escuro → claro) e mais alta (46 px, perto dos botões do card); contorno roxo no box também */
+@media (max-width:759px){
+  .dock-alca{height:46px!important}
+  .dk-line{stroke:#ddd6fe!important;filter:drop-shadow(0 0 3px rgba(167,139,250,.95)) drop-shadow(0 0 8px rgba(124,58,237,.5))!important}
+  .dk-fim{stop-color:#a78bfa!important}
+  #dkTagFill{filter:drop-shadow(0 0 8px rgba(139,92,246,.5))!important}
+  .dock-alca i{filter:drop-shadow(0 0 3px rgba(124,58,237,.95))!important}
+}
+
+/* v78: modo seleção */
+body.sel-on [data-row]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.sel-on [data-row] *{pointer-events:none}
+[data-row].selon{box-shadow:0 0 0 2px #a78bfa,0 0 22px rgba(167,139,250,.55)!important}
+[data-row].selon::after{content:"✓";position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;font:900 15px/1 var(--body);color:#fff;background:linear-gradient(160deg,#a78bfa,#7c3aed);box-shadow:0 0 0 1.5px #ddd6fe,0 0 12px rgba(167,139,250,.8);z-index:5}
+[data-row]{position:relative}
+.selbar{position:fixed;z-index:58;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 16px);display:flex;align-items:center;gap:10px;padding:10px;border-radius:999px;
+  background:rgba(16,13,24,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 0 0 1.5px rgba(196,181,253,.9),0 0 24px rgba(167,139,250,.4),0 16px 44px rgba(0,0,0,.75);max-width:560px;margin:0 auto}
+.selbar button{height:46px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#fff;font:700 12px/1 var(--display);letter-spacing:.12em;white-space:nowrap}
+.selbar svg{width:18px;height:18px}
+.sb-x{width:46px;flex:none;background:rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.sb-n{min-width:34px;height:34px;padding:0 8px;border-radius:999px;display:grid;place-items:center;font:800 15px/1 var(--body);color:#fff;background:linear-gradient(160deg,#a78bfa,#7c3aed)}
+.sb-go{flex:1;min-width:0;padding:0 12px}
+.sb-apr{background:linear-gradient(160deg,rgba(167,139,250,.62),rgba(124,58,237,.38)),#110c1a;box-shadow:0 0 0 1.5px rgba(196,181,253,.95),0 0 14px rgba(167,139,250,.5)}
+.sb-des{background:linear-gradient(160deg,rgba(103,232,249,.5),rgba(8,145,178,.3)),#041418;box-shadow:0 0 0 1.5px rgba(165,243,252,.95),0 0 14px rgba(103,232,249,.45)}
+.sb-rej{flex:none;width:58px;background:linear-gradient(160deg,rgba(255,59,59,.55),rgba(160,20,20,.32)),#1a0808;box-shadow:0 0 0 1.5px rgba(255,140,140,.95),0 0 14px rgba(255,59,59,.5)}
+.selbar button[disabled]{opacity:.4}
+body.sel-on .dock,body.sel-on #fab,body.sel-on .fabnovo{opacity:0;pointer-events:none}
+
+/* v78: série de stories recorrentes */
+.row.serie .meta{gap:6px}
+.pill.fmt.sdias,.pill.fmt.shora{--fc:#a78bfa}
+.serie-bt{margin-top:10px}
+.serie-dias{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;padding-left:14px;border-left:2px solid rgba(167,139,250,.45);margin-left:6px}
+.sheet .sh-head .film{min-width:0;flex:1;display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.sheet .sh-head .film.tit-on{white-space:normal!important}
 </style>
 </head>
 <body>
@@ -1342,7 +1397,7 @@ button,a,label,input,textarea{touch-action:manipulation}
 <button class="fchip glass" id="fchip" data-act="fsheet" aria-label="Filtrar por dia"></button>
 <button class="fab" id="fab" data-act="fsheet" aria-label="Filtrar por dia" hidden></button>
 <button class="fabnovo" id="fabNovo" data-act="novo" aria-label="Novo post" hidden></button>
-<div class="dock" id="dock" hidden><div class="dock-alca" id="dockTab" aria-label="Arrasta pra abrir os atalhos (novo post e filtro)" role="button"><i></i><b hidden></b></div><div class="dock-bg" id="dockBg"></div><div class="dock-box" id="dockBox"></div><svg class="dock-linha" id="dockLinha" aria-hidden="true"><defs><linearGradient id="dockTagG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0"><stop offset="0" stop-color="#FF8A1F"/><stop offset=".62" stop-color="#FF7A10"/><stop offset="1" class="dk-fim" stop-color="#FF7A10"/></linearGradient></defs><path id="dkTagFill" fill="url(#dockTagG)"/><path id="dkBoxLine" class="dk-line dk-box-line"/><path id="dkTagLine" class="dk-line"/></svg></div>
+<div class="dock" id="dock" hidden><div class="dock-alca" id="dockTab" aria-label="Arrasta pra abrir os atalhos (novo post e filtro)" role="button"><i></i><b hidden></b></div><div class="dock-bg" id="dockBg"></div><div class="dock-box" id="dockBox"></div><svg class="dock-linha" id="dockLinha" aria-hidden="true"><defs><linearGradient id="dockTagG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0"><stop offset="0" stop-color="#6d28d9"/><stop offset=".62" stop-color="#8b5cf6"/><stop offset="1" class="dk-fim" stop-color="#a78bfa"/></linearGradient></defs><path id="dkTagFill" fill="url(#dockTagG)"/><path id="dkBoxLine" class="dk-line dk-box-line"/><path id="dkTagLine" class="dk-line"/></svg></div>
 <main class="wrap"><div class="list" id="list"></div></main>
 <div class="sheet-bg" id="sheetBg"></div>
 <section class="sheet glass" id="sheet" role="dialog" aria-modal="true" aria-label="Detalhes do post"></section>
@@ -1437,6 +1492,16 @@ function destFixo(p){ const fs=p.arquivos||[], f=fs[0]; if(!f) return null; cons
   if(fs.length>1) return seqStories(p)?'story':'feed'; if(f.kind!=='video') return alto?'story':'feed'; if(longo(p)) return 'feed';
   if(alto&&/(^|_)STORY_/i.test(f.nome||'')) return 'story'; /* versão story de um post que já tem a versão de feed */
   return alto?null:'feed'; }
+/* v78: pílula de FORMATO (neon, no estilo da pílula de horário) */
+function fmtInfo(p,fixo){ const fs=p.arquivos||[], n=fs.length, f=fs[0]; if(!n) return null;
+  if(n>1) return seqStories(p)?{t:n+' · STORIES',st:1}:{t:n+' · CARROSSEL'};
+  if(f.kind!=='video') return fixo==='story'?{t:'STORY',st:1}:{t:'ESTÁTICO'};
+  if(fixo==='story') return {t:'STORY',st:1}; if(fixo==='feed') return {t:'REELS'};
+  return {t:'REELS',tg:1}; }
+function fmtPill(p,fixo,trava){ const x=fmtInfo(p,fixo); if(!x) return '';
+  if(!x.tg) return `<span class="pill fmt${x.st?' fst':''}">${x.t}</span>`;
+  const on=p.destino!=='feed'; /* padrão = REELS + STORY */
+  return `<button class="pill fmt ftg${on?' fon':''}" data-act="fmtst" data-id="${esc(p.id)}" ${trava?'disabled':''} aria-pressed="${on}">REELS${on?'<i> + STORY</i>':''}</button>`; }
 /* ---- linha (card) ---- */
 function rowHTML(p){
   pedirDur(p);
@@ -1456,7 +1521,8 @@ function rowHTML(p){
     : p.ig_status==='erro' ? `<span class="pill erro" title="${esc(p.ig_erro||'')}">ERRO AO POSTAR</span>` : '';
   const dFeed=p.destino==='feed'||p.destino==='feed_story', dStory=p.destino==='story'||p.destino==='feed_story', travaDest=trava||p.aprovado||p.postado;
   const fixo=destFixo(p);
-  const destPills = fixo ? `<span class="pill dest sel fixo${fixo==='story'?' st':''}">${fixo==='story'?(seqStories(p)?files(p).length+' STORIES EM ORDEM':'STORY'):'FEED'}</span>` : p.postado&&!p.destino ? '' : `<button class="pill dest${dFeed?' sel':''}" data-act="dest" data-v="feed" data-id="${esc(p.id)}" ${travaDest?'disabled':''} aria-pressed="${dFeed}">${dFeed?I.check:''}FEED</button><button class="pill dest st${dStory?' sel':''}" data-act="dest" data-v="story" data-id="${esc(p.id)}" ${travaDest?'disabled':''} aria-pressed="${dStory}">${dStory?I.check:''}STORY</button>`;
+  /* v78: FORMATO no lugar do FEED/STORY — destino sai do formato; só Reels 9:16 até 60 s tem o "+ STORY" (toque liga/desliga) */
+  const destPills = fmtPill(p,fixo,travaDest);
   const quando = p.dia&&p.hora ? dayText(p.dia)+' '+p.hora : '';
   const erroBox = !p.postado&&p.ig_status==='erro' ? `<div class="aviso erro" data-act="erroler" data-id="${esc(p.id)}" title="${esc(p.ig_erro||'')}">${I.warn}<span><b>NÃO POSTOU · </b>${esc(motivoErro(p.ig_erro))}${p.ig_refeito?' Já tentei de novo sozinho 1x.':''}<small>${esc(p.ig_erro||'')}</small></span><i class="mais">${S.erroAberto.has(p.id)?'FECHAR':'LER'}</i></div>`
     : p.postado&&p.ig_story_status==='erro' ? `<div class="aviso erro" title="${esc(p.ig_story_erro||'')}">${I.warn}<span><b>STORY NÃO SAIU · </b>O feed saiu, o Story não. ${esc(motivoErro(p.ig_story_erro))}<small>${esc(p.ig_story_erro||'')}</small></span></div>` : '';
@@ -1473,10 +1539,10 @@ function rowHTML(p){
        ${p.postado?`<button class="ib mute" data-act="undo" data-id="${esc(p.id)}" aria-label="Desfazer postado" title="Desfazer postado">${I.undo}</button>`
                   :`<button class="ib green" data-act="posted" data-id="${esc(p.id)}" aria-label="Marcar como postado" title="Marcar como postado">${I.check}</button>`}
        <button class="ib red" data-act="del" data-id="${esc(p.id)}" aria-label="Apagar post" title="Apagar post e arquivos">${I.trash}</button>`;
-  return `<article class="row glass${S.copied===p.id?' copied':''}${S.erroAberto.has(p.id)&&!p.postado&&p.ig_status==='erro'?' erro-open':''}${p.a_fazer?' rafz':''}" data-row="${esc(p.id)}">
+  return `<article class="row glass${S.copied===p.id?' copied':''}${S.erroAberto.has(p.id)&&!p.postado&&p.ig_status==='erro'?' erro-open':''}${p.a_fazer?' rafz':''}${S.sel&&S.sel.has(p.id)?' selon':''}" data-row="${esc(p.id)}">
     ${thumb}
     <div class="info">
-      <div class="l1"><span class="num">${esc(pad(p.num??0))}</span><span class="film">${esc(p.filme||p.nome||'Post')}</span></div>
+      <div class="l1"><span class="num">${esc(pad(p.num??0))}</span><span class="film" data-act="tit">${esc(p.filme||p.nome||'Post')}</span></div>
       <div class="fname">${esc(p.nome||'')}</div>
       ${p.postado_distribuidora?`<div class="rdata"><span>PRODUTORA <i>—</i> <b>${dmh(p.postado_distribuidora)}</b></span></div>`:''}
       <div class="meta">${p.a_fazer?'<span class="pill afz">A FAZER</span>':''}${p.manual&&!p.postado?'<span class="pill man">VOCÊ POSTA</span>':''}${p.subido&&!p.postado?'<span class="pill sub">SEU POST</span>':''}${p.selo_pendente&&!p.postado?'<span class="pill selo">SELO AU PEDIDO</span>':''}${dayPill}${destPills}${horaPill?`<span class="hrow">${horaPill}</span>`:''}${stPill}${S.copied===p.id?`<span class="pill cp">${I.check} COPIADA</span>`:''}${p.legenda_refazer&&!p.postado?'<span class="pill apr">NOVA LEGENDA PEDIDA</span>':''}${p.comprimido&&fs.length?'<span class="pill comp">COMPRIMIDO</span>':''}${p.arquivos_apagados?'<span class="pill">ARQUIVO APAGADO</span>':''}</div>
@@ -1538,15 +1604,28 @@ function render(){
   let items;
   if(S.view==='apr'){ items=filtrar(apr,'apr').slice().sort((a,b)=>((a.dia||'')+(a.hora||'')).localeCompare((b.dia||'')+(b.hora||'')));
     if(!items.length){ list.innerHTML=filtrado&&apr.length?emptyHTML('NADA NESSE DIA','Nenhum post aprovado pra esse dia.'):emptyHTML('NADA APROVADO','O que você aprovar fica aqui esperando o horário de postar.'); }
-    else list.innerHTML=items.map(rowHTML).join(''); return; }
+    else list.innerHTML=listHTML(items,filtrado); return; }
   if(S.view==='done'){ items=filtrar(done,'done').slice().sort((a,b)=>(b.postado_em||'').localeCompare(a.postado_em||''));
     if(!items.length){ list.innerHTML=filtrado&&done.length?emptyHTML('NADA NESSE DIA','Nenhum post marcado como postado nesse dia.'):emptyHTML('NADA POSTADO AINDA','O que você marcar como postado aparece aqui.'); return; }
     list.innerHTML=items.map(rowHTML).join(''); return; }
   else { items=filtrar(pend,'pend');
     if(!items.length){ list.innerHTML=!S.posts.length?emptyHTML('FILA VAZIA','O próximo lote com selo AU entra aqui.'):!pend.length?emptyHTML('TUDO POSTADO','O próximo lote entra aqui assim que ficar pronto.'):emptyHTML('NADA NESSE DIA','Nenhum post pendente marcado pra esse dia.'); return; } }
-  list.innerHTML=items.map(rowHTML).join('');
+  list.innerHTML=listHTML(items,filtrado);
 }
 
+/* v78: STORIES RECORRENTES — em TODOS, a série (mesmos stories em vários dias) vira UM card que abre no toque; no filtro por dia, cada dia normal */
+S.serieOn=new Set();
+function listHTML(items,filtrado){ if(filtrado) return items.map(rowHTML).join('');
+  const grp={}; items.forEach(p=>{ if(p.serie) (grp[p.serie]=grp[p.serie]||[]).push(p); }); const feito=new Set(); let out='';
+  for(const p of items){ const g=p.serie&&grp[p.serie]; if(!g||g.length<2){ out+=rowHTML(p); continue; } if(feito.has(p.serie)) continue; feito.add(p.serie); out+=serieHTML(p.serie,g); }
+  return out; }
+function serieHTML(k,g){ g=g.slice().sort((a,b)=>(a.dia||'').localeCompare(b.dia||'')); const p=g[0], f=files(p)[0], on=S.serieOn.has(k);
+  const dm=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'—', hs=[...new Set(g.map(x=>x.hora||'—'))].join(' · '), fi=fmtInfo(p,destFixo(p));
+  return `<article class="row glass serie${on?' on':''}" data-serie="${esc(k)}"><button class="thumb" data-act="serie" data-s="${esc(k)}" aria-label="Abrir série">${f?`<img src="${esc(f.poster||f.url)}" alt="" loading="lazy">`:''}</button>
+    <div class="info"><div class="l1"><span class="num">${g.length}×</span><span class="film" data-act="tit">${esc(p.filme||'Stories')}</span></div>
+    <div class="meta">${fi?`<span class="pill fmt${fi.st?' fst':''}">${fi.t}</span>`:''}<span class="pill fmt sdias">${dm(g[0].dia)} → ${dm(g[g.length-1].dia)} · ${g.length} DIAS</span><span class="pill fmt shora">${I.clock} ${esc(hs)}</span></div>
+    <button class="aprov alt serie-bt" data-act="serie" data-s="${esc(k)}">${on?'FECHAR OS DIAS':'VER OS '+g.length+' DIAS'}</button></div></article>
+    ${on?`<div class="serie-dias">${g.map(rowHTML).join('')}</div>`:''}`; }
 /* ---- dados ---- */
 async function load(){
   if(S.sheet) return; // não mexe na tela com o painel aberto
@@ -1585,6 +1664,7 @@ async function setAprovado(id,v,agoraOk){
   const fx=destFixo(p);
   if(v&&!fx&&p.destino){ try{ await rpc('fila_set_destino',{p_pin:S.pin,p_id:id,p_destino:p.destino}); }catch(_){ toast('Não salvou. Tenta de novo.'); return; } }
   if(v&&fx&&p.destino!==fx){ try{ await rpc('fila_set_destino',{p_pin:S.pin,p_id:id,p_destino:fx}); p.destino=fx; }catch(_){ toast('Não salvou. Tenta de novo.'); return; } }
+  if(v&&!fx&&p.destino!=='feed'&&p.destino!=='feed_story'){ try{ await rpc('fila_set_destino',{p_pin:S.pin,p_id:id,p_destino:'feed_story'}); p.destino='feed_story'; }catch(_){ toast('Não salvou. Tenta de novo.'); return; } } /* v78: Reels curto = FEED + STORY por padrão */
   if(v&&!p.destino){ toast('Escolhe FEED, STORY ou os dois antes de aprovar'); return; }
   const el=document.querySelector(`[data-row="${CSS.escape(id)}"]`);
   if(el){ el.classList.add('leaving'); await new Promise(r=>setTimeout(r,280)); }
@@ -1725,7 +1805,6 @@ function editSheetHTML(p){
     <div class="hother"><span>${I.clock} OUTRO HORÁRIO</span><input class="field" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" data-h24="1" id="ehin" data-hd="${esc(p.id)}" value="${esc(e.hora||'')}" aria-label="Outro horário"></div>
     <div class="hval" id="ehinv">${HORAS.includes(e.hora)||!e.hora?'Digita um horário pra ver o alcance dele.':hInfo(hd,e.hora)}</div>
     <div class="ed-res" id="edres">POSTA ${esc(dayText(e.dia))} ÀS ${esc(e.hora)}</div>
-    <button class="act primary ed-save" data-act="esave" data-id="${esc(p.id)}">${I.check} SALVAR ALTERAÇÕES</button>
     ${hdataHTML(hd)}</div>`;
 }
 function edRefresh(){ const p=find(S.sheet&&S.sheet.id); if(!p) return; $('#sheet .sh-body').innerHTML=editSheetHTML(p); }
@@ -1786,12 +1865,12 @@ function hpkHTML(ctx,d,sel,id){
   const x=hv(d,sel), info=!sel?'<span class="hpk-dica">Toca num horário pra ver o alcance dele. Só grava quando confirmar.</span>'
     :!x?`<b>${sel}</b> · sem dado nesse horário`
     :`<b>${sel}</b> · <span class="${x.a>=1.05?'up':x.a<=.95?'dn':''}">${pct(x.a)} de alcance</span>${x.i!=null?` · ${pct(x.i)} de interações`:''} · ${d.t.toLowerCase()}<br><small>${x.est?`ESTIMATIVA: ${x.n?`só ${x.n} post${x.n>1?'s':''}`:'nenhum post'} nessa hora. Conta com os horários vizinhos e o padrão de uso do Instagram no Brasil.`:`média de ${x.n??'vários'} posts nessa hora (× média do perfil).`}</small>`;
-  const passo=ctx!=='nv'&&sel?`<div class="hpk-pas"><button class="act" data-act="hstep" data-ctx="${ctx}" data-v="-30"${id?` data-id="${esc(id)}"`:''} aria-label="30 minutos antes">‹ 30 MIN</button>${ctx==='sh'?`<button class="act primary" data-act="hok" data-id="${esc(id)}">${I.check} USAR ${sel}</button>`:'<span></span>'}<button class="act" data-act="hstep" data-ctx="${ctx}" data-v="30"${id?` data-id="${esc(id)}"`:''} aria-label="30 minutos depois">30 MIN ›</button></div>`:'';
+  const passo=ctx!=='nv'&&sel?`<div class="hpk-pas"><button class="act" data-act="hstep" data-ctx="${ctx}" data-v="-30"${id?` data-id="${esc(id)}"`:''} aria-label="30 minutos antes">‹ 30 MIN</button><span></span><button class="act" data-act="hstep" data-ctx="${ctx}" data-v="30"${id?` data-id="${esc(id)}"`:''} aria-label="30 minutos depois">30 MIN ›</button></div>`:'';
   return `<div class="hpk" id="hpk-${ctx}"><span class="hpk-t">ROLA A GRADE · 09:00 ATÉ 22:00 · <i>EST</i> = ESTIMATIVA</span><div class="hpk-g">${tiles}</div><div class="hpk-info">${info}</div>${passo}</div>`;
 }
 function hpkSel(ctx){ return ctx==='sh'?S.hsel:ctx==='ed'?(S.ed&&S.ed.hora):(S.nv&&S.nv.hora); }
 function hpkSet(ctx,h,id){
-  if(ctx==='sh') S.hsel=h; else if(ctx==='ed'){ S.ed.hora=h; const r=$('#edres'); if(r) r.textContent='POSTA '+dayText(S.ed.dia)+' ÀS '+h; const e=$('#ehin'); if(e) e.value=h; }
+  if(ctx==='sh'){ S.hsel=h; const e=$('#hin'); if(e) e.value=h; } else if(ctx==='ed'){ S.ed.hora=h; const r=$('#edres'); if(r) r.textContent='POSTA '+dayText(S.ed.dia)+' ÀS '+h; const e=$('#ehin'); if(e) e.value=h; }
   else { S.nv.hora=S.nv.hora===h?'':h; }
   const box=$('#hpk-'+ctx); if(!box) return; const g=box.querySelector('.hpk-g'), top=g?g.scrollTop:0;
   const p=id?find(id):null, d=ctx==='nv'?nvHd():p?hdOf(p):HDADOS.est;
@@ -1802,11 +1881,11 @@ function hpkRolar(){ document.querySelectorAll('.hpk-g').forEach(g=>{ const on=g
 /* v72: % do horário em TODA pílula de horário do card; LARANJA (atenção) quando: abaixo de −10%, estimativa (EST) ou a menos de 1 h de outro post de feed do mesmo dia */
 const ehStory=p=>p.destino==='story'||destFixo(p)==='story';
 function horaQual(p){ if(ehStory(p)) return null; /* story não usa a tabela do feed */ if(!p.hora||!/^\d{2}:\d{2}$/.test(p.hora)) return null; const x=hv(hdOf(p),p.hora); const m=+p.hora.slice(0,2)*60+ +p.hora.slice(3);
-  let perto=null; if(!ehStory(p)&&p.dia) for(const q of S.posts){ if(q===p||q.id===p.id||q.arquivado||q.dia!==p.dia||!q.hora||ehStory(q)) continue; const d=Math.abs(+q.hora.slice(0,2)*60+ +q.hora.slice(3)-m); if(d<60&&(!perto||d<perto.d)) perto={d,num:q.num}; }
+  let perto=null; if(!ehStory(p)&&p.dia) for(const q of S.posts){ if(q===p||q.id===p.id||q.arquivado||q.dia!==p.dia||!q.hora||ehStory(q)) continue; const d=Math.abs(+q.hora.slice(0,2)*60+ +q.hora.slice(3)-m); if(d<60&&(!perto||d<perto.d)) perto={d,num:q.num,id:q.id}; }
   /* v73: verde ≥ +5% · claro na média · laranja < −10% · laranja forte < −25% · EST = contorno tracejado (palpite) · perto de outro post = ⏱ laranja */
   if(!x&&!perto) return null;
   const nivel=!x?'':x.a>=1.15?'n1':x.a>=1.05?'n2':x.a>=.9?'n3':x.a>=.75?'n4':'n5';
-  const t=(x?`<b class="${nivel}">${pct(x.a)}</b>${x.est?'<s>EST</s>':''}`:'')+(perto?`<em>${I.clock}${perto.d}′ DO ${pad(perto.num??0)}</em>`:'');
+  const t=(x?`<b class="${nivel}">${pct(x.a)}</b>${x.est?'<s>EST</s>':''}`:'')+(perto?`<em data-act="irpost" data-id="${esc(perto.id)}">${I.clock}${perto.d?perto.d:'00'}<u>·${pad(perto.num??0)}</u></em>`:'');
   return {t,nivel,est:!!(x&&x.est)}; }
 function horaSheetHTML(p){
   const d=hdOf(p), tags=HORAS.map(h=>hTag(d,h)), best=Math.max(...tags.map(t=>t.v??-99));
@@ -1816,7 +1895,7 @@ function horaSheetHTML(p){
     <div class="hdata glass"><span class="ht">ALCANCE x MÉDIA · ${d.t} · ${d.per||'ÚLTIMOS 300 POSTS'}</span>
       ${d.fx.map(x=>{const v=Math.round((x[1]-1)*100);return `<div class="hr ${v>0?'up':v<0?'dn':''}"${x[3]?' style="opacity:.45"':''}><span>${x[0]}</span><b style="width:${Math.round(x[1]/mx*100)}%"></b><span>${v>0?'+':''}${v}%</span></div>`}).join('')}
       <span class="hn">${d.n}</span><span class="hn">${HMERC}</span></div>
-    <div class="hother"><span>${I.clock} OUTRO HORÁRIO</span><input class="field" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" data-h24="1" id="hin" data-hd="${esc(p.id)}" value="${esc(p.hora||'')}" aria-label="Outro horário"><button class="act primary" data-act="hset" data-id="${esc(p.id)}">USAR</button></div>
+    <div class="hother"><span>${I.clock} OUTRO HORÁRIO</span><input class="field" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" data-h24="1" id="hin" data-hd="${esc(p.id)}" value="${esc(p.hora||'')}" aria-label="Outro horário"></div>
     <div class="hval" id="hinv">${HORAS.includes(p.hora)||!p.hora?'Digita um horário pra ver o alcance dele.':hInfo(hdOf(p),p.hora)}</div>
     ${p.hora?`<button class="act dclear" data-act="sethora" data-h="" data-id="${esc(p.id)}">${I.x} TIRAR O HORÁRIO</button>`:''}`;
 }
@@ -1839,7 +1918,7 @@ window.addEventListener('scroll',syncChip,{passive:true}); window.addEventListen
 function openSheet(id,mode){
   const p=find(id); if(!p) return; S.sheet={id,mode};
   const fs=files(p), c=caps(p), v=verOf(p);
-  const head=`<div class="grab"></div><div class="sh-head"><span class="num">${esc(pad(p.num??0))}</span><span class="film">${esc(p.filme||'')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="close" aria-label="Fechar">${I.x}</button></div>`;
+  const head=`<div class="grab"></div><div class="sh-head"><span class="num">${esc(pad(p.num??0))}</span><span class="film" data-act="tit">${esc(p.filme||'')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="close" aria-label="Fechar">${I.x}</button></div>`;
   let body='';
   if(mode==='day'){
     body=daySheetHTML(p);
@@ -1879,7 +1958,11 @@ function openSheet(id,mode){
       ${podeMexer?`<div class="sh-acts capbts"><button class="act" data-act="capedit" data-id="${esc(p.id)}">${I.pen} EDITAR</button><button class="act" data-act="capnova" data-id="${esc(p.id)}">${I.send} NOVA LEGENDA</button></div>`:''}
       <div class="sh-acts"><button class="act primary" data-act="copy" data-id="${esc(p.id)}">${I.copy} COPIAR ${c.cel&&c.pc?(v==='cel'?'· CELULAR':'· PC'):''}</button></div>`;
   }
-  $('#sheet').innerHTML=head+`<div class="sh-body">${body}</div>`;
+  /* v78: horário/editar = ✕ e ✓ FIXOS embaixo do box (só a grade rola); sem o ✕ do topo */
+  const fixa=mode==='hora'||mode==='edit';
+  const foot=fixa?`<div class="sh-foot"><button class="sf-x" data-act="close" aria-label="Descartar">${I.x}</button><button class="sf-ok" data-act="${mode==='edit'?'esave':'hsalvar'}" data-id="${esc(p.id)}" aria-label="Salvar">${I.check}</button></div>`:'';
+  $('#sheet').innerHTML=(fixa?head.replace(/<button class="icon-btn glass" data-act="close"[^]*?<\/button>/,''):head)+`<div class="sh-body">${body}</div>`+foot;
+  $('#sheet').classList.toggle('sh-fixa',fixa);
   $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open'); lockScroll(true);
   const tr=$('#track'); if(tr) tr.addEventListener('scroll',()=>slideUI(tr),{passive:true});
   if(mode==='hora'||mode==='edit') setTimeout(hpkRolar,30);
@@ -1979,7 +2062,8 @@ function novoHTML(){
   if(fx&&n.destino!==fx) n.destino=fx;
   const ativos=(S.filmes||[]).filter(f=>f.ativo).map(f=>f.titulo);
   const nomes=[...new Set(ativos)];
-  const days=[]; for(let i=0;i<5;i++){ const d=new Date(); d.setDate(d.getDate()+i); const k=iso(d), pp=parts(k); days.push({k,w:i===0?'HOJE':i===1?'AMANHÃ':pp.w+' '+pp.d}); }
+  const multi=(nvFixo()||n.destino)==='story'; /* v78: STORY = pode escolher VÁRIOS dias (um card por dia, mesma série) */
+  const days=[]; for(let i=0;i<(multi?8:5);i++){ const d=new Date(); d.setDate(d.getDate()+i); const k=iso(d), pp=parts(k); days.push({k,w:i===0?'HOJE':i===1?'AMANHÃ':pp.w+' '+pp.d}); }
   const SF='SEM FILME', semF=n.filme===SF&&!n.outro, filmeOn=n.filme&&(nomes.includes(n.filme)||n.filme===SF), lk=n.modo==='link';
   const modo=`<div class="chips nv-modo"><button class="chip d${!lk?' on':''}" data-act="nvmodo" data-v="arq">${I.up} ARTE PRONTA</button><button class="chip d${lk?' on':''}" data-act="nvmodo" data-v="link">${I.link} LINK DO INSTAGRAM</button></div>`;
   const topo=lk?`<div class="pn-sec">LINK DO POST</div><input class="nv-in" id="nvlink" type="url" inputmode="url" placeholder="https://www.instagram.com/p/…" value="${esc(n.link)}" aria-label="Link do post do Instagram" autocomplete="off">
@@ -2000,7 +2084,8 @@ function novoHTML(){
     <button class="nv-gerar${n.gerar?' on':''}" data-act="nvgerar"><span class="ck">${n.gerar?I.check:''}</span><span><b>GERAR LEGENDA</b><small>A próxima varredura (11h, 15h ou 18h) escreve pra você</small></span></button>
     ${n.gerar?`<textarea class="nv-ta ped" id="nvped" placeholder="O que a legenda precisa dizer? (opcional)" aria-label="Pedido da legenda">${esc(n.pedido)}</textarea>`:`<textarea class="nv-ta" id="nvleg" placeholder="Escreve a legenda aqui" aria-label="Legenda">${esc(n.leg)}</textarea>`}`}
     <div class="pn-sec">DIA E HORÁRIO <i>(pode escolher depois no card)</i></div>
-    <div class="chips">${days.map(d=>`<button class="chip d${n.dia===d.k?' on':''}" data-act="nvdia" data-d="${d.k}">${d.w}</button>`).join('')}</div>
+    <div class="chips cwrap">${days.map(d=>`<button class="chip d${(multi?(n.dias||[]).includes(d.k):n.dia===d.k)?' on':''}" data-act="nvdia" data-d="${d.k}">${d.w}</button>`).join('')}</div>
+    ${multi?`<p class="pn-note">Story: toca em quantos dias quiser. Sobe um card por dia, com os mesmos stories e o mesmo horário.${(n.dias||[]).length>1?' <b>'+n.dias.length+' dias marcados.</b>':''}</p>`:''}
     ${hpkHTML('nv',nvHd(),n.hora,'')}
     <div class="chips"><input class="nv-in" type="text" inputmode="numeric" maxlength="5" placeholder="OUTRO HH:MM" autocomplete="off" data-h24="1" id="nvhorain" value="${esc(HGRADE.includes(n.hora)?'':n.hora)}" style="width:150px;flex:none;color-scheme:dark" aria-label="Outro horário"></div>
 ${lk?'':`    <div class="pn-sec">SELO AU <i>(obrigatório escolher)</i></div>
@@ -2037,17 +2122,21 @@ async function nvSubir(){
   const n=S.nv; n.tentou=true; const falta=nvFalta(); if(falta.length){ nvRender(); toast('Falta: '+falta.join(', ')); return; }
   n.busy=true; n.prog=0; nvRender();
   try{
+    const dest=nvFixo()||n.destino, dias=dest==='story'&&(n.dias||[]).length>1?n.dias.slice():[n.dia||null];
+    const serie=dias.length>1?'S'+Date.now().toString(36):null, ids=[];
+    for(let di=0;di<dias.length;di++){ /* v78: um card por dia, cada um com a SUA cópia dos arquivos (a limpeza de um dia não apaga o outro) */
     const ups=[]; n.files.forEach((f,i)=>{ ups.push({i,tipo:'f',blob:f.file,type:f.file.type||(f.kind==='video'?'video/mp4':'image/jpeg'),nome:f.nome}); if(f.kind==='video'&&f.posterBlob) ups.push({i,tipo:'p',blob:f.posterBlob,type:'image/jpeg',nome:f.nome.replace(/\.[^.]+$/,'')+'_THUMB.jpg'}); });
     const sg=await edge({action:'upload_sign',pin:S.pin,nomes:ups.map(u=>u.nome)});
     const total=ups.reduce((a,u)=>a+u.blob.size,0)||1, feito=new Array(ups.length).fill(0);
     for(let k=0;k<ups.length;k++){ const s=sg.urls[k]; if(!s||s.error) throw new Error('assinatura'); ups[k].path=s.path; ups[k].pub=s.url;
-      await putArquivo(s.signedUrl,ups[k].blob,ups[k].type,l=>{ feito[k]=l; n.prog=feito.reduce((a,b)=>a+b,0)/total; const pi=$('.nv-prog i'); if(pi) pi.style.width=Math.round(n.prog*100)+'%'; }); feito[k]=ups[k].blob.size; }
+      await putArquivo(s.signedUrl,ups[k].blob,ups[k].type,l=>{ feito[k]=l; n.prog=(di+feito.reduce((a,b)=>a+b,0)/total)/dias.length; const pi=$('.nv-prog i'); if(pi) pi.style.width=Math.round(n.prog*100)+'%'; }); feito[k]=ups[k].blob.size; }
     const arquivos=n.files.map((f,i)=>{ const a=ups.find(u=>u.i===i&&u.tipo==='f'), p=ups.find(u=>u.i===i&&u.tipo==='p');
       const o={kind:f.kind,url:a.pub,path:a.path,nome:a.path.split('/').pop()}; if(f.w&&f.h){o.w=f.w;o.h=f.h;} if(f.dur) o.dur=Math.round(f.dur*10)/10; o.poster=f.kind==='video'?(p?p.pub:''):a.pub; if(p) o.poster_path=p.path; return o; });
-    const dest=nvFixo()||n.destino;
-    await rpc('fila_novo_post',{p_pin:S.pin,p_filme:n.filme.trim(),p_arquivos:arquivos,p_legenda:dest==='story'||n.gerar?null:n.leg,p_pedir_legenda:dest!=='story'&&n.gerar,p_pedido:n.gerar?n.pedido:null,p_destino:dest,p_dia:n.dia||null,p_hora:n.hora||null,p_selo:n.selo});
+    const nid=await rpc('fila_novo_post',{p_pin:S.pin,p_filme:n.filme.trim(),p_arquivos:arquivos,p_legenda:dest==='story'||n.gerar?null:n.leg,p_pedir_legenda:dest!=='story'&&n.gerar,p_pedido:n.gerar?n.pedido:null,p_destino:dest,p_dia:dias[di],p_hora:n.hora||null,p_selo:n.selo});
+      if(serie&&nid) ids.push(typeof nid==='string'?nid:(nid&&nid.id)||nid); }
+    if(serie) for(const id of ids){ try{ await rpc('fila_set_serie',{p_pin:S.pin,p_id:id,p_serie:serie}); }catch(_){} }
     n.files.forEach(f=>{ try{URL.revokeObjectURL(f.url);}catch(_){} }); S.nv=null; closePanel();
-    toast('Post subido · está em PENDENTES'); S.sig=''; if(S.view!=='pend') goView('pend'); setTimeout(load,350);
+    toast(dias.length>1?dias.length+' dias subidos · estão em PENDENTES':'Post subido · está em PENDENTES'); S.sig=''; if(S.view!=='pend') goView('pend'); setTimeout(load,350);
   }catch(e){ n.busy=false; if(e.code==='28000'){closePanel();logout('Senha inválida');return;} nvRender(); toast('Não subiu. Confere a internet e tenta de novo.'); }
 }
 
@@ -2170,6 +2259,7 @@ function rodarVarredura(){
 }
 /* ---- eventos ---- */
 document.addEventListener('click',e=>{
+  if(S.sel&&!e.target.closest('.selbar')){ const r=e.target.closest('[data-row]'); if(r){ e.preventDefault(); e.stopPropagation(); selToggle(r.dataset.row); return; } }
   const b=e.target.closest('[data-act]'); if(!b) return; const id=b.dataset.id, a=b.dataset.act;
   if(a==='filtro'){ if(S.fsheet) closeFilterSheet(); S.filtros[S.view]=b.dataset.f; store.set(FKEY[S.view],b.dataset.f); render(); window.scrollTo({top:0}); }
   else if(a==='fsheet') openFilterSheet();
@@ -2212,6 +2302,7 @@ document.addEventListener('click',e=>{
   else if(a==='hora') openSheet(id,'hora');
   else if(a==='hpk'){ hpkSet(b.dataset.ctx,b.dataset.h,b.dataset.id); }
   else if(a==='hstep'){ const c=b.dataset.ctx, cur=hpkSel(c)||'12:00'; let m=+cur.slice(0,2)*60+ +cur.slice(3)+ +b.dataset.v; m=Math.max(0,Math.min(23*60+30,m)); hpkSet(c,String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),b.dataset.id); }
+  else if(a==='hsalvar'){ const v=(($('#hin')||{}).value||S.hsel||'').trim(); if(!h24ok(v)){ toast('Escolhe um horário'); return; } const p=find(id); closeSheet(); if(p&&v===p.hora) return; setHora(id,v); if(p) toast('Horário '+v+' marcado'); }
   else if(a==='hok'){ const h=S.hsel; if(!h24ok(h||'')){ toast('Escolhe um horário'); return; } const p=find(id); closeSheet(); setHora(id,h); if(p) toast('Horário '+h+' marcado'); }
   else if(a==='hset'){ const v=($('#hin')||{}).value||''; if(!h24ok(v)){ toast('Digita o horário em 24 h (ex.: 18:45)'); return; } const p=find(id); closeSheet(); setHora(id,v); if(p) toast('Horário '+hInfo(hdOf(p),v).replace(/<[^>]+>/g,'')); }
   else if(a==='sethora'){ closeSheet(); setHora(id,b.dataset.h||null); }
@@ -2219,7 +2310,15 @@ document.addEventListener('click',e=>{
   else if(a==='erroler'){ S.erroAberto.has(id)?S.erroAberto.delete(id):S.erroAberto.add(id); render(); }
   else if(a==='retry') setAprovado(id,true);
   else if(a==='retrystory') retryStory(id);
+  else if(a==='tit'){ b.classList.toggle('tit-on'); }
+  else if(a==='serie'){ const k=b.dataset.s; S.serieOn.has(k)?S.serieOn.delete(k):S.serieOn.add(k); render(); }
+  else if(a==='selsai') selSair();
+  else if(a==='selapr') selAprovar();
+  else if(a==='seldes') selDesaprovar();
+  else if(a==='selrej') selRejeitar();
+  else if(a==='irpost'){ e.preventDefault(); e.stopPropagation(); irPost(id); }
   else if(a==='dest') toggleDestino(id,b.dataset.v);
+  else if(a==='fmtst'){ const q=find(id); if(q){ const on=q.destino!=='feed'; q.destino=on?'feed':'feed_story'; patchRow(id); S.destN=(S.destN||0)+1; S.destQ=S.destQ||{}; S.destQ[id]=(S.destQ[id]||Promise.resolve()).then(()=>rpc('fila_set_destino',{p_pin:S.pin,p_id:id,p_destino:q.destino})).then(()=>{S.sig='';},()=>toast('Não salvou. Tenta de novo.')).finally(()=>{S.destN--; if(!S.destN) load();}); } }
   else if(a==='desaprovar') setAprovado(id,false);
   else if(a==='menu') menuAbre(!S.menu);
   else if(a==='sair'){ menuAbre(false); logout(''); }
@@ -2239,7 +2338,9 @@ document.addEventListener('click',e=>{
   else if(a==='nvoutro'){ S.nv.outro=true; S.nv.filme=''; nvRender(); setTimeout(()=>{const i=$('#nvfilmein'); if(i) i.focus();},40); }
   else if(a==='nvdest'){ S.nv.destino=b.dataset.v; nvRender(); }
   else if(a==='nvgerar'){ S.nv.gerar=!S.nv.gerar; nvRender(); }
-  else if(a==='nvdia'){ S.nv.dia=S.nv.dia===b.dataset.d?'':b.dataset.d; nvRender(); }
+  else if(a==='nvdia'){ const n=S.nv, k=b.dataset.d;
+    if((nvFixo()||n.destino)==='story'){ n.dias=n.dias||[]; n.dias=n.dias.includes(k)?n.dias.filter(x=>x!==k):n.dias.concat(k).sort(); n.dia=n.dias[0]||''; }
+    else { n.dia=n.dia===k?'':k; n.dias=n.dia?[n.dia]:[]; } nvRender(); }
   else if(a==='nvhora'){ S.nv.hora=S.nv.hora===b.dataset.h?'':b.dataset.h; nvRender(); }
   else if(a==='nvselo'){ S.nv.selo=b.dataset.v==='1'; nvRender(); }
   else if(a==='nvgo') (S.nv.modo==='link'?nvSubirLink():nvSubir());
@@ -2272,14 +2373,20 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(S.panel){ if(!
 let vAnim=0;
 async function goView(v){
   if(v===S.view) return; const O={pend:0,resv:1,apr:2,done:3}, d=O[v]>O[S.view]?1:-1, my=++vAnim;
-  S.view=v; store.set('fila_view',v); ['pend','resv','apr','done'].forEach(k=>$('#tab-'+k).classList.toggle('on',k===v)); moveInd(); if(v==='resv') abrirResv();
+  if(S.sel) selSair(); S.view=v; store.set('fila_view',v); ['pend','resv','apr','done'].forEach(k=>$('#tab-'+k).classList.toggle('on',k===v)); moveInd(); if(v==='resv') abrirResv();
   const els=[$('#list'),document.querySelector('.daysbar')].filter(Boolean);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!els[0].animate){ render(); window.scrollTo({top:0}); return; }
-  const out=els.map(e=>e.animate([{transform:'none',opacity:1},{transform:`translateX(${-d*56}px)`,opacity:0}],{duration:170,easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'}));
+  const out=els.map(e=>e.animate([{transform:'none',opacity:1},{transform:`translateX(${-d*56}px)`,opacity:0}],{duration:90,easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'}));
   await Promise.all(out.map(a=>a.finished.catch(()=>{}))); if(my!==vAnim) return;
   render(); window.scrollTo({top:0});
-  els.forEach((e,i)=>{ out[i].cancel(); e.animate([{transform:`translateX(${d*56}px)`,opacity:0},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.16,.84,.3,1)'}); });
+  els.forEach((e,i)=>{ out[i].cancel(); e.animate([{transform:`translateX(${d*56}px)`,opacity:0},{transform:'none',opacity:1}],{duration:200,easing:'cubic-bezier(.16,.84,.3,1)'}); });
 }
+/* v78: tocar no ⏱ 30·06 leva até o post 06 (troca de aba se precisar) e dá um destaque nele */
+async function irPost(id){ const q=find(id); if(!q) return; const v=q.postado?'done':q.aprovado?'apr':'pend';
+  if(v!==S.view){ await goView(v); await new Promise(r=>setTimeout(r,220)); }
+  let el=document.querySelector(`[data-row="${CSS.escape(id)}"]`);
+  if(!el&&S.filtros[v]!=='todos'){ S.filtros[v]='todos'; render(); el=document.querySelector(`[data-row="${CSS.escape(id)}"]`); }
+  if(!el) return; el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.remove('achado'); void el.offsetWidth; el.classList.add('achado'); setTimeout(()=>el.classList.remove('achado'),2200); }
 /* v32: AU do topo = botão que volta pro topo */
 $('#logo').addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 $('#tab-pend').onclick=()=>goView('pend');
@@ -2346,6 +2453,46 @@ start();
 })();
 function dockSync(){ const tab=$('#dockTab'), dk=$('#dock'); if(!tab||!dk) return; const fn=$('#fabNovo'), fb=$('#fab'); dk.hidden=!((fn&&!fn.hidden)||(fb&&!fb.hidden));
   const b=tab.querySelector('b'), fil=S.filtros&&S.filtros[S.view]; const on=fb&&!fb.hidden&&fil&&fil!=='todos'; b.hidden=!on; if(on){ const c=fb.querySelector('b'); b.textContent=c?c.textContent:''; } }
+
+/* v78: aviso de baixo — arrastou pra baixo, some na hora */
+(()=>{ const t=$('#toast'); let y0=null,dy=0;
+  t.addEventListener('touchstart',e=>{ if(e.target.closest('button')) return; y0=e.touches[0].clientY; dy=0; t.style.transition='none'; },{passive:true});
+  t.addEventListener('touchmove',e=>{ if(y0===null) return; dy=Math.max(0,e.touches[0].clientY-y0); t.style.transform=`translate(-50%,${dy}px)`; t.style.opacity=String(Math.max(0,1-dy/120)); },{passive:true});
+  t.addEventListener('touchend',()=>{ if(y0===null) return; y0=null; t.style.transition=''; if(dy>36){ clearTimeout(tt); t.classList.remove('show'); } t.style.transform=''; t.style.opacity=''; }); })();
+
+/* v78: SELECIONAR VÁRIOS (PEND e APROV) — segura um card e entra no modo seleção; barra fixa embaixo */
+S.sel=null;
+function selRender(){ document.body.classList.toggle('sel-on',!!S.sel);
+  document.querySelectorAll('[data-row]').forEach(r=>r.classList.toggle('selon',!!(S.sel&&S.sel.has(r.dataset.row))));
+  let bar=$('#selbar'); if(!S.sel){ if(bar) bar.remove(); return; }
+  if(!bar){ bar=document.createElement('div'); bar.id='selbar'; bar.className='selbar'; document.body.appendChild(bar); }
+  const n=S.sel.size, apr=S.view==='apr';
+  bar.innerHTML=`<button class="sb-x" data-act="selsai" aria-label="Sair da seleção">${I.x}</button><span class="sb-n">${n}</span>${apr?`<button class="sb-go sb-des" data-act="seldes" ${n?'':'disabled'}>${I.undo} DESAPROVAR</button>`:`<button class="sb-go sb-apr" data-act="selapr" ${n?'':'disabled'}>${I.send} APROVAR</button>`}<button class="sb-go sb-rej" data-act="selrej" ${n?'':'disabled'} aria-label="Rejeitar">${I.trash}</button>`; }
+function selEntra(id){ if(!['pend','apr'].includes(S.view)) return; S.sel=new Set([id]); if(navigator.vibrate) navigator.vibrate(12); selRender(); }
+function selToggle(id){ S.sel.has(id)?S.sel.delete(id):S.sel.add(id); selRender(); }
+function selSair(){ S.sel=null; selRender(); }
+async function selAprovar(){ const ids=[...S.sel], ok=[], fora=[]; const agora=Date.now()+5*60e3;
+  for(const id of ids){ const p=find(id); if(!p) continue; const nm=pad(p.num??0);
+    if(!p.dia||!p.hora||p.a_fazer||new Date(p.dia+'T'+p.hora+':00').getTime()<=agora){ fora.push(nm); continue; } ok.push(p); }
+  selSair(); if(!ok.length){ toast('Nenhum aprovado · sem dia/horário ou horário já passou: '+fora.join(', ')); return; }
+  let falhou=0;
+  for(const p of ok){ try{ const fx=destFixo(p); const d=fx||(p.destino==='feed'?'feed':p.destino||'feed_story');
+      if(d!==p.destino){ await rpc('fila_set_destino',{p_pin:S.pin,p_id:p.id,p_destino:d}); p.destino=d; }
+      await rpc('fila_set_aprovado',{p_pin:S.pin,p_id:p.id,p_aprovado:true}); p.aprovado=true; }catch(_){ falhou++; } }
+  S.sig=''; render(); toast(`${ok.length-falhou} aprovado${ok.length-falhou>1?'s':''}`+(fora.length?' · ficou de fora (sem dia/horário): '+fora.join(', '):'')+(falhou?' · '+falhou+' não salvou':'')); }
+async function selDesaprovar(){ const ids=[...S.sel]; selSair(); let n=0;
+  for(const id of ids){ const p=find(id); if(!p||p.ig_status==='criando') continue; try{ await rpc('fila_set_aprovado',{p_pin:S.pin,p_id:id,p_aprovado:false}); p.aprovado=false; n++; }catch(_){} }
+  S.sig=''; render(); toast(n+(n>1?' voltaram':' voltou')+' pra pendentes'); }
+function selRejeitar(){ const ids=[...S.sel]; confirmar('REJEITAR '+ids.length+(ids.length>1?' POSTS?':' POST?'),'Saem do board e essas peças não voltam nas sugestões.','REJEITAR',async()=>{ selSair(); let n=0;
+  for(const id of ids){ try{ await rpc('fila_apagar',{p_pin:S.pin,p_id:id}); S.posts=S.posts.filter(x=>x.id!==id); n++; }catch(_){} }
+  fetch(SB_URL+'/functions/v1/fila-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cleanup',pin:S.pin})}).catch(()=>{});
+  S.sig=''; render(); toast(n+(n>1?' rejeitados':' rejeitado')+' · não voltam nas sugestões'); },true); }
+(()=>{ let tm=null,x0=0,y0=0;
+  document.addEventListener('touchstart',e=>{ const r=e.target.closest('[data-row]'); if(!r||S.sel||S.sheet||e.touches.length>1) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY;
+    tm=setTimeout(()=>{ tm=null; selEntra(r.dataset.row); },480); },{passive:true});
+  document.addEventListener('touchmove',e=>{ if(tm&&Math.hypot(e.touches[0].clientX-x0,e.touches[0].clientY-y0)>8){ clearTimeout(tm); tm=null; } },{passive:true});
+  ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{ if(tm){ clearTimeout(tm); tm=null; } }));
+  document.addEventListener('contextmenu',e=>{ if(e.target.closest('[data-row]')&&matchMedia('(pointer:coarse)').matches) e.preventDefault(); }); })();
 </script>
 </body>
 </html>
