@@ -1448,6 +1448,14 @@ html body #dock #dockBox #fabNovo,html body #dock #dockBox #fab{bottom:auto!impo
   @keyframes dkPulso{0%,100%{opacity:.78}50%{opacity:1}}
   .dock-alca i{width:9px!important;height:9px!important;border-left-width:2.8px!important;border-bottom-width:2.8px!important;border-color:#fff!important;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px rgba(217,70,239,.95))!important}
 }
+/* v83: série com contorno neon (degradê) SEMPRE, fechada ou aberta; aberta = cascata de cartas, cada dia com contorno inteiro, encaixado atrás do de cima (sem a linha da esquerda) */
+.row.serie::before,.serie-dias>.row::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;background:var(--neon);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 4s linear infinite}
+.row.serie{z-index:60}
+.serie-dias{border-left:0!important;padding-left:0!important;margin-left:0!important;gap:0!important;margin-top:-22px}
+.serie-dias>.row{position:relative;z-index:calc(50 - var(--i,0));margin:0 calc(8px + var(--i,0)*0px);padding-top:30px!important;margin-top:-16px;box-shadow:0 16px 26px -12px rgba(0,0,0,.85)!important}
+.serie-dias>.row:first-child{margin-top:0}
+.serie-dias>.row::before{opacity:.75}
 </style>
 </head>
 <body>
