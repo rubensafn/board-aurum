@@ -1412,7 +1412,7 @@ html,body{background:#0a0a10}
   /* box SEMPRE do mesmo tamanho (cabe os 2 botões) — trocar de aba nunca muda o desenho nem tira a alça do lugar */
   .dock-box{min-height:113px;justify-content:flex-start;box-sizing:border-box}
 }
-#dockBox .fabnovo,#dockBox #fab{bottom:auto!important;top:auto!important;left:auto!important} /* v80: o + não sobe em RESV (regra antiga do botão solto empurrava 16 px) */
+html body #dock #dockBox #fabNovo,html body #dock #dockBox #fab{bottom:auto!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important;margin:0!important} /* v80b: dentro do dock NADA empurra o + (a regra antiga `body:has(#fab[hidden]) .fabnovo` tinha prioridade maior e subia 16 px + barra do iPhone) */
 </style>
 </head>
 <body>
