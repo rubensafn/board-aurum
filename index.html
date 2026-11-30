@@ -1462,6 +1462,24 @@ html body #dock #dockBox #fabNovo,html body #dock #dockBox #fab{bottom:auto!impo
   .serie-dias>.row{margin:0!important;padding-top:12px!important}
   .serie-dias>.row:first-child{margin-top:0}
 }
+/* v85 PC: pílula do dia mostra o horário; botão SELECIONAR na barra dos dias; VER DIAS abre pop-up largo com os dias em 2 colunas */
+.sdh{display:none}
+.selpc{display:none}
+@media (min-width:760px){
+  .sdh{display:inline}
+  .row.serie .sdc{font-size:12px;padding:8px 12px}
+  .selpc:not([hidden]){display:flex;flex:none;height:36px;padding:0 16px;border-radius:12px;align-items:center;font-family:var(--display);font-weight:700;font-size:10px;letter-spacing:.12em;color:#cffafe;
+    background:linear-gradient(160deg,rgba(103,232,249,.32),rgba(8,145,178,.18)),rgba(6,20,26,.7);box-shadow:0 0 0 1px rgba(165,243,252,.6),0 0 14px rgba(103,232,249,.28);margin-left:8px}
+  body.sel-on .selpc{display:none!important}
+  .daysbar:has(#selPc:not([hidden])){display:flex;align-items:center;gap:8px}
+  .daysbar:has(#selPc:not([hidden])) #days{flex:1;min-width:0}
+  .sheet.sh-serie{width:min(1180px,calc(100vw - 48px))!important}
+  .serie-pop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:4px 2px 8px}
+  .serie-pop>.row{margin:0}
+  .serie-pop>.row::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;background:var(--neon);opacity:.75;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .serie-pop.abrindo>.row{animation:albAbre .5s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--i,0)*80ms)}
+}
 </style>
 </head>
 <body>
@@ -1489,7 +1507,7 @@ html body #dock #dockBox #fabNovo,html body #dock #dockBox #fab{bottom:auto!impo
     <button class="hbtn mout" data-act="sair" aria-label="Sair"></button>
   </div>
 </header>
-<div class="daysbar"><nav class="days" id="days" aria-label="Filtrar por dia"></nav><button class="clearall" id="clrAll" data-act="clearall" aria-label="Apagar todos os postados" title="Apagar todos os postados" hidden></button></div>
+<div class="daysbar"><nav class="days" id="days" aria-label="Filtrar por dia"></nav><button class="selpc" id="selPc" data-act="selmodo" title="Selecionar vários posts">SELECIONAR</button><button class="clearall" id="clrAll" data-act="clearall" aria-label="Apagar todos os postados" title="Apagar todos os postados" hidden></button></div>
 <button class="fchip glass" id="fchip" data-act="fsheet" aria-label="Filtrar por dia"></button>
 <button class="fab" id="fab" data-act="fsheet" aria-label="Filtrar por dia" hidden></button>
 <button class="fabnovo" id="fabNovo" data-act="novo" aria-label="Novo post" hidden></button>
@@ -1693,7 +1711,7 @@ function render(){
   ['pend','resv','apr','done'].forEach(k=>$('#tab-'+k).classList.toggle('on',S.view===k)); moveInd();
   $('#c-resv').textContent=S.resv?S.resv.length:(S.resvN??'·'); document.body.classList.toggle('v-resv',S.view==='resv');
   if(S.view==='resv'){ renderDays(); requestAnimationFrame(syncChip); $('#list').innerHTML=resvHTML(); return; } /* v81: RESV também tem filtro de dia (data da produtora) */
-  renderDays(); requestAnimationFrame(syncChip);
+  renderDays(); requestAnimationFrame(syncChip); { const sp=$('#selPc'); if(sp) sp.hidden=!['pend','apr'].includes(S.view); }
   const filtrado=S.filtros[S.view]!=='todos';
   const list=$('#list');
   if(!S.loaded){ list.innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; return; }
@@ -1721,7 +1739,7 @@ function serieHTML(k,g){ g=g.slice().sort((a,b)=>(a.dia||'').localeCompare(b.dia
   return `<article class="row glass serie${on?' on':''}" data-serie="${esc(k)}"><button class="thumb" data-act="serie" data-s="${esc(k)}" aria-label="Abrir série">${f?`<img src="${esc(f.poster||f.url)}" alt="" loading="lazy">`:''}</button>
     <div class="info"><div class="l1"><span class="num">${g.length}×</span><span class="film" data-act="tit">${esc(p.filme||'Stories')}</span></div>
     <div class="meta">${fi?`<span class="pill fmt${fi.st?' fst':''}">${fi.t}</span>`:''}<span class="pill fmt sdias">${dm(g[0].dia)} → ${dm(g[g.length-1].dia)} · ${g.length} DIAS</span><span class="pill fmt shora">${I.clock} ${esc(hs)}</span></div>
-    <div class="sdchips">${g.map(x=>`<span class="sdc ${st(x)}">${dm(x.dia)}</span>`).join('')}</div>
+    <div class="sdchips">${g.map(x=>`<span class="sdc ${st(x)}">${dm(x.dia)}<span class="sdh"> · ${esc(x.hora||'—')}</span></span>`).join('')}</div>
     <button class="aprov serie-ap${apr?' des':''}" data-act="serieap" data-s="${esc(k)}">${apr?I.undo+' DESAPROVAR OS '+g.length+' DIAS':I.send+' APROVAR OS '+g.length+' DIAS'}</button>
     <div class="acts"><button class="ib cyan serie-ver" data-act="serie" data-s="${esc(k)}">${on?'FECHAR':'VER DIAS'}</button><button class="ib cyan" data-act="seedit" data-s="${esc(k)}" aria-label="Editar dias e horário" title="Editar dias e horário">${I.pen}</button><button class="ib red" data-act="seriedel" data-s="${esc(k)}" aria-label="Rejeitar a série" title="Rejeitar a série">${I.trash}</button></div></div></article>
     ${on?`<div class="serie-dias${S.serieAnim===k?' abrindo':''}">${g.map((x,i)=>rowHTML(x).replace('<article ','<article style="--i:'+i+'" ')).join('')}</div>`:''}`; }
@@ -2079,6 +2097,14 @@ function closeSheet(){
   const id=S.sheet.id; S.sheet=null; setTimeout(()=>{ if(!S.sheet) $('#sheet').innerHTML=''; },320); patchRow(id);
 }
 
+/* ---- v85: PC — pop-up com todos os dias da série ---- */
+function serieModal(k,anima){ const g=S.posts.filter(x=>x.serie===k&&!x.arquivado&&(S.view==='apr'?x.aprovado&&!x.postado:S.view==='done'?x.postado:!x.aprovado&&!x.postado)).sort((a,b)=>(a.dia||'').localeCompare(b.dia||''));
+  if(!g.length){ if(S.panel==='serie') closePanel(); return; } S.serieK=k; const dm=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'—';
+  const body=`<div class="serie-pop${anima?' abrindo':''}">${g.map((x,i)=>rowHTML(x).replace('<article ','<article style="--i:'+i+'" ')).join('')}</div>`;
+  if(S.panel==='serie'&&!anima){ panelBody(body); return; }
+  openPanel('serie',panelHead(g.length+' DIAS · '+esc(g[0].filme||'Stories'),dm(g[0].dia)+' → '+dm(g[g.length-1].dia))+`<div class="sh-body">${body}</div>`); }
+{ const _render=render; render=function(){ _render(); if(S.panel==='serie'&&S.serieK&&!S.sheet) serieModal(S.serieK,false); }; }
+
 /* ---- v82: EDITAR a série (horário de todos + pôr/tirar dias) ---- */
 function seDiasHTML(){ const se=S.se, ds=[]; for(let i=0;i<14;i++){ const d=new Date(); d.setDate(d.getDate()+i); ds.push(iso(d)); } se.dias.forEach(d=>{ if(!ds.includes(d)) ds.push(d); }); ds.sort();
   const t=today(), tm=tomorrow();
@@ -2123,7 +2149,7 @@ function toast(msg,btn='',fn=null,ms){ const t=$('#toast'), err=/^(Não |Sem con
 const EDGE=SB_URL+'/functions/v1/fila-admin';
 async function edge(body){ const r=await fetch(EDGE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); const j=await r.json().catch(()=>({})); if(r.status===401){const e=new Error('pin');e.code='28000';throw e;} if(!r.ok||j.error) throw new Error(j.error||r.status); return j; }
 const chaveFilme=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-function openPanel(kind,html){ S.panel=kind; $('#sheet').innerHTML=html; $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open'); lockScroll(true); }
+function openPanel(kind,html){ $('#sheet').classList.toggle('sh-serie',kind==='serie'); S.panel=kind; $('#sheet').innerHTML=html; $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open'); lockScroll(true); }
 function panelBody(html){ const b=$('#sheet .sh-body'); if(b&&S.panel) b.innerHTML=html; }
 function closePanel(){ if(!S.panel) return; if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); S.panel=null; $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); lockScroll(false);
   setTimeout(()=>{ if(!S.sheet&&!S.fsheet&&!S.panel) $('#sheet').innerHTML=''; },320); }
@@ -2439,6 +2465,7 @@ document.addEventListener('click',e=>{
   else if(a==='tit'){ b.classList.toggle('tit-on'); }
   else if(a==='serieap'||a==='seriedel'){ const k=b.dataset.s, ids=S.posts.filter(x=>x.serie===k&&!x.postado&&(S.view==='apr'?x.aprovado:!x.aprovado)).map(x=>x.id); if(!ids.length) return;
     if(a==='seriedel'){ S.sel=new Set(ids); selRejeitar(); S.sel=null; } else if(S.view==='apr'){ S.sel=new Set(ids); selDesaprovar(); } else confirmar('APROVAR OS '+ids.length+' DIAS?','Cada dia posta no seu horário. Dia sem horário ou com horário já passado fica de fora.','APROVAR',()=>{ S.sel=new Set(ids); selAprovar(); }); }
+  else if(a==='serie'&&!isMobile()){ serieModal(b.dataset.s,true); } /* v85: no PC os dias abrem num pop-up (grade de 2 colunas) */
   else if(a==='serie'){ const k=b.dataset.s; /* v82: abre/fecha em álbum (cascata) */
     if(S.serieOn.has(k)){ const el=document.querySelector(`[data-serie="${CSS.escape(k)}"] + .serie-dias`); S.serieAnim=null; if(el){ el.classList.remove('abrindo'); el.classList.add('fechando'); setTimeout(()=>{ S.serieOn.delete(k); render(); },260); } else { S.serieOn.delete(k); render(); } }
     else { S.serieOn.add(k); S.serieAnim=k; render(); setTimeout(()=>{ if(S.serieAnim===k) S.serieAnim=null; },900); } }
@@ -2446,6 +2473,7 @@ document.addEventListener('click',e=>{
   else if(a==='sedia'){ const d=b.dataset.d, se=S.se; if(!se) return; se.dias=se.dias.includes(d)?se.dias.filter(x=>x!==d):se.dias.concat(d).sort(); const bd=$('#sedias'); if(bd) bd.outerHTML=seDiasHTML(); }
   else if(a==='sesave') seSalvar();
   else if(a==='selsai') selSair();
+  else if(a==='selmodo'){ if(!['pend','apr'].includes(S.view)) return; S.sel=new Set(); selRender(); }
   else if(a==='selapr') selAprovar();
   else if(a==='seldes') selDesaprovar();
   else if(a==='selrej') selRejeitar();
