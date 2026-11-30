@@ -1430,6 +1430,24 @@ html body #dock #dockBox #fabNovo,html body #dock #dockBox #fab{bottom:auto!impo
 .row.serie .acts{margin-top:8px}
 .row.serie .serie-ver{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.12em;white-space:nowrap}
 .row.serie .sdchips,.row.serie .serie-ap,.row.serie .acts{flex:none}
+/* v82: série em ÁLBUM — folhas empilhadas atrás do card fechado; ao abrir, os dias saem da pilha em cascata */
+.row.serie:not(.on){margin-bottom:18px;box-shadow:0 0 0 1px rgba(167,139,250,.35),0 10px 0 -5px #221b30,0 10px 0 -4px rgba(196,181,253,.6),0 20px 0 -11px #1a1526,0 20px 0 -10px rgba(196,181,253,.38),0 28px 26px -10px rgba(0,0,0,.8)!important}
+#sedias .chip,.hpk .hpt{position:relative} /* v82: o contorno do selecionado fica no próprio botão (antes vazava pro pop-up inteiro) */
+.serie-dias{position:relative;z-index:0}
+.serie-dias>.row{box-shadow:0 14px 28px -12px rgba(0,0,0,.8)}
+.serie-dias.abrindo>.row{animation:albAbre .52s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--i,0)*85ms)}
+.serie-dias.fechando>.row{animation:albFecha .26s cubic-bezier(.55,0,.75,.4) both}
+@keyframes albAbre{from{opacity:0;transform:translateY(calc(-70px - var(--i,0)*40px)) scale(.9) rotate(-1.2deg)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes albFecha{to{opacity:0;transform:translateY(-60px) scale(.92)}}
+/* v82: dock mais alto (alça a ~60% da tela), mais NEON e mais destaque na meia-lua */
+@media (max-width:759px){
+  .dock:not([hidden]){bottom:calc(40vh - 23px)!important}
+  .dock-bg{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%),linear-gradient(90deg,rgba(240,171,252,.62) 0,rgba(196,160,255,.5) 22%,rgba(139,92,246,.34) 48%,rgba(124,58,237,.3) 70%,rgba(76,29,149,.42) 100%)!important}
+  .dk-line{stroke:#f5f0ff!important;stroke-width:1.9!important;filter:drop-shadow(0 0 3px rgba(216,180,254,1)) drop-shadow(0 0 9px rgba(217,70,239,.75)) drop-shadow(0 0 16px rgba(139,92,246,.55))!important}
+  .dock-linha{animation:dkPulso 3s ease-in-out infinite}
+  @keyframes dkPulso{0%,100%{opacity:.78}50%{opacity:1}}
+  .dock-alca i{width:9px!important;height:9px!important;border-left-width:2.8px!important;border-bottom-width:2.8px!important;border-color:#fff!important;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px rgba(217,70,239,.95))!important}
+}
 </style>
 </head>
 <body>
@@ -1691,8 +1709,8 @@ function serieHTML(k,g){ g=g.slice().sort((a,b)=>(a.dia||'').localeCompare(b.dia
     <div class="meta">${fi?`<span class="pill fmt${fi.st?' fst':''}">${fi.t}</span>`:''}<span class="pill fmt sdias">${dm(g[0].dia)} → ${dm(g[g.length-1].dia)} · ${g.length} DIAS</span><span class="pill fmt shora">${I.clock} ${esc(hs)}</span></div>
     <div class="sdchips">${g.map(x=>`<span class="sdc ${st(x)}">${dm(x.dia)}</span>`).join('')}</div>
     <button class="aprov serie-ap${apr?' des':''}" data-act="serieap" data-s="${esc(k)}">${apr?I.undo+' DESAPROVAR OS '+g.length+' DIAS':I.send+' APROVAR OS '+g.length+' DIAS'}</button>
-    <div class="acts"><button class="ib cyan serie-ver" data-act="serie" data-s="${esc(k)}">${on?'FECHAR':'VER DIAS'}</button><button class="ib red" data-act="seriedel" data-s="${esc(k)}" aria-label="Rejeitar a série" title="Rejeitar a série">${I.trash}</button></div></div></article>
-    ${on?`<div class="serie-dias">${g.map(rowHTML).join('')}</div>`:''}`; }
+    <div class="acts"><button class="ib cyan serie-ver" data-act="serie" data-s="${esc(k)}">${on?'FECHAR':'VER DIAS'}</button><button class="ib cyan" data-act="seedit" data-s="${esc(k)}" aria-label="Editar dias e horário" title="Editar dias e horário">${I.pen}</button><button class="ib red" data-act="seriedel" data-s="${esc(k)}" aria-label="Rejeitar a série" title="Rejeitar a série">${I.trash}</button></div></div></article>
+    ${on?`<div class="serie-dias${S.serieAnim===k?' abrindo':''}">${g.map((x,i)=>rowHTML(x).replace('<article ','<article style="--i:'+i+'" ')).join('')}</div>`:''}`; }
 /* ---- dados ---- */
 async function load(){
   if(S.sheet) return; // não mexe na tela com o painel aberto
@@ -1991,6 +2009,8 @@ function openSheet(id,mode){
     body=daySheetHTML(p);
   } else if(mode==='hora'){
     S.hsel=p.hora||''; body=horaSheetHTML(p);
+  } else if(mode==='serie'){
+    S.hsel=p.hora||''; body=`<div class="pn-sec">HORÁRIO DE TODOS OS DIAS</div>${hpkHTML('sh',hdOf(p),S.hsel,p.id)}<div class="pn-sec">DIAS <i>(toca pra pôr ou tirar)</i></div>${seDiasHTML()}`;
   } else if(mode==='edit'){
     S.ed={dia:p.dia,hora:p.hora}; body=editSheetHTML(p);
   } else if(mode==='media'){
@@ -2026,13 +2046,13 @@ function openSheet(id,mode){
       <div class="sh-acts"><button class="act primary" data-act="copy" data-id="${esc(p.id)}">${I.copy} COPIAR ${c.cel&&c.pc?(v==='cel'?'· CELULAR':'· PC'):''}</button></div>`;
   }
   /* v78: horário/editar = ✕ e ✓ FIXOS embaixo do box (só a grade rola); sem o ✕ do topo */
-  const fixa=mode==='hora'||mode==='edit';
-  const foot=fixa?`<div class="sh-foot"><button class="sf-x" data-act="close" aria-label="Descartar">${I.x}</button><button class="sf-ok" data-act="${mode==='edit'?'esave':'hsalvar'}" data-id="${esc(p.id)}" aria-label="Salvar">${I.check}</button></div>`:'';
+  const fixa=mode==='hora'||mode==='edit'||mode==='serie';
+  const foot=fixa?`<div class="sh-foot"><button class="sf-x" data-act="close" aria-label="Descartar">${I.x}</button><button class="sf-ok" data-act="${mode==='edit'?'esave':mode==='serie'?'sesave':'hsalvar'}" data-id="${esc(p.id)}" aria-label="Salvar">${I.check}</button></div>`:'';
   $('#sheet').innerHTML=(fixa?head.replace(/<button class="icon-btn glass" data-act="close"[^]*?<\/button>/,''):head)+`<div class="sh-body">${body}</div>`+foot;
   $('#sheet').classList.toggle('sh-fixa',fixa);
   $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open'); lockScroll(true);
   const tr=$('#track'); if(tr) tr.addEventListener('scroll',()=>slideUI(tr),{passive:true});
-  if(mode==='hora'||mode==='edit') setTimeout(hpkRolar,30);
+  if(fixa) setTimeout(hpkRolar,30);
   const ta=$('#capin'); if(ta&&mode==='capedit') setTimeout(()=>{ ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length); },60);
 }
 function slideUI(tr){ const n=tr.children.length, i=Math.round(tr.scrollLeft/tr.clientWidth);
@@ -2044,6 +2064,31 @@ function closeSheet(){
   $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); lockScroll(false);
   const id=S.sheet.id; S.sheet=null; setTimeout(()=>{ if(!S.sheet) $('#sheet').innerHTML=''; },320); patchRow(id);
 }
+
+/* ---- v82: EDITAR a série (horário de todos + pôr/tirar dias) ---- */
+function seDiasHTML(){ const se=S.se, ds=[]; for(let i=0;i<14;i++){ const d=new Date(); d.setDate(d.getDate()+i); ds.push(iso(d)); } se.dias.forEach(d=>{ if(!ds.includes(d)) ds.push(d); }); ds.sort();
+  const t=today(), tm=tomorrow();
+  return `<div class="chips cwrap" id="sedias">${ds.map(k=>{ const pp=parts(k); return `<button class="chip d st${se.dias.includes(k)?' on':''}" data-act="sedia" data-d="${k}">${k===t?'HOJE':k===tm?'AMANHÃ':pp.w+' '+pp.d}</button>`; }).join('')}</div><p class="pn-note">${se.dias.length} dia${se.dias.length>1?'s':''} marcado${se.dias.length>1?'s':''}. Dia novo entra em PENDENTES com os mesmos stories; dia tirado é rejeitado.</p>`; }
+async function seSalvar(){ const se=S.se; if(!se) return; const v=(S.hsel||'').trim(); if(v&&!h24ok(v)){ toast('Escolhe um horário'); return; }
+  const g=S.posts.filter(x=>x.serie===se.k&&!x.arquivado&&!x.postado), tem=g.map(x=>x.dia), add=se.dias.filter(d=>!tem.includes(d)), del=g.filter(x=>!se.dias.includes(x.dia));
+  if(!se.dias.length){ toast('Escolhe pelo menos um dia'); return; }
+  const go=async()=>{ closeSheet(); let erro=0; toast('Salvando a série…');
+    for(const x of g){ if(v&&x.hora!==v&&!del.includes(x)&&x.ig_status!=='criando'){ try{ await rpc('fila_set_hora',{p_pin:S.pin,p_id:x.id,p_hora:v}); x.hora=v; }catch(_){ erro++; } } }
+    for(const x of del){ try{ await rpc('fila_apagar',{p_pin:S.pin,p_id:x.id}); S.posts=S.posts.filter(y=>y.id!==x.id); }catch(_){ erro++; } }
+    const src=g[0]||S.posts.find(x=>x.serie===se.k);
+    for(const d of add){ try{ await seCopiaDia(src,d,v||src.hora); }catch(_){ erro++; } }
+    if(del.length) fetch(SB_URL+'/functions/v1/fila-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cleanup',pin:S.pin})}).catch(()=>{});
+    S.sig=''; render(); setTimeout(load,300); toast(erro?'Parte não salvou ('+erro+'). Tenta de novo.':'Série salva'+(add.length?' · '+add.length+' dia'+(add.length>1?'s':'')+' novo'+(add.length>1?'s':'')+' em PENDENTES':'')); };
+  if(del.length) confirmar('TIRAR '+del.length+(del.length>1?' DIAS?':' DIA?'),del.map(x=>dayText(x.dia)).join(', ')+' sai'+(del.length>1?'em':'')+' do board (rejeitado).','TIRAR',go,true); else go(); }
+async function seCopiaDia(src,dia,hora){ const fs=files(src), ups=[];
+  for(const f of fs){ const r=await fetch(f.url); if(!r.ok) throw new Error('baixar'); const bl=await r.blob(); ups.push({f,tipo:'f',blob:bl,nome:f.nome||f.url.split('/').pop()});
+    if(f.kind==='video'&&f.poster&&f.poster!==f.url){ const r2=await fetch(f.poster); if(r2.ok) ups.push({f,tipo:'p',blob:await r2.blob(),nome:(f.nome||'v').replace(/\.[^.]+$/,'')+'_THUMB.jpg'}); } }
+  const sg=await edge({action:'upload_sign',pin:S.pin,nomes:ups.map(u=>u.nome)});
+  for(let k=0;k<ups.length;k++){ const s2=sg.urls[k]; if(!s2||s2.error) throw new Error('assinatura'); ups[k].path=s2.path; ups[k].pub=s2.url; await putArquivo(s2.signedUrl,ups[k].blob,ups[k].blob.type,()=>{}); }
+  const arquivos=fs.map(f=>{ const a=ups.find(u=>u.f===f&&u.tipo==='f'), pp=ups.find(u=>u.f===f&&u.tipo==='p'); const o={kind:f.kind,url:a.pub,path:a.path,nome:a.path.split('/').pop()};
+    if(f.w&&f.h){o.w=f.w;o.h=f.h;} if(f.dur) o.dur=f.dur; o.poster=f.kind==='video'?(pp?pp.pub:''):a.pub; if(pp) o.poster_path=pp.path; return o; });
+  const nid=await rpc('fila_novo_post',{p_pin:S.pin,p_filme:src.filme||'SEM FILME',p_arquivos:arquivos,p_legenda:null,p_pedir_legenda:false,p_pedido:null,p_destino:'story',p_dia:dia,p_hora:hora||null,p_selo:false});
+  const id=typeof nid==='string'?nid:(nid&&nid.id)||nid; if(id) await rpc('fila_set_serie',{p_pin:S.pin,p_id:id,p_serie:src.serie}); }
 
 /* ---- toast ---- */
 let tt;
@@ -2380,7 +2425,12 @@ document.addEventListener('click',e=>{
   else if(a==='tit'){ b.classList.toggle('tit-on'); }
   else if(a==='serieap'||a==='seriedel'){ const k=b.dataset.s, ids=S.posts.filter(x=>x.serie===k&&!x.postado&&(S.view==='apr'?x.aprovado:!x.aprovado)).map(x=>x.id); if(!ids.length) return;
     if(a==='seriedel'){ S.sel=new Set(ids); selRejeitar(); S.sel=null; } else if(S.view==='apr'){ S.sel=new Set(ids); selDesaprovar(); } else confirmar('APROVAR OS '+ids.length+' DIAS?','Cada dia posta no seu horário. Dia sem horário ou com horário já passado fica de fora.','APROVAR',()=>{ S.sel=new Set(ids); selAprovar(); }); }
-  else if(a==='serie'){ const k=b.dataset.s; S.serieOn.has(k)?S.serieOn.delete(k):S.serieOn.add(k); render(); }
+  else if(a==='serie'){ const k=b.dataset.s; /* v82: abre/fecha em álbum (cascata) */
+    if(S.serieOn.has(k)){ const el=document.querySelector(`[data-serie="${CSS.escape(k)}"] + .serie-dias`); S.serieAnim=null; if(el){ el.classList.remove('abrindo'); el.classList.add('fechando'); setTimeout(()=>{ S.serieOn.delete(k); render(); },260); } else { S.serieOn.delete(k); render(); } }
+    else { S.serieOn.add(k); S.serieAnim=k; render(); setTimeout(()=>{ if(S.serieAnim===k) S.serieAnim=null; },900); } }
+  else if(a==='seedit'){ const k=b.dataset.s, g=S.posts.filter(x=>x.serie===k&&!x.arquivado).sort((x,y)=>(x.dia||'').localeCompare(y.dia||'')); if(!g.length) return; S.se={k,dias:g.filter(x=>!x.postado).map(x=>x.dia).filter(Boolean)}; openSheet(g[0].id,'serie'); }
+  else if(a==='sedia'){ const d=b.dataset.d, se=S.se; if(!se) return; se.dias=se.dias.includes(d)?se.dias.filter(x=>x!==d):se.dias.concat(d).sort(); const bd=$('#sedias'); if(bd) bd.outerHTML=seDiasHTML(); }
+  else if(a==='sesave') seSalvar();
   else if(a==='selsai') selSair();
   else if(a==='selapr') selAprovar();
   else if(a==='seldes') selDesaprovar();
