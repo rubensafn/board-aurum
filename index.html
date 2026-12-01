@@ -1507,6 +1507,19 @@ html body #dock #dockBox #fabNovo,html body #dock #dockBox #fab{bottom:auto!impo
 .pcrow.ask .flt b{color:var(--ink)!important;text-decoration:none!important}
 .pcrow.wait{box-shadow:0 0 0 1px rgba(255,107,53,.5)}
 @media (max-width:759px){ .top #btnProd{display:none!important} body.menu-on .mmenu .hbtn:nth-child(4){transition-delay:.15s} }
+/* v88 (01/12): PC — SELECIONAR igual aos botões do topo (pílula, mesmo vidro/contorno do FILMES); abas encostadas no AU */
+@media (min-width:760px){
+  .selpc:not([hidden]){height:38px!important;padding:0 16px!important;border-radius:999px!important;font-size:10px;letter-spacing:.12em;color:rgb(230,251,255)!important;
+    background:linear-gradient(160deg,rgba(103,232,249,.38),rgba(8,145,178,.22)),#06161b!important;
+    box-shadow:0 0 0 1px rgba(165,243,252,.75),0 0 12px rgba(103,232,249,.35),inset 0 1px 0 rgba(255,255,255,.16)!important;border:0!important;outline:0}
+  .top .brand{flex:0 0 auto!important;width:auto!important;margin-right:4px}
+  .top #btnHor{margin-left:auto}
+}
+@media (min-width:760px) and (max-width:1199px){
+  .top #btnHor,.top #btnFilmes,.top #btnProd,.top #btnNovo,.top #logout{width:38px!important;padding:0!important;justify-content:center;gap:0}
+  .top #btnHor span,.top #btnFilmes span,.top #btnProd span,.top #btnNovo span,.top #logout span{display:none!important}
+}
+@media (min-width:760px) and (max-width:899px){ .top .bar{gap:6px!important} .top .bar>*{margin-left:0} .top #btnHor{margin-left:auto} }
 </style>
 </head>
 <body>
