@@ -412,3 +412,25 @@ begin
   update public.fila_posts set serie = p_serie where id = p_id and not postado;
 end $$;
 grant execute on function public.fila_set_serie(text,text,text) to anon, authenticated;
+
+-- ===== v87 (01/12/2026): PRODUTORAS — contas do Instagram que a varredura busca =====
+create table if not exists public.fila_contas (
+  id bigserial primary key,
+  arroba text unique,
+  nome text,
+  filme_chave text references public.fila_filmes(chave) on delete set null,
+  ativo boolean not null default true,
+  status text not null default 'ok' check (status in ('ok','conferir','buscar','confirmar','erro','recusado')),
+  sugerido text, nota text,
+  origem text not null default 'manual' check (origem in ('base','manual','varredura')),
+  criado_em timestamptz not null default now(), atualizado_em timestamptz not null default now()
+);
+alter table public.fila_contas enable row level security;
+-- base: sonypicturesbr, wbpictures_br, paramountbrasil, disneystudiosbr, marvelbrasil, parisfilmes, diamondfilmsbr (origem 'base')
+-- RPCs (todas exigem fila_ok(p_pin), security definer, grant anon/authenticated):
+--   fila_contas_list(p_pin)                       -> lista (sem 'recusado'), PRECISA DE VOCÊ primeiro
+--   fila_conta_add(p_pin, p_texto, p_filme)       -> '@x' ou link instagram.com/x = arroba (status 'conferir'); outro texto = nome (status 'buscar')
+--   fila_conta_set(p_pin, p_id, p_ativo)          -> liga/desliga
+--   fila_conta_del(p_pin, p_id)                   -> apaga (board só mostra ✕ nas não-base)
+--   fila_conta_confirmar(p_pin, p_id, p_aceita)   -> É ESSA: arroba=sugerido, 'ok'; NÃO É: sugestão da varredura vira 'recusado', do Rubão volta pra 'buscar'
+-- edge fila-admin v22: ação conta_check (senha) confere o @ na Meta e grava ok/erro.

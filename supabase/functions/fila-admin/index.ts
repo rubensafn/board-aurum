@@ -4,7 +4,8 @@
 // Erro do Instagram: tenta de novo 1x sozinho; se falhar de novo, marca erro e avisa o Rubão no celular (ntfy, fila_config.notify_url).
 // + NOVO POST (upload_sign, senha da fila) e aba FILMES (filmes: puxa do aurumcinema.com.br só quando o Rubão abre a aba).
 // aba RESV (reservas: miniaturas só quando o Rubão abre a aba; não grava nada).
-// SÓ mexe nas tabelas fila_posts e fila_filmes (+ fila_vistos pelas RPCs da aba RESV), na fila_config (chaves meta_*/cron_key/notify_url/horarios) e no bucket fila-posts. Nunca tocar no SISTEMA DE CORTESIAS (mesmo projeto).
+// PRODUTORAS (v22): conta_check confere um @ novo da lista fila_contas.
+// SÓ mexe nas tabelas fila_posts, fila_filmes e fila_contas (+ fila_vistos pelas RPCs da aba RESV), na fila_config (chaves meta_*/cron_key/notify_url/horarios) e no bucket fila-posts. Nunca tocar no SISTEMA DE CORTESIAS (mesmo projeto).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -336,7 +337,7 @@ Deno.serve(async (req) => {
         const d = await g(`${ig}/media`, { fields: f, limit: String(n), access_token: tok });
         return json({ media: d.data || [] }); } catch (e) { return json({ error: String((e as Error).message) }, 400); }
     }
-    const users: string[] = (Array.isArray(body.users) ? body.users : []).filter((u: any) => typeof u === "string" && /^[A-Za-z0-9._]{1,30}$/.test(u)).slice(0, 15);
+    const users: string[] = (Array.isArray(body.users) ? body.users : []).filter((u: any) => typeof u === "string" && /^[A-Za-z0-9._]{1,30}$/.test(u)).slice(0, 40);
     const n = Math.min(Number(body.limit) || 12, 30), out: Record<string, unknown> = {};
     for (const u of users) {
       try { const d = await g(ig, { fields: `business_discovery.username(${u}){media.limit(${n}){permalink,media_type,media_product_type,timestamp,caption,children{media_type}}}`, access_token: tok });
@@ -395,6 +396,24 @@ Deno.serve(async (req) => {
     return json({ urls: out });
   }
 
+  if (body.action === "conta_check") {
+    // PRODUTORAS (v22): o Rubão colou um @ no board → confere na hora se a API da Meta enxerga (1 chamada) e grava ok/erro em fila_contas.
+    const { data: ok } = await sb.rpc("fila_ok", { p_pin: body.pin });
+    if (!ok) return json({ error: "pin" }, 401);
+    const id = Number(body.id); if (!id) return json({ error: "id" }, 400);
+    const { data: c } = await sb.from("fila_contas").select("id, arroba").eq("id", id).maybeSingle();
+    if (!c?.arroba || !/^[a-z0-9._]{1,30}$/.test(c.arroba)) return json({ error: "conta" }, 400);
+    const tok = await conf(sb, "meta_token"); const ig = await conf(sb, "meta_ig_user");
+    if (!tok || !ig) return json({ error: "sem token da Meta" }, 500);
+    let st = "ok", nota: string | null = null, nome: string | null = null, posts = 0;
+    try { const d = await g(ig, { fields: `business_discovery.username(${c.arroba}){name,media_count}`, access_token: tok });
+      nome = d.business_discovery?.name || null; posts = d.business_discovery?.media_count || 0;
+    } catch (_) { st = "erro"; nota = "A API não achou esse @. Confere se está escrito certo."; }
+    await sb.from("fila_contas").update({ status: st, nota, atualizado_em: new Date().toISOString() }).eq("id", id);
+    if (nome) await sb.from("fila_contas").update({ nome: String(nome).slice(0, 80) }).eq("id", id).is("nome", null);
+    return json({ status: st, nome, posts, nota });
+  }
+
   if (body.action === "filmes") {
     // aba FILMES: só roda quando o Rubão abre a aba. Puxa em cartaz + lançamentos do site e devolve a lista.
     // Filme com sessão no site (em cartaz/pré-venda) entra marcado; só lançamento sem sessão entra desmarcado (v19); o que ele já marcou/desmarcou (mexido) NUNCA muda por causa do site.
@@ -446,7 +465,7 @@ Deno.serve(async (req) => {
     const tok = await conf(sb, "meta_token"); const ig = await conf(sb, "meta_ig_user");
     const thumbs: Record<string, string> = {};
     if (tok && ig) {
-      const contas = [...new Set((lista ?? []).map((r: any) => r.conta).filter((u: any) => typeof u === "string" && /^[A-Za-z0-9._]{1,30}$/.test(u)))].slice(0, 15) as string[];
+      const contas = [...new Set((lista ?? []).map((r: any) => r.conta).filter((u: any) => typeof u === "string" && /^[A-Za-z0-9._]{1,30}$/.test(u)))].slice(0, 40) as string[];
       await Promise.all(contas.map(async (u) => {
         try {
           const d = await g(ig, { fields: `business_discovery.username(${u}){media.limit(40){permalink,media_type,media_url,thumbnail_url,children{media_url,thumbnail_url}}}`, access_token: tok });

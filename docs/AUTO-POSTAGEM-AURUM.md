@@ -143,8 +143,16 @@ Objetivo: o Rubão não precisa mais baixar nada. O Claude varre as distribuidor
 - Board (v71): grade 09:00–22:00 de 30 em 30 com o alcance de cada horário (EST = estimativa).
 - Mercado 2026: pico de uso no Brasil 18h–22h; Metricool 19h–21h; Sociality (335 mil posts) noite 20h–0h; Buffer (9,6 mi) qua 12h/18h, sex e sáb fracos.
 
-## Distribuidoras (Instagram)
-@sonypicturesbr · @wbpictures_br · @paramountbrasil · @disneystudiosbr · @marvelbrasil · @parisfilmes · @diamondfilmsbr
+## CONTAS VARRIDAS = botão PRODUTORAS do board (`fila_contas`, Rubão 01/12, board v87)
+- A lista de contas do Instagram NÃO é mais fixa: vem da tabela `fila_contas`, que o Rubão mexe no board (menu → PRODUTORAS). Prioridade é sempre o Instagram; a web serve só pra ACHAR o @ certo.
+- Colunas: `arroba` (sem @), `nome`, `filme_chave` (null = produtora/geral, vale pra todos os filmes; preenchido = conta só daquele filme), `ativo`, `status` (`ok` · `conferir` · `buscar` · `confirmar` · `erro` · `recusado`), `sugerido`, `nota`, `origem` (`base` · `manual` · `varredura`).
+- **Quem é varrido:** `select c.arroba from fila_contas c left join fila_filmes f on f.chave=c.filme_chave where c.ativo and c.arroba is not null and c.status in ('ok','conferir') and (c.filme_chave is null or f.ativo)` → vai no `users` do `varrer` (máx. 40). Conta de filme só é varrida enquanto o filme está marcado na aba FILMES.
+- Post de conta de FILME: o filme é o da conta (não precisa adivinhar pela legenda). Resto (curadoria, já postado, prazo, selo) igual às distribuidoras.
+- `conferir` (o Rubão colou um @ e o board não conseguiu conferir): se o `varrer` voltou posts → `status='ok', nota=null`; se voltou `error` → `status='erro', nota='A API não achou esse @. Confere se está escrito certo.'`.
+- **`buscar` (o Rubão escreveu só o nome):** procurar na web (WebSearch) o Instagram OFICIAL (produtora ou perfil oficial do filme — nunca fã-clube, página de fofoca ou perfil de ator). Conferir com `varrer` (limit 1) que a API enxerga. Achou → `update fila_contas set status='confirmar', sugerido='<arroba>', nota=null where id=… and status='buscar'`. Não achou → `nota='Não achei o Instagram oficial. Cola o @ aqui.'` (fica `buscar`). Nunca varrer antes do Rubão tocar em É ESSA.
+- **Sugestão automática (1x por filme):** filme marcado na aba FILMES que ficou SEM material novo nas contas varridas (o "nada novo hoje") e que não tem nenhuma linha em `fila_contas` com o `filme_chave` dele (qualquer status, inclusive `recusado`) → procurar na web se tem perfil oficial próprio no Instagram; achou e a API enxerga → `insert into fila_contas(nome, filme_chave, status, sugerido, origem) values ('<título>', '<chave>', 'confirmar', '<arroba>', 'varredura')`. Ele confirma no board. Recusou = `recusado`, nunca sugerir de novo pra esse filme.
+- Na notificação: 1 linha por novidade ("PRODUTORAS: achei @x pra 'Avatar' · confirma no board", "@y não existe pra API"). Nunca adicionar, ligar ou apagar conta sozinho (só sugerir).
+- Base (01/12): @sonypicturesbr · @wbpictures_br · @paramountbrasil · @disneystudiosbr · @marvelbrasil · @parisfilmes · @diamondfilmsbr (`origem='base'`, não dá pra apagar no board, só desligar).
 
 ## Download (testado 14/11 no PC e na nuvem; atualizado 15/11)
 - VÍDEO / Reels: `yt-dlp -o "<pasta>/<shortcode>.%(ext)s" https://www.instagram.com/p/<shortcode>/` (sem login; `pip install yt-dlp --break-system-packages` se faltar). Dá 1080x1920.
