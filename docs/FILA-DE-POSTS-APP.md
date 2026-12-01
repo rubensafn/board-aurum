@@ -3,7 +3,7 @@
 
 **ESTE DOC (projeto AURUM EDITS) É O LUGAR PRINCIPAL DAS REGRAS E DO ESTADO DO BOARD.** Regras da varredura/postagem: `claude/AUTO-POSTAGEM-AURUM.md`. Toda conversa nova lê os dois antes de mexer. Toda mudança termina atualizando AQUI. O CÓDIGO (index.html, edge function, tools) tem o principal no GitHub `rubensafn/board-aurum` (a Vercel publica de lá). O GitHub guarda também uma CÓPIA de segurança dos docs em `docs/` (ver Sincronização).
 
-Atualizado em: 01/12/2026, 15h40 — board **v90**, edge `fila-admin` **v22**.
+Atualizado em: 01/12/2026, 15h50 — board **v91**, edge `fila-admin` **v23**.
 
 ## 1. Regras do Rubão (não quebrar)
 
@@ -46,6 +46,7 @@ Atualizado em: 01/12/2026, 15h40 — board **v90**, edge `fila-admin` **v22**.
 - Contas do Instagram que a varredura busca (regras da varredura no AUTO-POSTAGEM, seção CONTAS VARRIDAS). PC: botão ciano no topo, ao lado de FILMES. Celular: no menu (grade), entre FILMES e SAIR.
 - Pop-up: campo (@, link do perfil ou só o nome) + escolha "Produtora / geral" ou "Só do filme X" (filmes marcados) + ADICIONAR. @ ou link → o board confere na hora (edge `conta_check`, 1 chamada na Meta) e mostra ok/erro. Só o nome → fica "A PRÓXIMA VARREDURA VAI ACHAR O @".
 - Seções: PRECISA DE VOCÊ (magenta: @ achado pela varredura com NÃO É / É ESSA; e contas com erro) · PRODUTORAS · CONTAS DE FILME. Chave liga/desliga (salva na hora). ✕ tira da lista (com confirmação) — as 7 de base não têm ✕, só desligam. Conta de filme desmarcado mostra "FILME DESMARCADO, NÃO VARRE".
+- **Enquanto digita (v91):** embaixo do campo aparecem (1) a conferência AO VIVO do @ — pausa de 0,7 s → edge `conta_preview` (1 chamada grátis na Meta, não grava): card verde com foto, nome e nº de posts (toque = adiciona) ou aviso laranja \"não achei\"; (2) sugestões das contas que a varredura já viu (`fila_contas_conhecidas`, do `fila_vistos`) e as que já estão na lista. A API da Meta NÃO tem busca por nome: só confere @ exato — nome solto continua indo pra varredura achar.
 - Só consulta o banco quando abre o pop-up. Nada de consulta periódica.
 
 **Aba FILMES (`fila_filmes`)**
@@ -62,7 +63,7 @@ Atualizado em: 01/12/2026, 15h40 — board **v90**, edge `fila-admin` **v22**.
   - **Vermelho `#FF3B3B` = apagar / erro**.
   - **Verde `#4ade80` = postado / ok** (aviso de baixo de sucesso).
   - **Ciano `#67e8f9` = baixar, ATUALIZAR, RESERVAS, FEED, COMPRIMIDO, PRODUTORAS, MANDAR PRA RESERVA, A FAZER (info)**.
-  - **Botões do topo, uma cor cada (v90, Rubão 01/12)**: HORÁRIOS **azul** `#60a5fa` · FILMES **dourado** `#f3d977` · PRODUTORAS **ciano** — mesma receita de vidro com texto claro, no topo do PC e no menu do celular.
+  - **Botões do topo, uma cor VIVA cada (v91, Rubão 01/12)**: HORÁRIOS **azul** `#3b82f6` · FILMES **verde-esmeralda** `#10b981` · PRODUTORAS **ciano** `#22d3ee` — vidro forte (degradê .9→.6 sobre fundo escuro, contorno claro, neon), no topo do PC e no menu do celular. **Ícone e texto sempre na cor do próprio botão** (nunca ícone de outra cor). Nada de cor apagada nem amarelo/dourado fosco.
   - **Magenta `#FF3FD2` = arte**: PEDIR AJUSTE, etiqueta STORY, box "PRODUTORA — data".
   - Contorno em degradê (ouro→rosa→roxo→ciano) é da marca. AU branco.
 - **Ícones**: traço claro (lucide, stroke 2), sem preenchimento grande. Testar no tamanho real.
@@ -112,9 +113,9 @@ Atualizado em: 01/12/2026, 15h40 — board **v90**, edge `fila-admin` **v22**.
 - **Avisos de baixo**: NO RODAPÉ (18–20 px acima da barra do iPhone — v66 corrigiu o v65 que tinha subido), pílula grande com contorno e brilho fortes na cor do significado (verde ok, vermelho erro, laranja atenção), barrinha de tempo; 3,5 s (DESFAZER 6 s, erro 5 s). Arrastar pra baixo some na hora (v78).
 - **Abrir post do Instagram (RESV e NO INSTAGRAM)**: no modo app do iPhone abre direto o app do Instagram (`instagram://media?id=` calculado do código do link) — com `window.open` ficava uma tela em branco por cima do board ao voltar (v66). No navegador normal: nova aba.
 - Vídeo +60 s: card mostra "Só FEED · story à mão" (a API só aceita story até 60 s). Sem corte automático (Rubão, 25/11).
-- `supabase/functions/fila-admin/index.ts` — edge v22 (v22: ação `conta_check` (senha) do PRODUTORAS; `varrer` aceita até 40 contas. v21: stories em sequência pelo `ig_seq`, um por vez, esperando cada um ficar pronto; erro para ali com "parou no story X de N" e TENTAR DE NOVO continua do mesmo; capa do Reels por `cover_url` quando o arquivo tem `capa`; tabela de horários 9h–22h com `est_alcance`/`est_inter`). Ações: sign/upsert/varrer/feed/set_meta (token), publicar (cron_key), delete/cleanup/upload_sign/filmes/reservas (senha). `cleanup` com cron_key também recalcula `fila_config.horarios` (90 dias, sem programação; nunca com a senha do board).
+- `supabase/functions/fila-admin/index.ts` — edge v23 (v23: ação `conta_preview` (senha, não grava). v22: ação `conta_check` (senha) do PRODUTORAS; `varrer` aceita até 40 contas. v21: stories em sequência pelo `ig_seq`, um por vez, esperando cada um ficar pronto; erro para ali com "parou no story X de N" e TENTAR DE NOVO continua do mesmo; capa do Reels por `cover_url` quando o arquivo tem `capa`; tabela de horários 9h–22h com `est_alcance`/`est_inter`). Ações: sign/upsert/varrer/feed/set_meta (token), publicar (cron_key), delete/cleanup/upload_sign/filmes/reservas (senha). `cleanup` com cron_key também recalcula `fila_config.horarios` (90 dias, sem programação; nunca com a senha do board).
 - Tabelas: `fila_contas` (v87, PRODUTORAS), `fila_posts` (+ `serie` v78, `ig_seq` v71, `selo_pendente`, `manual`, `ajuste_pedido`, `ajuste_em`, `ajuste_resposta`, `a_fazer`, `link_origem`, `pedido_arte`, `seguir_padrao`), `fila_filmes` (+ `mexido`), `fila_config`, `fila_vistos` (+ `quero`, `quero_em`, `postado_distribuidora`).
-- RPCs (senha): `fila_contas_list`, `fila_conta_add`, `fila_conta_set`, `fila_conta_del`, `fila_conta_confirmar` (v87), `fila_list` (traz `postado_distribuidora` e `tem_peca` do `fila_vistos`), `fila_set_*`, `fila_novo_post`, `fila_novo_link`, `fila_mandar_reserva`, `fila_horarios`, `fila_filmes_list`, `fila_filme_set/add/del`, `fila_reservas_list`, `fila_reserva_quero`, `fila_reserva_rejeitar`, `fila_reservas_excluir_todas`, `fila_apagar`, `fila_set_legenda`, `fila_pedir_legenda`, `fila_pedir_ajuste`, `fila_set_serie` (v78). Gatilhos: `fila_posts_agenda`, `fila_posts_nao_apaga`, `fila_posts_trava_afazer`.
+- RPCs (senha): `fila_contas_list`, `fila_conta_add`, `fila_conta_set`, `fila_conta_del`, `fila_conta_confirmar` (v87), `fila_contas_conhecidas` (v91), `fila_list` (traz `postado_distribuidora` e `tem_peca` do `fila_vistos`), `fila_set_*`, `fila_novo_post`, `fila_novo_link`, `fila_mandar_reserva`, `fila_horarios`, `fila_filmes_list`, `fila_filme_set/add/del`, `fila_reservas_list`, `fila_reserva_quero`, `fila_reserva_rejeitar`, `fila_reservas_excluir_todas`, `fila_apagar`, `fila_set_legenda`, `fila_pedir_legenda`, `fila_pedir_ajuste`, `fila_set_serie` (v78). Gatilhos: `fila_posts_agenda`, `fila_posts_nao_apaga`, `fila_posts_trava_afazer`.
 
 ## 3. Pendências
 - Nenhuma (30/11, v80). Ideia guardada (ele ainda não pediu): link sem senha pro cliente só ver/aprovar.

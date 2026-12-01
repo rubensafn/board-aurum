@@ -4,7 +4,7 @@
 // Erro do Instagram: tenta de novo 1x sozinho; se falhar de novo, marca erro e avisa o Rubão no celular (ntfy, fila_config.notify_url).
 // + NOVO POST (upload_sign, senha da fila) e aba FILMES (filmes: puxa do aurumcinema.com.br só quando o Rubão abre a aba).
 // aba RESV (reservas: miniaturas só quando o Rubão abre a aba; não grava nada).
-// PRODUTORAS (v22): conta_check confere um @ novo da lista fila_contas.
+// PRODUTORAS (v22/v23): conta_check confere um @ novo da lista fila_contas; conta_preview confere ao vivo o @ digitado (não grava).
 // SÓ mexe nas tabelas fila_posts, fila_filmes e fila_contas (+ fila_vistos pelas RPCs da aba RESV), na fila_config (chaves meta_*/cron_key/notify_url/horarios) e no bucket fila-posts. Nunca tocar no SISTEMA DE CORTESIAS (mesmo projeto).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
@@ -394,6 +394,20 @@ Deno.serve(async (req) => {
       out.push(error ? { error: error.message } : { path, signedUrl: data.signedUrl, url: sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl });
     }
     return json({ urls: out });
+  }
+
+  if (body.action === "conta_preview") {
+    // PRODUTORAS (v23): confere AO VIVO o @ que o Rubão está digitando (1 chamada na Meta, grátis). Não grava nada.
+    const { data: ok } = await sb.rpc("fila_ok", { p_pin: body.pin });
+    if (!ok) return json({ error: "pin" }, 401);
+    const u = String(body.arroba || "").toLowerCase().replace(/^@/, "");
+    if (!/^[a-z0-9._]{1,30}$/.test(u)) return json({ achou: false });
+    const tok = await conf(sb, "meta_token"); const ig = await conf(sb, "meta_ig_user");
+    if (!tok || !ig) return json({ error: "sem token da Meta" }, 500);
+    try { const d = await g(ig, { fields: `business_discovery.username(${u}){username,name,media_count,profile_picture_url}`, access_token: tok });
+      const b = d.business_discovery || {};
+      return json({ achou: true, arroba: b.username || u, nome: b.name || null, posts: b.media_count || 0, foto: b.profile_picture_url || null });
+    } catch (_) { return json({ achou: false, arroba: u }); }
   }
 
   if (body.action === "conta_check") {

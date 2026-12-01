@@ -1539,11 +1539,29 @@ html body #dock #dockBox #fabNovo,html body #dock #dockBox #fab{bottom:auto!impo
 .sh-body::-webkit-scrollbar-thumb,html::-webkit-scrollbar-thumb{border-radius:999px;background:linear-gradient(180deg,#c4b5fd,#67e8f9);box-shadow:0 0 6px rgba(167,139,250,.6)}
 .sh-body::-webkit-scrollbar-button,html::-webkit-scrollbar-button{display:none;height:0}
 .sheet .sh-body{margin-right:-8px!important;padding-right:12px!important}
-/* v90 (01/12): uma cor por botão do topo — HORÁRIOS azul · FILMES dourado · PRODUTORAS ciano (mesma receita de vidro, texto claro); SELECIONAR alinhado na margem direita da barra do topo */
-html body .top #btnHor,html body .mmenu .hbtn[data-act=horarios]{color:#eaf2ff!important;background:linear-gradient(160deg,rgba(96,165,250,.45),rgba(37,99,235,.24)),#060d1c!important;box-shadow:0 0 0 1px rgba(191,219,254,.8),0 0 12px rgba(96,165,250,.4),inset 0 1px 0 rgba(255,255,255,.16)!important}
-html body .top #btnFilmes,html body .mmenu .hbtn[data-act=filmes]{color:#fff8e6!important;background:linear-gradient(160deg,rgba(243,217,119,.42),rgba(180,130,20,.24)),#171104!important;box-shadow:0 0 0 1px rgba(253,236,170,.8),0 0 12px rgba(243,217,119,.38),inset 0 1px 0 rgba(255,255,255,.16)!important}
-html body .top #btnProd,html body .mmenu .hbtn[data-act=prods]{color:#e6fbff!important;background:linear-gradient(160deg,rgba(103,232,249,.38),rgba(8,145,178,.22)),#06161b!important;box-shadow:0 0 0 1px rgba(165,243,252,.75),0 0 12px rgba(103,232,249,.35),inset 0 1px 0 rgba(255,255,255,.16)!important}
+/* v91 (01/12): uma cor VIVA por botão do topo — HORÁRIOS azul · FILMES verde-esmeralda · PRODUTORAS ciano; ícone e texto na cor do próprio botão */
+html body .top #btnHor,html body .mmenu .hbtn[data-act=horarios]{color:#eff6ff!important;background:linear-gradient(160deg,rgba(59,130,246,.9),rgba(29,78,216,.62)),#050c22!important;box-shadow:0 0 0 1.5px #bfdbfe,0 0 14px rgba(59,130,246,.65),inset 0 1px 0 rgba(255,255,255,.22)!important}
+html body .top #btnHor svg,html body .mmenu .hbtn[data-act=horarios] svg{color:#dbeafe!important;filter:drop-shadow(0 0 6px rgba(59,130,246,.65))!important}
+html body .top #btnFilmes,html body .mmenu .hbtn[data-act=filmes]{color:#ecfdf5!important;background:linear-gradient(160deg,rgba(16,185,129,.88),rgba(4,120,87,.6)),#03160f!important;box-shadow:0 0 0 1.5px #a7f3d0,0 0 14px rgba(16,185,129,.6),inset 0 1px 0 rgba(255,255,255,.22)!important}
+html body .top #btnFilmes svg,html body .mmenu .hbtn[data-act=filmes] svg{color:#d1fae5!important;filter:drop-shadow(0 0 6px rgba(16,185,129,.6))!important}
+html body .top #btnProd,html body .mmenu .hbtn[data-act=prods]{color:#ecfeff!important;background:linear-gradient(160deg,rgba(34,211,238,.88),rgba(8,145,178,.6)),#031519!important;box-shadow:0 0 0 1.5px #cffafe,0 0 14px rgba(34,211,238,.6),inset 0 1px 0 rgba(255,255,255,.22)!important}
+html body .top #btnProd svg,html body .mmenu .hbtn[data-act=prods] svg{color:#cffafe!important;filter:drop-shadow(0 0 6px rgba(34,211,238,.6))!important}
 @media (min-width:760px){ .selpc:not([hidden]){margin-right:14px!important} }
+/* v91: sugestões e conferência ao vivo do PRODUTORAS (abre embaixo do campo, no mesmo vidro) */
+.pc-sug{display:flex;flex-direction:column;gap:6px}
+.pc-sug:empty{display:none}
+.pc-live,.pc-opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:14px;text-align:left;font-size:13px;color:var(--ink-2);background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.1);animation:pcdd .2s ease-out}
+.pc-live img,.pc-live .pc-av{width:32px;height:32px;border-radius:999px;flex:none;object-fit:cover;font-size:13px}
+.pc-live.ok{color:#ecfdf5;background:linear-gradient(160deg,rgba(16,185,129,.28),rgba(4,120,87,.14));box-shadow:0 0 0 1.5px rgba(167,243,208,.8),0 0 12px rgba(16,185,129,.35)}
+.pc-live.ok svg{width:16px;height:16px;flex:none;margin-left:auto;color:#a7f3d0}
+.pc-live.no{color:#ffd9cc;box-shadow:0 0 0 1px rgba(255,107,53,.6)}
+.pc-dot{width:10px;height:10px;border-radius:999px;background:#67e8f9;box-shadow:0 0 8px #67e8f9;animation:pcpulse 1s ease-in-out infinite;flex:none}
+@keyframes pcpulse{50%{opacity:.3}}
+.pc-opt{flex-wrap:wrap;column-gap:8px}
+.pc-opt b{color:var(--ink);font-weight:600}
+.pc-opt small{font-size:11px;color:var(--mute)}
+button.pc-opt:hover{box-shadow:0 0 0 1px rgba(165,243,252,.6)}
+.pc-opt.ja{opacity:.6}
 </style>
 </head>
 <body>
@@ -2269,6 +2287,7 @@ function contasHTML(){
   const fs=S.filmes||[], fsel=fs.filter(f=>f.ativo).sort((a,b)=>a.titulo.localeCompare(b.titulo));
   const add=`<p class="pn-note">A varredura busca post nessas contas. Cola o <b>@</b> (ou o link do perfil). Se não souber o @, escreve <b>só o nome</b> (ex.: “Instagram do filme Zootopia 2”): a próxima varredura acha o Instagram oficial e te pede pra confirmar aqui.</p>
     <div class="pc-add"><div class="pn-row2"><input class="field" id="pcin" placeholder="@conta, link ou nome" maxlength="120" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Conta do Instagram"><button class="act primary" data-act="pcadd">${I.plus} ADICIONAR</button></div>
+    <div id="pcsug" class="pc-sug" aria-live="polite"></div>
     ${pcDD(fsel)}</div>`;
   if(!S.contas) return add+'<div class="fl-list"><div class="fl-load"></div><div class="fl-load"></div><div class="fl-load"></div></div>';
   const tit=k=>{ const f=fs.find(x=>x.chave===k); return f?f.titulo:k; }, fOn=k=>{ const f=fs.find(x=>x.chave===k); return !f||f.ativo; };
@@ -2293,10 +2312,35 @@ function pcDD(fsel){ const k=S.pcFilme||'', cur=fsel.find(f=>f.chave===k), lab=c
   return `<div class="pc-dd${S.pcDD?' open':''}"><button type="button" class="pc-ddb" data-act="pcdd" aria-expanded="${!!S.pcDD}"><span>${esc(lab)}</span><i aria-hidden="true"></i></button>
     ${S.pcDD?`<div class="pc-ddl">${op('','Produtora / geral (vale pra todos os filmes)')}${fsel.map(f=>op(f.chave,'Só do filme: '+f.titulo)).join('')}</div>`:''}</div>`; }
 const pcRedraw=()=>{ if(S.panel!=='prods') return; const i=$('#pcin'), v=i&&i.value, b=$('#sheet .sh-body'), st=b?b.scrollTop:0; panelBody(contasHTML()); if(v&&$('#pcin')) $('#pcin').value=v; const b2=$('#sheet .sh-body'); if(b2) b2.scrollTop=st; };
+
+/* v91: PRODUTORAS — enquanto digita: sugere contas conhecidas (já cadastradas + de onde a varredura já puxou post) e confere o @ ao vivo na Meta (pausa de 0,7 s; grátis; não grava nada) */
+async function pcConhecidas(){ if(S.pcKnown) return S.pcKnown; try{ S.pcKnown=await rpc('fila_contas_conhecidas',{p_pin:S.pin})||[]; }catch(_){ S.pcKnown=[]; } return S.pcKnown; }
+function pcSugRender(){
+  const box=$('#pcsug'); if(!box) return; const i=$('#pcin'), raw=(i&&i.value||'').trim(), q=raw.toLowerCase().replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/[\/?#].*$/,'');
+  if(!q){ box.innerHTML=''; return; }
+  const ja=(S.contas||[]).filter(c=>c.arroba&&(c.arroba.includes(q.replace(/\s+/g,''))||(c.nome||'').toLowerCase().includes(q))).slice(0,3);
+  const kn=(S.pcKnown||[]).filter(k=>k.arroba.includes(q.replace(/\s+/g,''))).slice(0,4);
+  const pv=S.pcPrev&&S.pcPrev.q===q?S.pcPrev:null;
+  let h='';
+  if(pv&&pv.carregando) h+=`<div class="pc-live"><span class="pc-dot"></span>Conferindo @${esc(q)} no Instagram…</div>`;
+  else if(pv&&pv.achou) h+=`<button type="button" class="pc-live ok" data-act="pcuse" data-k="${esc(pv.arroba)}">${pv.foto?`<img src="${esc(pv.foto)}" alt="">`:'<span class="pc-av">'+esc(pv.arroba[0].toUpperCase())+'</span>'}<span class="flt"><b>@${esc(pv.arroba)}</b><small>${esc(pv.nome||'')}${pv.posts?' · '+pv.posts.toLocaleString('pt-BR')+' posts':''}</small></span>${I.check}</button>`;
+  else if(pv&&!pv.achou) h+=`<div class="pc-live no">Não achei @${esc(q)} no Instagram. Confere o @ — ou escreve o nome com espaço que a varredura procura.</div>`;
+  for(const c of ja) h+=`<div class="pc-opt ja"><b>@${esc(c.arroba)}</b><small>já está na lista</small></div>`;
+  for(const k of kn) if(!pv||k.arroba!==pv.arroba) h+=`<button type="button" class="pc-opt" data-act="pcuse" data-k="${esc(k.arroba)}"><b>@${esc(k.arroba)}</b><small>a varredura já viu ${k.posts} post${k.posts>1?'s':''} dela</small></button>`;
+  box.innerHTML=h;
+}
+function pcDigitou(){
+  pcSugRender(); clearTimeout(S.pcT);
+  const raw=(($('#pcin')||{}).value||'').trim(), q=raw.toLowerCase().replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/[\/?#].*$/,'');
+  if(!/^[a-z0-9._]{3,30}$/.test(q)){ S.pcPrev=null; pcSugRender(); return; }
+  S.pcT=setTimeout(async()=>{ S.pcPrev={q,carregando:true}; pcSugRender();
+    try{ const r=await edge({action:'conta_preview',pin:S.pin,arroba:q}); if(S.pcPrev&&S.pcPrev.q===q){ S.pcPrev={q,...r}; pcSugRender(); } }
+    catch(_){ if(S.pcPrev&&S.pcPrev.q===q){ S.pcPrev=null; pcSugRender(); } } },700);
+}
 async function abrirProds(){
   S.pcDD=false; S.pcFilme='';
   openPanel('prods',panelHead('PRODUTORAS','Contas do Instagram que a varredura busca')+`<div class="sh-body pn-body">${contasHTML()}</div>`);
-  try{ await Promise.all([carregarContas(), carregarFilmes().catch(()=>null)]); pcRedraw(); }
+  try{ await Promise.all([carregarContas(), carregarFilmes().catch(()=>null), pcConhecidas()]); pcRedraw(); }
   catch(e){ if(e.code==='28000'){closePanel();logout('Senha inválida');return;} S.contas=S.contas||[]; pcRedraw(); toast('Não carregou as contas. Tenta de novo.'); }
 }
 async function contaToggle(id){
@@ -2312,9 +2356,9 @@ async function conferirConta(c){
 }
 async function contaAdd(){
   const i=$('#pcin'), t=(i&&i.value||'').trim(), fk=S.pcFilme||''; if(!t){ toast('Cola o @ ou escreve o nome'); if(i) i.focus(); return; }
-  if(/^[A-Za-z0-9._]{1,30}$/.test(t)&&!/\s/.test(t)&&/[._0-9]/.test(t)){ if(i) i.value='@'+t; return contaAdd(); }
+  if(/^[A-Za-z0-9._]{1,30}$/.test(t)&&(/[._0-9]/.test(t)||(S.pcPrev&&S.pcPrev.achou&&S.pcPrev.q===t.toLowerCase()))){ if(i) i.value='@'+t; return contaAdd(); }
   try{ const c=await rpc('fila_conta_add',{p_pin:S.pin,p_texto:t,p_filme:fk});
-    const r=Array.isArray(c)?c[0]:c; S.contas=(S.contas||[]).filter(x=>x.id!==r.id); S.contas.push(r); if(i) i.value=''; S.pcFilme=''; S.pcDD=false; pcRedraw();
+    const r=Array.isArray(c)?c[0]:c; S.contas=(S.contas||[]).filter(x=>x.id!==r.id); S.contas.push(r); if(i) i.value=''; S.pcPrev=null; S.pcFilme=''; S.pcDD=false; pcRedraw();
     if(r.arroba) await conferirConta(r); else toast('Salvo · a próxima varredura acha o Instagram de “'+r.nome+'”'); }
   catch(_){ toast('Não salvou. Tenta de novo.'); }
 }
@@ -2622,6 +2666,7 @@ document.addEventListener('click',e=>{
   else if(a==='prods'){ menuAbre(false); abrirProds(); }
   else if(a==='pctog') contaToggle(+b.dataset.k);
   else if(a==='pcadd') contaAdd();
+  else if(a==='pcuse'){ const i=$('#pcin'); if(i){ i.value='@'+b.dataset.k; } contaAdd(); }
   else if(a==='pcdd'){ S.pcDD=!S.pcDD; pcRedraw(); }
   else if(a==='pcfil'){ S.pcFilme=b.dataset.k||''; S.pcDD=false; pcRedraw(); }
   else if(a==='pcdel') contaDel(+b.dataset.k);
@@ -2659,6 +2704,7 @@ document.addEventListener('input',e=>{ const t=e.target; if(t.id==='hin'||t.id==
 document.addEventListener('change',e=>{ const t=e.target;
   if(t.id==='nvfile'&&t.files&&t.files.length){ nvArquivos(t.files); t.value=''; }
   else if(t.id==='nvhorain'&&S.nv){ S.nv.hora=h24ok(t.value)?t.value:''; if(t.value&&!h24ok(t.value)) toast('Digita o horário em 24 h (ex.: 18:45)'); nvRender(); } });
+document.addEventListener('input',e=>{ if(e.target&&e.target.id==='pcin') pcDigitou(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='flin'){ e.preventDefault(); filmeAdd(); } if(e.key==='Enter'&&e.target.id==='pcin'){ e.preventDefault(); contaAdd(); } });
 /* calendário do iPhone: só salva quando ele FECHA (o ✓ ou o Reset), não no primeiro toque */
 document.addEventListener('focusin',e=>{ const i=e.target.closest('[data-act="date"]'); if(i) i.dataset.orig=i.value; });

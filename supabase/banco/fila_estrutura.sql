@@ -434,3 +434,4 @@ alter table public.fila_contas enable row level security;
 --   fila_conta_del(p_pin, p_id)                   -> apaga (board só mostra ✕ nas não-base)
 --   fila_conta_confirmar(p_pin, p_id, p_aceita)   -> É ESSA: arroba=sugerido, 'ok'; NÃO É: sugestão da varredura vira 'recusado', do Rubão volta pra 'buscar'
 -- edge fila-admin v22: ação conta_check (senha) confere o @ na Meta e grava ok/erro.
+-- v91: fila_contas_conhecidas(p_pin) -> (arroba, posts): contas do fila_vistos que ainda não estão em fila_contas (sugestões ao digitar). edge v23: conta_preview (senha, não grava).
