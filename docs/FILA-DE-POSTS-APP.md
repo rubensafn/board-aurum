@@ -3,7 +3,7 @@
 
 **ESTE DOC (projeto AURUM EDITS) É O LUGAR PRINCIPAL DAS REGRAS E DO ESTADO DO BOARD.** Regras da varredura/postagem: `claude/AUTO-POSTAGEM-AURUM.md`. Toda conversa nova lê os dois antes de mexer. Toda mudança termina atualizando AQUI. O CÓDIGO (index.html, edge function, tools) tem o principal no GitHub `rubensafn/board-aurum` (a Vercel publica de lá). O GitHub guarda também uma CÓPIA de segurança dos docs em `docs/` (ver Sincronização).
 
-Atualizado em: 01/12/2026, 16h — board **v92**, edge `fila-admin` **v23**.
+Atualizado em: 01/12/2026, 16h10 — board **v93**, edge `fila-admin` **v23**.
 
 ## 1. Regras do Rubão (não quebrar)
 
@@ -63,7 +63,7 @@ Atualizado em: 01/12/2026, 16h — board **v92**, edge `fila-admin` **v23**.
   - **Vermelho `#FF3B3B` = apagar / erro**.
   - **Verde `#4ade80` = postado / ok** (aviso de baixo de sucesso).
   - **Ciano `#67e8f9` = baixar, ATUALIZAR, RESERVAS, FEED, COMPRIMIDO, MANDAR PRA RESERVA, A FAZER (info)**.
-  - **Botões do topo, uma cor VIVA cada (v92, escolhido pelo Rubão 01/12 — não mudar)**: HORÁRIOS **azul** `#3b82f6` · FILMES **vermelho-rosado** `#f43f5e` · PRODUTORAS **rosa** `#ec4899` — vidro forte (degradê .9→.62 sobre fundo escuro, contorno claro, neon), texto e ícone BRANCOS com o brilho da cor do botão, no topo do PC e no menu do celular. Nunca ícone de outra cor. Ele não quer: verde, ciano/azul-claro (já usado em outras coisas), laranja escuro, amarelo/dourado fosco.
+  - **Botões do topo, uma cor VIVA cada (v93, escolhido pelo Rubão 01/12 — não mudar)**: HORÁRIOS **azul** `#3b82f6` · FILMES **verde-menta** `#6ee7b7` · PRODUTORAS **magenta-rosa** `#f43f5e` — vidro forte (degradê .9→.62 sobre fundo escuro, contorno claro, neon), texto e ícone BRANCOS com o brilho da cor do botão, no topo do PC e no menu do celular. Nunca ícone de outra cor. Ele não quer: verde escuro/esmeralda, ciano (já usado em outras coisas), laranja escuro, amarelo/dourado fosco; quer cor viva e brilhante e botões vizinhos bem diferentes entre si.
   - **Magenta `#FF3FD2` = arte**: PEDIR AJUSTE, etiqueta STORY, box "PRODUTORA — data".
   - Contorno em degradê (ouro→rosa→roxo→ciano) é da marca. AU branco.
 - **Ícones**: traço claro (lucide, stroke 2), sem preenchimento grande. Testar no tamanho real.
