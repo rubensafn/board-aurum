@@ -2806,11 +2806,18 @@ start();
 function dockSync(){ const tab=$('#dockTab'), dk=$('#dock'); if(!tab||!dk) return; const fn=$('#fabNovo'), fb=$('#fab'); dk.hidden=!((fn&&!fn.hidden)||(fb&&!fb.hidden));
   const b=tab.querySelector('b'), fil=S.filtros&&S.filtros[S.view]; const on=fb&&!fb.hidden&&fil&&fil!=='todos'; b.hidden=!on; if(on){ const c=fb.querySelector('b'); b.textContent=c?c.textContent:''; } }
 
-/* v78: aviso de baixo — arrastou pra baixo, some na hora */
-(()=>{ const t=$('#toast'); let y0=null,dy=0;
-  t.addEventListener('touchstart',e=>{ if(e.target.closest('button')) return; y0=e.touches[0].clientY; dy=0; t.style.transition='none'; },{passive:true});
-  t.addEventListener('touchmove',e=>{ if(y0===null) return; dy=Math.max(0,e.touches[0].clientY-y0); t.style.transform=`translate(-50%,${dy}px)`; t.style.opacity=String(Math.max(0,1-dy/120)); },{passive:true});
-  t.addEventListener('touchend',()=>{ if(y0===null) return; y0=null; t.style.transition=''; if(dy>36){ clearTimeout(tt); t.classList.remove('show'); } t.style.transform=''; t.style.opacity=''; }); })();
+/* v94: aviso de baixo — arrasta pro LADO (esquerda ou direita) e some na hora. Pra baixo brigava com o puxar da tela do iPhone (Rubão 01/12) */
+(()=>{ const t=$('#toast'); let x0=null,y0=0,dx=0,lock=null; t.style.touchAction='none';
+  const set=(tr,op)=>{ t.style.setProperty('transform',tr,'important'); t.style.setProperty('opacity',op,'important'); };
+  t.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; x0=e.clientX; y0=e.clientY; dx=0; lock=null; t.style.transition='none'; t.setPointerCapture&&t.setPointerCapture(e.pointerId); });
+  t.addEventListener('pointermove',e=>{ if(x0===null) return; const mx=e.clientX-x0, my=e.clientY-y0;
+    if(lock===null&&(Math.abs(mx)>6||Math.abs(my)>6)) lock=Math.abs(mx)>=Math.abs(my)?'x':'y'; if(lock!=='x') return;
+    dx=mx; set(`translate(calc(-50% + ${dx}px),0)`,String(Math.max(0,1-Math.abs(dx)/160))); });
+  const fim=()=>{ if(x0===null) return; x0=null; t.style.transition='transform .2s ease,opacity .2s ease';
+    if(Math.abs(dx)>50){ clearTimeout(tt); set(`translate(calc(-50% + ${dx>0?'110vw':'-110vw'}),0)`,'0');
+      setTimeout(()=>{ t.classList.remove('show'); t.style.transition='none'; t.style.removeProperty('transform'); t.style.removeProperty('opacity'); requestAnimationFrame(()=>t.style.transition=''); },200); }
+    else { t.style.removeProperty('transform'); t.style.removeProperty('opacity'); } };
+  t.addEventListener('pointerup',fim); t.addEventListener('pointercancel',fim); })();
 
 /* v78: SELECIONAR VÁRIOS (PEND e APROV) — segura um card e entra no modo seleção; barra fixa embaixo */
 S.sel=null;
