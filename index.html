@@ -1573,7 +1573,11 @@ button.pc-opt:hover{box-shadow:0 0 0 1px rgba(165,243,252,.6)}
 /* v95: RESV — pedido de alteração no QUERO ESSA */
 .rqped{display:flex;align-items:flex-start;gap:7px;margin-top:6px;padding:8px 10px;border-radius:12px;font-size:12px;line-height:1.35;color:#ffe3f8;background:linear-gradient(160deg,rgba(255,63,210,.2),rgba(255,63,210,.07));border:1px solid rgba(255,63,210,.5);text-align:left;width:100%;overflow-wrap:anywhere}
 .rqped svg{width:14px;height:14px;flex:none;margin-top:1px;color:#FF3FD2}
-.aprov-bts button.rqaj{color:#FF3FD2}
+/* v96: microfone LARANJA vibrante em todo lugar (gravando continua vermelho) */
+html body .nv-mic:not(.on){color:#fff4e8;background:linear-gradient(160deg,rgba(255,170,40,.86),rgba(255,92,0,.6)),#170a02;box-shadow:0 0 0 1px #FFD1A3,0 0 14px rgba(255,159,28,.55)}
+html body .nv-mic svg{filter:drop-shadow(0 0 4px rgba(255,244,232,.5))}
+.nv-micw .captext{padding-right:58px}
+.nv-micw #ajped{min-height:170px}
 </style>
 </head>
 <body>
@@ -2158,7 +2162,7 @@ function openSheet(id,mode){
     body=`<div class="capnote">PEDIR AJUSTE NA ARTE</div>
       ${p.ajuste_pedido?`<div class="capinfo pedida">${I.wand}<span><b>AJUSTE PEDIDO.</b> Sai na próxima varredura (11h, 15h ou 18h). Pedido: “${esc(p.ajuste_pedido)}”</span><button data-act="ajcancel" data-id="${esc(p.id)}">CANCELAR</button></div>`:''}
       ${p.ajuste_resposta&&!p.ajuste_pedido?`<div class="capinfo pedida">${I.wand}<span>${esc(p.ajuste_resposta)}</span></div>`:''}
-      <textarea class="captext capin pedido" id="ajped" placeholder="O que mudar? Ex.: selo em cima do logo da Marvel, trocar a ordem, pôr o Destino primeiro, trocar o vídeo por um mais novo…" aria-label="O que mudar no post">${esc(p.ajuste_pedido||'')}</textarea>
+      <div class="nv-micw"><textarea class="captext capin pedido" id="ajped" placeholder="Fala ou escreve o que mudar. Ex.: selo em cima do logo da Marvel, trocar a ordem, pôr o Destino primeiro, trocar o vídeo por um mais novo…" aria-label="O que mudar no post">${esc(p.ajuste_pedido||'')}</textarea><button class="nv-mic" data-act="ajmic" aria-label="Gravar voz">${I.mic}</button></div>
       <div class="capinfo">${I.clock}<span>A próxima varredura (11h, 15h ou 18h) faz o ajuste e troca a peça neste mesmo card. Se ficar dúvida, ela pergunta na notificação.${p.aprovado?' <b>Este post está aprovado:</b> ao pedir, ele volta pra PENDENTES pra não sair a versão antiga. Aprova de novo quando o ajuste chegar.':''}</span></div>
       <div class="sh-acts"><button class="act" data-act="close">${I.x} VOLTAR</button><button class="act primary" data-act="ajsend" data-id="${esc(p.id)}">${I.send} ${p.ajuste_pedido?'ATUALIZAR PEDIDO':'PEDIR AJUSTE'}</button></div>`;
   } else if(mode==='capnova'){
@@ -2561,9 +2565,10 @@ function resvRow(r){
       <div class="meta"><span class="pill rtipo">${reel?'REELS':'POST'}</span>${r.quero?`<span class="pill rok">${I.check} QUERO</span>`:''}</div>
       <button class="capprev" data-act="rver" data-sc="${sc}"><span class="clamp">${r.caption?esc(r.caption):'<i>Sem legenda</i>'}</span><span class="more">VER NO INSTAGRAM ›</span></button>
       ${r.quero
-        ?`<div class="aprov ok rqok"><span>${I.check} QUERO<i class="apl"> · SAI NA PRÓXIMA VARREDURA</i></span><span class="aprov-bts"><button class="rqaj" data-act="rped" data-sc="${sc}" aria-label="Pedir alteração na peça" title="Pedir alteração na peça">${I.wand}</button><button data-act="rdesq" data-sc="${sc}" aria-label="Desfazer QUERO ESSA" title="Desfazer">${I.undo}</button></span></div>${r.quero_pedido?`<button class="rqped" data-act="rped" data-sc="${sc}">${I.wand}<span><b>ALTERAÇÃO PEDIDA:</b> “${esc(r.quero_pedido)}”</span></button>`:''}`
+        ?`<div class="aprov ok rqok"><span>${I.check} QUERO<i class="apl"> · SAI NA PRÓXIMA VARREDURA</i></span><span class="aprov-bts"><button data-act="rdesq" data-sc="${sc}" aria-label="Desfazer QUERO ESSA" title="Desfazer">${I.undo}</button></span></div>${r.quero_pedido?`<button class="rqped" data-act="rped" data-sc="${sc}">${I.wand}<span><b>ALTERAÇÃO PEDIDA:</b> “${esc(r.quero_pedido)}”</span></button>`:''}`
         :`<button class="aprov rq" data-act="rquero" data-sc="${sc}">${I.plus} QUERO ESSA</button>`}
       <div class="acts"><button class="ib cyan" data-act="rver" data-sc="${sc}" aria-label="Ver no Instagram" title="Ver no Instagram">${I.ig}</button>
+        <button class="ib vio${r.quero_pedido?' ajon':''}" data-act="rped" data-sc="${sc}" aria-label="Pedir alteração na peça" title="Pedir alteração na peça (já marca QUERO ESSA)">${I.wand}</button>
         <button class="ib red" data-act="rrej" data-sc="${sc}" aria-label="Rejeitar essa peça" title="Rejeitar (a varredura não sugere de novo)">${I.trash}</button></div>
     </div>
   </article>`;
@@ -2579,7 +2584,7 @@ function resvHTML(){
 async function setQuero(sc,v){
   const r=findR(sc); if(!r) return; r.quero=v; $('#list').innerHTML=resvHTML();
   if(!v) r.quero_pedido=null;
-  toast(v?'Marcada · quer mudar algo na peça? Toca na paleta magenta':'Desmarcada', v?'DESFAZER':'', v?()=>setQuero(sc,false):null);
+  toast(v?'Marcada · sai na varredura '+proxRodada():'Desmarcada', v?'DESFAZER':'', v?()=>setQuero(sc,false):null);
   try{ await rpc('fila_reserva_quero',{p_pin:S.pin,p_shortcode:sc,p_quero:v}); }catch(_){ r.quero=!v; if(S.view==='resv') $('#list').innerHTML=resvHTML(); toast('Não salvou. Tenta de novo.'); }
 }
 /* v95: QUERO ESSA com pedido de alteração (escreve ou fala; a varredura muda a peça antes de subir) */
@@ -2590,15 +2595,15 @@ function rpedInner(r){ const sc=esc(r.shortcode);
     <div class="capinfo">${I.clock}<span>A varredura ${proxRodada()} baixa a peça, faz a mudança e põe em PENDENTES. Se ficar dúvida, ela avisa no card e na notificação.</span></div>
     <div class="sh-acts">${r.quero_pedido?`<button class="act" data-act="rpedrm" data-sc="${sc}">${I.x} TIRAR PEDIDO</button>`:`<button class="act" data-act="pclose">${I.x} VOLTAR</button>`}<button class="act primary" data-act="rpedok" data-sc="${sc}">${I.check} ${r.quero_pedido?'ATUALIZAR':'SALVAR PEDIDO'}</button></div>`; }
 function abrirRped(sc){ const r=findR(sc); if(!r) return; S.rped=null; openPanel('rped',panelHead('PEDIR ALTERAÇÃO',esc(r.filme||'Sem filme'))+rpedHTML(r)); }
-function rpedMic(sc){ if(!SR){ toast('Sem gravação neste navegador. Usa o microfone do teclado.'); return; }
+function micEm(btn,taId){ if(!SR){ toast('Sem gravação neste navegador. Usa o microfone do teclado.'); return; }
   if(S.rec){ try{S.rec.stop();}catch(_){} return; }
-  const r=findR(sc); if(!r) return; const ta=$('#rpedta'); const base=((ta&&ta.value)||'').trim();
+  const ta=$('#'+taId); if(!ta) return; const base=(ta.value||'').trim();
   const rec=new SR(); rec.lang='pt-BR'; rec.continuous=true; rec.interimResults=false; S.rec=rec; let txt='';
-  const redesenha=()=>{ const t=$('#rpedta'); if(t) S.rped=t.value; if(S.panel==='rped') panelBody(rpedInner(r)); };
+  const fim=()=>{ S.rec=null; btn.classList.remove('on'); btn.setAttribute('aria-label','Gravar voz'); };
   rec.onresult=e=>{ for(let i=e.resultIndex;i<e.results.length;i++) if(e.results[i].isFinal) txt+=(txt?' ':'')+e.results[i][0].transcript.trim();
-    const t=$('#rpedta'); if(t) t.value=(base?base+' ':'')+txt; };
-  rec.onend=()=>{ S.rec=null; redesenha(); }; rec.onerror=()=>{ S.rec=null; redesenha(); toast('Não deu pra gravar. Libera o microfone ou usa o do teclado.'); };
-  try{ rec.start(); redesenha(); toast('Gravando… fala o que mudar. Toca no microfone pra parar.'); }catch(_){ S.rec=null; } }
+    const t=$('#'+taId); if(t) t.value=(base?base+' ':'')+txt; };
+  rec.onend=fim; rec.onerror=()=>{ fim(); toast('Não deu pra gravar. Libera o microfone ou usa o do teclado.'); };
+  try{ rec.start(); btn.classList.add('on'); btn.setAttribute('aria-label','Parar gravação'); toast('Gravando… fala o que mudar. Toca no microfone pra parar.'); }catch(_){ S.rec=null; } }
 async function rpedSalvar(sc,tirar){
   const r=findR(sc); if(!r) return; const ped=tirar?'':((($('#rpedta')||{}).value)||'').trim();
   if(!tirar&&!ped){ toast('Escreve ou fala o que mudar'); const t=$('#rpedta'); if(t) t.focus(); return; }
@@ -2636,7 +2641,8 @@ document.addEventListener('click',e=>{
   else if(a==='rquero') setQuero(b.dataset.sc,true);
   else if(a==='rdesq') setQuero(b.dataset.sc,false);
   else if(a==='rped') abrirRped(b.dataset.sc);
-  else if(a==='rpedmic') rpedMic(b.dataset.sc);
+  else if(a==='rpedmic') micEm(b,'rpedta');
+  else if(a==='ajmic') micEm(b,'ajped');
   else if(a==='rpedok') rpedSalvar(b.dataset.sc,false);
   else if(a==='rpedrm') rpedSalvar(b.dataset.sc,true);
   else if(a==='rrej') rejeitarResv(b.dataset.sc);

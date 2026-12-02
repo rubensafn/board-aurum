@@ -55,8 +55,8 @@ Código: GitHub `rubensafn/board-aurum` (a Vercel publica de lá). Regras: este 
 - **Pop-up no modo app do iPhone:** elemento fixo/pop-up usa `env(safe-area-inset-top/bottom)`. Simular no Playwright com 59 px (topo) e 34 px (baixo).
 - **Todo botão/aba colorido segue a MESMA receita de vidro:** cor forte translúcida em degradê + fundo escuro + contorno claro + neon, com **texto/ícone CLARO**. Nunca cor que obriga texto preto.
 - **Cores por significado:**
-  - **Roxo `#a78bfa` = ação SUA:** APROVAR, + NOVO POST, aba APROVADOS, microfone.
-  - **Laranja vibrante** (`--hot` `#FF9F1C`; vidro `rgba(255,170,40,.86) → rgba(255,92,0,.6)` sobre `#170a02`, contorno `#FFD1A3`, texto `#fff4e8`) = PENDENTE / HOJE / COPIAR. Número do post dourado `#FFC21A`.
+  - **Roxo `#a78bfa` = ação SUA:** APROVAR, + NOVO POST, aba APROVADOS.
+  - **Laranja vibrante** (`--hot` `#FF9F1C`; vidro `rgba(255,170,40,.86) → rgba(255,92,0,.6)` sobre `#170a02`, contorno `#FFD1A3`, texto `#fff4e8`) = PENDENTE / HOJE / COPIAR / MICROFONE (em todo campo com voz: + NOVO POST, PEDIR AJUSTE, PEDIR ALTERAÇÃO da RESV; gravando = vermelho pulsando). Número do post dourado `#FFC21A`.
   - **Laranja-avermelhado `#FF6B35` = atenção forte / pede ação sua:** ATRASO, avisos do card ("VOCÊ POSTA", "Só FEED · story à mão"), horário fraco, ⏱ 30·06. Tem que ficar diferente do laranja do PENDENTE e do vermelho de apagar.
   - **Vermelho `#FF3B3B` = apagar / erro.**
   - **Verde `#4ade80` = postado / ok.**
@@ -100,7 +100,8 @@ Código: GitHub `rubensafn/board-aurum` (a Vercel publica de lá). Regras: este 
   - Card da série: fileira de pílulas por dia com o status (laranja pendente · roxo aprovado · verde postado · vermelho erro); APROVAR OS N DIAS (roxo, confirmação; mesma regra do aprovar em lote) — no APROV vira DESAPROVAR OS N DIAS; no pé VER DIAS (ciano) + EDITAR (lápis) + lixeira que rejeita a série inteira. Botões no pé (sem meio vazio).
   - ÁLBUM: contorno NEON em degradê SEMPRE; fechado mostra 2 folhas empilhadas atrás; aberto = CASCATA de cartas (cada dia com contorno inteiro, nunca a linha só na esquerda, encaixado ~16 px ATRÁS do de cima). VER DIAS = saem da pilha em cascata; FECHAR = voltam (animação só no toque, não repete no recarregar de 30 s). PC: VER DIAS abre um POP-UP largo com os dias em 2 colunas (pílulas com horário `01/12 · 09:00`) — nunca expande na lista.
   - EDITAR: pop-up com a grade de horário (✕/✓ no pé) que muda o horário de TODOS os dias + chips de 14 dias pra pôr/tirar dia. Dia novo = cópia dos arquivos (o celular baixa e sobe de novo, `fila_novo_post` + `fila_set_serie`), entra PENDENTE; dia tirado = rejeitado (`fila_apagar`, com confirmação). Contorno do selecionado (grade e chips) fica NO botão (`position:relative`).
-- **RESV — QUERO ESSA com pedido de alteração:** QUERO ESSA continua 1 toque. Card marcado = barra QUERO + paleta magenta (PEDIR ALTERAÇÃO) + desfazer. A paleta abre o pop-up "O QUE MUDAR NA PEÇA?" (texto ou microfone) → ✓ grava. O pedido aparece no card num box magenta (toque = editar); TIRAR PEDIDO limpa; desmarcar o QUERO também limpa.
+- **RESV — QUERO ESSA com pedido de alteração:** QUERO ESSA continua 1 toque. Fileira de baixo do card da RESV = Instagram (ciano) · PEDIR ALTERAÇÃO (paleta magenta cheia, igual ao PEDIR AJUSTE do PENDENTES, SEMPRE visível) · lixeira. A paleta abre o pop-up "O QUE MUDAR NA PEÇA?" (texto ou microfone) → salvar grava o pedido e JÁ MARCA o QUERO ESSA. O pedido aparece no card num box magenta (toque = editar); TIRAR PEDIDO limpa; desmarcar o QUERO também limpa.
+- **PEDIR AJUSTE (PENDENTES)** tem microfone no campo, igual ao + NOVO POST.
 - Troca de aba rápida (animação 90 + 200 ms). PEND/APROV/POST NÃO consultam o banco ao trocar (a lista já está no celular); só RESV busca. RESV tem filtro por dia = data em que a PRODUTORA postou (`postado_distribuidora`, conta local).
 
 ## 3. O que existe hoje (no ar)
