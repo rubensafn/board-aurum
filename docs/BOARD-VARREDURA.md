@@ -1,0 +1,172 @@
+<!-- CÓPIA de segurança (02/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
+# BOARD-VARREDURA — o que escolher, quando postar e como subir no board
+
+**Pra que serve:** regras da postagem do @aurum.cinema pelo board — a varredura das produtoras (nuvem) e a tarefa das artes do PC. Também vale quando uma conversa sobe post no board.
+**Quem lê:** as 2 tarefas agendadas, sempre junto com o `claude/BOARD-ARTES.md` (selo, tamanho, destino, capa, legenda). Visual e código do app ficam no `claude/BOARD-SISTEMA.md` (as tarefas NÃO leem).
+O que não estiver aqui: não inventar — fazer o mais conservador e dizer na notificação. Regra nova do Rubão entra aqui na hora e substitui a antiga.
+
+## 1. Regras
+
+### As duas tarefas (sempre separadas)
+- **Varredura das produtoras** ("AURUM · varredura das distribuidoras", trig_01TcQLbVPCUExKpeT8kkWntb): NUVEM, todo dia 11:22 · 15:22 · 18:22 (São Paulo). Rodadas 12h/15h/18h/21h só se o Rubão mandar. NUNCA ligar "exigir este computador" (PC desligado = perde a rodada). Não acessa o PC e nunca fala de pasta do PC na notificação.
+- **Artes do PC** ("AURUM · artes do PC (manual)", trig_01EyY7DmZ8U9nmnUxv2igSC4): sem horário, só roda quando o Rubão manda. Pega as artes em `D:\AURUM - DSKP` e sobe em PENDENTES, igual à varredura da nuvem.
+- Juntar as duas não funciona.
+- As duas só sobem em PENDENTES: NUNCA aprovam, marcam postado ou apagam. Quem decide no fim é o Rubão — ele aprova olhando também o que o público procura no cinema e o que está vendendo, não só o engajamento.
+- Mudou horário ou passo técnico da tarefa: editar a tarefa entre rodadas, nunca durante uma.
+
+### Ordem de cada rodada da nuvem
+1. PEDIR AJUSTE do board → 2. posts A FAZER (link) → 3. QUERO ESSA → 4. legendas pedidas + linha em branco → 5. selo nos posts do Rubão → 6. repescagem → 7. varredura e curadoria → 8. aviso de texto vencido → 9. notificação. (Como fazer cada um: seção 3.)
+
+### Quais filmes
+- Lista = aba FILMES do board: `fila_filmes where ativo and (no_site or origem='manual')`. Só filme marcado. Desmarcado não entra, nem na reserva.
+- **Todo filme em cartaz tem post todo dia.** "A gente é um cinema": cada filme em cartaz/pré-estreia precisa de pelo menos 1 peça no dia (no board ou já postada hoje). Filme menos conhecido também ganha o dele (pode ir num horário de menos engajamento). Nem o filme mais forte pode tomar o feed sozinho.
+- Usar o material MAIS RECENTE de cada filme. Sem nada novo nem reserva boa → dizer na notificação ("Cara de Barro: nada novo hoje").
+
+### Pendentes × reserva × pulado
+- **Preferência é sempre PENDENTES.** Melhor o Rubão rejeitar ou mandar pra reserva do que ficar sem conteúdo depois (a produtora não posta tanto). O selo pesa pouco em token.
+- **PULADO = só o que não serve e nunca vai servir:** filme fora da aba FILMES · MESMA PEÇA já postada · texto vencido que não tem mais como sair (ex.: "falta uma semana" postado há 5 dias) · conteúdo de OUTRA REDE DE CINEMA · reserva com mais de 7 dias. **Peça boa de filme marcado NUNCA é pulada.**
+- **Pendente nunca trava a varredura.** Quantos posts já tem em PENDENTES ou APROVADOS (de hoje ou de outro dia) nunca trava nem diminui o que a rodada puxa — só serve pra encaixar dia/horário e não repetir a mesma peça. O Rubão não precisa aprovar nem descartar: pendente fica lá o tempo que ele quiser. Pendente antigo: não apagar, não trocar sozinho, não mudar o dia.
+- **Peça boa vai pra PENDENTES**, espalhada nos dias (hoje, amanhã, depois) pelos horários livres — pra filme com pouco e com muito material.
+- **RESERVA só quando fica exagerado** de um filme (ex.: 15 peças do mesmo filme pros mesmos dias): as melhores vão pra PENDENTES espalhadas e o excesso fica na RESERVA (sem selo; o Rubão marca QUERO ESSA ou descarta). Reserva nunca é o padrão.
+- Material NOVO da produtora tem prioridade sobre o antigo, mas o antigo bom também entra.
+- **Reserva dura 7 dias** contados de quando a PRODUTORA postou (`postado_distribuidora`). Passou → `pulado` ("reserva com mais de 7 dias"). Antes disso só sai se o texto vencer ou o filme sair da aba FILMES. Nunca tirar reserva por "o filme já tem pendentes".
+
+### Filme marcado depois (repescagem)
+- Filme que não estava marcado (não se sabia se ia passar) e foi marcado agora tem material antigo da produtora gravado como `pulado` "fora da aba FILMES". Toda rodada: reavaliar esses posts dos filmes HOJE marcados, pela regra acima (o vencido continua pulado).
+- Na 1ª rodada depois de marcar: varrer a conta da produtora/do filme com `limit` 30 (uma vez) pra pegar o que já saiu da janela dos 12.
+- Depois segue o normal (peças novas primeiro).
+
+### Quantidade e peso
+- Base: **1 peça por filme por dia**, obrigatória pra todos. Engajamento só soma peça a mais, nunca tira o mínimo dos outros.
+- Sem número fixo, mas sem lotar o feed (puxou 30 ≠ postar 30). Cada post a mais precisa se justificar: "compensa? ajuda engajamento/venda ou atrapalha o perfil?". Decidir pela análise da rodada e explicar na notificação quando subir mais que o normal.
+- **Filme em alta** (engajamento do nosso perfil + procura do público) ganha mais posts e os MELHORES horários — decidido rodada a rodada pelo engajamento, nunca por lista fixa. Estreia da semana / pré-estreia grande: 2–3 por dia, sem sumir com os outros.
+- **Não seguir o volume da distribuidora** (elas exageram e empurram filme que ainda está longe). O peso vem de: (1) engajamento do NOSSO perfil (API), (2) procura do público (pode pesquisar na web buzz/notícias do filme no Brasil), (3) o que o Rubão falar. Filme que estreia muito longe não ganha espaço só porque a distribuidora está postando.
+- **Pedido fixo do Rubão — Vingadores: Doutor Destino:** grande estreia, post todo dia; perto da estreia, mais que qualquer outro (2–3/dia). Sem material novo: usar reserva; sem reserva: avisar o Rubão pra bolar post próprio (nunca inventar arte). Pré-venda com sessões esgotando → "ÚLTIMOS INGRESSOS" é chamada válida.
+
+### Repetição = só a MESMA PEÇA
+- Só pula a mesma arte/vídeo (mesmo que volte com legenda nova).
+- **Assunto parecido NUNCA é motivo pra pular.** Peça nova sobre assunto que já apareceu (número atualizado, repercussão, nova peça da mesma campanha, outro ângulo) é conteúdo novo e segue a curadoria normal. Ser nova não faz ser quente.
+- Shortcode `rejeitado` nunca volta. Rejeitado vale só pra aquela peça (não encaixou naquele momento): não deduzir gosto do Rubão nem mexer no peso do filme/tipo. Não cobrar rejeitado na notificação.
+
+### Outra rede de cinema = pulado
+- Post da produtora feito com outra rede (Cinemark, UCI, Cinépolis, Kinoplex etc. — colaboração, promoção, sala, ingresso deles) não serve pro AURUM (não é o nosso cinema e dá problema de direito autoral). Olhar a legenda E a peça.
+
+### Prazo do texto
+- **Nenhum post pode sair num dia em que o texto dele já esteja errado.** Antes de decidir pendente/reserva/dia, ler a legenda da distribuidora e o texto da arte procurando referência de tempo.
+- A legenda da distribuidora é a base do tempo (não precisa ver o vídeo).
+- "Amanhã" num post de hoje só vale HOJE → entra hoje como POST QUENTE no próximo horário livre, ou é pulado com aviso se não der mais. Nunca reserva nem outro dia.
+- "Só hoje", "últimos dias", "estreia nesta quinta", data próxima → só antes da data. Data distante → curadoria normal.
+- Como escrever o tempo na nossa legenda: `claude/BOARD-ARTES.md` (Legenda).
+- **Aviso de texto vencido (só avisar):** toda rodada, conferir os posts NÃO aprovados: se a legenda ou o texto da arte ficou errado pro dia em que vai sair (ou pra hoje, se o dia já passou) → 1 linha na notificação: "Texto vencido: <nº> <filme> — fala '<trecho>' e sairia <dia>". Não corrigir, não mudar dia, não apagar, não mandar pra reserva. Avisar o mesmo post uma vez por dia. Mais importante perto de ESTREIA.
+
+### Post quente (exceção)
+- QUENTE = ACONTECIMENTO com peso que perde o valor se sair amanhã: marco de público/bilheteria ("1 milhão de pessoas", "maior estreia da semana"), recorde, crítica aclamando, trailer oficial novo, anúncio grande. Teste: "é acontecimento com peso que perde força amanhã?" — analisar caso a caso, pesando o tamanho do filme. Os exemplos ilustram, não limitam.
+- NÃO é quente, mesmo sendo novo: pôster, cena, bastidor, frase, chamada de ingresso, contagem regressiva, post de fim de semana.
+- Quente entra HOJE, num horário mais tarde (1 h entre posts, até 22:00), mesmo que o filme já tenha posts hoje. Notificação: "POST QUENTE: <qual> pra hoje às HH:MM".
+
+### Troca nas rodadas seguintes
+- Às 15h/18h: se apareceu peça MAIS NOVA e MAIS INTERESSANTE de um filme que já tem pendente no dia → trocar (só em post NÃO aprovado). Aprovado: não mexer, só avisar. Notificação: "troquei o <filme> das 13:00 pelo post novo".
+
+### Horários
+- De 30 em 30 min. Stories da programação às 09:00 — é o primeiro post do dia (nada de filme antes). Posts de filme das 11:00 às 22:00 (10:00 só em dia cheio). Nunca horário que já passou.
+- Intervalo padrão de **1 h** entre posts de feed/reels. Dia CHEIO pode 30 min, com cuidado: nunca 2 do mesmo filme com 30 min, alternar Reels e estático, filme forte nos horários bons e o mais fraco nos de 30 min. Explicar na notificação.
+- **Melhores filmes nos melhores horários** (tabela ao vivo, seção 4).
+- **Todo horário é teste:** nenhum é proibido. Horário fraco (até −50% e pior) serve pra peça menos impactante ou repetida, nunca pra peça forte/quente. Horário abaixo de −10%, estimativa (EST) ou a menos de 1 h de outro → 1 linha na notificação com o motivo (ex.: "03 Rocky às 10:00 (−28%, dia cheio)"). O board pinta esse horário de laranja e o Rubão decide.
+- Noite também vale, de preferência trailer/pré-estreia: depois das ~21h o post fala com quem está em casa e chama pro dia seguinte.
+- 10h/11h têm pouco dado: postar neles também serve pra medir.
+
+### Engajamento
+- Toda rodada, ver pela API o que engaja por filme (edge `feed`). Muda conforme o retorno; não é regra fixa.
+
+### Contas varridas (botão PRODUTORAS do board)
+- A lista vem da tabela `fila_contas`, que o Rubão mexe no board. Prioridade é sempre o Instagram; a web serve só pra ACHAR o @ certo.
+- Post de conta de FILME (`filme_chave` preenchido) é daquele filme. Conta de filme só é varrida enquanto o filme está marcado.
+- `conferir` (o Rubão colou um @ que o board não conseguiu conferir): `varrer` voltou posts → `status='ok', nota=null`; voltou `error` → `status='erro', nota='A API não achou esse @. Confere se está escrito certo.'`.
+- `buscar` (o Rubão escreveu só o nome): procurar na web o Instagram OFICIAL (produtora ou perfil oficial do filme — nunca fã-clube, fofoca ou ator), conferir com `varrer` (limit 1) que a API enxerga. Achou → `status='confirmar', sugerido='<arroba>', nota=null`. Não achou → `nota='Não achei o Instagram oficial. Cola o @ aqui.'` (fica `buscar`). Nunca varrer antes de o Rubão tocar em É ESSA.
+- **Sugestão automática (1x por filme):** filme marcado SEM material novo nas contas varridas e sem nenhuma linha em `fila_contas` com o `filme_chave` dele (qualquer status, inclusive `recusado`) → procurar na web perfil oficial próprio; achou e a API enxerga → inserir como `confirmar` (origem `varredura`). Recusado = nunca sugerir de novo pra esse filme.
+- Nunca adicionar, ligar, desligar ou apagar conta sozinho (só sugerir).
+- Contas de base (não dá pra apagar no board, só desligar): @sonypicturesbr · @wbpictures_br · @paramountbrasil · @disneystudiosbr · @marvelbrasil · @parisfilmes · @diamondfilmsbr.
+
+### Pedidos do board (sempre primeiro)
+- **PEDIR AJUSTE:** fazer o ajuste na peça seguindo os docs; substituir NO MESMO POST (mesmo id; sobrescrever os mesmos caminhos quando der); manter dia/hora/destino/legenda, salvo se o pedido mandar mudar. Pedido vago/impossível: não chutar, responder com a dúvida. Se o pedido virar REGRA (ex.: "selo sempre acima do logo da Marvel"), gravar a regra no doc certo na hora.
+- **A FAZER (link do Instagram):** baixar o post do link e seguir o "O QUE QUERO" (`pedido_arte`); se vazio OU `seguir_padrao`, aplicar o nosso padrão (BOARD-ARTES). Pedido que contradiz o padrão: vale o pedido. Vago/impossível: não chutar, perguntar. Dia/hora vazios: sugerir pelas regras.
+- **QUERO ESSA** (reserva que o Rubão marcou): baixa e sobe NESTA rodada, em PENDENTES, com dia/horário sugerido.
+- **Selo nos posts do Rubão** (`selo_pendente`): aplicar o selo e trocar o arquivo; pular se aprovado e faltando menos de 30 min. Não mexer em legenda/dia/hora/destino/aprovado.
+- **Legenda pedida** (`legenda_refazer`): reescrever seguindo `legenda_pedido` e as regras de legenda do BOARD-ARTES. **Linha em branco** depois da 1ª frase: corrigir só essa quebra nas pendentes que não estão assim, nunca nas que o Rubão editou.
+- Nunca aprovar de novo — quem aprova é o Rubão.
+
+### Conteúdo SEM FILME
+- Post do + NOVO POST marcado `SEM FILME` (conteúdo do AURUM que não é de filme). Legenda e selo dourado: BOARD-ARTES. Não conta no "todo filme todo dia" nem no peso por filme.
+
+### Notificação (resposta final da rodada = push no celular)
+- Sem nada escolhido: encerra SEM notificar — exceto se algum filme obrigatório ficou sem post (Doutor Destino, ou filme da lista sem nada hoje): 1 aviso curto dizendo qual.
+- Com coisa: "Subi X posts no board (filmes …)" + destaques (engajamento; por que subiu mais de 1 de algum filme; POST QUENTE; horário fraco ou 30 min e por quê; trocas) + 1 linha por ajuste / A FAZER / legenda / selo / novidade no PRODUTORAS / texto vencido / filme sem post + "Dá uma conferida e aprova: board.aurumcinema.com.br". Algo falhou: 1 linha dizendo o quê.
+
+### Banco
+- Supabase gdtfwmqbvsqtxtccrydv — MESMO banco do sistema de CORTESIAS: nunca tocar nas tabelas delas.
+- As tarefas só mexem em `fila_posts`, `fila_vistos` e `fila_contas` (nesta, só `status`/`sugerido`/`nota` e a sugestão automática). Nunca pg_cron, Edge Functions ou estrutura do banco. Nada de consulta periódica.
+- Ao olhar PENDENTES/APROVADOS: sempre `not arquivado`. Pra "já foi postado": contar TAMBÉM os arquivados.
+
+## 2. NÃO DESFAZER
+- Peça boa nunca é pulada; preferência é PENDENTES; reserva só pro excesso.
+- Pendente/aprovado nunca trava nem diminui o que a rodada puxa.
+- Filme marcado depois: repescagem dos pulados "fora da aba FILMES" + varredura de 30 uma vez.
+- Só pula a MESMA PEÇA; assunto parecido não é repetição.
+- Varredura na NUVEM, separada da tarefa do PC; nunca "exigir este computador".
+- Todo horário é teste (não existe mais "teste da noite" separado).
+- Filme em alta é decidido pelo engajamento de cada rodada, não por lista fixa de filmes.
+- Número do post nunca repete entre posts ativos.
+
+## 3. Como fazer
+
+### Pedidos do board (SQL)
+- PEDIR AJUSTE: `select id, nome, filme, tipo, arquivos, ajuste_pedido, ajuste_em, dia, hora, destino from fila_posts where ajuste_pedido is not null and not arquivado and not postado order by ajuste_em`. Ao pedir, o board já tira o post dos aprovados. Terminou: `update fila_posts set ajuste_pedido=null, ajuste_em=null, ajuste_resposta='Ajuste feito: <1 frase>' where id=…`. Dúvida: deixa `ajuste_pedido`, grava `ajuste_resposta='Dúvida: <pergunta curta>'`.
+- A FAZER: `select id, filme, link_origem, pedido_arte, seguir_padrao, destino, dia, hora, legenda_celular, legenda_refazer, legenda_pedido from fila_posts where a_fazer and not arquivado order by id`. Subir no mesmo post: `sign` da edge em `manual/<id>/<arquivo>` + PUT, depois `update fila_posts set arquivos='<json igual ao do fila_push>', tipo='POST|VIDEO|CARROSSEL', a_fazer=false, ajuste_resposta='Feito do link: <1 frase>' where id=… and a_fazer`. Legenda: se `legenda_refazer`, escrever e zerar `legenda_refazer`/`legenda_pedido`; se o Rubão escreveu, não mexer. Destino pelo formato (só em não aprovado). Registrar o shortcode em `fila_vistos` como `baixado` com o post_id. Dúvida: `ajuste_resposta='Dúvida: …'`, deixa `a_fazer=true`.
+- QUERO ESSA: `select shortcode, conta, permalink, filme, caption from fila_vistos where status='reserva' and quero`. Depois de subir: `update fila_vistos set status='baixado', post_id='<id>', quero=false where shortcode='<shortcode>'`. Erro → deixa `quero=true` e avisa.
+- Legenda pedida: `select id, filme, nome, legenda_celular, legenda_pc, legenda_pedido from fila_posts where legenda_refazer and not a_fazer and not postado and not arquivado and coalesce(ig_status,'') not in ('criando','publicado')` → `update … set legenda_celular=…, legenda_pc=…, legenda_refazer=false, legenda_pedido=null where id=… and legenda_refazer and coalesce(ig_status,'') not in ('criando','publicado')`.
+- Linha em branco: `select id, legenda_celular, legenda_pc from fila_posts where not postado and not arquivado and not aprovado and coalesce(ig_status,'')='' and legenda_editada_em is null and coalesce(legenda_celular,'')<>''` → ajustar só a quebra, `… where id=… and not aprovado and legenda_editada_em is null`.
+- Selo pendente: `select id, nome, filme, arquivos, dia, hora, aprovado from fila_posts where selo_pendente and not postado and not arquivado and coalesce(ig_status,'')=''`. Baixar cada arquivo pela `url`, aplicar o selo, subir num caminho novo na mesma pasta (ex.: `manual/<pasta>/selo_<nome>`) com a ação `sign` e `update fila_posts set arquivos='<json novo, mesmo kind/w/h/dur>', selo_pendente=false where id='<id>' and coalesce(ig_status,'')=''`. Falhou → deixa `selo_pendente=true` e avisa.
+- Texto vencido: `select … from fila_posts where not aprovado and not postado and not arquivado`.
+
+### Varredura
+- Contas: `select c.arroba from fila_contas c left join fila_filmes f on f.chave=c.filme_chave where c.ativo and c.arroba is not null and c.status in ('ok','conferir') and (c.filme_chave is null or f.ativo)` (máx. 40).
+- POST `https://gdtfwmqbvsqtxtccrydv.supabase.co/functions/v1/fila-admin` com o FILA_TOKEN (o token da Meta NUNCA sai do servidor):
+  - `{"action":"varrer","token":"…","users":[…],"limit":12}` → `{contas:{arroba:[{permalink,media_type,media_product_type,timestamp,caption,children}]}}` (não traz o arquivo de vídeo; horários em UTC).
+  - `{"action":"feed","token":"…","limit":60,"insights":true}` → últimos posts do @aurum.cinema com reach/total_interactions/saved/shares. `insights` vem como texto `{'data':[{name, values:[{value}]}]}` → `ast.literal_eval`.
+- Shortcodes já em `fila_vistos` não são reavaliados, exceto a repescagem: `select shortcode, conta, permalink, filme, caption, postado_distribuidora from fila_vistos where status='pulado' and motivo like 'fora da aba FILMES%'`.
+- Contra repetição: feed + `select id, nome, filme, dia, hora, aprovado, postado, arquivado from fila_posts order by id desc limit 80`. Olhar a PEÇA (frame/imagem), não só a legenda.
+
+### Download
+- Vídeo/Reels: `yt-dlp -o "<pasta>/<shortcode>.%(ext)s" https://www.instagram.com/p/<shortcode>/` (sem login; `pip install yt-dlp --break-system-packages`). Dá 1080x1920.
+- yt-dlp bloqueado ("rate-limit… login page"): pegar o `video_url` no HTML de `/p/<shortcode>/embed/captioned/` (desfazer `\/`) e baixar com curl. Vem 720x1280 (escalar — BOARD-ARTES).
+- Imagem e carrossel: `curl -A "Mozilla/5.0" https://www.instagram.com/p/<shortcode>/embed/captioned/` → post único: `<img class="EmbeddedMediaImage" src=...>` (html-unescape); carrossel: cada `display_url\":\"...\"` no JSON (desfazer `\\\/`→`/`, `\\u0025`→`%`, `\\u0026`→`&`; o 1º se repete = capa). A última URL às vezes vem sem quebra de linha: conferir que baixou TODAS as lâminas.
+- gallery-dl sem login NÃO funciona. Se o Instagram bloquear o servidor: baixar pelo shell do PC do Rubão numa conversa (plano B).
+
+### Subir no board
+1. `lote.json`: `{"lote":"DD-MM","posts":[{"num","nome","filme","tipo":"POST"|"CARROSSEL"|"VIDEO","legenda_celular","legenda_pc","comprimido","capa"?,"files":["/caminho"]}]}`. Lote = data de hoje.
+2. `FILA_TOKEN=<FILA_TOKEN> python3 fila_push.py lote.json` — script `claude/fila-de-posts/fila_push.py` do projeto (ler com a ferramenta Projects e salvar como fila_push.py; não precisa do GitHub). Precisa de ffmpeg/ffprobe. O FILA_TOKEN fica no texto da tarefa agendada da varredura (nunca em doc).
+3. **Número do post nunca repete** com nenhum post ainda no board (pendente ou aprovado, de qualquer lote): usar o próximo acima de `select coalesce(max(num),0) from fila_posts where not arquivado and not postado` e dos já usados no lote de hoje. O id fica `<lote>_<num>`.
+4. Só posts NOVOS — nunca reenviar id existente (exceto PEDIR AJUSTE, troca e alteração de arte: mesmo lote + num + nome = substitui).
+5. Depois, por SQL e só em não aprovados (o push não manda): `dia`, `hora`, `capa_ms`, `aviso`, `destino` fixo quando o formato manda (BOARD-ARTES: feed / story / NULL pro Reels até 60 s); `dur` vai no json do vídeo.
+6. Marcar em `fila_vistos`: `baixado` com o post_id (todo post avaliado TEM que ser gravado: filme, conta, permalink, caption curta, `postado_distribuidora`, `motivo` quando pulado).
+7. Arquivo maior que 50 MB: cópia de ~46 MB com `"comprimido": true`.
+
+### Tarefa das artes do PC
+- Pasta `D:\AURUM - DSKP` (no device_bash: `$HOME/mnt/AURUM - DSKP`). Olhar as pastas de arte dos filmes do mês (ex.: `<MÊS>\<FILME>\POSTS <FILME>`, com subpasta `Story` de stories datados `[DOWNTOWN]MM-DD_...` — usar só no dia da data). Só filmes marcados na aba FILMES.
+- Repetidos "(1)"/"(2)": usar hash. PNG → JPG.
+- Mesmas regras de curadoria, horário e repetição deste doc; sobe no board do mesmo jeito (Subir no board). Cópia final em `D:\AURUM - DSKP\<MÊS>\<DD.MM>\FINAIS` (com selo + legendas). Não criar outras pastas.
+
+### Cópia no PC (conversa com o PC ligado)
+- `D:\AURUM - DSKP\<MÊS>\<DD.MM>\` com SÓ `BAIXADOS\` (originais, nome legível; só carrossel ganha subpasta `CAR - <FILME>`) e `FINAIS\` (com selo + LEGENDAS + ZIP). Pastas por filme dentro do mês são do Rubão. `D:\AURUM - DSKP\AUTO-POSTAGEM\` fica só com `META_TOKEN.txt` e `META_IDS.txt`. A limpeza do PC é ele que faz.
+- device_bash: `$HOME/mnt/AURUM - DSKP`. Arquivo > ~10 MB volta pro PC via SendUserFile + fileUuid no device_commit_files.
+
+## 4. Referência
+
+### `fila_vistos` (nunca baixar o mesmo post duas vezes)
+- Colunas: `shortcode` (código do link /p|reel/<shortcode>/, chave), conta, permalink, filme, caption, status, motivo, post_id, `postado_distribuidora`, visto_em, `quero`, `quero_em`.
+- Status: **baixado** (virou post — nunca baixar de novo) · **reserva** (boa, ainda não usada; aparece na aba RESV) · **pulado** (não serve — ver PULADO na seção 1) · **rejeitado** (o Rubão apagou no board sem postar, ou rejeitou na RESV — nunca sugerir de novo).
+- Nunca mexer em `quero`/`quero_em` fora do QUERO ESSA.
+
+### Tabela de horários ao vivo
+- `select v::jsonb from fila_config where k='horarios'`. Recalculada 1x por dia às 04:17 (Brasília). Nunca chamar a Meta pra montar tabela de horário. Se o recálculo falhar, fica a do dia anterior (`atualizado` mostra a data).
+- Conteúdo: últimos 90 dias do @aurum.cinema, sem posts de programação, horário de Brasília. `reels` e `estatico` separados, cada um com `media_alcance`, `media_inter` e `faixas` (h = 9…22): `alcance` e `inter` = × média (1.0 = na média), `n` posts, `pouco` = menos de 5 posts → não confiar e usar a estimativa `est_alcance`/`est_inter` (vizinhos + curva de uso do Instagram no Brasil) como palpite. `noite` (20:30 e 21:30 dos últimos 7 dias) é só referência.
