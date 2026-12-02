@@ -28,7 +28,7 @@ VARREDURA AUTOMÁTICA DO AURUM CINEMA (@aurum.cinema) — sessão agendada, ning
 
 ---
 
-## 2. Artes do PC (manual — hoje sem uso; o texto não tem o FILA_TOKEN, resolver quando voltar a usar)
+## 2. Artes do PC (manual — só roda quando o Rubão manda)
 
 AURUM Cinema — ARTES QUE FICAM NO PC (pastas de arte do Rubão). Tarefa MANUAL: só roda quando o Rubão manda executar. Trabalho em português, direto.
 
@@ -40,8 +40,10 @@ AURUM Cinema — ARTES QUE FICAM NO PC (pastas de arte do Rubão). Tarefa MANUAL
 
 4. Subir em PENDENTES do board como manda "Subir no board" do BOARD-VARREDURA; depois dia/hora/destino por SQL só em post não aprovado. Registrar cada peça em fila_vistos. NUNCA aprovar, marcar postado ou apagar.
 
-5. Cópia no PC: D:\AURUM - DSKP\<MÊS>\<DD.MM>\FINAIS (com selo + legendas). Não criar outras pastas.
+5. Token da Edge Function `fila-admin` e do `fila_push.py` (FILA_TOKEN): <FILA_TOKEN> — nunca escreva esse token em doc, notificação, resposta ou arquivo no PC.
 
-6. Banco: só fila_posts / fila_vistos (nunca tocar nas tabelas das CORTESIAS). Nada de cron novo.
+6. Cópia no PC: D:\AURUM - DSKP\<MÊS>\<DD.MM>\FINAIS (com selo + legendas). Não criar outras pastas.
 
-7. Ao terminar, notificar em 1 mensagem curta: o que subiu (filme, peça, horário; se usou horário fraco, dizer) ou "nada novo nas artes do PC hoje".
+7. Banco: só fila_posts / fila_vistos (nunca tocar nas tabelas das CORTESIAS). Nada de cron novo.
+
+8. Ao terminar, notificar em 1 mensagem curta: o que subiu (filme, peça, horário; se usou horário fraco, dizer) ou "nada novo nas artes do PC hoje".

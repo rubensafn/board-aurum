@@ -84,7 +84,8 @@ create table if not exists public.fila_vistos (
   visto_em timestamp with time zone not null default now(),
   caption text,
   quero boolean not null default false,
-  quero_em timestamp with time zone
+  quero_em timestamp with time zone,
+  quero_pedido text
 );
 
 CREATE OR REPLACE FUNCTION public.fila_ok(p_pin text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public', 'extensions'
@@ -313,7 +314,17 @@ CREATE OR REPLACE FUNCTION public.fila_reserva_quero(p_pin text, p_shortcode tex
 AS $function$
 begin
   if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode = '28000'; end if;
-  update public.fila_vistos set quero = p_quero, quero_em = case when p_quero then now() else null end where shortcode = p_shortcode and status = 'reserva';
+  update public.fila_vistos set quero = p_quero, quero_em = case when p_quero then now() else null end,
+    quero_pedido = case when p_quero then quero_pedido else null end
+   where shortcode = p_shortcode and status = 'reserva';
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.fila_reserva_pedido(p_pin text, p_shortcode text, p_pedido text) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions'
+AS $function$
+begin
+  if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode = '28000'; end if;
+  update public.fila_vistos set quero = true, quero_em = coalesce(quero_em, now()), quero_pedido = nullif(btrim(coalesce(p_pedido,'')), '')
+   where shortcode = p_shortcode and status = 'reserva';
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.fila_reserva_rejeitar(p_pin text, p_shortcode text) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions'
@@ -333,11 +344,11 @@ begin
   return n;
 end $function$;
 
-CREATE OR REPLACE FUNCTION public.fila_reservas_list(p_pin text) RETURNS TABLE(shortcode text, conta text, permalink text, filme text, motivo text, caption text, postado_distribuidora timestamp with time zone, visto_em timestamp with time zone, quero boolean, quero_em timestamp with time zone) LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public', 'extensions'
+CREATE OR REPLACE FUNCTION public.fila_reservas_list(p_pin text) RETURNS TABLE(shortcode text, conta text, permalink text, filme text, motivo text, caption text, postado_distribuidora timestamp with time zone, visto_em timestamp with time zone, quero boolean, quero_em timestamp with time zone, quero_pedido text) LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public', 'extensions'
 AS $function$
 begin
   if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode = '28000'; end if;
-  return query select v.shortcode, v.conta, v.permalink, v.filme, v.motivo, v.caption, v.postado_distribuidora, v.visto_em, v.quero, v.quero_em
+  return query select v.shortcode, v.conta, v.permalink, v.filme, v.motivo, v.caption, v.postado_distribuidora, v.visto_em, v.quero, v.quero_em, v.quero_pedido
     from public.fila_vistos v where v.status = 'reserva' order by v.quero desc, v.postado_distribuidora desc nulls last limit 80;
 end $function$;
 

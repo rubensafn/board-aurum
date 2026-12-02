@@ -1562,6 +1562,18 @@ html body .top #btnProd svg,html body .mmenu .hbtn[data-act=prods] svg{color:#ff
 .pc-opt small{font-size:11px;color:var(--mute)}
 button.pc-opt:hover{box-shadow:0 0 0 1px rgba(165,243,252,.6)}
 .pc-opt.ja{opacity:.6}
+/* v95: pílula REELS | STORY — 2 partes; STORY sempre visível (✓ ligado magenta · ✕ desligado apagado e riscado) */
+.pill.fmt.ftg{padding-right:0;gap:0;overflow:hidden}
+.pill.fmt.ftg .fsg{display:inline-flex;align-items:center;gap:3px;height:100%;margin-left:7px;padding:0 8px 0 7px;border-left:1px solid color-mix(in srgb,var(--fc) 55%,transparent);color:#ffd6f6;background:linear-gradient(160deg,rgba(255,63,210,.42),rgba(255,63,210,.16));text-shadow:0 0 8px rgba(255,63,210,.7)}
+.pill.fmt.ftg .fsg b{font-weight:800}
+.pill.fmt.ftg .fsg svg{width:10px;height:10px;flex:none;display:block}
+.pill.fmt.ftg .fsg.off{color:rgba(255,255,255,.42);background:rgba(0,0,0,.28);text-shadow:none;border-left-style:dashed}
+.pill.fmt.ftg .fsg.off b{text-decoration:line-through;text-decoration-thickness:1.5px}
+@media (max-width:420px){.meta .pill.fmt.ftg{padding-right:0}.meta .pill.fmt.ftg .fsg{margin-left:6px;padding:0 6px}.meta .pill.fmt.ftg .fsg svg{width:9px;height:9px}}
+/* v95: RESV — pedido de alteração no QUERO ESSA */
+.rqped{display:flex;align-items:flex-start;gap:7px;margin-top:6px;padding:8px 10px;border-radius:12px;font-size:12px;line-height:1.35;color:#ffe3f8;background:linear-gradient(160deg,rgba(255,63,210,.2),rgba(255,63,210,.07));border:1px solid rgba(255,63,210,.5);text-align:left;width:100%;overflow-wrap:anywhere}
+.rqped svg{width:14px;height:14px;flex:none;margin-top:1px;color:#FF3FD2}
+.aprov-bts button.rqaj{color:#FF3FD2}
 </style>
 </head>
 <body>
@@ -1700,7 +1712,8 @@ function fmtInfo(p,fixo){ const fs=p.arquivos||[], n=fs.length, f=fs[0]; if(!n) 
 function fmtPill(p,fixo,trava){ const x=fmtInfo(p,fixo); if(!x) return '';
   if(!x.tg) return `<span class="pill fmt${x.st?' fst':''}">${x.t}</span>`;
   const on=p.destino!=='feed'; /* padrão = REELS + STORY */
-  return `<button class="pill fmt ftg${on?' fon':''}" data-act="fmtst" data-id="${esc(p.id)}" ${trava?'disabled':''} aria-pressed="${on}">REELS${on?'<i> + STORY</i>':''}</button>`; }
+  /* v95: pílula em 2 partes — a palavra STORY aparece SEMPRE: ✓ STORY (ligado, magenta) ou ✕ STORY (desligado, apagado e riscado) */
+  return `<button class="pill fmt ftg${on?' fon':' foff'}" data-act="fmtst" data-id="${esc(p.id)}" ${trava?'disabled':''} aria-pressed="${on}" aria-label="${on?'Reels e Story · toca pra tirar o Story':'Só Reels, sem Story · toca pra pôr o Story'}">REELS<i class="fsg${on?'':' off'}">${on?I.check:I.x}<b>STORY</b></i></button>`; }
 /* ---- linha (card) ---- */
 function rowHTML(p){
   pedirDur(p);
@@ -2548,7 +2561,7 @@ function resvRow(r){
       <div class="meta"><span class="pill rtipo">${reel?'REELS':'POST'}</span>${r.quero?`<span class="pill rok">${I.check} QUERO</span>`:''}</div>
       <button class="capprev" data-act="rver" data-sc="${sc}"><span class="clamp">${r.caption?esc(r.caption):'<i>Sem legenda</i>'}</span><span class="more">VER NO INSTAGRAM ›</span></button>
       ${r.quero
-        ?`<div class="aprov ok rqok"><span>${I.check} QUERO<i class="apl"> · SAI NA PRÓXIMA VARREDURA</i></span><span class="aprov-bts"><button data-act="rdesq" data-sc="${sc}" aria-label="Desfazer QUERO ESSA" title="Desfazer">${I.undo}</button></span></div>`
+        ?`<div class="aprov ok rqok"><span>${I.check} QUERO<i class="apl"> · SAI NA PRÓXIMA VARREDURA</i></span><span class="aprov-bts"><button class="rqaj" data-act="rped" data-sc="${sc}" aria-label="Pedir alteração na peça" title="Pedir alteração na peça">${I.wand}</button><button data-act="rdesq" data-sc="${sc}" aria-label="Desfazer QUERO ESSA" title="Desfazer">${I.undo}</button></span></div>${r.quero_pedido?`<button class="rqped" data-act="rped" data-sc="${sc}">${I.wand}<span><b>ALTERAÇÃO PEDIDA:</b> “${esc(r.quero_pedido)}”</span></button>`:''}`
         :`<button class="aprov rq" data-act="rquero" data-sc="${sc}">${I.plus} QUERO ESSA</button>`}
       <div class="acts"><button class="ib cyan" data-act="rver" data-sc="${sc}" aria-label="Ver no Instagram" title="Ver no Instagram">${I.ig}</button>
         <button class="ib red" data-act="rrej" data-sc="${sc}" aria-label="Rejeitar essa peça" title="Rejeitar (a varredura não sugere de novo)">${I.trash}</button></div>
@@ -2565,9 +2578,35 @@ function resvHTML(){
 }
 async function setQuero(sc,v){
   const r=findR(sc); if(!r) return; r.quero=v; $('#list').innerHTML=resvHTML();
-  toast(v?'Marcada · sai na varredura '+proxRodada():'Desmarcada', v?'DESFAZER':'', v?()=>setQuero(sc,false):null);
+  if(!v) r.quero_pedido=null;
+  toast(v?'Marcada · quer mudar algo na peça? Toca na paleta magenta':'Desmarcada', v?'DESFAZER':'', v?()=>setQuero(sc,false):null);
   try{ await rpc('fila_reserva_quero',{p_pin:S.pin,p_shortcode:sc,p_quero:v}); }catch(_){ r.quero=!v; if(S.view==='resv') $('#list').innerHTML=resvHTML(); toast('Não salvou. Tenta de novo.'); }
 }
+/* v95: QUERO ESSA com pedido de alteração (escreve ou fala; a varredura muda a peça antes de subir) */
+function rpedHTML(r){ return `<div class="sh-body pn-body">${rpedInner(r)}</div>`; }
+function rpedInner(r){ const sc=esc(r.shortcode);
+  return `<div class="capnote">O QUE MUDAR NA PEÇA?</div>
+    <div class="nv-micw"><textarea class="nv-ta" id="rpedta" placeholder="Fala ou escreve. Ex.: trocar “26 de novembro nos cinemas” por “hoje nos cinemas”." aria-label="O que mudar na peça">${esc(S.rped??r.quero_pedido??'')}</textarea><button class="nv-mic${S.rec?' on':''}" data-act="rpedmic" data-sc="${sc}" aria-label="${S.rec?'Parar gravação':'Gravar voz'}">${I.mic}</button></div>
+    <div class="capinfo">${I.clock}<span>A varredura ${proxRodada()} baixa a peça, faz a mudança e põe em PENDENTES. Se ficar dúvida, ela avisa no card e na notificação.</span></div>
+    <div class="sh-acts">${r.quero_pedido?`<button class="act" data-act="rpedrm" data-sc="${sc}">${I.x} TIRAR PEDIDO</button>`:`<button class="act" data-act="pclose">${I.x} VOLTAR</button>`}<button class="act primary" data-act="rpedok" data-sc="${sc}">${I.check} ${r.quero_pedido?'ATUALIZAR':'SALVAR PEDIDO'}</button></div>`; }
+function abrirRped(sc){ const r=findR(sc); if(!r) return; S.rped=null; openPanel('rped',panelHead('PEDIR ALTERAÇÃO',esc(r.filme||'Sem filme'))+rpedHTML(r)); }
+function rpedMic(sc){ if(!SR){ toast('Sem gravação neste navegador. Usa o microfone do teclado.'); return; }
+  if(S.rec){ try{S.rec.stop();}catch(_){} return; }
+  const r=findR(sc); if(!r) return; const ta=$('#rpedta'); const base=((ta&&ta.value)||'').trim();
+  const rec=new SR(); rec.lang='pt-BR'; rec.continuous=true; rec.interimResults=false; S.rec=rec; let txt='';
+  const redesenha=()=>{ const t=$('#rpedta'); if(t) S.rped=t.value; if(S.panel==='rped') panelBody(rpedInner(r)); };
+  rec.onresult=e=>{ for(let i=e.resultIndex;i<e.results.length;i++) if(e.results[i].isFinal) txt+=(txt?' ':'')+e.results[i][0].transcript.trim();
+    const t=$('#rpedta'); if(t) t.value=(base?base+' ':'')+txt; };
+  rec.onend=()=>{ S.rec=null; redesenha(); }; rec.onerror=()=>{ S.rec=null; redesenha(); toast('Não deu pra gravar. Libera o microfone ou usa o do teclado.'); };
+  try{ rec.start(); redesenha(); toast('Gravando… fala o que mudar. Toca no microfone pra parar.'); }catch(_){ S.rec=null; } }
+async function rpedSalvar(sc,tirar){
+  const r=findR(sc); if(!r) return; const ped=tirar?'':((($('#rpedta')||{}).value)||'').trim();
+  if(!tirar&&!ped){ toast('Escreve ou fala o que mudar'); const t=$('#rpedta'); if(t) t.focus(); return; }
+  if(S.rec){ try{S.rec.stop();}catch(_){} }
+  try{ await rpc('fila_reserva_pedido',{p_pin:S.pin,p_shortcode:sc,p_pedido:ped});
+    r.quero=true; r.quero_pedido=ped||null; S.rped=null; closePanel(); if(S.view==='resv') $('#list').innerHTML=resvHTML();
+    toast(tirar?'Pedido tirado · sai do jeito que está':'Pedido salvo · sai na varredura '+proxRodada()); }
+  catch(e){ if(e.code==='28000'){closePanel();logout('Senha inválida');return;} toast('Não salvou. Tenta de novo.'); } }
 function excluirTodasResv(){
   const n=(S.resv||[]).length; if(!n) return;
   confirmar('EXCLUIR TODAS AS RESERVAS?','Sai'+(n>1?'m as '+n+' reservas':' a reserva')+' da aba e a varredura não sugere essas peças de novo. Filme nenhum é afetado: material novo continua chegando.','EXCLUIR TODAS',async()=>{
@@ -2596,6 +2635,10 @@ document.addEventListener('click',e=>{
   else if(a==='fsheet') openFilterSheet();
   else if(a==='rquero') setQuero(b.dataset.sc,true);
   else if(a==='rdesq') setQuero(b.dataset.sc,false);
+  else if(a==='rped') abrirRped(b.dataset.sc);
+  else if(a==='rpedmic') rpedMic(b.dataset.sc);
+  else if(a==='rpedok') rpedSalvar(b.dataset.sc,false);
+  else if(a==='rpedrm') rpedSalvar(b.dataset.sc,true);
   else if(a==='rrej') rejeitarResv(b.dataset.sc);
   else if(a==='rver'){ const r=findR(b.dataset.sc); if(r&&r.permalink) abrirIG(r.permalink); }
   else if(a==='igopen'){ e.preventDefault(); abrirIG(b.dataset.url); }
@@ -2658,7 +2701,7 @@ document.addEventListener('click',e=>{
   else if(a==='selrej') selRejeitar();
   else if(a==='irpost'){ e.preventDefault(); e.stopPropagation(); irPost(id); }
   else if(a==='dest') toggleDestino(id,b.dataset.v);
-  else if(a==='fmtst'){ const q=find(id); if(q){ const on=q.destino!=='feed'; q.destino=on?'feed':'feed_story'; patchRow(id); S.destN=(S.destN||0)+1; S.destQ=S.destQ||{}; S.destQ[id]=(S.destQ[id]||Promise.resolve()).then(()=>rpc('fila_set_destino',{p_pin:S.pin,p_id:id,p_destino:q.destino})).then(()=>{S.sig='';},()=>toast('Não salvou. Tenta de novo.')).finally(()=>{S.destN--; if(!S.destN) load();}); } }
+  else if(a==='fmtst'){ const q=find(id); if(q){ const on=q.destino!=='feed'; q.destino=on?'feed':'feed_story'; patchRow(id); toast(on?'Story DESLIGADO · esse Reels sai só no feed':'Story LIGADO · sai no feed e no Story'); S.destN=(S.destN||0)+1; S.destQ=S.destQ||{}; S.destQ[id]=(S.destQ[id]||Promise.resolve()).then(()=>rpc('fila_set_destino',{p_pin:S.pin,p_id:id,p_destino:q.destino})).then(()=>{S.sig='';},()=>toast('Não salvou. Tenta de novo.')).finally(()=>{S.destN--; if(!S.destN) load();}); } }
   else if(a==='desaprovar') setAprovado(id,false);
   else if(a==='menu') menuAbre(!S.menu);
   else if(a==='sair'){ menuAbre(false); logout(''); }
