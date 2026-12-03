@@ -1578,6 +1578,72 @@ html body .nv-mic:not(.on){color:#fff4e8;background:linear-gradient(160deg,rgba(
 html body .nv-mic svg{filter:drop-shadow(0 0 4px rgba(255,244,232,.5))}
 .nv-micw .captext{padding-right:58px}
 .nv-micw #ajped{min-height:170px}
+/* v100 (03/12): AGENDA — visão geral por dia e horário (pendente laranja · aprovado roxo · postado verde); tocar na pílula muda o horário */
+html body .top #btnAg,html body .mmenu .hbtn[data-act=agenda]{color:#fff!important;background:linear-gradient(#120d1c,#120d1c) padding-box,linear-gradient(120deg,#FFC21A,#FF3FD2,#a78bfa,#67e8f9) border-box!important;border:1.6px solid transparent!important;box-shadow:0 0 14px rgba(167,139,250,.45),0 0 22px rgba(255,63,210,.18)!important}
+html body .top #btnAg svg,html body .mmenu .hbtn[data-act=agenda] svg{color:#fff!important;filter:drop-shadow(0 0 6px rgba(255,63,210,.7))!important}
+body.menu-on .mmenu .hbtn:nth-child(5){transition-delay:.2s}
+.ag-dias{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 4px 10px;margin:0 -4px}
+.ag-dias::-webkit-scrollbar{display:none}
+.ag-d{flex:none;min-width:60px;padding:7px 10px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display);color:#e9e5f5;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(255,255,255,.14);position:relative}
+.ag-d b{font-size:10px;letter-spacing:.1em}.ag-d span{font-size:13px;font-weight:700}
+.ag-d i{font-style:normal;font-family:var(--body,Inter);font-size:9.5px;display:flex;gap:3px}
+.ag-d i u{text-decoration:none;min-width:15px;height:15px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+.ag-d.on{background:linear-gradient(160deg,rgba(167,139,250,.42),rgba(124,58,237,.22)),#140d22;box-shadow:0 0 0 1.5px #ddd6fe,0 0 12px rgba(167,139,250,.5)}
+.ag-d.late b{color:#FF6B35}
+.ag-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:10.5px;color:#bdb6cf;padding:0 2px 8px}
+.ag-leg span{display:inline-flex;align-items:center;gap:5px}.ag-leg span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.u-pend{--c:#FF9F1C}.u-apr{--c:#a78bfa}.u-ok{--c:#4ade80}.u-err{--c:#FF3B3B}
+.ag-d i u.u-pend,.ag-d i u.u-apr,.ag-d i u.u-ok,.ag-d i u.u-err{background:color-mix(in srgb,var(--c) 70%,#000)}
+.ag-grade{display:flex;flex-direction:column}
+.ag-sl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start;min-height:34px;border-top:1px dashed rgba(255,255,255,.08);padding:4px 0}
+.ag-sl.cheia{border-top-color:rgba(255,255,255,.16)}
+.ag-h{font-family:var(--display);font-size:11px;font-weight:700;color:#7d7690;padding-top:6px}
+.ag-sl.cheia .ag-h{color:#efeaff}
+.ag-ps{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ag-p{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px 8px 4px 4px;border-radius:12px;color:#fff;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 34%,transparent),color-mix(in srgb,var(--c) 14%,transparent)),#0f0c16;box-shadow:0 0 0 1.4px color-mix(in srgb,var(--c) 80%,#fff 20%),0 0 10px color-mix(in srgb,var(--c) 30%,transparent)}
+.ag-p img,.ag-p .ag-sem{width:32px;height:32px;border-radius:8px;object-fit:cover;background:#1b1626;display:block}
+.ag-t{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ag-t b{font-family:var(--display);font-size:12px;letter-spacing:.04em;line-height:1.15;overflow-wrap:anywhere}
+.ag-t b em{font-style:normal;color:#FFC21A;margin-right:5px}
+.ag-t small{font-size:10px;color:#d9d3e8;letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.ag-t small .cf{color:#fff;background:#FF6B35;border-radius:6px;padding:1px 5px;font-weight:700}
+.ag-p .pill.ag-hr{margin:0;pointer-events:auto}
+.ag-p.u-ok .pill.ag-hr{color:#d8ffe6!important;border-color:rgba(74,222,128,.6)!important}
+#agBody{position:relative;background:radial-gradient(120% 60% at 0% 0%,rgba(167,139,250,.16),transparent 60%),radial-gradient(90% 50% at 100% 30%,rgba(255,63,210,.10),transparent 60%),radial-gradient(100% 60% at 30% 100%,rgba(103,232,249,.10),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0));border-radius:18px}
+.ag-grade{position:relative}
+.ag-grade::before{content:"";position:absolute;left:47px;top:6px;bottom:6px;width:1.5px;border-radius:2px;background:linear-gradient(180deg,#FFC21A,#FF3FD2 35%,#a78bfa 65%,#67e8f9);opacity:.55;box-shadow:0 0 8px rgba(167,139,250,.6)}
+.ag-sl{padding-left:0;border-top:0!important;background:linear-gradient(90deg,transparent 52px,rgba(255,255,255,.045) 52px,rgba(255,255,255,.012));border-radius:10px;margin:2px 0}
+.ag-sl:nth-child(odd){background:linear-gradient(90deg,transparent 52px,rgba(167,139,250,.07) 52px,rgba(167,139,250,.015))}
+.ag-sl .ag-h{position:relative}
+.ag-sl.cheia .ag-h::after{content:"";position:absolute;left:44px;top:11px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px #FF3FD2,0 0 14px #a78bfa}
+.ag-vazio{font-style:normal;letter-spacing:.14em;font-size:9.5px;color:rgba(196,181,253,.38)}
+@media (min-width:760px){ .ag-cols .ag-cc{background:rgba(255,255,255,.018);border-radius:8px} .ag-cols .ag-cc:nth-child(16n+2),.ag-cols>.ag-cc{border-top:1px solid rgba(255,255,255,.05)} .ag-cols .ag-ch{background:linear-gradient(180deg,#1b1726,#15121e);border-radius:10px;margin-bottom:6px} }
+.ag-vazio{font-size:10.5px;color:#5f5872;padding-top:7px;font-style:italic}
+.ag-sem-h{font-family:var(--display);font-size:10.5px;letter-spacing:.12em;color:#FF6B35;margin:4px 0 6px}
+.ag-cols{display:block}
+@media (min-width:760px){
+  .sheet.sh-ag{width:min(1240px,calc(100vw - 48px))!important}
+  .ag-cols{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));gap:0 8px}
+  .ag-cols .ag-ch{font-family:var(--display);font-size:11px;text-align:center;padding:6px 2px 8px;color:#e9e5f5;position:sticky;top:0;z-index:2;background:#14121b}
+  .ag-cols .ag-ch.hj{color:#FF9F1C}
+  .ag-cols .ag-hc{font-family:var(--display);font-size:11px;font-weight:700;color:#7d7690;padding:8px 0;border-top:1px dashed rgba(255,255,255,.08)}
+  .ag-cols .ag-cc{border-top:1px dashed rgba(255,255,255,.08);padding:4px 0;min-height:36px;display:flex;flex-direction:column;gap:5px;min-width:0}
+  .ag-cols .ag-p{grid-template-columns:26px minmax(0,1fr);gap:6px;padding:4px 6px 4px 4px}
+  .ag-cols .ag-p img,.ag-cols .ag-p .ag-sem{width:26px;height:26px}
+  .ag-cols .ag-p .ag-hr{grid-column:1/-1;justify-self:start;font-size:11px;padding:3px 6px}
+  .ag-cols .ag-t b{font-size:10.5px}
+  .ag-dias.pc-off{display:none}
+}
+/* v100 (Rubão 03/12): DOCK = GAVETA — grudado na borda direita, alça no MEIO da altura do box com côncavas encaixando, SOMBRA atrás pra separar do fundo */
+@media (max-width:759px){
+  .dock:not([hidden]){right:0!important;align-items:center!important;bottom:calc(40vh - 57px)!important}
+  .dock-alca{align-self:center!important}
+  .dock-box{padding-right:14px!important}
+  .dock-sh{position:absolute;left:0;top:0;z-index:-1;overflow:visible;pointer-events:none;opacity:var(--p);transition:opacity .34s cubic-bezier(.22,.61,.36,1);filter:blur(14px);transform:translate(-6px,6px)}
+  .dock-sh path{fill:rgba(0,0,0,.78);stroke:rgba(0,0,0,.6);stroke-width:18px}
+  .dock.arrasta .dock-sh{transition:none}
+}
 </style>
 </head>
 <body>
@@ -1596,6 +1662,7 @@ html body .nv-mic svg{filter:drop-shadow(0 0 4px rgba(255,244,232,.5))}
     <button class="hbtn hfilmes hhor" id="btnHor" data-act="horarios" aria-label="Horários" title="Horários que mais engajam"></button>
     <button class="hbtn hfilmes" id="btnFilmes" data-act="filmes" aria-label="Filmes" title="Filmes da varredura"></button>
     <button class="hbtn hfilmes" id="btnProd" data-act="prods" aria-label="Produtoras" title="Contas do Instagram que a varredura busca"></button>
+    <button class="hbtn hfilmes" id="btnAg" data-act="agenda" aria-label="Agenda" title="Agenda: todos os posts por dia e horário"></button>
     <button class="hbtn hnovo" id="btnNovo" data-act="novo" aria-label="Novo post" title="Subir um post seu"></button>
     <button class="icon-btn" id="logout" aria-label="Sair" title="Sair"></button>
     <button class="hbtn hmenu" id="btnMenu" data-act="menu" aria-label="Mais opções" aria-expanded="false"></button>
@@ -1604,6 +1671,7 @@ html body .nv-mic svg{filter:drop-shadow(0 0 4px rgba(255,244,232,.5))}
     <button class="hbtn hfilmes" data-act="horarios" aria-label="Horários"></button>
     <button class="hbtn hfilmes" data-act="filmes" aria-label="Filmes"></button>
     <button class="hbtn hfilmes" data-act="prods" aria-label="Produtoras"></button>
+    <button class="hbtn hfilmes" data-act="agenda" aria-label="Agenda"></button>
     <button class="hbtn mout" data-act="sair" aria-label="Sair"></button>
   </div>
 </header>
@@ -1611,7 +1679,7 @@ html body .nv-mic svg{filter:drop-shadow(0 0 4px rgba(255,244,232,.5))}
 <button class="fchip glass" id="fchip" data-act="fsheet" aria-label="Filtrar por dia"></button>
 <button class="fab" id="fab" data-act="fsheet" aria-label="Filtrar por dia" hidden></button>
 <button class="fabnovo" id="fabNovo" data-act="novo" aria-label="Novo post" hidden></button>
-<div class="dock" id="dock" hidden><div class="dock-alca" id="dockTab" aria-label="Arrasta pra abrir os atalhos (novo post e filtro)" role="button"><i></i><b hidden></b></div><div class="dock-bg" id="dockBg"></div><div class="dock-box" id="dockBox"></div><svg class="dock-linha" id="dockLinha" aria-hidden="true"><defs><linearGradient id="dockTagG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="46"><stop offset="0" class="dk-s1"/><stop offset=".3" class="dk-s2"/><stop offset="1" class="dk-s3"/></linearGradient></defs><path id="dkTagFill" fill="url(#dockTagG)"/><path id="dkBoxLine" class="dk-line dk-box-line"/><path id="dkTagLine" class="dk-line"/></svg></div>
+<div class="dock" id="dock" hidden><div class="dock-alca" id="dockTab" aria-label="Arrasta pra abrir os atalhos (novo post e filtro)" role="button"><i></i><b hidden></b></div><svg class="dock-sh" id="dockSh" aria-hidden="true"></svg><div class="dock-bg" id="dockBg"></div><div class="dock-box" id="dockBox"></div><svg class="dock-linha" id="dockLinha" aria-hidden="true"><defs><linearGradient id="dockTagG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="46"><stop offset="0" class="dk-s1"/><stop offset=".3" class="dk-s2"/><stop offset="1" class="dk-s3"/></linearGradient></defs><path id="dkTagFill" fill="url(#dockTagG)"/><path id="dkBoxLine" class="dk-line dk-box-line"/><path id="dkTagLine" class="dk-line"/></svg></div>
 <main class="wrap"><div class="list" id="list"></div></main>
 <div class="sheet-bg" id="sheetBg"></div>
 <section class="sheet glass" id="sheet" role="dialog" aria-modal="true" aria-label="Detalhes do post"></section>
@@ -1851,7 +1919,7 @@ async function load(){
   if(S.destN>0) return; // v50: tem FEED/STORY gravando — não sobrescreve com dado velho
   try{
     const rows=await rpc('fila_list',{p_pin:S.pin}); const sig=JSON.stringify(rows);
-    if(S.loaded&&sig===S.sig) return; S.sig=sig; S.posts=(rows||[]).sort(order); S.loaded=true; render();
+    if(S.loaded&&sig===S.sig) return; S.sig=sig; S.posts=(rows||[]).sort(order); S.loaded=true; render(); if(window.agRefaz) agRefaz();
   }catch(e){ if(e.code==='28000'){logout('Senha inválida');return;} if(!S.loaded){S.loaded=true;render();} toast('Sem conexão com a fila.'); }
 }
 async function setDia(id,dia){
@@ -2197,6 +2265,7 @@ function closeSheet(){
   if(!S.sheet) return; const v=$('#sheet video'); if(v) v.pause();
   $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); lockScroll(false);
   const id=S.sheet.id; S.sheet=null; setTimeout(()=>{ if(!S.sheet) $('#sheet').innerHTML=''; },320); patchRow(id);
+  if(S.agVolta){ S.agVolta=false; setTimeout(()=>{ if(!S.sheet&&!S.panel) abrirAgenda(); },340); }
 }
 
 /* ---- v85: PC — pop-up com todos os dias da série ---- */
@@ -2253,7 +2322,7 @@ async function edge(body){ const r=await fetch(EDGE,{method:'POST',headers:{'Con
 const chaveFilme=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function openPanel(kind,html){ $('#sheet').classList.toggle('sh-serie',kind==='serie'); S.panel=kind; $('#sheet').innerHTML=html; $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open'); lockScroll(true); }
 function panelBody(html){ const b=$('#sheet .sh-body'); if(b&&S.panel) b.innerHTML=html; }
-function closePanel(){ if(!S.panel) return; if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); S.panel=null; $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); lockScroll(false);
+function closePanel(){ if(!S.panel) return; $('#sheet').classList.remove('sh-ag'); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); S.panel=null; $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); lockScroll(false);
   setTimeout(()=>{ if(!S.sheet&&!S.fsheet&&!S.panel) $('#sheet').innerHTML=''; },320); }
 const panelHead=(t,sub)=>`<div class="grab"></div><div class="sh-head"><span class="film">${t}${sub?`<small class="fname sh">${sub}</small>`:''}</span><button class="icon-btn glass" data-act="pclose" aria-label="Fechar">${I.x}</button></div>`;
 
@@ -2721,6 +2790,9 @@ document.addEventListener('click',e=>{
   else if(a==='pcdel') contaDel(+b.dataset.k);
   else if(a==='pcok') contaConfirmar(+b.dataset.k,b.dataset.v==='1');
   else if(a==='horarios') abrirHorarios();
+  else if(a==='agenda') abrirAgenda();
+  else if(a==='agdia'){ S.agDia=b.dataset.d; agRefaz(); }
+  else if(a==='agp') agToque(id);
   else if(a==='nvmodo'){ S.nv.modo=b.dataset.v; nvRender(); }
   else if(a==='nvpadrao'){ S.nv.padrao=!S.nv.padrao; nvRender(); }
   else if(a==='nvmic') nvMic();
@@ -2791,7 +2863,7 @@ $('#tab-pend').onclick=()=>goView('pend');
 $('#tab-done').onclick=()=>goView('done');
 $('#tab-apr').onclick=()=>goView('apr');
 $('#tab-resv').onclick=()=>goView('resv');
-$('#logout').innerHTML=I.out+'<span>SAIR</span>'; $('#btnFilmes').innerHTML=I.film+'<span>FILMES</span>'; $('#btnHor').innerHTML=I.chart+'<span>HORÁRIOS</span>'; $('#btnNovo').innerHTML=I.plus+'<span>NOVO POST</span>'; $('#fabNovo').innerHTML=I.plus; $('#clrAll').innerHTML=I.trash+'<span>APAGAR TODOS</span>'; $('#logout').onclick=()=>logout(''); $('#btnMenu').innerHTML=I.grid+I.x2; const mm=$('#mmenu').children; mm[0].innerHTML=I.chart+'<span>HORÁRIOS</span>'; mm[1].innerHTML=I.film+'<span>FILMES</span>'; mm[2].innerHTML=I.at+'<span>PRODUTORAS</span>'; mm[3].innerHTML=I.out+'<span>SAIR</span>'; $('#btnProd').innerHTML=I.at+'<span>PRODUTORAS</span>';
+$('#logout').innerHTML=I.out+'<span>SAIR</span>'; $('#btnFilmes').innerHTML=I.film+'<span>FILMES</span>'; $('#btnHor').innerHTML=I.chart+'<span>HORÁRIOS</span>'; $('#btnNovo').innerHTML=I.plus+'<span>NOVO POST</span>'; $('#fabNovo').innerHTML=I.plus; $('#clrAll').innerHTML=I.trash+'<span>APAGAR TODOS</span>'; $('#logout').onclick=()=>logout(''); $('#btnMenu').innerHTML=I.grid+I.x2; const mm=$('#mmenu').children; mm[0].innerHTML=I.chart+'<span>HORÁRIOS</span>'; mm[1].innerHTML=I.film+'<span>FILMES</span>'; mm[2].innerHTML=I.at+'<span>PRODUTORAS</span>'; mm[4].innerHTML=I.out+'<span>SAIR</span>'; mm[3].innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnAg').innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnProd').innerHTML=I.at+'<span>PRODUTORAS</span>';
 document.addEventListener('click',e=>{ if(S.menu&&!e.target.closest('#mmenu,#btnMenu')) menuAbre(false); },true);
 $('#logo').innerHTML=AU;
 if(!/^board\.aurumcinema\.com\.br$/.test(location.hostname)) $('#envtag').hidden=false; // selo DEV fora do link oficial
@@ -2828,17 +2900,19 @@ start();
   mover(); addEventListener('resize',mover);
   function linha(){ const sv=$('#dockLinha'); if(!sv) return; const t=24, W=box.offsetWidth, H=box.offsetHeight, h=al.offsetHeight||46, f=8; if(!W||!H) return;
     /* v81 (Rubão 30/11): box PÍLULA (todos os cantos redondos) + alça MEIA-LUA (meia elipse) + curva CÔNCAVA ligando a alça ao box. UM shape só. */
-    const r=Math.min(30,W/2,H/2), y1=H-h, ry=h/2, ym=y1+ry, rx=t, i=.75;
-    const sn=f/rx, yj=ym-ry*Math.sqrt(1-sn*sn); /* ponto da meia-lua onde a curva côncava encosta */
+    /* v100 (Rubão 03/12): GAVETA — box grudado na borda direita (cantos da direita retos), alça MEIA-LUA no MEIO da altura do box, encaixada nos dois lados por curvas CÔNCAVAS. UM shape só. */
+    const r=Math.min(26,W/2,H/2), y1=(H-h)/2, y2=y1+h, ry=h/2, ym=y1+ry, rx=t, i=.75;
+    const sn=f/rx, dy=ry*Math.sqrt(1-sn*sn), yT=ym-dy, yB=ym+dy; /* pontos da meia-lua onde as côncavas encostam */
     sv.setAttribute('width',t+W); sv.setAttribute('height',H); sv.setAttribute('viewBox',`0 0 ${t+W} ${H}`);
-    const forma=k=>{ const R=r-k, X=t+k; /* k = quanto entra pra dentro (contorno) */
-      return `M${X} ${r}A${R} ${R} 0 0 1 ${t+r} ${k}L${t+W-r} ${k}A${R} ${R} 0 0 1 ${t+W-k} ${r}L${t+W-k} ${H-r}A${R} ${R} 0 0 1 ${t+W-r} ${H-k}L${t} ${H-k}A${rx-k} ${ry-k} 0 0 1 ${t-f} ${yj+k}Q${X} ${y1+k} ${X} ${y1-f}Z`; };
-    const lua=k=>`M${t+k} ${y1-f}Q${t+k} ${y1+k} ${t-f} ${yj+k}A${rx-k} ${ry-k} 0 0 0 ${t} ${H-k}`;
+    const forma=k=>{ const R=r-k, X=t+k;
+      return `M${X} ${r}A${R} ${R} 0 0 1 ${t+r} ${k}L${t+W+2} ${k}L${t+W+2} ${H-k}L${t+r} ${H-k}A${R} ${R} 0 0 1 ${X} ${H-r}L${X} ${y2+f}Q${X} ${y2-k} ${t-f} ${yB-k}A${rx-k} ${ry-k} 0 0 1 ${t-f} ${yT+k}Q${X} ${y1+k} ${X} ${y1-f}Z`; };
+    const lua=k=>`M${t+k} ${y2+f}Q${t+k} ${y2-k} ${t-f} ${yB-k}A${rx-k} ${ry-k} 0 0 1 ${t-f} ${yT+k}Q${t+k} ${y1+k} ${t+k} ${y1-f}`;
     const gg=$('#dockTagG'), d=forma(0);
     const bg=$('#dockBg'); if(bg){ bg.style.width=(t+W)+'px'; bg.style.height=H+'px'; bg.style.clipPath=`path('${d}')`; bg.style.webkitClipPath=`path('${d}')`; }
+    const sh=$('#dockSh'); if(sh){ sh.setAttribute('width',t+W); sh.setAttribute('height',H); sh.setAttribute('viewBox',`0 0 ${t+W} ${H}`); sh.innerHTML=`<path d="${d}"/>`; }
     $('#dkTagFill').setAttribute('d',d); if(gg){ gg.setAttribute('x1',0); gg.setAttribute('y1',0); gg.setAttribute('x2',t+W); gg.setAttribute('y2',0); }
     $('#dkTagLine').setAttribute('d',lua(i)); $('#dkBoxLine').setAttribute('d',forma(i)); }
-  const off=()=>{ linha(); const v=(box.offsetWidth||60)+12; dk.style.setProperty('--off',v+'px'); return v; };
+  const off=()=>{ linha(); const v=(box.offsetWidth||60)+2; dk.style.setProperty('--off',v+'px'); return v; };
   const aberto=()=>document.body.classList.contains('dock-on');
   const abre=on=>{ dk.style.removeProperty('--p'); document.body.classList.toggle('dock-on',on); };
   window.dockAbre=abre;
@@ -2904,6 +2978,48 @@ function selRejeitar(){ const ids=[...S.sel]; confirmar('REJEITAR '+ids.length+(
   document.addEventListener('touchmove',e=>{ if(tm&&Math.hypot(e.touches[0].clientX-x0,e.touches[0].clientY-y0)>8){ clearTimeout(tm); tm=null; } },{passive:true});
   ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{ if(tm){ clearTimeout(tm); tm=null; } }));
   document.addEventListener('contextmenu',e=>{ if(e.target.closest('[data-row],[data-serie]')&&matchMedia('(pointer:coarse)').matches) e.preventDefault(); }); })();
+/* ---- v100 (03/12): AGENDA — visão geral por dia e horário; tocar na pílula abre o horário daquele post (o mesmo pop-up do card) ---- */
+const agStatus=p=>p.postado?'ok':p.ig_status==='erro'?'err':p.aprovado?'apr':'pend';
+const agSigla=f=>{ f=(f||'Post').split(':')[0].trim().toUpperCase(); const w=f.split(/\s+/); let o=''; for(const x of w){ if(!o) o=x; else if((o+' '+x).length<=14) o+=' '+x; else o+=' '+x[0]+'.'; } return o; };
+const agMin=h=>{ const m=/^(\d{1,2}):(\d{2})/.exec(h||''); return m?+m[1]*60+ +m[2]:null; };
+const agSlot=h=>{ const m=agMin(h); if(m==null) return null; const s=Math.min(Math.max(m,540),1320); return Math.floor(s/30)*30; };
+const agHH=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+function agPosts(){ return S.posts.filter(p=>!p.arquivado); }
+function agPerto(p,arr){ const m=agMin(p.hora); if(m==null||!p.dia) return null; let r=null; arr.forEach(q=>{ if(q===p||q.dia!==p.dia) return; const n=agMin(q.hora); if(n==null) return; const d=Math.abs(n-m); if(d<30&&(!r||d<r.d)) r={d,num:q.num}; }); return r; }
+function agPill(p,arr){ const f=files(p)[0], st=agStatus(p), trv=p.postado||p.a_fazer||['criando','publicado'].includes(p.ig_status||''), fi=fmtInfo(p,destFixo(p)), pt=agPerto(p,arr);
+  const stt={pend:'PENDENTE',apr:'APROVADO',ok:'POSTADO',err:'ERRO'}[st];
+  return `<button class="ag-p u-${st}${trv?' trv':''}" data-act="agp" data-id="${esc(p.id)}" title="${esc(p.filme||'')}">${f&&!p.arquivos_apagados?`<img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=ag-sem></span>'">`:'<span class="ag-sem"></span>'}
+    <span class="ag-t"><b><em>${esc(pad(p.num??0))}</em>${esc(agSigla(p.filme||p.nome))}</b><small>${fi?esc(fi.t)+' · ':''}${stt}${pt&&!(horaQual(p)||{}).t?`<span class="cf">⏱ ${pt.d?pad(pt.d):'00'} ·${esc(pad(pt.num??0))}</span>`:''}</small></span>
+    ${agHora(p)}</button>`; }
+function agHora(p){ const hq=p.postado?null:horaQual(p); return `<span class="pill hora ag-hr${p.hora?' set':''}${hq&&hq.nivel?' h'+hq.nivel:''}${hq&&hq.est?' hest':''}">${I.clock} ${esc(p.hora||'HORÁRIO')}${hq?`<i class="hpct">${hq.t}</i>`:''}</span>`; }
+function agDias(){ const t=today(), ks=new Set([t]); for(let i=1;i<7;i++){ const d=new Date(); d.setDate(d.getDate()+i); ks.add(iso(d)); }
+  agPosts().forEach(p=>{ if(p.dia&&(p.dia>=t||!p.postado)) ks.add(p.dia); }); return [...ks].sort(); }
+function agCount(arr){ const c={}; arr.forEach(p=>{ const s=agStatus(p); c[s]=(c[s]||0)+1; }); return ['pend','apr','ok','err'].filter(s=>c[s]).map(s=>`<u class="u-${s}">${c[s]}</u>`).join(''); }
+function agDiaHTML(dia,arr){ const doDia=arr.filter(p=>p.dia===dia), semH=doDia.filter(p=>agSlot(p.hora)==null); let h='';
+  if(semH.length) h+=`<div class="ag-sem-h">SEM HORÁRIO</div><div class="ag-ps">${semH.map(p=>agPill(p,arr)).join('')}</div>`;
+  for(let m=540;m<=1320;m+=30){ const ps=doDia.filter(p=>agSlot(p.hora)===m).sort((a,b)=>agMin(a.hora)-agMin(b.hora));
+    h+=`<div class="ag-sl${ps.length?' cheia':''}"><span class="ag-h">${agHH(m)}</span><div class="ag-ps">${ps.length?ps.map(p=>agPill(p,arr)).join(''):'<span class="ag-vazio">livre</span>'}</div></div>`; }
+  return `<div class="ag-grade">${h}</div>`; }
+function agPcHTML(arr){ const t=today(), ds=[]; for(let i=0;i<7;i++){ const d=new Date(); d.setDate(d.getDate()+i); ds.push(iso(d)); }
+  let h=`<div class="ag-cols"><span class="ag-ch"></span>${ds.map(d=>{const q=parts(d);return `<span class="ag-ch${d===t?' hj':''}">${d===t?'HOJE':q.w} ${q.d}</span>`;}).join('')}`;
+  const semH=ds.some(d=>arr.some(p=>p.dia===d&&agSlot(p.hora)==null));
+  if(semH) h+=`<span class="ag-hc" style="color:#FF6B35">S/H</span>${ds.map(d=>`<div class="ag-cc">${arr.filter(p=>p.dia===d&&agSlot(p.hora)==null).map(p=>agPill(p,arr)).join('')}</div>`).join('')}`;
+  for(let m=540;m<=1320;m+=30) h+=`<span class="ag-hc">${agHH(m)}</span>${ds.map(d=>`<div class="ag-cc">${arr.filter(p=>p.dia===d&&agSlot(p.hora)===m).sort((a,b)=>agMin(a.hora)-agMin(b.hora)).map(p=>agPill(p,arr)).join('')}</div>`).join('')}`;
+  return h+'</div>'; }
+function agCorpo(){ const arr=agPosts(), ds=agDias(); if(!ds.includes(S.agDia)) S.agDia=today(); const t=today(), pc=matchMedia('(min-width:760px)').matches;
+  const atrasados=arr.filter(p=>!p.postado&&p.dia&&p.dia<t);
+  const dias=`<div class="ag-dias${pc?' pc-off':''}">${ds.map(d=>{const q=parts(d), n=agCount(arr.filter(p=>p.dia===d));return `<button class="ag-d${d===S.agDia?' on':''}${d<t?' late':''}" data-act="agdia" data-d="${d}"><b>${d===t?'HOJE':d<t?'ATRASO':q.w}</b><span>${q.d}/${pad(+d.slice(5,7))}</span><i>${n||'&nbsp;'}</i></button>`;}).join('')}</div>`;
+  const leg=`<div class="ag-leg"><span class="u-pend">pendente</span><span class="u-apr">aprovado</span><span class="u-ok">postado</span><span class="u-err">erro</span><span style="--c:#FF6B35">⏱ = menos de 30 min de outro post</span></div>`;
+  const sem=arr.filter(p=>!p.dia&&!p.postado);
+  const semDia=sem.length?`<div class="ag-sem-h">SEM DIA</div><div class="ag-ps" style="margin-bottom:10px">${sem.map(p=>agPill(p,arr)).join('')}</div>`:'';
+  const atr=pc&&atrasados.length?`<div class="ag-sem-h">ATRASADOS</div><div class="ag-ps" style="margin-bottom:10px">${atrasados.map(p=>agPill(p,arr)).join('')}</div>`:'';
+  return dias+leg+semDia+atr+(pc?agPcHTML(arr):agDiaHTML(S.agDia,arr)); }
+function abrirAgenda(){ menuAbre(false); S.agVolta=false;
+  openPanel('agenda',panelHead('AGENDA','Toca na pílula pra mudar o horário')+`<div class="sh-body pn-body" id="agBody">${agCorpo()}</div>`); $('#sheet').classList.add('sh-ag'); }
+function agRefaz(){ const b=$('#agBody'); if(b&&S.panel==='agenda'){ const st=b.scrollTop; b.innerHTML=agCorpo(); b.scrollTop=st; } }
+function agToque(id){ const p=find(id); if(!p) return;
+  if(p.postado||p.a_fazer||['criando','publicado'].includes(p.ig_status||'')){ closePanel(); $('#sheet').classList.remove('sh-ag'); irPost(id); return; }
+  closePanel(); $('#sheet').classList.remove('sh-ag'); S.agVolta=true; setTimeout(()=>openSheet(id,p.aprovado?'edit':'hora'),60); }
 </script>
 </body>
 </html>
