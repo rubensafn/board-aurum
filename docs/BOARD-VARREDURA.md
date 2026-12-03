@@ -148,7 +148,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 2. `FILA_TOKEN=<FILA_TOKEN> python3 fila_push.py lote.json` — script `claude/fila-de-posts/fila_push.py` do projeto (ler com a ferramenta Projects e salvar como fila_push.py; não precisa do GitHub). Precisa de ffmpeg/ffprobe. O FILA_TOKEN fica no texto das 2 tarefas agendadas (nunca em doc).
 3. **Número do post nunca repete** com nenhum post ainda no board (pendente ou aprovado, de qualquer lote): usar o próximo acima de `select coalesce(max(num),0) from fila_posts where not arquivado and not postado` e dos já usados no lote de hoje. O id fica `<lote>_<num>`.
 4. Só posts NOVOS — nunca reenviar id existente (exceto PEDIR AJUSTE, troca e alteração de arte: mesmo lote + num + nome = substitui).
-5. Depois, por SQL e só em não aprovados (o push não manda): `dia`, `hora`, `capa_ms`, `aviso`, `destino` fixo quando o formato manda (BOARD-ARTES: feed / story / NULL pro Reels até 60 s); `dur` vai no json do vídeo.
+5. Depois, por SQL e só em não aprovados (o push não manda): `dia`, `hora` (texto SEMPRE `'HH:MM'`, sem segundos — `'19:00'`, nunca `'19:00:00'`: com segundos o board não acha o horário na tabela e some a % e a cor), `capa_ms`, `aviso`, `destino` fixo quando o formato manda (BOARD-ARTES: feed / story / NULL pro Reels até 60 s); `dur` vai no json do vídeo.
 6. Marcar em `fila_vistos`: `baixado` com o post_id (todo post avaliado TEM que ser gravado: filme, conta, permalink, caption curta, `postado_distribuidora`, `motivo` quando pulado).
 7. Arquivo maior que 50 MB: cópia de ~46 MB com `"comprimido": true`.
 
