@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (02/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
+<!-- CÓPIA de segurança (03/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
 # BOARD-VARREDURA — o que escolher, quando postar e como subir no board
 
 **Pra que serve:** regras da postagem do @aurum.cinema pelo board — a varredura das produtoras (nuvem) e a tarefa das artes do PC. Também vale quando uma conversa sobe post no board.
@@ -133,7 +133,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - POST `https://gdtfwmqbvsqtxtccrydv.supabase.co/functions/v1/fila-admin` com o FILA_TOKEN (o token da Meta NUNCA sai do servidor):
   - `{"action":"varrer","token":"…","users":[…],"limit":12}` → `{contas:{arroba:[{permalink,media_type,media_product_type,timestamp,caption,children}]}}` (não traz o arquivo de vídeo; horários em UTC).
   - `{"action":"feed","token":"…","limit":60,"insights":true}` → últimos posts do @aurum.cinema com reach/total_interactions/saved/shares. `insights` vem como texto `{'data':[{name, values:[{value}]}]}` → `ast.literal_eval`.
-- Shortcodes já em `fila_vistos` não são reavaliados, exceto a repescagem: `select shortcode, conta, permalink, filme, caption, postado_distribuidora from fila_vistos where status='pulado' and motivo like 'fora da aba FILMES%'`.
+- Shortcodes já em `fila_vistos` não são reavaliados, exceto os de status `falha` (tentar baixar de novo) e a repescagem: `select shortcode, conta, permalink, filme, caption, postado_distribuidora from fila_vistos where status='pulado' and motivo like 'fora da aba FILMES%'`.
 - Contra repetição: feed + `select id, nome, filme, dia, hora, aprovado, postado, arquivado from fila_posts order by id desc limit 80`. Olhar a PEÇA (frame/imagem), não só a legenda.
 
 ### Download
@@ -141,6 +141,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - yt-dlp bloqueado ("rate-limit… login page"): pegar o `video_url` no HTML de `/p/<shortcode>/embed/captioned/` (desfazer `\/`) e baixar com curl. Vem 720x1280 (escalar — BOARD-ARTES).
 - Imagem e carrossel: `curl -A "Mozilla/5.0" https://www.instagram.com/p/<shortcode>/embed/captioned/` → post único: `<img class="EmbeddedMediaImage" src=...>` (html-unescape); carrossel: cada `display_url\":\"...\"` no JSON (desfazer `\\\/`→`/`, `\\u0025`→`%`, `\\u0026`→`&`; o 1º se repete = capa). A última URL às vezes vem sem quebra de linha: conferir que baixou TODAS as lâminas.
 - gallery-dl sem login NÃO funciona. Se o Instagram bloquear o servidor: baixar pelo shell do PC do Rubão numa conversa (plano B).
+- **Registro do download (sempre):** baixou → no `fila_vistos` do post, `motivo='via yt-dlp'` / `'via embed'` / `'via PC'` (+ `'(2ª tentativa)'` se veio de `falha`). Não baixou → gravar a linha com `status='falha'` e `motivo='falha <data hora>: <passo> — <erro curto>'` (ex.: `falha 03/12 15:22: yt-dlp login page; embed barrado pela permissão`). Na rodada seguinte, `falha` é tentado de novo: se baixar, vira `baixado` (o motivo novo guarda "antes: <falha>"); se falhar de novo, ACRESCENTA a nova falha no `motivo` (não apaga a anterior). Depois de 3 falhas do mesmo post: para de tentar e avisa na notificação ("<filme>: não baixou 3x, baixar pelo PC").
 
 ### Subir no board
 1. `lote.json`: `{"lote":"DD-MM","posts":[{"num","nome","filme","tipo":"POST"|"CARROSSEL"|"VIDEO","legenda_celular","legenda_pc","comprimido","capa"?,"files":["/caminho"]}]}`. Lote = data de hoje.
@@ -164,7 +165,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 
 ### `fila_vistos` (nunca baixar o mesmo post duas vezes)
 - Colunas: `shortcode` (código do link /p|reel/<shortcode>/, chave), conta, permalink, filme, caption, status, motivo, post_id, `postado_distribuidora`, visto_em, `quero`, `quero_em`, `quero_pedido` (alteração pedida no QUERO ESSA).
-- Status: **baixado** (virou post — nunca baixar de novo) · **reserva** (boa, ainda não usada; aparece na aba RESV) · **pulado** (não serve — ver PULADO na seção 1) · **rejeitado** (o Rubão apagou no board sem postar, ou rejeitou na RESV — nunca sugerir de novo).
+- Status: **baixado** (virou post — nunca baixar de novo; `motivo` diz por onde baixou) · **falha** (download deu erro; tentado de novo nas próximas rodadas, até 3x — ver Download) · **reserva** (boa, ainda não usada; aparece na aba RESV) · **pulado** (não serve — ver PULADO na seção 1) · **rejeitado** (o Rubão apagou no board sem postar, ou rejeitou na RESV — nunca sugerir de novo).
 - Nunca mexer em `quero`/`quero_em`/`quero_pedido` fora do QUERO ESSA.
 
 ### Tabela de horários ao vivo
