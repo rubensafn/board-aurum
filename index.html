@@ -1903,6 +1903,19 @@ html body .pill.fmt svg{color:var(--fc,currentColor)!important;stroke:var(--fc,c
 .pill.day{--dc:#67e8f9}.pill.day[data-tone="today"]{--dc:#FF9F1C}.pill.day[data-tone="tomorrow"]{--dc:#a78bfa}.pill.day[data-tone="late"]{--dc:#FF6B35}
 /* v137: LÓGICA DA PÍLULA — a palavra principal (CARROSSEL, ESTÁTICO, HOJE, horário…) em BRANCO; tudo que é complemento (nº de lâminas "6 ·", %, ícone, divisória) na COR DO CONTORNO */
 html body .pill.fmt .pn{font-style:normal;color:var(--fc)!important;margin-right:4px}
+/* v138: (1) horário 0% a −10% = ÂMBAR (separado do 0 a +5% azul); (2) PROD: palavra PROD branca, data na cor (magenta); (3) LEGENDA da AGENDA recolhida num botão "i LEGENDA" que abre/fecha; (4) fundo do horário da AGENDA só na coluna do post, arredondado dos dois lados (nada vaza atrás do card) */
+html body .pill.hora.hn6{--hc:#FFC21A!important}
+html body .ag-p .pill.ag-hr.hn6{--hc:#FFC21A!important}
+html body .rdata span i,html body .rdata span b{color:#FF3FD2!important;opacity:1!important}
+.ag-legd{margin:0 2px 8px}
+.ag-legd>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;height:26px;padding:0 10px 0 6px;border-radius:999px;border:1px solid rgba(103,232,249,.55);background:linear-gradient(160deg,rgba(103,232,249,.2),rgba(103,232,249,.06));color:#fff;font:700 10px/1 var(--body,Inter);letter-spacing:.12em;box-shadow:0 0 10px rgba(103,232,249,.25)}
+.ag-legd>summary::-webkit-details-marker{display:none}
+.ag-legd>summary span{width:15px;height:15px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid #67e8f9;color:#67e8f9;font:800 10px/1 Georgia,serif;font-style:italic}
+.ag-legd[open]>summary{border-color:#67e8f9}
+.ag-legd .ag-leg{padding-top:8px!important}
+html body .ag-sl{background:none!important}
+html body .ag-sl:not(.cheia)>.ag-ps{background:linear-gradient(90deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border-radius:10px;min-height:30px}
+html body .ag-sl:not(.cheia)>.ag-ps{padding-left:10px;display:flex;align-items:center}
 </style>
 </head>
 <body>
@@ -2438,7 +2451,7 @@ function horaQual(p){ if(ehStory(p)) return null; /* story não usa a tabela do 
   let perto=null; if(!ehStory(p)&&p.dia) for(const q of S.posts){ if(q===p||q.id===p.id||q.arquivado||q.dia!==p.dia||!q.hora||ehStory(q)) continue; const d=Math.abs(+q.hora.slice(0,2)*60+ +q.hora.slice(3)-m); if(d<60&&(!perto||d<perto.d)) perto={d,num:q.num,id:q.id}; }
   /* v73: verde ≥ +5% · claro na média · laranja < −10% · laranja forte < −25% · EST = contorno tracejado (palpite) · perto de outro post = ⏱ laranja */
   if(!x&&!perto) return null;
-  const nivel=!x?'':x.a>=1.15?'n1':x.a>=1.05?'n2':x.a>=.9?'n3':x.a>=.75?'n4':'n5';
+  const nivel=!x?'':x.a>=1.15?'n1':x.a>=1.05?'n2':x.a>=1?'n3':x.a>=.9?'n6':x.a>=.75?'n4':'n5';
   const t=(x?`<b class="${nivel}">${pct(x.a)}</b>${x.est?'<s>EST</s>':''}`:'');
   /* v118: o ⏱ de post perto saiu de DENTRO da pílula do horário (tocar nele mudava o horário / no aprovado não funcionava) — virou botão próprio ao lado, ida e volta */
   const pb=perto?`<button class="pill perto" data-act="irpost" data-id="${esc(perto.id)}" aria-label="Ir pro post perto">${I.clock}<b>${perto.d?perto.d:'00'}</b><u>${pad(perto.num??0)}</u></button>`:'';
@@ -3309,7 +3322,7 @@ function agTodosHTML(ds,arr){ const t=today(); let h='';
 function agCorpo(){ const arr=agPosts(), ds=agDias(); if(S.agDia!=='todos'&&!ds.includes(S.agDia)) S.agDia=today(); const t=today(), pc=matchMedia('(min-width:760px)').matches;
   const atrasados=arr.filter(p=>!p.postado&&p.dia&&p.dia<t);
   const dias=`<div class="ag-dias${pc?' pc-off':''}"><button class="ag-d ag-all${S.agDia==='todos'?' on':''}" data-act="agdia" data-d="todos"><b>TODOS</b><span>${arr.filter(p=>p.dia&&(p.dia>=t||!p.postado)).length}</span>${(n=>n?`<i><u class="u-pend">${n}</u></i>`:'')(arr.filter(p=>p.dia&&agStatus(p)==='pend').length)}</button>${ds.map(d=>{const q=parts(d), n=agCount(arr.filter(p=>p.dia===d));return `<button class="ag-d${d===S.agDia?' on':''}${d<t?' late':''}" data-act="agdia" data-d="${d}"><b>${d===t?'HOJE':d<t?'ATRASO':q.w}</b><span>${q.d}/${pad(+d.slice(5,7))}</span><i>${n||'&nbsp;'}</i></button>`;}).join('')}</div>`;
-  const leg=`<div class="ag-leg"><span class="u-pend">pendente</span><span class="u-apr">aprovado</span><span class="u-ok">postado</span><span class="u-err">erro</span><span style="--c:#FF6B35">⏱ = menos de 30 min de outro post</span></div>`;
+  const leg=`<details class="ag-legd"><summary><span>i</span>LEGENDA</summary><div class="ag-leg"><span class="u-pend">pendente</span><span class="u-apr">aprovado</span><span class="u-ok">postado</span><span class="u-err">erro</span><span style="--c:#FF6B35">⏱ = menos de 30 min de outro post</span></div></details>`;
   const sem=arr.filter(p=>!p.dia&&!p.postado);
   const semDia=sem.length?`<div class="ag-sem-h">SEM DIA</div><div class="ag-ps" style="margin-bottom:10px">${sem.map(p=>agPill(p,arr)).join('')}</div>`:'';
   const atr=pc&&atrasados.length?`<div class="ag-sem-h">ATRASADOS</div><div class="ag-ps" style="margin-bottom:10px">${atrasados.map(p=>agPill(p,arr)).join('')}</div>`:'';
