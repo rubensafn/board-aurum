@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (02/12/2026). O PRINCIPAL é `claude/BOARD-ARTES.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
+<!-- CÓPIA de segurança (04/12/2026). O PRINCIPAL é `claude/BOARD-ARTES.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
 # BOARD-ARTES — selo AU, tamanho, destino, capa e legenda dos posts
 
 **Pra que serve:** como fica cada post que vai pro board — selo AU, tamanho, feed/story, capa do Reels e legenda. Vale pros posts das produtoras, artes do PC, posts que o Rubão sobe e post feito do zero pro AURUM.
@@ -84,6 +84,15 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
   3. Sem legenda (arquivo dele): arte → ler a imagem; vídeo com fala → Whisper na nuvem (`pip install faster-whisper --break-system-packages`, modelo `small`, `language='pt'`); vídeo sem fala → 2 ou 3 frames soltos. Nunca analisar frame a frame.
   - Escrever sobre o que está no post: sem chamada de filme/ingresso. Hashtags do tema + #AURUMCinema #CinemaGoiania #Goiania. Sem crédito nem marcação do perfil original.
   - Nos posts de filme isso NÃO vale: lá a base é a legenda da distribuidora, sem ver vídeo, sem Whisper.
+
+### Molde NOTÍCIA (conta de notícias, ex.: @portal.exibidor)
+- A arte é SEMPRE nossa — nunca o post da conta. Kit: `claude/kit-noticia/noticia.py` + `base.html` (`python3 noticia.py noticia.json saida/`). Sai em 3 VERSÕES × 2 formatos: **B DESTAQUE** (número/fato grande), **C FILETES** (rótulo entre filetes + manchete), **D ESQUERDA** (alinhado à esquerda, aguenta texto corrido) — STORY 1080x1920 e FEED 1080x1440.
+- Quem escolhe a versão é o RUBÃO (botão ESCOLHE A VERSÃO no card). Nunca escolher por ele nem subir só uma.
+- Fundo: close do vilão/personagem em cima sumindo no meio + pôster nacional com o elenco, escondendo o letreiro do pôster. Pode realçar a peça (ex.: olho do Doutor Destino em verde neon tóxico) — 1x por filme, guardar a imagem tratada.
+- Topo: pílula NOTÍCIA (neon dourado só nos cantinhos). SEM classificação. Letreiro oficial do filme (nunca nome digitado). Pílula pequena de contexto opcional (PRÉ-VENDA, ESTREIA…). Manchete em DM Serif Display (números na altura das letras, ordinal alinhado pelo topo — o kit faz), linhas de apoio em Playfair 700 creme. Sem "fonte".
+- **Texto nunca é cortado nem resumido a ponto de perder informação:** se não cabe, o kit diminui a fonte. Texto longo → escrever pensando na D (texto corrido).
+- Rodapé = o MESMO da Temporada Áurea / Programação V2: AU 80 px (r18, borda 3,5, vidro dourado) + pílula aurumcinema.com.br. Nunca mexer no AU.
+- Legenda: só no post do FEED (celular + PC, regras de legenda abaixo), contando a notícia com o dado certo; o post do STORY vai sem legenda.
 
 ### Entrega em conversa
 - No chat: cada arte como arquivo + as legendas CELULAR e PC no texto da resposta, cada uma num bloco de código (botão de copiar). Mais o ZIP organizado.

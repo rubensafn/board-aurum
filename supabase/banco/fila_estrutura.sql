@@ -451,3 +451,7 @@ alter table public.fila_contas enable row level security;
 alter table public.fila_contas add column if not exists tipo text not null default 'produtora' check (tipo in ('produtora','noticia'));
 -- fila_conta_set_tipo(p_pin, p_id, p_tipo) -> muda o tipo (noticia zera filme_chave). security definer, grant anon/authenticated.
 -- conta inicial de notícia: portal.exibidor
+
+-- ===== v106 (04/12/2026): VERSÕES da arte =====
+alter table public.fila_posts add column if not exists opcoes jsonb, add column if not exists opcao int;
+-- fila_escolher_opcao(p_pin, p_id, p_i) -> arquivos = opcoes[p_i].arquivos, opcao = p_i (não mexe em postado/publicando). grant anon/authenticated.
