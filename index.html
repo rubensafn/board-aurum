@@ -1920,6 +1920,12 @@ html body .ag-sl:not(.cheia)>.ag-ps{padding-left:10px;display:flex;align-items:c
 html body .rdata span{color:#FF3FD2!important}
 html body .rdata span i{color:#FF3FD2!important}
 html body .rdata span b{color:#fff!important}
+/* v140: AGENDA por dia — horário e bolinha CENTRALIZADOS no card (vários no mesmo horário: alinhados ao 1º, os outros embaixo) e a BOLINHA na cor do status (pendente laranja · aprovado roxo · postado verde · erro vermelho) */
+html body .ag-sl.cheia{align-items:center!important;row-gap:6px!important}
+html body .ag-sl.cheia .ag-h{padding-top:0!important;position:relative;align-self:center}
+html body .ag-sl.cheia .ag-h.sub::after{display:none!important}
+html body .ag-sl.cheia .ag-h::after{top:50%!important;transform:translateY(-50%);background:var(--sc,#fff)!important;box-shadow:0 0 8px var(--sc,#fff),0 0 14px var(--sc,#fff)!important}
+.ag-h[data-st="pend"]{--sc:#FF9F1C}.ag-h[data-st="apr"]{--sc:#a78bfa}.ag-h[data-st="ok"]{--sc:#4ade80}.ag-h[data-st="err"]{--sc:#FF3B3B}
 </style>
 </head>
 <body>
@@ -3305,7 +3311,7 @@ function agCount(arr){ const c={}; arr.forEach(p=>{ const s=agStatus(p); c[s]=(c
 function agDiaHTML(dia,arr){ const doDia=arr.filter(p=>p.dia===dia), semH=doDia.filter(p=>agSlot(p.hora)==null); let h='';
   if(semH.length) h+=`<div class="ag-sem-h">SEM HORÁRIO</div><div class="ag-ps">${semH.map(p=>agPill(p,arr)).join('')}</div>`;
   for(let m=540;m<=1320;m+=30){ const ps=doDia.filter(p=>agSlot(p.hora)===m).sort((a,b)=>agMin(a.hora)-agMin(b.hora));
-    h+=`<div class="ag-sl${ps.length?' cheia':''}"><span class="ag-h">${agHH(m)}</span><div class="ag-ps">${ps.length?ps.map(p=>agPill(p,arr)).join(''):'<span class="ag-vazio">livre</span>'}</div></div>`; }
+    h+=ps.length?`<div class="ag-sl cheia">${ps.map((p,i)=>`<span class="ag-h${i?' sub':''}" data-st="${agStatus(p)}">${i?'':agHH(m)}</span><div class="ag-ps">${agPill(p,arr)}</div>`).join('')}</div>`:`<div class="ag-sl"><span class="ag-h">${agHH(m)}</span><div class="ag-ps">${'<span class="ag-vazio">livre</span>'}</div></div>`; }
   return `<div class="ag-grade">${h}</div>`; }
 function agPcHTML(arr){ const t=today(), ds=[]; for(let i=0;i<7;i++){ const d=new Date(); d.setDate(d.getDate()+i); ds.push(iso(d)); }
   let h=`<div class="ag-cols"><span class="ag-ch"></span>${ds.map(d=>{const q=parts(d);return `<span class="ag-ch${d===t?' hj':''}">${d===t?'HOJE':q.w} ${q.d}</span>`;}).join('')}`;
