@@ -196,7 +196,7 @@ begin
   if p_link is null or p_link !~* '^https?://(www\.)?instagram\.com/(p|reel|reels|tv)/[A-Za-z0-9_-]+' then raise exception 'link' using errcode = 'P0001'; end if;
   if p_destino is not null and p_destino not in ('feed','story','feed_story') then raise exception 'destino' using errcode = 'P0001'; end if;
   if p_hora is not null and p_hora !~ '^([01]\d|2[0-3]):[0-5]\d$' then raise exception 'hora' using errcode = 'P0001'; end if;
-  select coalesce(max(num),0)+1 into v_num from public.fila_posts where lote = v_lote or (not arquivado and not postado);
+  v_num := public.fila_num_livre(v_lote);
   v_id := replace(v_lote,'.','-') || '_L' || to_char(clock_timestamp(),'HH24MISSMS');
   insert into public.fila_posts(id, num, nome, filme, tipo, lote, legenda_celular, legenda_pc, arquivos, destino, dia, hora, subido, selo_pendente, legenda_refazer, legenda_pedido, a_fazer, link_origem, pedido_arte, seguir_padrao)
   values (v_id, v_num, 'LINK', nullif(trim(p_filme),''), 'POST', v_lote, nullif(p_legenda,''), nullif(p_legenda,''), '[]'::jsonb, p_destino, p_dia, p_hora, true, false,
@@ -216,7 +216,7 @@ begin
   if p_hora is not null and p_hora !~ '^([01]\d|2[0-3]):[0-5]\d$' then raise exception 'hora' using errcode = 'P0001'; end if;
   v_f := p_arquivos->0;
   v_tipo := case when jsonb_array_length(p_arquivos) > 1 then 'CARROSSEL' when v_f->>'kind' = 'video' then 'VIDEO' else 'POST' end;
-  select coalesce(max(num),0)+1 into v_num from public.fila_posts where lote = v_lote or (not arquivado and not postado);
+  v_num := public.fila_num_livre(v_lote);
   v_id := replace(v_lote,'.','-') || '_U' || to_char(clock_timestamp(),'HH24MISSMS');
   v_nome := regexp_replace(coalesce(v_f->>'nome','POST'), '\.[A-Za-z0-9]+$', '');
   insert into public.fila_posts(id, num, nome, filme, tipo, lote, legenda_celular, legenda_pc, arquivos, destino, dia, hora, subido, selo_pendente, legenda_refazer, legenda_pedido)
@@ -455,3 +455,10 @@ alter table public.fila_contas add column if not exists tipo text not null defau
 -- ===== v106 (04/12/2026): VERSÕES da arte =====
 alter table public.fila_posts add column if not exists opcoes jsonb, add column if not exists opcao int;
 -- fila_escolher_opcao(p_pin, p_id, p_i) -> arquivos = opcoes[p_i].arquivos, opcao = p_i (não mexe em postado/publicando). grant anon/authenticated.
+
+-- v111: número do post = menor livre (usado por fila_novo_post / fila_novo_link e pela varredura)
+create or replace function public.fila_num_livre(p_lote text) returns int language sql stable security definer set search_path to 'public' as $$
+  select min(n)::int from generate_series(1, 1000) n
+  where not exists (select 1 from public.fila_posts f where f.num = n and ((not f.arquivado and not f.postado) or f.lote = p_lote or replace(f.lote,'.','-') = replace(p_lote,'.','-')));
+$$;
+revoke all on function public.fila_num_livre(text) from public, anon, authenticated;

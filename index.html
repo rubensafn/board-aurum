@@ -1868,6 +1868,8 @@ async function rpc(fn,body){
 
 /* ---- datas ---- */
 const pad=n=>String(n).padStart(2,'0');
+/* v111: número do post é reusado (menor livre); POSTADO mostra a data em que postou no lugar do número */
+const numTxt=p=>{ if(p&&p.postado&&p.postado_em){ const d=new Date(p.postado_em); return pad(d.getDate())+'/'+pad(d.getMonth()+1); } return pad(p&&p.num!=null?p.num:0); };
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>iso(new Date());
 const tomorrow=()=>{const d=new Date();d.setDate(d.getDate()+1);return iso(d);};
@@ -1955,7 +1957,7 @@ function rowHTML(p){
   return `<article class="row glass${S.copied===p.id?' copied':''}${S.erroAberto.has(p.id)&&!p.postado&&p.ig_status==='erro'?' erro-open':''}${p.a_fazer?' rafz':''}${S.sel&&S.sel.has(p.id)?' selon':''}" data-row="${esc(p.id)}">
     ${thumb}
     <div class="info">
-      <div class="l1"><span class="num">${esc(pad(p.num??0))}</span><span class="film" data-act="tit">${esc(p.filme||p.nome||'Post')}</span></div>
+      <div class="l1"><span class="num">${esc(numTxt(p))}</span><span class="film" data-act="tit">${esc(p.filme||p.nome||'Post')}</span></div>
       <div class="fname">${esc(p.nome||'')}</div>
       ${p.postado_distribuidora?`<div class="rdata"><span>PRODUTORA <i>—</i> <b>${dmh(p.postado_distribuidora)}</b></span></div>`:''}
       <div class="meta">${p.a_fazer?'<span class="pill afz">A FAZER</span>':''}${p.manual&&!p.postado?'<span class="pill man">VOCÊ POSTA</span>':''}${p.subido&&!p.postado?'<span class="pill sub">SEU POST</span>':''}${p.selo_pendente&&!p.postado?'<span class="pill selo">SELO AU PEDIDO</span>':''}${dayPill}${destPills}${horaPill?`<span class="hrow">${horaPill}</span>`:''}${stPill}${S.copied===p.id?`<span class="pill cp">${I.check} COPIADA</span>`:''}${p.legenda_refazer&&!p.postado?'<span class="pill apr">NOVA LEGENDA PEDIDA</span>':''}${p.comprimido&&fs.length?'<span class="pill comp">COMPRIMIDO</span>':''}${p.arquivos_apagados?'<span class="pill">ARQUIVO APAGADO</span>':''}</div>
@@ -2335,7 +2337,7 @@ window.addEventListener('scroll',syncChip,{passive:true}); window.addEventListen
 function openSheet(id,mode){
   const p=find(id); if(!p) return; S.sheet={id,mode};
   const fs=files(p), c=caps(p), v=verOf(p);
-  const head=`<div class="grab"></div><div class="sh-head">${S.agVolta?`<button class="icon-btn glass sh-volta" data-act="close" aria-label="Voltar">‹</button>`:''}<span class="num">${esc(pad(p.num??0))}</span><span class="film" data-act="tit">${esc(p.filme||'')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="close" aria-label="Fechar">${I.x}</button></div>`;
+  const head=`<div class="grab"></div><div class="sh-head">${S.agVolta?`<button class="icon-btn glass sh-volta" data-act="close" aria-label="Voltar">‹</button>`:''}<span class="num">${esc(numTxt(p))}</span><span class="film" data-act="tit">${esc(p.filme||'')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="close" aria-label="Fechar">${I.x}</button></div>`;
   let body='';
   if(mode==='day'){
     body=daySheetHTML(p);
@@ -3126,7 +3128,7 @@ function agPerto(p,arr){ const m=agMin(p.hora); if(m==null||!p.dia) return null;
 function agPill(p,arr){ const f=files(p)[0], st=agStatus(p), fi=fmtInfo(p,destFixo(p)), hq=horaQual(p), pt=hq?null:agPerto(p,arr);
   const stt={pend:'PENDENTE',apr:'APROVADO',ok:'POSTADO',err:'ERRO'}[st];
   return `<div class="ag-p u-${st}" role="button" tabindex="0" data-act="agp" data-id="${esc(p.id)}" title="Ver detalhes">${f&&!p.arquivos_apagados?`<img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=ag-sem></span>'">`:'<span class="ag-sem"></span>'}
-    <span class="ag-t"><b><em>${esc(pad(p.num??0))}</em>${esc(agSigla(p.filme||p.nome))}</b><small><i class="ag-st">${stt}</i>${fi?esc(fi.t):''}${pt?`<span class="cf">⏱ ${pt.d?pad(pt.d):'00'} ·${esc(pad(pt.num??0))}</span>`:''}</small></span>
+    <span class="ag-t"><b><em>${esc(numTxt(p))}</em>${esc(agSigla(p.filme||p.nome))}</b><small><i class="ag-st">${stt}</i>${fi?esc(fi.t):''}${pt?`<span class="cf">⏱ ${pt.d?pad(pt.d):'00'} ·${esc(pad(pt.num??0))}</span>`:''}</small></span>
     ${agHora(p,hq)}</div>`; }
 function agTrava(p){ return p.postado||p.a_fazer||['criando','publicado'].includes(p.ig_status||''); }
 function agHora(p,hq){ if(hq===undefined) hq=horaQual(p); const tv=agTrava(p);
@@ -3169,7 +3171,7 @@ function agTroca(fn){ const s=$('#sheet'); if(document.activeElement&&document.a
 function agDetalhe(id){ const p=find(id); if(!p) return abrirAgenda(); const fs=files(p), f=fs[0], c=capOf(p), st=agStatus(p), fi=fmtInfo(p,destFixo(p));
   const stt={pend:'PENDENTE',apr:'APROVADO',ok:'POSTADO',err:'ERRO AO POSTAR'}[st];
   const med=!p.arquivos_apagados&&f?`<button class="ag-dm" data-act="agmedia" data-id="${esc(p.id)}" style="--ar:${ar(f)}"><img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="">${fs.length>1?`<span class="multi">${fs.length}</span>`:''}${f.kind==='video'?`<span class="play">${I.play}</span>`:''}</button>`:'';
-  openPanel('agdet',`<div class="grab"></div><div class="sh-head"><button class="icon-btn glass ag-volta" data-act="agvolta" aria-label="Voltar pra agenda">‹</button><span class="num">${esc(pad(p.num??0))}</span><span class="film">${esc(p.filme||p.nome||'Post')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="agvolta" aria-label="Fechar">${I.x}</button></div>
+  openPanel('agdet',`<div class="grab"></div><div class="sh-head"><button class="icon-btn glass ag-volta" data-act="agvolta" aria-label="Voltar pra agenda">‹</button><span class="num">${esc(numTxt(p))}</span><span class="film">${esc(p.filme||p.nome||'Post')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="agvolta" aria-label="Fechar">${I.x}</button></div>
   <div class="sh-body pn-body ag-det u-${st}">${med}
    <div class="ag-dl"><span class="ag-stp u-${st}">${stt}</span>${fi?`<span class="pill fmt${fi.st?' fst':''}">${fi.t}</span>`:''}<span class="pill day">${I.cal} ${esc(p.dia?dayText(p.dia):'SEM DIA')}</span>${agHora(p)}</div>
    ${agTrava(p)?'':`<button class="aprov ag-mudar" data-act="agh" data-id="${esc(p.id)}">${I.clock} MUDAR DIA E HORÁRIO</button>`}
