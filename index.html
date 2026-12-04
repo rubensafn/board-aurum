@@ -1796,6 +1796,20 @@ html body .opc-w .opc-z svg{width:11px!important;height:11px!important}
 .ag-todos .ag-p .pill.ag-hr{grid-column:auto!important;justify-self:end;font-size:10px!important;padding:4px 7px!important;white-space:nowrap}
 .ag-d.ag-all{min-width:64px}
 .ag-d.ag-all b{letter-spacing:.08em}
+/* v117: PENDÊNCIAS — botão laranja vibrante (aviso/pendente) no topo do PC e no menu do celular; pop-up só leitura */
+html body #btnPend,html body .mmenu .hbtn[data-act=pendencias]{color:#fff!important;border:0!important;background:linear-gradient(160deg,rgba(255,170,40,.86),rgba(255,92,0,.6)),#170a02!important;box-shadow:0 0 0 1.5px #FFD1A3,0 0 14px rgba(255,159,28,.55),inset 0 1px 0 rgba(255,255,255,.22)!important}
+html body #btnPend svg,html body .mmenu .hbtn[data-act=pendencias] svg{color:#fff!important;filter:drop-shadow(0 0 6px rgba(255,159,28,.7))!important}
+@media (max-width:759px){ html body #btnPend{display:none!important} }
+@media (min-width:760px){ html body #btnPend{display:inline-flex!important;align-items:center;width:38px!important;min-width:38px;height:38px!important;padding:0!important;justify-content:center;gap:0;border-radius:50%!important;flex:none;margin:0} html body #btnPend span{display:none!important} html body #btnPend svg{width:18px;height:18px} }
+.pd-sec{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.12em;margin:14px 2px 8px;display:flex;align-items:center;gap:8px}
+.pd-sec:first-child{margin-top:2px}
+.pd-sec b{font-family:var(--body,Inter);font-size:10px;min-width:18px;height:18px;border-radius:9px;display:inline-grid;place-items:center;color:#fff;background:rgba(255,255,255,.12)}
+.pd-sec.voce{color:#FF9F1C}.pd-sec.conf{color:#67e8f9}.pd-sec.feitas{color:#4ade80;opacity:.8}
+.pd-i{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;margin-bottom:7px;background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.10);font-size:13px;line-height:1.4;color:#ece8f6}
+.pd-i i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:#FF9F1C;box-shadow:0 0 8px rgba(255,159,28,.8)}
+.pd-i.t-conferir i{background:#67e8f9;box-shadow:0 0 8px rgba(103,232,249,.8)}
+.pd-i.ok{opacity:.5}.pd-i.ok i{background:#4ade80;box-shadow:none}.pd-i.ok span{text-decoration:line-through}
+.pd-vazio{text-align:center;padding:26px 0;font-family:var(--display);letter-spacing:.12em;color:var(--mute);font-size:12px}
 </style>
 </head>
 <body>
@@ -1825,10 +1839,11 @@ html body .opc-w .opc-z svg{width:11px!important;height:11px!important}
     <button class="hbtn hfilmes" data-act="filmes" aria-label="Filmes"></button>
     <button class="hbtn hfilmes" data-act="prods" aria-label="Produtoras"></button>
     <button class="hbtn hfilmes" data-act="agenda" aria-label="Agenda"></button>
+    <button class="hbtn hfilmes" data-act="pendencias" aria-label="Pendências"></button>
     <button class="hbtn mout" data-act="sair" aria-label="Sair"></button>
   </div>
 </header>
-<div class="daysbar"><nav class="days" id="days" aria-label="Filtrar por dia"></nav><button class="selpc" id="selPc" data-act="selmodo" title="Selecionar vários posts">SELECIONAR</button><button class="clearall" id="clrAll" data-act="clearall" aria-label="Apagar todos os postados" title="Apagar todos os postados" hidden></button></div>
+<div class="daysbar"><nav class="days" id="days" aria-label="Filtrar por dia"></nav><button class="hbtn hfilmes" id="btnPend" data-act="pendencias" aria-label="Pendências" title="Pendências: o que está em andamento e o que falta conferir"></button><button class="selpc" id="selPc" data-act="selmodo" title="Selecionar vários posts">SELECIONAR</button><button class="clearall" id="clrAll" data-act="clearall" aria-label="Apagar todos os postados" title="Apagar todos os postados" hidden></button></div>
 <button class="fchip glass" id="fchip" data-act="fsheet" aria-label="Filtrar por dia"></button>
 <button class="fab" id="fab" data-act="fsheet" aria-label="Filtrar por dia" hidden></button>
 <button class="fabnovo" id="fabNovo" data-act="novo" aria-label="Novo post" hidden></button>
@@ -1845,6 +1860,7 @@ const SB_URL='https://gdtfwmqbvsqtxtccrydv.supabase.co', SB_KEY='sb_publishable_
 const SESSAO_HORAS=8;
 const AU='<svg viewBox="56.18 55.44 252.95 195.8" aria-hidden="true"><path fill="url(#augold)" d="M187.42,205.8c5.1,11.57,9.72,19.4,13.83,23.5,4.11,4.1,7.91,6.15,11.36,6.15v2.41h-71.14v-2.41c1.48,0,3.05-.24,4.69-.72,1.64-.48,3.170-1.28,4.57-2.41,1.4-1.12,2.55-2.61,3.46-4.46.9-1.85,1.36-4.14,1.36-6.87,0-4.01-1.32-9.16-3.95-15.43l-6.18-13.26c-2.96,7.23-6.51,13.86-10.62,19.89-4.12,6.03-8.52,11.17-13.22,15.43-4.69,4.26-9.47,7.59-14.33,10-4.86,2.41-9.6,3.62-14.2,3.62-8.89,0-15.48-2.05-19.76-6.15-4.28-4.1-6.63-10-7.04-17.72-.41-7.71.99-17.11,4.2-28.2,3.21-11.09,7.86-23.62,13.96-37.6l38.29-86.05h2.47l62.25,140.29ZM82.19,185.79c0,8.84,2.47,15.55,7.41,20.13,4.94,4.58,10.78,6.87,17.54,6.87s13.17-2.33,19.76-6.99c6.58-4.66,11.61-11.81,15.07-21.45l-32.11-71.83-18.03,39.05c-3.3,7.55-5.72,14.1-7.29,19.64-1.570,5.54-2.35,10.41-2.35,14.58Z"/><path fill="url(#augold)" d="M299.07,163.84v-83.68c0-16.64-14.91-14.65-14.91-14.65h-16.57v2.4c8.22,1.12,14.26,6.52,18.13,16.2,3.86,9.68,5.79,22.12,5.79,37.33v55.93c0,7.36-1.18,13.88-3.53,19.56-2.35,5.68-5.41,10.36-9.19,14.04-3.78,3.68-8.1,6.48-12.97,8.4-4.87,1.92-9.82,2.88-14.85,2.88-1.38,0-2.76-.08-4.14-.22-3.81-.39-7.59-1.31-11.35-2.78-5.12-2-9.65-5-13.6-9-3.95-4-7.14-9-9.57-15-2.44-6-3.65-13-3.65-21v-86.17c0-6.24.75-10.76,2.27-13.56,1.51-2.8,3.69-5,6.55-6.6v-2.4h-51.61v2.4c3.02,1.6,5.29,3.8,6.8,6.6,1.51,2.8,2.27,7.32,2.27,13.56v67.41l20.7,46.66s0,.01,0,.02c5.76,13.06,9.68,18.49,11.95,20.75,3.37,3.36,5.01,3.53,5.02,3.53,4.97,0,8.99,4.03,8.99,9v.47c5.38,1.28,10.8,1.94,16.27,1.94,3.02,0,6-.2,8.95-.59,4.6-.61,9.13-1.69,13.58-3.25,7.3-2.56,13.8-6.36,19.51-11.4,5.59-4.94,10.13-11.12,13.63-18.52h0c.07-.15.16-.29.22-.44,1.26-3.44,2.62-6.86,3.59-10.4,1.04-3.79,1.44-7.68,1.63-11.59.28-5.920.07-11.9.07-17.83Z"/></svg>';
 const I={
+  pend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11"/><circle cx="5" cy="18" r="1.4"/></svg>',
   grid:'<svg class="mi-g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.6"/><rect x="14" y="4" width="6" height="6" rx="1.6"/><rect x="4" y="14" width="6" height="6" rx="1.6"/><rect x="14" y="14" width="6" height="6" rx="1.6"/></svg>',
   x2:'<svg class="mi-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   at:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>',
@@ -2582,6 +2598,16 @@ function pcDigitou(){
     try{ const r=await edge({action:'conta_preview',pin:S.pin,arroba:q}); if(S.pcPrev&&S.pcPrev.q===q){ S.pcPrev={q,...r}; pcSugRender(); } }
     catch(_){ if(S.pcPrev&&S.pcPrev.q===q){ S.pcPrev=null; pcSugRender(); } } },700);
 }
+/* v117: PENDÊNCIAS — só leitura (quem escreve é o Claude nas conversas, igual ao HANDOFF). Consulta o banco só ao abrir. */
+async function abrirPend(){
+  openPanel('pend',panelHead('PENDÊNCIAS','O que está em andamento no board')+`<div class="sh-body pn-body" id="pendBody"><div class="pd-vazio">carregando…</div></div>`);
+  try{ const r=await rpc('fila_pendencias_list',{p_pin:S.pin})||[]; const b=$('#pendBody'); if(!b) return;
+    const ab=r.filter(x=>!x.feita), ft=r.filter(x=>x.feita);
+    const it=x=>`<div class="pd-i${x.feita?' ok':''} t-${esc(x.tipo)}"><i></i><span>${esc(x.texto)}</span></div>`;
+    const sec=(t,arr,cl)=>arr.length?`<div class="pd-sec ${cl}">${t} <b>${arr.length}</b></div>${arr.map(it).join('')}`:'';
+    b.innerHTML=(ab.length?sec('ESPERANDO VOCÊ',ab.filter(x=>x.tipo==='voce'),'voce')+sec('FALTA CONFERIR',ab.filter(x=>x.tipo==='conferir'),'conf'):'<div class="pd-vazio">NADA EM ANDAMENTO</div>')+sec('FEITAS (7 DIAS)',ft,'feitas');
+  }catch(e){ if(e.code==='28000'){closePanel();logout('Senha inválida');return;} const b=$('#pendBody'); if(b) b.innerHTML='<div class="pd-vazio">Não carregou. Tenta de novo.</div>'; }
+}
 async function abrirProds(){
   S.pcDD=false; S.pcFilme='';
   openPanel('prods',panelHead('PRODUTORAS','Contas do Instagram que a varredura busca')+`<div class="sh-body pn-body">${contasHTML()}</div>`);
@@ -2943,6 +2969,7 @@ document.addEventListener('click',e=>{
   else if(a==='sair'){ menuAbre(false); logout(''); }
   else if(a==='filmes'){ menuAbre(false); abrirFilmes(); }
   else if(a==='prods'){ menuAbre(false); abrirProds(); }
+  else if(a==='pendencias'){ menuAbre(false); abrirPend(); }
   else if(a==='pctog') contaToggle(+b.dataset.k);
   else if(a==='pcadd') contaAdd();
   else if(a==='pcuse'){ const i=$('#pcin'); if(i){ i.value='@'+b.dataset.k; } contaAdd(); }
@@ -3028,7 +3055,7 @@ $('#tab-pend').onclick=()=>goView('pend');
 $('#tab-done').onclick=()=>goView('done');
 $('#tab-apr').onclick=()=>goView('apr');
 $('#tab-resv').onclick=()=>goView('resv');
-$('#logout').innerHTML=I.out+'<span>SAIR</span>'; $('#btnFilmes').innerHTML=I.film+'<span>FILMES</span>'; $('#btnHor').innerHTML=I.chart+'<span>HORÁRIOS</span>'; $('#btnNovo').innerHTML=I.plus+'<span>NOVO POST</span>'; $('#fabNovo').innerHTML=I.plus; $('#clrAll').innerHTML=I.trash+'<span>APAGAR TODOS</span>'; $('#logout').onclick=()=>logout(''); $('#btnMenu').innerHTML=I.grid+I.x2; const mm=$('#mmenu').children; mm[0].innerHTML=I.chart+'<span>HORÁRIOS</span>'; mm[1].innerHTML=I.film+'<span>FILMES</span>'; mm[2].innerHTML=I.at+'<span>PRODUTORAS</span>'; mm[4].innerHTML=I.out+'<span>SAIR</span>'; mm[3].innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnAg').innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnAgM').innerHTML=I.agl; $('#btnProd').innerHTML=I.at+'<span>PRODUTORAS</span>';
+$('#logout').innerHTML=I.out+'<span>SAIR</span>'; $('#btnFilmes').innerHTML=I.film+'<span>FILMES</span>'; $('#btnHor').innerHTML=I.chart+'<span>HORÁRIOS</span>'; $('#btnNovo').innerHTML=I.plus+'<span>NOVO POST</span>'; $('#fabNovo').innerHTML=I.plus; $('#clrAll').innerHTML=I.trash+'<span>APAGAR TODOS</span>'; $('#logout').onclick=()=>logout(''); $('#btnMenu').innerHTML=I.grid+I.x2; const mm=$('#mmenu').children; mm[0].innerHTML=I.chart+'<span>HORÁRIOS</span>'; mm[1].innerHTML=I.film+'<span>FILMES</span>'; mm[2].innerHTML=I.at+'<span>PRODUTORAS</span>'; mm[5].innerHTML=I.out+'<span>SAIR</span>'; mm[4].innerHTML=I.pend+'<span>PENDÊNCIAS</span>'; $('#btnPend').innerHTML=I.pend+'<span>PENDÊNCIAS</span>'; mm[3].innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnAg').innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnAgM').innerHTML=I.agl; $('#btnProd').innerHTML=I.at+'<span>PRODUTORAS</span>';
 document.addEventListener('click',e=>{ if(S.menu&&!e.target.closest('#mmenu,#btnMenu')) menuAbre(false); },true);
 $('#logo').innerHTML=AU;
 if(!/^board\.aurumcinema\.com\.br$/.test(location.hostname)) $('#envtag').hidden=false; // selo DEV fora do link oficial

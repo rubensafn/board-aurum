@@ -462,3 +462,22 @@ create or replace function public.fila_num_livre(p_lote text) returns int langua
   where not exists (select 1 from public.fila_posts f where f.num = n and ((not f.arquivado and not f.postado) or f.lote = p_lote or replace(f.lote,'.','-') = replace(p_lote,'.','-')));
 $$;
 revoke all on function public.fila_num_livre(text) from public, anon, authenticated;
+
+-- v117: PENDÊNCIAS do board (só leitura no board; quem escreve é o Claude nas conversas, junto do HANDOFF)
+create table if not exists public.fila_pendencias(
+  id bigserial primary key,
+  texto text not null,
+  tipo text not null default 'voce' check (tipo in ('voce','conferir')),
+  feita boolean not null default false,
+  criado_em timestamptz not null default now(),
+  feita_em timestamptz
+);
+alter table public.fila_pendencias enable row level security;
+revoke all on public.fila_pendencias from anon, authenticated;
+create or replace function public.fila_pendencias_list(p_pin text) returns setof public.fila_pendencias
+language plpgsql security definer set search_path to 'public','extensions' as $$
+begin
+  if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode='28000'; end if;
+  return query select * from public.fila_pendencias where not feita or feita_em > now() - interval '7 days' order by feita, tipo, criado_em;
+end $$;
+grant execute on function public.fila_pendencias_list(text) to anon, authenticated;
