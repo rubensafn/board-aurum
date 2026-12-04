@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (03/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
+<!-- CÓPIA de segurança (04/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
 # BOARD-VARREDURA — o que escolher, quando postar e como subir no board
 
 **Pra que serve:** regras da postagem do @aurum.cinema pelo board — a varredura das produtoras (nuvem) e a tarefa das artes do PC. Também vale quando uma conversa sobe post no board.
@@ -85,6 +85,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - `buscar` (o Rubão escreveu só o nome): procurar na web o Instagram OFICIAL (produtora ou perfil oficial do filme — nunca fã-clube, fofoca ou ator), conferir com `varrer` (limit 1) que a API enxerga. Achou → `status='confirmar', sugerido='<arroba>', nota=null`. Não achou → `nota='Não achei o Instagram oficial. Cola o @ aqui.'` (fica `buscar`). Nunca varrer antes de o Rubão tocar em É ESSA.
 - **Sugestão automática (1x por filme):** filme marcado SEM material novo nas contas varridas e sem nenhuma linha em `fila_contas` com o `filme_chave` dele (qualquer status, inclusive `recusado`) → procurar na web perfil oficial próprio; achou e a API enxerga → inserir como `confirmar` (origem `varredura`). Recusado = nunca sugerir de novo pra esse filme.
 - Nunca adicionar, ligar, desligar ou apagar conta sozinho (só sugerir).
+- **Contas de NOTÍCIAS (`fila_contas.tipo='noticia'`, seção NOTÍCIAS do PRODUTORAS — ex.: @portal.exibidor):** a varredura LÊ os posts (`varrer` normal, mesmas regras de ligada/`ok`) mas NUNCA baixa nem reposta o post deles. Só interessa notícia de filme MARCADO na aba FILMES (bilheteria, ranking, pré-venda, prêmio, recorde, data). Achou → registra o shortcode em `fila_vistos` (`baixado`, motivo `noticia`) e sobe UM card A FAZER em PENDENTES: `filme` = o filme, `link_origem` = link do post, `pedido_arte` = `NOTÍCIA: <o fato em 1 frase, com o número/posição/data certos>`, `seguir_padrao=true`. A arte é a NOSSA, no molde NOTÍCIA do BOARD-ARTES. Enquanto esse molde não estiver no BOARD-ARTES, NÃO fazer a arte: deixa o card A FAZER com `ajuste_resposta='Notícia anotada · falta o molde de notícia'`. Mesma notícia em outra conta = não repetir.
 - Contas de base (não dá pra apagar no board, só desligar): @sonypicturesbr · @wbpictures_br · @paramountbrasil · @disneystudiosbr · @marvelbrasil · @parisfilmes · @diamondfilmsbr.
 
 ### Pedidos do board (sempre primeiro)
@@ -129,7 +130,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - Texto vencido: `select … from fila_posts where not aprovado and not postado and not arquivado`.
 
 ### Varredura
-- Contas: `select c.arroba from fila_contas c left join fila_filmes f on f.chave=c.filme_chave where c.ativo and c.arroba is not null and c.status in ('ok','conferir') and (c.filme_chave is null or f.ativo)` (máx. 40).
+- Contas: `select c.arroba from fila_contas c left join fila_filmes f on f.chave=c.filme_chave where c.ativo and c.arroba is not null and c.status in ('ok','conferir') and (c.filme_chave is null or f.ativo) and c.tipo='produtora'` (máx. 40). Contas `tipo='noticia'` NÃO entram aqui (ver Contas de NOTÍCIAS).
 - POST `https://gdtfwmqbvsqtxtccrydv.supabase.co/functions/v1/fila-admin` com o FILA_TOKEN (o token da Meta NUNCA sai do servidor):
   - `{"action":"varrer","token":"…","users":[…],"limit":12}` → `{contas:{arroba:[{permalink,media_type,media_product_type,timestamp,caption,children}]}}` (não traz o arquivo de vídeo; horários em UTC).
   - `{"action":"feed","token":"…","limit":60,"insights":true}` → últimos posts do @aurum.cinema com reach/total_interactions/saved/shares. `insights` vem como texto `{'data':[{name, values:[{value}]}]}` → `ast.literal_eval`.

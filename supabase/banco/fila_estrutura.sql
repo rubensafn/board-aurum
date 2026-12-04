@@ -446,3 +446,8 @@ alter table public.fila_contas enable row level security;
 --   fila_conta_confirmar(p_pin, p_id, p_aceita)   -> É ESSA: arroba=sugerido, 'ok'; NÃO É: sugestão da varredura vira 'recusado', do Rubão volta pra 'buscar'
 -- edge fila-admin v22: ação conta_check (senha) confere o @ na Meta e grava ok/erro.
 -- v91: fila_contas_conhecidas(p_pin) -> (arroba, posts): contas do fila_vistos que ainda não estão em fila_contas (sugestões ao digitar). edge v23: conta_preview (senha, não grava).
+
+-- ===== v102 (04/12/2026): PRODUTORAS — contas de NOTÍCIAS (a varredura lê, a arte é nossa) =====
+alter table public.fila_contas add column if not exists tipo text not null default 'produtora' check (tipo in ('produtora','noticia'));
+-- fila_conta_set_tipo(p_pin, p_id, p_tipo) -> muda o tipo (noticia zera filme_chave). security definer, grant anon/authenticated.
+-- conta inicial de notícia: portal.exibidor

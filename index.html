@@ -1689,6 +1689,8 @@ body.menu-on .mmenu .hbtn:nth-child(5){transition-delay:.2s}
   html body .top #btnAgM svg{width:18px;height:18px;filter:drop-shadow(0 0 6px rgba(236,72,153,.7))}
   html body .mmenu .hbtn[data-act=agenda]{display:none!important}
 }
+/* v102: PRODUTORAS — seção NOTÍCIAS (conta que a varredura LÊ; a arte é a nossa, nunca o post dela) */
+.pcrow small.g{color:#fde68a!important;text-shadow:0 0 8px rgba(251,191,36,.45)}
 </style>
 </head>
 <body>
@@ -2431,19 +2433,20 @@ function contasHTML(){
     if(c.status==='conferir') return '<small class="w">CONFERINDO…</small>';
     if(c.status==='erro') return `<small class="r">${esc(c.nota||'A API NÃO ACHOU ESSA CONTA')}</small>`;
     if(c.filme_chave&&!fOn(c.filme_chave)) return `<small class="w">${esc(tit(c.filme_chave))} · FILME DESMARCADO, NÃO VARRE</small>`;
+    if(c.tipo==='noticia') return '<small class="g">NOTÍCIA · A GENTE FAZ A NOSSA ARTE</small>';
     return c.filme_chave?`<small class="b">SÓ DO FILME · ${esc(tit(c.filme_chave))}</small>`:(c.origem==='base'?'<small class="c">PRODUTORA</small>':'<small class="m">ADICIONADA POR VOCÊ</small>'); };
   const row=c=>c.status==='confirmar'?ask(c):`<div class="flrow pcrow${c.ativo?' on':''}${c.status!=='ok'?' wait':''}"><button class="fltog" data-act="pctog" data-k="${c.id}" aria-pressed="${!!c.ativo}">${av(c)}
       <span class="flt"><b>${c.arroba?'@'+esc(c.arroba):esc(c.nome||'')}</b>${c.arroba&&c.nome?`<small>${esc(c.nome)}</small>`:''}${st(c)}</span><span class="sw" aria-hidden="true"></span></button>
       ${c.origem!=='base'?`<button class="flx" data-act="pcdel" data-k="${c.id}" aria-label="Tirar da lista">${I.x}</button>`:''}</div>`;
   const cs=S.contas, pede=cs.filter(c=>c.status==='confirmar'||c.status==='erro'), resto=cs.filter(c=>!pede.includes(c));
-  const ger=resto.filter(c=>!c.filme_chave), fil=resto.filter(c=>c.filme_chave);
+  const not=resto.filter(c=>c.tipo==='noticia'), ger=resto.filter(c=>!c.filme_chave&&c.tipo!=='noticia'), fil=resto.filter(c=>c.filme_chave);
   const sec=(n,arr,cont)=>arr.length?`<div class="pn-sec">${n}${cont?` <i>${arr.filter(c=>c.ativo).length}/${arr.length}</i>`:''}</div><div class="fl-list">${arr.map(row).join('')}</div>`:'';
-  return add+sec('PRECISA DE VOCÊ',pede,false)+sec('PRODUTORAS',ger,true)+sec('CONTAS DE FILME',fil,true)+(cs.length?'':'<div class="fl-empty">Nenhuma conta ainda.</div>');
+  return add+sec('PRECISA DE VOCÊ',pede,false)+sec('PRODUTORAS',ger,true)+sec('NOTÍCIAS',not,true)+sec('CONTAS DE FILME',fil,true)+(cs.length?'':'<div class="fl-empty">Nenhuma conta ainda.</div>');
 }
-function pcDD(fsel){ const k=S.pcFilme||'', cur=fsel.find(f=>f.chave===k), lab=cur?'Só do filme: '+cur.titulo:'Produtora / geral (vale pra todos os filmes)';
+function pcDD(fsel){ const k=S.pcFilme||'', cur=fsel.find(f=>f.chave===k), NT='Notícias (lê o post e a gente faz a nossa arte)', lab=k==='__noticia'?NT:cur?'Só do filme: '+cur.titulo:'Produtora / geral (vale pra todos os filmes)';
   const op=(v,t)=>`<button type="button" class="pc-op${v===k?' sel':''}" data-act="pcfil" data-k="${esc(v)}">${esc(t)}${v===k?I.check:''}</button>`;
   return `<div class="pc-dd${S.pcDD?' open':''}"><button type="button" class="pc-ddb" data-act="pcdd" aria-expanded="${!!S.pcDD}"><span>${esc(lab)}</span><i aria-hidden="true"></i></button>
-    ${S.pcDD?`<div class="pc-ddl">${op('','Produtora / geral (vale pra todos os filmes)')}${fsel.map(f=>op(f.chave,'Só do filme: '+f.titulo)).join('')}</div>`:''}</div>`; }
+    ${S.pcDD?`<div class="pc-ddl">${op('','Produtora / geral (vale pra todos os filmes)')}${op('__noticia',NT)}${fsel.map(f=>op(f.chave,'Só do filme: '+f.titulo)).join('')}</div>`:''}</div>`; }
 const pcRedraw=()=>{ if(S.panel!=='prods') return; const i=$('#pcin'), v=i&&i.value, b=$('#sheet .sh-body'), st=b?b.scrollTop:0; panelBody(contasHTML()); if(v&&$('#pcin')) $('#pcin').value=v; const b2=$('#sheet .sh-body'); if(b2) b2.scrollTop=st; };
 
 /* v91: PRODUTORAS — enquanto digita: sugere contas conhecidas (já cadastradas + de onde a varredura já puxou post) e confere o @ ao vivo na Meta (pausa de 0,7 s; grátis; não grava nada) */
@@ -2488,10 +2491,10 @@ async function conferirConta(c){
   catch(_){ toast('@'+c.arroba+' salva · a varredura confere'); }
 }
 async function contaAdd(){
-  const i=$('#pcin'), t=(i&&i.value||'').trim(), fk=S.pcFilme||''; if(!t){ toast('Cola o @ ou escreve o nome'); if(i) i.focus(); return; }
+  const i=$('#pcin'), t=(i&&i.value||'').trim(), fk0=S.pcFilme||'', fk=fk0==='__noticia'?'':fk0; if(!t){ toast('Cola o @ ou escreve o nome'); if(i) i.focus(); return; }
   if(/^[A-Za-z0-9._]{1,30}$/.test(t)&&(/[._0-9]/.test(t)||(S.pcPrev&&S.pcPrev.achou&&S.pcPrev.q===t.toLowerCase()))){ if(i) i.value='@'+t; return contaAdd(); }
   try{ const c=await rpc('fila_conta_add',{p_pin:S.pin,p_texto:t,p_filme:fk});
-    const r=Array.isArray(c)?c[0]:c; S.contas=(S.contas||[]).filter(x=>x.id!==r.id); S.contas.push(r); if(i) i.value=''; S.pcPrev=null; S.pcFilme=''; S.pcDD=false; pcRedraw();
+    let r=Array.isArray(c)?c[0]:c; if(fk0==='__noticia'){ const n=await rpc('fila_conta_set_tipo',{p_pin:S.pin,p_id:r.id,p_tipo:'noticia'}); r=(Array.isArray(n)?n[0]:n)||r; } S.contas=(S.contas||[]).filter(x=>x.id!==r.id); S.contas.push(r); if(i) i.value=''; S.pcPrev=null; S.pcFilme=''; S.pcDD=false; pcRedraw();
     if(r.arroba) await conferirConta(r); else toast('Salvo · a próxima varredura acha o Instagram de “'+r.nome+'”'); }
   catch(_){ toast('Não salvou. Tenta de novo.'); }
 }
@@ -2843,7 +2846,7 @@ document.addEventListener('click',e=>{
   else if(a==='agh'){ e.stopPropagation(); agHoraToque(id); }
   else if(a==='agvolta'){ agTroca(abrirAgenda); }
   else if(a==='agcard'){ closePanel(); S.agScroll=0; irPost(id); }
-  else if(a==='agmedia'){ closePanel(); S.agVolta='det:'+id; setTimeout(()=>openSheet(id,'media'),40); }
+  else if(a==='agmedia'){ S.agVolta='det:'+id; agTroca(()=>openSheet(id,'media')); }
   else if(a==='nvmodo'){ S.nv.modo=b.dataset.v; nvRender(); }
   else if(a==='nvpadrao'){ S.nv.padrao=!S.nv.padrao; nvRender(); }
   else if(a==='nvmic') nvMic();
