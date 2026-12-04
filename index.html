@@ -1813,7 +1813,7 @@ html body #btnPend svg,html body .mmenu .hbtn[data-act=pendencias] svg{color:#ff
 /* v118: ⏱ de post perto = botão PRÓPRIO ao lado do horário (card e AGENDA), laranja-avermelhado; ida e volta entre os dois posts */
 .hrow{display:inline-flex;align-items:stretch;gap:6px;flex-wrap:nowrap}.hrow .pill.perto{height:auto!important;font-size:10.5px;padding:0 8px 0 7px}
 .pill.perto,html body .pill.perto{display:inline-flex;align-items:center;gap:4px;flex:none;padding:0 9px 0 7px;height:30px;border-radius:999px;font:800 11px/1 var(--body,Inter);color:#fff;cursor:pointer;
-  background:linear-gradient(160deg,rgba(255,107,53,.85),rgba(220,60,20,.6)),#1a0802!important;box-shadow:0 0 0 1.5px #FFC2A8,0 0 12px rgba(255,107,53,.5)!important;border:0!important}
+  background:linear-gradient(160deg,rgba(255,107,53,.85),rgba(220,60,20,.6)),#1a0802!important;box-shadow:0 0 12px rgba(255,107,53,.5)!important;border:1px solid #FFC2A8!important;box-sizing:border-box}
 .pill.perto svg{width:12px;height:12px;color:#fff}
 .pill.perto u{text-decoration:none;padding:1px 5px;border-radius:999px;background:rgba(0,0,0,.35);font-size:10px}
 .ag-hw{display:inline-flex;align-items:center;gap:5px;justify-self:end}
@@ -1823,16 +1823,13 @@ html body #btnPend svg,html body .mmenu .hbtn[data-act=pendencias] svg{color:#ff
 .ag-td-h.pend b{color:#FF9F1C}
 .ag-pdia{font-family:var(--display);font-weight:700;font-size:9.5px;letter-spacing:.12em;color:var(--mute);margin:4px 2px 0}
 .ag-pdia.late{color:#FF6B35}
-/* v119: PÍLULAS PREENCHIDAS (igual ao horário escolhido / ⏱): DIA, FORMATO, HORÁRIO e ⏱ com fundo de vidro na cor + contorno + brilho, texto/ícone brancos.
+/* v119/v121: PÍLULAS PREENCHIDAS: DIA, FORMATO e ⏱ (o HORÁRIO voltou pra PÍLULA CONTORNO a pedido do Rubão) com fundo de vidro na cor + contorno + brilho, texto/ícone brancos.
    ⏱ NÃO é toda redonda: mesmo raio e altura da pílula do horário. AGENDA: ⏱ embaixo do horário, à direita. */
 .meta .pill.day{--dc:#67e8f9}.meta .pill.day[data-tone="today"]{--dc:#FF9F1C}.meta .pill.day[data-tone="tomorrow"]{--dc:#a78bfa}.meta .pill.day[data-tone="late"]{--dc:#FF6B35}
 html body .meta .pill.day{color:#fff!important;border:1px solid var(--dc)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--dc) 78%,transparent),color-mix(in srgb,var(--dc) 45%,transparent)),#120c18!important;box-shadow:0 0 12px color-mix(in srgb,var(--dc) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.2)!important}
 html body .meta .pill.day svg{color:#fff!important}
 html body .pill.fmt:not(.ftg){background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 78%,transparent),color-mix(in srgb,var(--fc) 45%,transparent)),#120c18!important;box-shadow:0 0 12px color-mix(in srgb,var(--fc) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.2)!important}
 html body .pill.fmt.ftg{background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 78%,transparent),color-mix(in srgb,var(--fc) 45%,transparent)),#120c18!important}
-html body .pill.hora[class*=" hn"]{background:linear-gradient(160deg,color-mix(in srgb,var(--hc) 78%,transparent),color-mix(in srgb,var(--hc) 45%,transparent)),#120c18!important;box-shadow:0 0 12px color-mix(in srgb,var(--hc) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.2)!important}
-html body .pill.hora[class*=" hn"] svg{color:#fff!important}
-html body .pill.hora[class*=" hn"] .hpct,html body .pill.hora[class*=" hn"] .hpct b{color:#fff!important}
 html body .pill.perto{height:auto!important;min-height:24px;border-radius:8px!important;padding:0 9px!important;font:700 10px/1 var(--body,Inter)!important;letter-spacing:.06em;gap:5px}
 html body .hrow .pill.perto{height:24px!important;min-height:0;font-size:10px!important;padding:0 8px!important}html body .hrow .pill.perto svg{width:11px;height:11px}
 html body .pill.perto u{border-radius:5px;padding:2px 5px}

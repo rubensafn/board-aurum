@@ -8,4 +8,5 @@
 
 ## PÍLULA PREENCHIDA (estilo novo, v119+ — o preferido)
 - Fundo de vidro NA COR (degradê ~78% → 45% da cor sobre escuro), contorno na cor, brilho (glow) da cor, texto e ícone BRANCOS. Igual ao horário escolhido na grade e ao ⏱.
+- Usada hoje em: DIA, FORMATO, ⏱ e box PROD. O HORÁRIO ficou em PÍLULA CONTORNO (decisão do Rubão).
 - Raio 8 px (não toda redonda) pra encaixar uma ao lado/embaixo da outra.
