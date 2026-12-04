@@ -1588,13 +1588,13 @@ body.menu-on .mmenu .hbtn:nth-child(5){transition-delay:.2s}
 .ag-d{flex:none;min-width:60px;padding:7px 10px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display);color:#e9e5f5;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(255,255,255,.14);position:relative}
 .ag-d b{font-size:10px;letter-spacing:.1em}.ag-d span{font-size:13px;font-weight:700}
 .ag-d i{font-style:normal;font-family:var(--body,Inter);font-size:9.5px;display:flex;gap:3px}
-.ag-d i u{text-decoration:none;min-width:15px;height:15px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+.ag-d i u,.ag-td-h i u{text-decoration:none;min-width:15px;height:15px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
 .ag-d.on{background:linear-gradient(160deg,rgba(167,139,250,.42),rgba(124,58,237,.22)),#140d22;box-shadow:0 0 0 1.5px #ddd6fe,0 0 12px rgba(167,139,250,.5)}
 .ag-d.late b{color:#FF6B35}
 .ag-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:10.5px;color:#bdb6cf;padding:0 2px 8px}
 .ag-leg span{display:inline-flex;align-items:center;gap:5px}.ag-leg span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
 .u-pend{--c:#FF9F1C}.u-apr{--c:#a78bfa}.u-ok{--c:#4ade80}.u-err{--c:#FF3B3B}
-.ag-d i u.u-pend,.ag-d i u.u-apr,.ag-d i u.u-ok,.ag-d i u.u-err{background:color-mix(in srgb,var(--c) 70%,#000)}
+.ag-d i u.u-pend,.ag-d i u.u-apr,.ag-d i u.u-ok,.ag-d i u.u-err,.ag-td-h i u{background:color-mix(in srgb,var(--c) 70%,#000)}
 .ag-grade{display:flex;flex-direction:column}
 .ag-sl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start;min-height:34px;border-top:1px dashed rgba(255,255,255,.08);padding:4px 0}
 .ag-sl.cheia{border-top-color:rgba(255,255,255,.16)}
@@ -1780,6 +1780,18 @@ html body .opc-w .opc-z svg{width:11px!important;height:11px!important}
   html body #dock #dockBox #fab{color:#fff!important;border:1.5px solid #a5f3fc!important;background:linear-gradient(160deg,rgba(103,232,249,.62),rgba(8,145,178,.42)),#07121a!important;box-shadow:0 0 14px rgba(103,232,249,.5),inset 0 1px 0 rgba(255,255,255,.3)!important}
   html body #dock #dockBox #fab svg{stroke:#fff!important;filter:drop-shadow(0 0 4px rgba(103,232,249,.9))!important}
 }
+/* v114: AGENDA → TODOS (celular): chip TODOS no começo da fileira dos dias; um bloco por dia com cabeçalho; pílula compacta (capa 26 px, texto menor), horário sempre visível */
+.ag-todos{display:flex;flex-direction:column;gap:14px;padding-bottom:6px}
+.ag-td-h{display:flex;align-items:center;gap:8px;margin:0 2px 7px;font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.1em;color:#e9e5f5}
+.ag-td-h span{color:var(--mute);letter-spacing:.06em}.ag-td-h i{margin-left:auto;font-style:normal;display:flex;gap:4px;font-family:var(--body,Inter);font-size:9.5px;letter-spacing:0}
+.ag-td-h.hj b{color:#FF9F1C}.ag-td-h.late b{color:#FF6B35}
+.ag-td-ps{display:flex;flex-direction:column;gap:6px}
+.ag-todos .ag-p{grid-template-columns:26px minmax(0,1fr) auto!important;padding:4px 6px 4px 9px!important;gap:7px!important}
+.ag-todos .ag-p img,.ag-todos .ag-p .ag-sem{width:26px!important;height:26px!important}
+.ag-todos .ag-t b{font-size:10.5px}.ag-todos .ag-t small{font-size:9px}
+.ag-todos .ag-p .pill.ag-hr{grid-column:auto!important;justify-self:end;font-size:10px!important;padding:4px 7px!important;white-space:nowrap}
+.ag-d.ag-all{min-width:64px}
+.ag-d.ag-all b{letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -3157,14 +3169,20 @@ function agPcHTML(arr){ const t=today(), ds=[]; for(let i=0;i<7;i++){ const d=ne
   if(semH) h+=`<span class="ag-hc" style="color:#FF6B35">S/H</span>${ds.map(d=>`<div class="ag-cc">${arr.filter(p=>p.dia===d&&agSlot(p.hora)==null).map(p=>agPill(p,arr)).join('')}</div>`).join('')}`;
   for(let m=540;m<=1320;m+=30) h+=`<span class="ag-hc">${agHH(m)}</span>${ds.map(d=>`<div class="ag-cc">${arr.filter(p=>p.dia===d&&agSlot(p.hora)===m).sort((a,b)=>agMin(a.hora)-agMin(b.hora)).map(p=>agPill(p,arr)).join('')}</div>`).join('')}`;
   return h+'</div>'; }
-function agCorpo(){ const arr=agPosts(), ds=agDias(); if(!ds.includes(S.agDia)) S.agDia=today(); const t=today(), pc=matchMedia('(min-width:760px)').matches;
+/* v114: TODOS na AGENDA (celular) — todos os dias juntos, um bloco por dia, só os horários com post; pílula compacta, horário sempre visível */
+function agTodosHTML(ds,arr){ const t=today(); let h='';
+  ds.forEach(d=>{ const doDia=arr.filter(p=>p.dia===d); if(!doDia.length) return; const q=parts(d);
+    const ord=doDia.slice().sort((a,b)=>(agMin(a.hora)??9999)-(agMin(b.hora)??9999));
+    h+=`<div class="ag-td"><div class="ag-td-h${d===t?' hj':''}${d<t?' late':''}"><b>${d===t?'HOJE':d<t?'ATRASO':q.w}</b><span>${q.d}/${pad(+d.slice(5,7))}</span><i>${agCount(doDia)}</i></div><div class="ag-ps ag-td-ps">${ord.map(p=>agPill(p,arr)).join('')}</div></div>`; });
+  return `<div class="ag-todos">${h||'<span class="ag-vazio">nada agendado</span>'}</div>`; }
+function agCorpo(){ const arr=agPosts(), ds=agDias(); if(S.agDia!=='todos'&&!ds.includes(S.agDia)) S.agDia=today(); const t=today(), pc=matchMedia('(min-width:760px)').matches;
   const atrasados=arr.filter(p=>!p.postado&&p.dia&&p.dia<t);
-  const dias=`<div class="ag-dias${pc?' pc-off':''}">${ds.map(d=>{const q=parts(d), n=agCount(arr.filter(p=>p.dia===d));return `<button class="ag-d${d===S.agDia?' on':''}${d<t?' late':''}" data-act="agdia" data-d="${d}"><b>${d===t?'HOJE':d<t?'ATRASO':q.w}</b><span>${q.d}/${pad(+d.slice(5,7))}</span><i>${n||'&nbsp;'}</i></button>`;}).join('')}</div>`;
+  const dias=`<div class="ag-dias${pc?' pc-off':''}"><button class="ag-d ag-all${S.agDia==='todos'?' on':''}" data-act="agdia" data-d="todos"><b>TODOS</b><span>${arr.filter(p=>p.dia&&(p.dia>=t||!p.postado)).length}</span><i>&nbsp;</i></button>${ds.map(d=>{const q=parts(d), n=agCount(arr.filter(p=>p.dia===d));return `<button class="ag-d${d===S.agDia?' on':''}${d<t?' late':''}" data-act="agdia" data-d="${d}"><b>${d===t?'HOJE':d<t?'ATRASO':q.w}</b><span>${q.d}/${pad(+d.slice(5,7))}</span><i>${n||'&nbsp;'}</i></button>`;}).join('')}</div>`;
   const leg=`<div class="ag-leg"><span class="u-pend">pendente</span><span class="u-apr">aprovado</span><span class="u-ok">postado</span><span class="u-err">erro</span><span style="--c:#FF6B35">⏱ = menos de 30 min de outro post</span></div>`;
   const sem=arr.filter(p=>!p.dia&&!p.postado);
   const semDia=sem.length?`<div class="ag-sem-h">SEM DIA</div><div class="ag-ps" style="margin-bottom:10px">${sem.map(p=>agPill(p,arr)).join('')}</div>`:'';
   const atr=pc&&atrasados.length?`<div class="ag-sem-h">ATRASADOS</div><div class="ag-ps" style="margin-bottom:10px">${atrasados.map(p=>agPill(p,arr)).join('')}</div>`:'';
-  return dias+leg+semDia+atr+(pc?agPcHTML(arr):agDiaHTML(S.agDia,arr)); }
+  return dias+leg+semDia+atr+(pc?agPcHTML(arr):S.agDia==='todos'?agTodosHTML(ds,arr):agDiaHTML(S.agDia,arr)); }
 function abrirAgenda(){ menuAbre(false); S.agVolta=false; agDesempilha();
   openPanel('agenda',panelHead('AGENDA','Toca no horário pra mudar · no post pra ver os detalhes')+`<div class="sh-body pn-body" id="agBody">${agCorpo()}</div>`); $('#sheet').classList.add('sh-ag'); const bd=$('#agBody'); if(bd&&S.agScroll) requestAnimationFrame(()=>{ bd.scrollTop=S.agScroll; }); }
 function agRefaz(){ const u=$('#sheetUnder .pn-body'); if(u){ u.innerHTML=agCorpo(); u.scrollTop=S.agScroll||0; } const b=$('#agBody'); if(b&&S.panel==='agenda'){ const st=b.scrollTop; b.innerHTML=agCorpo(); b.scrollTop=st; } }
