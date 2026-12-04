@@ -1674,6 +1674,21 @@ body.menu-on .mmenu .hbtn:nth-child(5){transition-delay:.2s}
 .ag-p .pill.ag-hr{grid-column:2;justify-self:start}
 @media (min-width:760px){ .ag-cols .ag-p{grid-template-columns:26px minmax(0,1fr)!important} .ag-cols .ag-p .pill.ag-hr{grid-column:1/-1} .ag-cols .ag-t b{font-size:10px} }
 @media (min-width:760px){ html body .ag-cols .ag-p .pill.ag-hr{font-size:9.5px!important;padding:4px 6px!important;letter-spacing:0!important;gap:4px} html body .ag-cols .ag-p .pill.ag-hr .hpct{margin-left:4px;padding-left:4px} html body .ag-cols .ag-p{padding-right:4px!important} }
+/* v102 (04/12): AGENDA fica no FUNDO, escurecida, quando abre o post/horário por cima (não fecha e reabre) */
+#sheetUnder.sh-under{z-index:50!important;pointer-events:none!important;transition:scale .28s cubic-bezier(.2,.9,.25,1),filter .28s ease!important}
+#sheetUnder.sh-under.on{scale:.94;filter:brightness(.4) saturate(.75)}
+.sheet.sh-pop{animation:shPop .3s cubic-bezier(.2,.9,.25,1)}
+.sheet.sh-pop>*{animation:shPopIn .26s ease both}
+@keyframes shPop{from{scale:.95}to{scale:1}}
+@keyframes shPopIn{from{opacity:0}to{opacity:1}}
+/* v102: AGENDA no celular sai do menu e fica AO LADO do botão do menu — redondo 38 px, vidro ROSA, ícone lista+relógio (não confunde com o 📅 do DOCK) */
+.hagm{display:none}
+@media (max-width:759px){
+  html body .top #btnAgM{display:grid!important;place-items:center;flex:0 0 auto;width:38px!important;height:38px!important;padding:0!important;border:0!important;border-radius:999px!important;color:#fff!important;
+    background:linear-gradient(160deg,rgba(236,72,153,.9),rgba(190,24,93,.62)),#1d0412!important;box-shadow:0 0 0 1.5px #fbcfe8,0 0 14px rgba(236,72,153,.6),inset 0 1px 0 rgba(255,255,255,.22)!important}
+  html body .top #btnAgM svg{width:18px;height:18px;filter:drop-shadow(0 0 6px rgba(236,72,153,.7))}
+  html body .mmenu .hbtn[data-act=agenda]{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -1695,6 +1710,7 @@ body.menu-on .mmenu .hbtn:nth-child(5){transition-delay:.2s}
     <button class="hbtn hfilmes" id="btnAg" data-act="agenda" aria-label="Agenda" title="Agenda: todos os posts por dia e horário"></button>
     <button class="hbtn hnovo" id="btnNovo" data-act="novo" aria-label="Novo post" title="Subir um post seu"></button>
     <button class="icon-btn" id="logout" aria-label="Sair" title="Sair"></button>
+    <button class="hbtn hagm" id="btnAgM" data-act="agenda" aria-label="Agenda" title="Agenda"></button>
     <button class="hbtn hmenu" id="btnMenu" data-act="menu" aria-label="Mais opções" aria-expanded="false"></button>
   </div>
   <div class="mmenu" id="mmenu" aria-hidden="true">
@@ -1739,6 +1755,7 @@ const I={
   dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  agl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M3 12h5M3 18h6"/><circle cx="16.5" cy="15.5" r="5"/><path d="M16.5 13v2.6l1.7 1"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
   pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
   undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
@@ -2293,9 +2310,9 @@ function slideUI(tr){ const n=tr.children.length, i=Math.round(tr.scrollLeft/tr.
   tr.querySelectorAll('video').forEach((v,k)=>{ if(k!==i) v.pause(); }); }
 function closeSheet(){
   if(!S.sheet) return; const v=$('#sheet video'); if(v) v.pause();
+  if(S.agVolta){ const w=S.agVolta, sid=S.sheet.id; S.agVolta=false; S.sheet=null; patchRow(sid); agTroca(()=>{ if(w.startsWith('det:')) agDetalhe(w.slice(4)); else abrirAgenda(); }); return; }
   $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); lockScroll(false);
   const id=S.sheet.id; S.sheet=null; setTimeout(()=>{ if(!S.sheet) $('#sheet').innerHTML=''; },320); patchRow(id);
-  if(S.agVolta){ const v=S.agVolta; S.agVolta=false; setTimeout(()=>{ if(S.sheet||S.panel) return; if(v.startsWith('det:')) agDetalhe(v.slice(4)); else abrirAgenda(); },340); }
 }
 
 /* ---- v85: PC — pop-up com todos os dias da série ---- */
@@ -2352,7 +2369,7 @@ async function edge(body){ const r=await fetch(EDGE,{method:'POST',headers:{'Con
 const chaveFilme=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function openPanel(kind,html){ $('#sheet').classList.toggle('sh-serie',kind==='serie'); S.panel=kind; $('#sheet').innerHTML=html; $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open'); lockScroll(true); }
 function panelBody(html){ const b=$('#sheet .sh-body'); if(b&&S.panel) b.innerHTML=html; }
-function closePanel(){ if(!S.panel) return; $('#sheet').classList.remove('sh-ag','sh-agd'); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); S.panel=null; $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); lockScroll(false);
+function closePanel(){ if(!S.panel) return; agDesempilha(); $('#sheet').classList.remove('sh-ag','sh-agd'); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); S.panel=null; $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); lockScroll(false);
   setTimeout(()=>{ if(!S.sheet&&!S.fsheet&&!S.panel) $('#sheet').innerHTML=''; },320); }
 const panelHead=(t,sub)=>`<div class="grab"></div><div class="sh-head"><span class="film">${t}${sub?`<small class="fname sh">${sub}</small>`:''}</span><button class="icon-btn glass" data-act="pclose" aria-label="Fechar">${I.x}</button></div>`;
 
@@ -2824,7 +2841,7 @@ document.addEventListener('click',e=>{
   else if(a==='agdia'){ S.agDia=b.dataset.d; agRefaz(); }
   else if(a==='agp') agToque(id);
   else if(a==='agh'){ e.stopPropagation(); agHoraToque(id); }
-  else if(a==='agvolta'){ closePanel(); setTimeout(abrirAgenda,40); }
+  else if(a==='agvolta'){ agTroca(abrirAgenda); }
   else if(a==='agcard'){ closePanel(); S.agScroll=0; irPost(id); }
   else if(a==='agmedia'){ closePanel(); S.agVolta='det:'+id; setTimeout(()=>openSheet(id,'media'),40); }
   else if(a==='nvmodo'){ S.nv.modo=b.dataset.v; nvRender(); }
@@ -2871,7 +2888,7 @@ document.addEventListener('focusout',e=>{ const i=e.target.closest('[data-act="t
 document.addEventListener('change',e=>{ const i=e.target.closest('[data-act="time"]'); if(!i||isMobile()) return; i.dataset.orig=i.value; if(S.sheet) closeSheet(); setHora(i.dataset.id,i.value||null); });
 document.addEventListener('change',e=>{ if(e.target.id==='edate'&&e.target.value){ S.ed.dia=e.target.value; edRefresh(); return; } if(e.target.id==='ehin'&&e.target.value){ S.ed.hora=e.target.value; const r=$('#edres'); if(r) r.textContent='POSTA '+dayText(S.ed.dia)+' ÀS '+S.ed.hora; return; } });
 document.addEventListener('change',e=>{ const i=e.target.closest('[data-act="date"]'); if(!i||isMobile()) return; i.dataset.orig=i.value; if(S.sheet) closeSheet(); setDia(i.dataset.id,i.value||null); });
-$('#sheetBg').addEventListener('click',()=>{ if(S.panel){ if(!(S.nv&&S.nv.busy)) closePanel(); } else if(S.fsheet) closeFilterSheet(); else closeSheet(); });
+$('#sheetBg').addEventListener('click',()=>{ if(S.panel==='agdet'){ agTroca(abrirAgenda); return; } if(S.panel){ if(!(S.nv&&S.nv.busy)) closePanel(); } else if(S.fsheet) closeFilterSheet(); else closeSheet(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(S.panel){ if(!(S.nv&&S.nv.busy)) closePanel(); } else if(S.fsheet) closeFilterSheet(); else closeSheet(); } });
 /* v29: troca de aba com cara de troca de página — os posts (e a linha de dias) saem deslizando pro lado e a aba nova entra do outro lado */
 let vAnim=0;
@@ -2897,7 +2914,7 @@ $('#tab-pend').onclick=()=>goView('pend');
 $('#tab-done').onclick=()=>goView('done');
 $('#tab-apr').onclick=()=>goView('apr');
 $('#tab-resv').onclick=()=>goView('resv');
-$('#logout').innerHTML=I.out+'<span>SAIR</span>'; $('#btnFilmes').innerHTML=I.film+'<span>FILMES</span>'; $('#btnHor').innerHTML=I.chart+'<span>HORÁRIOS</span>'; $('#btnNovo').innerHTML=I.plus+'<span>NOVO POST</span>'; $('#fabNovo').innerHTML=I.plus; $('#clrAll').innerHTML=I.trash+'<span>APAGAR TODOS</span>'; $('#logout').onclick=()=>logout(''); $('#btnMenu').innerHTML=I.grid+I.x2; const mm=$('#mmenu').children; mm[0].innerHTML=I.chart+'<span>HORÁRIOS</span>'; mm[1].innerHTML=I.film+'<span>FILMES</span>'; mm[2].innerHTML=I.at+'<span>PRODUTORAS</span>'; mm[4].innerHTML=I.out+'<span>SAIR</span>'; mm[3].innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnAg').innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnProd').innerHTML=I.at+'<span>PRODUTORAS</span>';
+$('#logout').innerHTML=I.out+'<span>SAIR</span>'; $('#btnFilmes').innerHTML=I.film+'<span>FILMES</span>'; $('#btnHor').innerHTML=I.chart+'<span>HORÁRIOS</span>'; $('#btnNovo').innerHTML=I.plus+'<span>NOVO POST</span>'; $('#fabNovo').innerHTML=I.plus; $('#clrAll').innerHTML=I.trash+'<span>APAGAR TODOS</span>'; $('#logout').onclick=()=>logout(''); $('#btnMenu').innerHTML=I.grid+I.x2; const mm=$('#mmenu').children; mm[0].innerHTML=I.chart+'<span>HORÁRIOS</span>'; mm[1].innerHTML=I.film+'<span>FILMES</span>'; mm[2].innerHTML=I.at+'<span>PRODUTORAS</span>'; mm[4].innerHTML=I.out+'<span>SAIR</span>'; mm[3].innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnAg').innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnAgM').innerHTML=I.agl; $('#btnProd').innerHTML=I.at+'<span>PRODUTORAS</span>';
 document.addEventListener('click',e=>{ if(S.menu&&!e.target.closest('#mmenu,#btnMenu')) menuAbre(false); },true);
 $('#logo').innerHTML=AU;
 if(!/^board\.aurumcinema\.com\.br$/.test(location.hostname)) $('#envtag').hidden=false; // selo DEV fora do link oficial
@@ -3050,14 +3067,19 @@ function agCorpo(){ const arr=agPosts(), ds=agDias(); if(!ds.includes(S.agDia)) 
   const semDia=sem.length?`<div class="ag-sem-h">SEM DIA</div><div class="ag-ps" style="margin-bottom:10px">${sem.map(p=>agPill(p,arr)).join('')}</div>`:'';
   const atr=pc&&atrasados.length?`<div class="ag-sem-h">ATRASADOS</div><div class="ag-ps" style="margin-bottom:10px">${atrasados.map(p=>agPill(p,arr)).join('')}</div>`:'';
   return dias+leg+semDia+atr+(pc?agPcHTML(arr):agDiaHTML(S.agDia,arr)); }
-function abrirAgenda(){ menuAbre(false); S.agVolta=false;
+function abrirAgenda(){ menuAbre(false); S.agVolta=false; agDesempilha();
   openPanel('agenda',panelHead('AGENDA','Toca no horário pra mudar · no post pra ver os detalhes')+`<div class="sh-body pn-body" id="agBody">${agCorpo()}</div>`); $('#sheet').classList.add('sh-ag'); const bd=$('#agBody'); if(bd&&S.agScroll) requestAnimationFrame(()=>{ bd.scrollTop=S.agScroll; }); }
-function agRefaz(){ const b=$('#agBody'); if(b&&S.panel==='agenda'){ const st=b.scrollTop; b.innerHTML=agCorpo(); b.scrollTop=st; } }
+function agRefaz(){ const u=$('#sheetUnder .pn-body'); if(u){ u.innerHTML=agCorpo(); u.scrollTop=S.agScroll||0; } const b=$('#agBody'); if(b&&S.panel==='agenda'){ const st=b.scrollTop; b.innerHTML=agCorpo(); b.scrollTop=st; } }
 function agGuarda(){ const bd=$('#agBody'); S.agScroll=bd?bd.scrollTop:0; }
 function agHoraToque(id){ const p=find(id); if(!p) return;
   if(agTrava(p)){ toast(p.postado?'Esse já foi postado.':p.a_fazer?'Espera a varredura fazer esse post.':'Esse está saindo agora no Instagram.'); return; }
-  if(S.panel==='agenda') agGuarda(); S.agVolta=S.panel==='agdet'?'det:'+id:'agenda'; closePanel(); setTimeout(()=>openSheet(id,'edit'),60); }
-function agToque(id){ const p=find(id); if(!p) return; if(S.panel==='agenda') agGuarda(); closePanel(); setTimeout(()=>agDetalhe(id),40); }
+  if(S.panel==='agenda'){ agGuarda(); agEmpilha(); } S.agVolta=S.panel==='agdet'?'det:'+id:'agenda'; agTroca(()=>openSheet(id,'edit')); }
+function agToque(id){ const p=find(id); if(!p) return; if(S.panel==='agenda'){ agGuarda(); agEmpilha(); } agTroca(()=>agDetalhe(id)); }
+/* v102: a AGENDA fica NO FUNDO (escurecida) enquanto o pop-up do post/horário abre por cima — nunca fecha e reabre */
+function agEmpilha(){ const s=$('#sheet'); let u=$('#sheetUnder'); if(!u){ u=document.createElement('section'); u.id='sheetUnder'; u.setAttribute('aria-hidden','true'); s.before(u); }
+  u.className=s.className+' sh-under'; u.innerHTML=s.innerHTML; u.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id')); const b=u.querySelector('.pn-body'); if(b) b.scrollTop=S.agScroll||0; requestAnimationFrame(()=>u.classList.add('on')); }
+function agDesempilha(){ const u=$('#sheetUnder'); if(u) u.remove(); }
+function agTroca(fn){ const s=$('#sheet'); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); S.panel=null; S.sheet=null; s.classList.remove('sh-ag','sh-agd','sh-serie','sh-fixa','sh-pop'); fn(); void s.offsetWidth; s.classList.add('sh-pop'); }
 function agDetalhe(id){ const p=find(id); if(!p) return abrirAgenda(); const fs=files(p), f=fs[0], c=capOf(p), st=agStatus(p), fi=fmtInfo(p,destFixo(p));
   const stt={pend:'PENDENTE',apr:'APROVADO',ok:'POSTADO',err:'ERRO AO POSTAR'}[st];
   const med=!p.arquivos_apagados&&f?`<button class="ag-dm" data-act="agmedia" data-id="${esc(p.id)}" style="--ar:${ar(f)}"><img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="">${fs.length>1?`<span class="multi">${fs.length}</span>`:''}${f.kind==='video'?`<span class="play">${I.play}</span>`:''}</button>`:'';
@@ -3070,6 +3092,25 @@ function agDetalhe(id){ const p=find(id); if(!p) return abrirAgenda(); const fs=
    <div class="ag-sec">LEGENDA</div><div class="captext">${c?esc(c):'<i>Sem legenda</i>'}</div>
    <div class="sh-acts">${c?`<button class="act" data-act="copy" data-id="${esc(p.id)}">${I.copy} COPIAR LEGENDA</button>`:''}<button class="act primary" data-act="agcard" data-id="${esc(p.id)}">IR PRO CARD ›</button></div>
   </div>`); $('#sheet').classList.add('sh-agd'); }
+
+/* v102 (04/12): ARRASTAR PRA VOLTAR — arrastar da esquerda pra direita dentro do pop-up faz o mesmo que a ‹ (só onde existe voltar).
+   Começa a 16 px da borda (a borda é do iPhone) até 45% da largura; NÃO pega a faixa de baixo (onde fica o aviso, que some arrastando pro lado). */
+(function(){ let sw=null; const sh=()=>$('#sheet');
+  const temVolta=()=>{ const s=sh(); return s&&s.classList.contains('open')&&(s.querySelector('.sh-head [aria-label^="Voltar"]')||(S.sheet&&S.agVolta)); };
+  const rolaLado=el=>{ for(let e=el;e&&e!==document.body;e=e.parentElement){ if(e.scrollWidth>e.clientWidth+2){ const o=getComputedStyle(e).overflowX; if(o==='auto'||o==='scroll') return true; } } return false; };
+  document.addEventListener('touchstart',e=>{ sw=null; if(e.touches.length!==1||!temVolta()) return; const t=e.touches[0], W=innerWidth, H=innerHeight;
+    if(t.clientX<16||t.clientX>W*.45||t.clientY>H-150) return; if(!sh().contains(e.target)||rolaLado(e.target)||e.target.closest('input,textarea')) return;
+    sw={x:t.clientX,y:t.clientY,on:false}; },{passive:true});
+  document.addEventListener('touchmove',e=>{ if(!sw) return; const t=e.touches[0], dx=t.clientX-sw.x, dy=t.clientY-sw.y;
+    if(!sw.on){ if(Math.abs(dy)>12&&Math.abs(dy)>dx){ sw=null; return; } if(dx>14&&dx>Math.abs(dy)*1.4){ sw.on=true; sh().style.transition='none'; } else return; }
+    sh().style.translate=Math.max(0,dx)+'px 0'; sh().style.opacity=String(Math.max(.55,1-dx/700)); },{passive:true});
+  const fim=e=>{ if(!sw) return; const on=sw.on, t=(e.changedTouches||[])[0], dx=t?t.clientX-sw.x:0; sw=null; const s=sh(); if(!on) return;
+    s.style.transition='translate .22s ease,opacity .22s ease';
+    if(dx>Math.min(110,innerWidth*.28)){ s.style.translate=''; s.style.opacity=''; setTimeout(()=>{ s.style.transition=''; },230);
+      const b=s.querySelector('.sh-head [aria-label^="Voltar"]'); if(b) b.click(); else closeSheet(); }
+    else { s.style.translate=''; s.style.opacity=''; setTimeout(()=>{ s.style.transition=''; },230); } };
+  document.addEventListener('touchend',fim,{passive:true}); document.addEventListener('touchcancel',fim,{passive:true});
+})();
 </script>
 </body>
 </html>
