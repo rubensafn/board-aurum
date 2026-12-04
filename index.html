@@ -1901,6 +1901,8 @@ html body .pill.day svg,html body .meta .pill.day svg{color:var(--dc)!important;
 html body .pill.hora[class*=" hn"] svg{color:var(--hc)!important;stroke:var(--hc)!important}
 html body .pill.fmt svg{color:var(--fc,currentColor)!important;stroke:var(--fc,currentColor)!important}
 .pill.day{--dc:#67e8f9}.pill.day[data-tone="today"]{--dc:#FF9F1C}.pill.day[data-tone="tomorrow"]{--dc:#a78bfa}.pill.day[data-tone="late"]{--dc:#FF6B35}
+/* v137: LÓGICA DA PÍLULA — a palavra principal (CARROSSEL, ESTÁTICO, HOJE, horário…) em BRANCO; tudo que é complemento (nº de lâminas "6 ·", %, ícone, divisória) na COR DO CONTORNO */
+html body .pill.fmt .pn{font-style:normal;color:var(--fc)!important;margin-right:4px}
 </style>
 </head>
 <body>
@@ -2041,12 +2043,12 @@ function destFixo(p){ const fs=p.arquivos||[], f=fs[0]; if(!f) return null; cons
   return alto?null:'feed'; }
 /* v78: pílula de FORMATO (neon, no estilo da pílula de horário) */
 function fmtInfo(p,fixo){ const fs=p.arquivos||[], n=fs.length, f=fs[0]; if(!n) return null;
-  if(n>1) return seqStories(p)?{t:n+' · STORIES',st:1}:{t:n+' · CARROSSEL'};
+  if(n>1) return seqStories(p)?{t:n+' · STORIES',h:'<i class="pn">'+n+' ·</i> STORIES',st:1}:{t:n+' · CARROSSEL',h:'<i class="pn">'+n+' ·</i> CARROSSEL'};
   if(f.kind!=='video') return fixo==='story'?{t:'STORY',st:1}:{t:'ESTÁTICO'};
   if(fixo==='story') return {t:'STORY',st:1}; if(fixo==='feed') return {t:'REELS'};
   return {t:'REELS',tg:1}; }
 function fmtPill(p,fixo,trava){ const x=fmtInfo(p,fixo); if(!x) return '';
-  if(!x.tg) return `<span class="pill fmt${x.st?' fst':''}">${x.t}</span>`;
+  if(!x.tg) return `<span class="pill fmt${x.st?' fst':''}">${x.h||x.t}</span>`;
   const on=p.destino!=='feed'; /* padrão = REELS + STORY */
   /* v95: pílula em 2 partes — a palavra STORY aparece SEMPRE: ✓ STORY (ligado, magenta) ou ✕ STORY (desligado, apagado e riscado) */
   return `<button class="pill fmt ftg${on?' fon':' foff'}" data-act="fmtst" data-id="${esc(p.id)}" ${trava?'disabled':''} aria-pressed="${on}" aria-label="${on?'Reels e Story · toca pra tirar o Story':'Só Reels, sem Story · toca pra pôr o Story'}">REELS<i class="fsg${on?'':' off'}">${on?I.check:I.x}<b>STORY</b></i></button>`; }
@@ -2173,7 +2175,7 @@ function serieHTML(k,g){ g=g.slice().sort((a,b)=>(a.dia||'').localeCompare(b.dia
   const st=x=>x.postado?'ok':x.ig_status==='erro'?'err':x.aprovado?'apr':'pend', apr=S.view==='apr'; /* v81: status de cada dia + aprovar a série inteira */
   return `<article class="row glass serie${on?' on':''}" data-serie="${esc(k)}"><button class="thumb" data-act="serie" data-s="${esc(k)}" aria-label="Abrir série">${f?`<img src="${esc(f.poster||f.url)}" alt="" loading="lazy">`:''}</button>
     <div class="info"><div class="l1"><span class="num">${g.length}×</span><span class="film" data-act="tit">${esc(p.filme||'Stories')}</span></div>
-    <div class="meta">${fi?`<span class="pill fmt${fi.st?' fst':''}">${fi.t}</span>`:''}<span class="pill fmt sdias">${dm(g[0].dia)} → ${dm(g[g.length-1].dia)} · ${g.length} DIAS</span><span class="pill fmt shora">${I.clock} ${esc(hs)}</span></div>
+    <div class="meta">${fi?`<span class="pill fmt${fi.st?' fst':''}">${fi.h||fi.t}</span>`:''}<span class="pill fmt sdias">${dm(g[0].dia)} → ${dm(g[g.length-1].dia)} · ${g.length} DIAS</span><span class="pill fmt shora">${I.clock} ${esc(hs)}</span></div>
     <div class="sdchips">${g.map(x=>`<span class="sdc ${st(x)}">${dm(x.dia)}<span class="sdh"> · ${esc(x.hora||'—')}</span></span>`).join('')}</div>
     <button class="aprov serie-ap${apr?' des':''}" data-act="serieap" data-s="${esc(k)}">${apr?I.undo+' DESAPROVAR OS '+g.length+' DIAS':I.send+' APROVAR OS '+g.length+' DIAS'}</button>
     <div class="acts"><button class="ib cyan serie-ver" data-act="serie" data-s="${esc(k)}">${on?'FECHAR':'VER DIAS'}</button><button class="ib cyan" data-act="seedit" data-s="${esc(k)}" aria-label="Editar dias e horário" title="Editar dias e horário">${I.pen}</button><button class="ib red" data-act="seriedel" data-s="${esc(k)}" aria-label="Rejeitar a série" title="Rejeitar a série">${I.trash}</button></div></div></article>
@@ -3330,7 +3332,7 @@ function agDetalhe(id){ const p=find(id); if(!p) return abrirAgenda(); const fs=
   const med=!p.arquivos_apagados&&f?`<button class="ag-dm" data-act="agmedia" data-id="${esc(p.id)}" style="--ar:${ar(f)}"><img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="">${fs.length>1?`<span class="multi">${fs.length}</span>`:''}${f.kind==='video'?`<span class="play">${I.play}</span>`:''}</button>`:'';
   openPanel('agdet',`<div class="grab"></div><div class="sh-head"><button class="icon-btn glass ag-volta" data-act="agvolta" aria-label="Voltar pra agenda">‹</button><span class="num">${esc(numTxt(p))}</span><span class="film">${esc(p.filme||p.nome||'Post')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="agvolta" aria-label="Fechar">${I.x}</button></div>
   <div class="sh-body pn-body ag-det u-${st}">${med}
-   <div class="ag-dl"><span class="ag-stp u-${st}">${stt}</span>${fi?`<span class="pill fmt${fi.st?' fst':''}">${fi.t}</span>`:''}<span class="pill day">${I.cal} ${esc(p.dia?dayText(p.dia):'SEM DIA')}</span>${agHora(p)}</div>
+   <div class="ag-dl"><span class="ag-stp u-${st}">${stt}</span>${fi?`<span class="pill fmt${fi.st?' fst':''}">${fi.h||fi.t}</span>`:''}<span class="pill day">${I.cal} ${esc(p.dia?dayText(p.dia):'SEM DIA')}</span>${agHora(p)}</div>
    ${agTrava(p)?'':`<button class="aprov ag-mudar" data-act="agh" data-id="${esc(p.id)}">${I.clock} MUDAR DIA E HORÁRIO</button>`}
    ${p.postado_distribuidora?`<div class="rdata"><span>PROD <i>—</i> <b>${dmh(p.postado_distribuidora)}</b></span></div>`:''}
    ${p.aviso&&!p.postado?`<div class="aviso">${I.hand}<span>${esc(p.aviso)}</span></div>`:''}

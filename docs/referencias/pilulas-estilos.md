@@ -2,7 +2,7 @@
 # Estilo das pílulas do board
 
 ## PÍLULA PADRÃO (a que vale pra TODAS) = o jeito do HORÁRIO e do ESTÁTICO
-- Fundo levemente tingido da cor (degradê 34% → 12%), contorno 1 px na cor, brilho leve (0 0 12px a 40%), texto BRANCO, ícone NA COR DO CONTORNO.
+- Fundo levemente tingido da cor (degradê 34% → 12%), contorno 1 px na cor, brilho leve (0 0 12px a 40%), palavra principal BRANCA; complemento (ícone, nº de lâminas, %, divisória) NA COR DO CONTORNO.
 - CSS de referência: `.pill.fmt` (camada do ESTÁTICO) e `.pill.hora[class*=" hn"]`; DIA e PROD usam a mesma receita (camada v123).
 
 ## Não usar
