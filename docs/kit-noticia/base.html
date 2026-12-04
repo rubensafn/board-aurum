@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;500&family=DM+Serif+Display&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070504}
+.ab{position:absolute}
+#p1{left:-90px;top:-300px;width:1260px;height:1890px;object-fit:cover}
+#p2{left:-110px;top:-200px;width:1300px;height:1950px;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.6) 50%,transparent 64%)}
+#fade{inset:0;background:linear-gradient(180deg,rgba(7,5,4,.55) 0%,rgba(7,5,4,0) 9%,rgba(7,5,4,0) 46%,rgba(7,5,4,.8) 60%,#070504 69%,#070504 100%)}
+#warm{inset:0;background:radial-gradient(70% 24% at 50% 74%,rgba(255,150,50,.15),transparent 70%)}
+#green{inset:0;background:radial-gradient(60% 22% at 50% 57%,rgba(60,194,74,.15),transparent 70%)}
+.sel{backdrop-filter:blur(18px) saturate(1.25) brightness(.85);-webkit-backdrop-filter:blur(18px) saturate(1.25) brightness(.85);
+ background:linear-gradient(90deg,rgba(240,170,60,.95) 0%,rgba(240,170,60,.45) 6%,rgba(240,170,60,0) 14%,rgba(255,255,255,.05) 50%,rgba(240,170,60,0) 86%,rgba(240,170,60,.45) 94%,rgba(240,170,60,.95) 100%);
+ border:2px solid #FFE0A8;color:#fff;text-shadow:0 0 12px rgba(240,160,40,.95),0 0 2px rgba(255,255,255,.6);
+ box-shadow:0 0 10px rgba(240,160,40,.85),0 0 30px rgba(240,160,40,.5),0 0 64px rgba(240,160,40,.25),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 18px rgba(255,224,168,.25)}
+#pill{top:168px;height:96px;padding:0 56px;padding-left:calc(56px + .3em);border-radius:48px;white-space:nowrap;font:700 42px/92px "Libre Caslon Text";letter-spacing:.3em}
+.cx{left:50%;transform:translateX(-50%)}
+#rate{right:60px;top:187px;width:58px;height:58px;border-radius:12px;background:#EE7A00;color:#fff;font:700 30px/58px "Libre Caslon Text";text-align:center}
+#logo{filter:drop-shadow(0 4px 18px rgba(0,0,0,.75)) drop-shadow(0 0 30px rgba(60,194,74,.28))}
+.glass{backdrop-filter:blur(18px) saturate(1.25) brightness(.8);-webkit-backdrop-filter:blur(18px) saturate(1.25) brightness(.8);
+ background:linear-gradient(150deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 45%,rgba(0,0,0,.12) 100%);border:1.5px solid rgba(247,178,104,.95);
+ box-shadow:0 8px 30px rgba(0,0,0,.3),0 0 14px rgba(247,178,104,.3),inset 0 1px 0 rgba(255,255,255,.28)}
+.k{display:inline-block;height:62px;padding:0 40px;padding-left:calc(40px + .36em);border-radius:31px;font:700 24px/60px "Libre Caslon Text";letter-spacing:.36em;color:#FFF3DF;white-space:nowrap}
+.gold{color:#FFD38A;text-shadow:0 0 22px rgba(255,160,50,.85),0 0 60px rgba(255,120,20,.4)}
+.ln{height:2px;background:linear-gradient(90deg,transparent,rgba(247,178,104,.9),transparent)}
+/* rodapé = o MESMO da Programação V2 / Temporada Áurea (AU 80 px, r18, borda 3,5, img 6/11/61) */
+.line{display:inline-flex;align-items:center;gap:18px}
+#au{position:relative;width:80px;height:80px;border-radius:18px;flex:none;
+ backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+ background:linear-gradient(150deg,rgba(255,255,255,0.13) 0%,rgba(255,255,255,0.024) 48%,rgba(0,0,0,0.08) 100%),rgba(222,148,36,0.64);
+ border:3.5px solid rgb(255,206,120);box-shadow:0 0 20px rgba(240,160,40,0.5),inset 0 1px 0 rgba(255,255,255,0.22)}
+#au img{position:absolute;left:6px;top:11px;width:61px}
+#url{height:80px;padding:0 40px;border-radius:40px;white-space:nowrap;font-family:"Libre Caslon Text";font-size:36px;line-height:77px;color:#FFF3DF;letter-spacing:0.02em}
+#url b{font-weight:700;color:#FFD38A}
+.o{display:inline-block;font-size:.44em;line-height:.8;vertical-align:top;margin:.2em 0 0 .04em;padding-bottom:.06em;border-bottom:.085em solid currentColor;box-shadow:0 .09em .25em -.12em rgba(255,140,30,.6)}
+%CSS%
+</style></head><body>
+<img id="p1" class="ab" src="a/p1.jpg"><img id="p2" class="ab" src="a/p2.jpg">
+<div id="fade" class="ab"></div><div id="green" class="ab"></div><div id="warm" class="ab"></div>
+%BODY%
+</body></html>
