@@ -1840,6 +1840,10 @@ html body .meta .pill.day svg,html body .rdata span i,html body .rdata span b{co
 /* v124: ⏱ — número do post sem a bolinha escura arredondada; separado por um CORTE (linha clara + sombra ao lado = relevo, tipo sulco), igual ao divisor do % no horário */
 html body .pill.perto u{background:none!important;border-radius:0!important;padding:0 0 0 7px!important;margin-left:2px;border-left:1px solid rgba(255,255,255,.55);box-shadow:-1px 0 0 rgba(90,20,0,.55);align-self:stretch;display:inline-flex;align-items:center}
 html body .pill.perto b{font-weight:800}
+/* v125: ⏱ no MESMO estilo das outras pílulas (contorno + fundo levemente tingido, não mais cheio). Ícone colado no 00. Parte do número do post = tom mais escuro, "por cima": borda clara + sombra em GRADIENTE suave à esquerda (relevo). */
+html body .pill.perto{--dc:#FF6B35;color:#fff!important;border:1px solid var(--dc)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--dc) 34%,transparent),color-mix(in srgb,var(--dc) 12%,transparent))!important;box-shadow:0 0 12px color-mix(in srgb,var(--dc) 40%,transparent)!important;gap:3px!important;padding-right:0!important;overflow:hidden}
+html body .pill.perto u{position:relative;align-self:stretch;display:inline-flex;align-items:center;margin-left:6px;padding:0 8px!important;border-left:1px solid color-mix(in srgb,var(--dc) 70%,#fff)!important;border-radius:0!important;box-shadow:-6px 0 8px -3px rgba(0,0,0,.55)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--dc) 30%,#1a0802),color-mix(in srgb,var(--dc) 14%,#0d0401))!important;color:#FFD9C7;font-weight:800}
+html body .hrow .pill.perto,html body .ag-hw .pill.perto,html body .pill.perto{padding-right:0!important}
 </style>
 </head>
 <body>

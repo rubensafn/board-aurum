@@ -10,4 +10,4 @@
 - Fundo cheio/forte (tentativa v119–v122, ele não gostou).
 
 ## Exceção
-- ⏱ de conflito de horário: CHEIO laranja-avermelhado (ele aprovou).
+- ⏱ de conflito de horário: PÍLULA PADRÃO laranja-avermelhada; número do post em pedaço mais escuro à direita, com sombra em gradiente (relevo).
