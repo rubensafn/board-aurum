@@ -1774,10 +1774,10 @@ html body .opc-w .opc-z svg{width:11px!important;height:11px!important}
    + NOVO = vidro rosa → roxo com ícone BRANCO; 📅 filtro = vidro ciano, ícone branco. Contorno neon da estrutura continua. Só celular. */
 @media (max-width:759px){
   html body .dock-bg{background:
-      radial-gradient(120% 60% at 30% 0%,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),
+      radial-gradient(120% 60% at 30% 0%,rgba(255,255,255,.45),rgba(255,255,255,0) 60%),
       linear-gradient(115deg,rgba(255,120,200,.10) 0,rgba(140,200,255,.08) 35%,rgba(255,255,255,0) 60%),
-      linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 50%,rgba(255,255,255,.06))!important;
-    -webkit-backdrop-filter:blur(3px) saturate(1.6) brightness(1.12) contrast(1.05)!important;backdrop-filter:blur(3px) saturate(1.6) brightness(1.12) contrast(1.05)!important}
+      linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.18) 50%,rgba(255,255,255,.24))!important;
+    -webkit-backdrop-filter:blur(4px) saturate(1.6) brightness(1.18) contrast(1.05)!important;backdrop-filter:blur(4px) saturate(1.6) brightness(1.18) contrast(1.05)!important}
   html body .dock-alca i{border-color:#fff!important;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px rgba(217,70,239,.9))!important}
   html body #dock #dockBox #fabNovo{color:#fff!important;border:1.5px solid #fbcfe8!important;background:linear-gradient(160deg,rgba(236,72,153,.88),rgba(168,85,247,.66)),#14081a!important;box-shadow:0 0 14px rgba(236,72,153,.55),0 0 22px rgba(168,85,247,.35),inset 0 1px 0 rgba(255,255,255,.35)!important}
   html body #dock #dockBox #fabNovo svg{stroke:#fff!important;color:#fff!important;filter:drop-shadow(0 0 4px rgba(244,114,182,.95))!important}
@@ -1810,6 +1810,19 @@ html body #btnPend svg,html body .mmenu .hbtn[data-act=pendencias] svg{color:#ff
 .pd-i.t-conferir i{background:#67e8f9;box-shadow:0 0 8px rgba(103,232,249,.8)}
 .pd-i.ok{opacity:.5}.pd-i.ok i{background:#4ade80;box-shadow:none}.pd-i.ok span{text-decoration:line-through}
 .pd-vazio{text-align:center;padding:26px 0;font-family:var(--display);letter-spacing:.12em;color:var(--mute);font-size:12px}
+/* v118: ⏱ de post perto = botão PRÓPRIO ao lado do horário (card e AGENDA), laranja-avermelhado; ida e volta entre os dois posts */
+.hrow{display:inline-flex;align-items:stretch;gap:6px;flex-wrap:nowrap}.hrow .pill.perto{height:auto!important;font-size:10.5px;padding:0 8px 0 7px}
+.pill.perto,html body .pill.perto{display:inline-flex;align-items:center;gap:4px;flex:none;padding:0 9px 0 7px;height:30px;border-radius:999px;font:800 11px/1 var(--body,Inter);color:#fff;cursor:pointer;
+  background:linear-gradient(160deg,rgba(255,107,53,.85),rgba(220,60,20,.6)),#1a0802!important;box-shadow:0 0 0 1.5px #FFC2A8,0 0 12px rgba(255,107,53,.5)!important;border:0!important}
+.pill.perto svg{width:12px;height:12px;color:#fff}
+.pill.perto u{text-decoration:none;padding:1px 5px;border-radius:999px;background:rgba(0,0,0,.35);font-size:10px}
+.ag-hw{display:inline-flex;align-items:center;gap:5px;justify-self:end}
+.pill.perto.ag-pp{height:20px;font-size:9.5px;padding:0 6px 0 5px;margin-left:6px;vertical-align:middle;gap:3px}.pill.perto.ag-pp svg{width:10px;height:10px}.pill.perto.ag-pp u{font-size:9px;padding:0 4px}
+/* TODOS: chip centrado (sem linha vazia embaixo); só a bolinha de PENDENTES quando houver */
+.ag-d.ag-all{justify-content:center}
+.ag-td-h.pend b{color:#FF9F1C}
+.ag-pdia{font-family:var(--display);font-weight:700;font-size:9.5px;letter-spacing:.12em;color:var(--mute);margin:4px 2px 0}
+.ag-pdia.late{color:#FF6B35}
 </style>
 </head>
 <body>
@@ -2002,7 +2015,7 @@ function rowHTML(p){
       <div class="l1"><span class="num">${esc(numTxt(p))}</span><span class="film" data-act="tit">${esc(p.filme||p.nome||'Post')}</span></div>
       <div class="fname">${esc(p.nome||'')}</div>
       ${p.postado_distribuidora?`<div class="rdata"><span>PRODUTORA <i>—</i> <b>${dmh(p.postado_distribuidora)}</b></span></div>`:''}
-      <div class="meta">${p.a_fazer?'<span class="pill afz">A FAZER</span>':''}${p.manual&&!p.postado?'<span class="pill man">VOCÊ POSTA</span>':''}${p.subido&&!p.postado?'<span class="pill sub">SEU POST</span>':''}${p.selo_pendente&&!p.postado?'<span class="pill selo">SELO AU PEDIDO</span>':''}${dayPill}${destPills}${horaPill?`<span class="hrow">${horaPill}</span>`:''}${stPill}${S.copied===p.id?`<span class="pill cp">${I.check} COPIADA</span>`:''}${p.legenda_refazer&&!p.postado?'<span class="pill apr">NOVA LEGENDA PEDIDA</span>':''}${p.comprimido&&fs.length?'<span class="pill comp">COMPRIMIDO</span>':''}${p.arquivos_apagados?'<span class="pill">ARQUIVO APAGADO</span>':''}</div>
+      <div class="meta">${p.a_fazer?'<span class="pill afz">A FAZER</span>':''}${p.manual&&!p.postado?'<span class="pill man">VOCÊ POSTA</span>':''}${p.subido&&!p.postado?'<span class="pill sub">SEU POST</span>':''}${p.selo_pendente&&!p.postado?'<span class="pill selo">SELO AU PEDIDO</span>':''}${dayPill}${destPills}${horaPill?`<span class="hrow">${horaPill}${hq&&hq.pb?hq.pb:''}</span>`:''}${stPill}${S.copied===p.id?`<span class="pill cp">${I.check} COPIADA</span>`:''}${p.legenda_refazer&&!p.postado?'<span class="pill apr">NOVA LEGENDA PEDIDA</span>':''}${p.comprimido&&fs.length?'<span class="pill comp">COMPRIMIDO</span>':''}${p.arquivos_apagados?'<span class="pill">ARQUIVO APAGADO</span>':''}</div>
       ${Array.isArray(p.opcoes)&&p.opcoes.length>1&&!p.postado?`<div class="opc"><span class="opc-t">${I.wand} ESCOLHE A VERSÃO</span><div class="opc-r">${p.opcoes.map((o,i)=>{ const f=(o.arquivos||[])[0]||{}; return `<div class="opc-w"><button class="opc-b${(p.opcao??0)===i?' on':''}" data-act="opc" data-id="${esc(p.id)}" data-i="${i}" aria-pressed="${(p.opcao??0)===i}"><img src="${esc(f.poster||f.url||'')}" alt="" loading="lazy"><b>${esc(o.nome||('VERSÃO '+(i+1)))}</b></button><button class="opc-z" data-act="opcz" data-id="${esc(p.id)}" data-i="${i}" aria-label="Ver em tela cheia">${I.expand||'⤢'}</button></div>`; }).join('')}</div></div>`:''}
       ${p.a_fazer?`<div class="aviso aj afz">${I.link}<span><b>A FAZER · </b>a próxima varredura (11h, 15h ou 18h) baixa o link e faz${p.seguir_padrao?' no nosso padrão':''}${p.pedido_arte?': “'+esc(p.pedido_arte)+'”':'.'} <a href="${esc(p.link_origem||'')}" target="_blank" rel="noopener">ABRIR LINK ›</a></span></div>`:''}
       ${p.ajuste_pedido&&!p.postado?`<div class="aviso aj">${I.wand}<span><b>Ajuste pedido:</b> “${esc(p.ajuste_pedido)}” · sai na próxima varredura (11h, 15h ou 18h).</span></div>`:p.ajuste_resposta&&!p.postado?`<div class="aviso aj">${I.wand}<span>${esc(p.ajuste_resposta)}</span></div>`:''}
@@ -2346,8 +2359,10 @@ function horaQual(p){ if(ehStory(p)) return null; /* story não usa a tabela do 
   /* v73: verde ≥ +5% · claro na média · laranja < −10% · laranja forte < −25% · EST = contorno tracejado (palpite) · perto de outro post = ⏱ laranja */
   if(!x&&!perto) return null;
   const nivel=!x?'':x.a>=1.15?'n1':x.a>=1.05?'n2':x.a>=.9?'n3':x.a>=.75?'n4':'n5';
-  const t=(x?`<b class="${nivel}">${pct(x.a)}</b>${x.est?'<s>EST</s>':''}`:'')+(perto?`<em data-act="irpost" data-id="${esc(perto.id)}">${I.clock}${perto.d?perto.d:'00'}<u>·${pad(perto.num??0)}</u></em>`:'');
-  return {t,nivel,est:!!(x&&x.est)}; }
+  const t=(x?`<b class="${nivel}">${pct(x.a)}</b>${x.est?'<s>EST</s>':''}`:'');
+  /* v118: o ⏱ de post perto saiu de DENTRO da pílula do horário (tocar nele mudava o horário / no aprovado não funcionava) — virou botão próprio ao lado, ida e volta */
+  const pb=perto?`<button class="pill perto" data-act="irpost" data-id="${esc(perto.id)}" aria-label="Ir pro post perto">${I.clock}<b>${perto.d?perto.d:'00'}</b><u>${pad(perto.num??0)}</u></button>`:'';
+  return {t,nivel,est:!!(x&&x.est),pb}; }
 function horaSheetHTML(p){
   const d=hdOf(p), tags=HORAS.map(h=>hTag(d,h)), best=Math.max(...tags.map(t=>t.v??-99));
   const mx=Math.max(...d.fx.map(x=>x[1]));
@@ -2982,6 +2997,7 @@ document.addEventListener('click',e=>{
   else if(a==='agdia'){ S.agDia=b.dataset.d; agRefaz(); }
   else if(a==='agp') agToque(id);
   else if(a==='agh'){ e.stopPropagation(); agHoraToque(id); }
+  else if(a==='agpp'){ e.stopPropagation(); agToque(id); }
   else if(a==='agvolta'){ agTroca(abrirAgenda); }
   else if(a==='agcard'){ closePanel(); S.agScroll=0; irPost(id); }
   else if(a==='agmedia'){ S.agVolta='det:'+id; agTroca(()=>openSheet(id,'media')); }
@@ -3181,11 +3197,11 @@ function agPerto(p,arr){ const m=agMin(p.hora); if(m==null||!p.dia) return null;
 function agPill(p,arr){ const f=files(p)[0], st=agStatus(p), fi=fmtInfo(p,destFixo(p)), hq=horaQual(p), pt=hq?null:agPerto(p,arr);
   const stt={pend:'PENDENTE',apr:'APROVADO',ok:'POSTADO',err:'ERRO'}[st];
   return `<div class="ag-p u-${st}" role="button" tabindex="0" data-act="agp" data-id="${esc(p.id)}" title="Ver detalhes">${f&&!p.arquivos_apagados?`<img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=ag-sem></span>'">`:'<span class="ag-sem"></span>'}
-    <span class="ag-t"><b><em>${esc(numTxt(p))}</em>${esc(agSigla(p.filme||p.nome))}</b><small><i class="ag-st">${stt}</i>${fi?esc(fi.t):''}${pt?`<span class="cf">⏱ ${pt.d?pad(pt.d):'00'} ·${esc(pad(pt.num??0))}</span>`:''}</small></span>
+    <span class="ag-t"><b><em>${esc(numTxt(p))}</em>${esc(agSigla(p.filme||p.nome))}</b><small><i class="ag-st">${stt}</i>${fi?esc(fi.t):''}${pt?`<span class="cf">⏱ ${pt.d?pad(pt.d):'00'} ·${esc(pad(pt.num??0))}</span>`:''}${hq&&hq.pb&&!p.postado?hq.pb.replace('data-act="irpost"','data-act="agpp"').replace('class="pill perto"','class="pill perto ag-pp"'):''}</small></span>
     ${agHora(p,hq)}</div>`; }
 function agTrava(p){ return p.postado||p.a_fazer||['criando','publicado'].includes(p.ig_status||''); }
 function agHora(p,hq){ if(hq===undefined) hq=horaQual(p); const tv=agTrava(p);
-  return `<button class="pill hora ag-hr${p.hora?' set':''}${hq&&hq.nivel?' h'+hq.nivel:''}${hq&&hq.est?' hest':''}${tv?' trv':''}" data-act="agh" data-id="${esc(p.id)}" aria-label="${tv?'Horário':'Mudar dia e horário'}">${I.clock} ${esc(p.hora||'HORÁRIO')}${hq?`<i class="hpct">${hq.t}</i>`:''}</button>`; }
+  return `<span class="ag-hw"><button class="pill hora ag-hr${p.hora?' set':''}${hq&&hq.nivel?' h'+hq.nivel:''}${hq&&hq.est?' hest':''}${tv?' trv':''}" data-act="agh" data-id="${esc(p.id)}" aria-label="${tv?'Horário':'Mudar dia e horário'}">${I.clock} ${esc(p.hora||'HORÁRIO')}${hq?`<i class="hpct">${hq.t}</i>`:''}</button></span>`; }
 function agDias(){ const t=today(), ks=new Set([t]); for(let i=1;i<7;i++){ const d=new Date(); d.setDate(d.getDate()+i); ks.add(iso(d)); }
   agPosts().forEach(p=>{ if(p.dia&&(p.dia>=t||!p.postado)) ks.add(p.dia); }); return [...ks].sort(); }
 function agCount(arr){ const c={}; arr.forEach(p=>{ const s=agStatus(p); c[s]=(c[s]||0)+1; }); return ['pend','apr','ok','err'].filter(s=>c[s]).map(s=>`<u class="u-${s}">${c[s]}</u>`).join(''); }
@@ -3202,13 +3218,17 @@ function agPcHTML(arr){ const t=today(), ds=[]; for(let i=0;i<7;i++){ const d=ne
   return h+'</div>'; }
 /* v114: TODOS na AGENDA (celular) — todos os dias juntos, um bloco por dia, só os horários com post; pílula compacta, horário sempre visível */
 function agTodosHTML(ds,arr){ const t=today(); let h='';
-  ds.forEach(d=>{ const doDia=arr.filter(p=>p.dia===d); if(!doDia.length) return; const q=parts(d);
+  /* v118: PENDENTES de qualquer dia ficam no TOPO (agrupados por dia), pra decidir sem rolar; os dias embaixo mostram só aprovado/postado/erro */
+  const pend=arr.filter(p=>p.dia&&agStatus(p)==='pend').sort((a,b)=>a.dia.localeCompare(b.dia)||(agMin(a.hora)??9999)-(agMin(b.hora)??9999));
+  if(pend.length){ let g='', ult=''; pend.forEach(p=>{ if(p.dia!==ult){ ult=p.dia; const q=parts(p.dia); g+=`<div class="ag-pdia${p.dia<t?' late':''}">${p.dia===t?'HOJE':p.dia<t?'ATRASO':q.w} ${q.d}/${pad(+p.dia.slice(5,7))}</div>`; } g+=agPill(p,arr); });
+    h+=`<div class="ag-td ag-tp"><div class="ag-td-h pend"><b>PENDENTES</b><i><u class="u-pend">${pend.length}</u></i></div><div class="ag-ps ag-td-ps">${g}</div></div>`; }
+  ds.forEach(d=>{ const doDia=arr.filter(p=>p.dia===d&&agStatus(p)!=='pend'); if(!doDia.length) return; const q=parts(d);
     const ord=doDia.slice().sort((a,b)=>(agMin(a.hora)??9999)-(agMin(b.hora)??9999));
     h+=`<div class="ag-td"><div class="ag-td-h${d===t?' hj':''}${d<t?' late':''}"><b>${d===t?'HOJE':d<t?'ATRASO':q.w}</b><span>${q.d}/${pad(+d.slice(5,7))}</span><i>${agCount(doDia)}</i></div><div class="ag-ps ag-td-ps">${ord.map(p=>agPill(p,arr)).join('')}</div></div>`; });
   return `<div class="ag-todos">${h||'<span class="ag-vazio">nada agendado</span>'}</div>`; }
 function agCorpo(){ const arr=agPosts(), ds=agDias(); if(S.agDia!=='todos'&&!ds.includes(S.agDia)) S.agDia=today(); const t=today(), pc=matchMedia('(min-width:760px)').matches;
   const atrasados=arr.filter(p=>!p.postado&&p.dia&&p.dia<t);
-  const dias=`<div class="ag-dias${pc?' pc-off':''}"><button class="ag-d ag-all${S.agDia==='todos'?' on':''}" data-act="agdia" data-d="todos"><b>TODOS</b><span>${arr.filter(p=>p.dia&&(p.dia>=t||!p.postado)).length}</span><i>&nbsp;</i></button>${ds.map(d=>{const q=parts(d), n=agCount(arr.filter(p=>p.dia===d));return `<button class="ag-d${d===S.agDia?' on':''}${d<t?' late':''}" data-act="agdia" data-d="${d}"><b>${d===t?'HOJE':d<t?'ATRASO':q.w}</b><span>${q.d}/${pad(+d.slice(5,7))}</span><i>${n||'&nbsp;'}</i></button>`;}).join('')}</div>`;
+  const dias=`<div class="ag-dias${pc?' pc-off':''}"><button class="ag-d ag-all${S.agDia==='todos'?' on':''}" data-act="agdia" data-d="todos"><b>TODOS</b><span>${arr.filter(p=>p.dia&&(p.dia>=t||!p.postado)).length}</span>${(n=>n?`<i><u class="u-pend">${n}</u></i>`:'')(arr.filter(p=>p.dia&&agStatus(p)==='pend').length)}</button>${ds.map(d=>{const q=parts(d), n=agCount(arr.filter(p=>p.dia===d));return `<button class="ag-d${d===S.agDia?' on':''}${d<t?' late':''}" data-act="agdia" data-d="${d}"><b>${d===t?'HOJE':d<t?'ATRASO':q.w}</b><span>${q.d}/${pad(+d.slice(5,7))}</span><i>${n||'&nbsp;'}</i></button>`;}).join('')}</div>`;
   const leg=`<div class="ag-leg"><span class="u-pend">pendente</span><span class="u-apr">aprovado</span><span class="u-ok">postado</span><span class="u-err">erro</span><span style="--c:#FF6B35">⏱ = menos de 30 min de outro post</span></div>`;
   const sem=arr.filter(p=>!p.dia&&!p.postado);
   const semDia=sem.length?`<div class="ag-sem-h">SEM DIA</div><div class="ag-ps" style="margin-bottom:10px">${sem.map(p=>agPill(p,arr)).join('')}</div>`:'';
