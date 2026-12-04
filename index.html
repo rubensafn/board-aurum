@@ -1855,6 +1855,24 @@ html body .pill.perto u{border-left:1px solid var(--dc)!important;box-shadow:-6p
 html body .ag-p>.ag-hw{grid-column:2!important;justify-self:start!important;align-items:flex-start!important;flex-direction:row!important;gap:6px!important;min-width:0}
 html body .ag-todos .ag-p>.ag-hw{grid-column:auto!important;justify-self:end!important;flex-direction:column!important;align-items:flex-end!important}
 @media (min-width:760px){html body .ag-cols .ag-p>.ag-hw{grid-column:1/-1!important}}
+/* v132: AGENDA igual ao card — horário NA FRENTE (à direita) também no DIA; ⏱ do lado do horário (um na frente do outro), mesmo estilo do card (inclusive story/postado: o ⏱ laranja cheio antigo saiu); pílula do horário sem clarear (sem opacidade nem verde forçado no postado). Um pouco menores pra caber. */
+html body .ag-p{grid-template-columns:32px minmax(0,1fr) auto!important}
+html body .ag-todos .ag-p{grid-template-columns:26px minmax(0,1fr) auto!important}
+html body .ag-p>.ag-hw,html body .ag-todos .ag-p>.ag-hw{grid-column:auto!important;justify-self:end!important;flex-direction:row!important;align-items:center!important;gap:5px!important}
+html body .ag-p .pill.ag-hr.trv{opacity:1!important}
+html body .ag-p.u-ok .pill.ag-hr{color:#fff!important;border-color:var(--hc,rgba(255,255,255,.4))!important}
+html body .ag-p .pill.ag-hr,html body .ag-todos .ag-p .pill.ag-hr{font-size:10px!important;padding:0 7px!important;height:24px!important;min-height:0!important;white-space:nowrap}
+html body .ag-hw .pill.perto{height:24px!important;min-height:0!important;font-size:10px!important;padding-left:6px!important}
+@media (min-width:760px){html body .ag-cols .ag-p{grid-template-columns:26px minmax(0,1fr)!important}html body .ag-cols .ag-p>.ag-hw{grid-column:1/-1!important;justify-self:start!important}}
+html body .ag-p .ag-t{min-width:0}html body .ag-p .ag-t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .ag-p .pill.ag-hr,html body .ag-todos .ag-p .pill.ag-hr{font-size:9.5px!important;padding:0 6px!important;gap:4px!important;letter-spacing:.02em!important}
+html body .ag-p .pill.ag-hr .hpct{margin-left:5px!important;padding-left:5px!important}
+html body .ag-hw .pill.perto{font-size:9.5px!important;gap:3px!important}html body .ag-hw .pill.perto u{padding:0 6px!important;margin-left:4px!important}
+html body .ag-p .pill.ag-hr svg,html body .ag-hw .pill.perto svg{width:10px!important;height:10px!important}
+/* AGENDA DIA: a linha é mais estreita (coluna das horas) — horário na frente e o ⏱ logo embaixo dele, à direita */
+html body .ag-p:not(.ag-todos .ag-p)>.ag-hw{flex-direction:column!important;align-items:flex-end!important;gap:4px!important}
+html body .ag-todos .ag-p>.ag-hw{flex-direction:row!important}
+html body .ag-p .ag-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 </style>
 </head>
 <body>
@@ -3225,15 +3243,15 @@ const agMin=h=>{ const m=/^(\d{1,2}):(\d{2})/.exec(h||''); return m?+m[1]*60+ +m
 const agSlot=h=>{ const m=agMin(h); if(m==null) return null; const s=Math.min(Math.max(m,540),1320); return Math.floor(s/30)*30; };
 const agHH=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 function agPosts(){ return S.posts.filter(p=>!p.arquivado); }
-function agPerto(p,arr){ const m=agMin(p.hora); if(m==null||!p.dia) return null; let r=null; arr.forEach(q=>{ if(q===p||q.dia!==p.dia) return; const n=agMin(q.hora); if(n==null) return; const d=Math.abs(n-m); if(d<30&&(!r||d<r.d)) r={d,num:q.num}; }); return r; }
+function agPerto(p,arr){ const m=agMin(p.hora); if(m==null||!p.dia) return null; let r=null; arr.forEach(q=>{ if(q===p||q.dia!==p.dia) return; const n=agMin(q.hora); if(n==null) return; const d=Math.abs(n-m); if(d<30&&(!r||d<r.d)) r={d,num:q.num,id:q.id}; }); return r; }
 function agPill(p,arr){ const f=files(p)[0], st=agStatus(p), fi=fmtInfo(p,destFixo(p)), hq=horaQual(p), pt=hq?null:agPerto(p,arr);
   const stt={pend:'PENDENTE',apr:'APROVADO',ok:'POSTADO',err:'ERRO'}[st];
   return `<div class="ag-p u-${st}" role="button" tabindex="0" data-act="agp" data-id="${esc(p.id)}" title="Ver detalhes">${f&&!p.arquivos_apagados?`<img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=ag-sem></span>'">`:'<span class="ag-sem"></span>'}
-    <span class="ag-t"><b><em>${esc(numTxt(p))}</em>${esc(agSigla(p.filme||p.nome))}</b><small><i class="ag-st">${stt}</i>${fi?esc(fi.t):''}${pt?`<span class="cf">⏱ ${pt.d?pad(pt.d):'00'} ·${esc(pad(pt.num??0))}</span>`:''}</small></span>
-    ${agHora(p,hq)}</div>`; }
+    <span class="ag-t"><b><em>${esc(numTxt(p))}</em>${esc(agSigla(p.filme||p.nome))}</b><small><i class="ag-st">${stt}</i>${fi?esc(fi.t):''}</small></span>
+    ${agHora(p,hq,pt)}</div>`; }
 function agTrava(p){ return p.postado||p.a_fazer||['criando','publicado'].includes(p.ig_status||''); }
-function agHora(p,hq){ if(hq===undefined) hq=horaQual(p); const tv=agTrava(p);
-  return `<span class="ag-hw"><button class="pill hora ag-hr${p.hora?' set':''}${hq&&hq.nivel?' h'+hq.nivel:''}${hq&&hq.est?' hest':''}${tv?' trv':''}" data-act="agh" data-id="${esc(p.id)}" aria-label="${tv?'Horário':'Mudar dia e horário'}">${I.clock} ${esc(p.hora||'HORÁRIO')}${hq?`<i class="hpct">${hq.t}</i>`:''}</button>${hq&&hq.pb&&!p.postado?hq.pb.replace('data-act="irpost"','data-act="agpp"'):''}</span>`; }
+function agHora(p,hq,pt){ if(hq===undefined) hq=horaQual(p); const tv=agTrava(p);
+  return `<span class="ag-hw"><button class="pill hora ag-hr${p.hora?' set':''}${hq&&hq.nivel?' h'+hq.nivel:''}${hq&&hq.est?' hest':''}${tv?' trv':''}" data-act="agh" data-id="${esc(p.id)}" aria-label="${tv?'Horário':'Mudar dia e horário'}">${I.clock} ${esc(p.hora||'HORÁRIO')}${hq?`<i class="hpct">${hq.t}</i>`:''}</button>${hq&&hq.pb?hq.pb.replace('data-act="irpost"','data-act="agpp"'):(pt&&pt.id?`<button class="pill perto" data-act="agpp" data-id="${esc(pt.id)}" aria-label="Ir pro post perto">${I.clock}<b>${pt.d?pad(pt.d):'00'}</b><u>${pad(pt.num??0)}</u></button>`:'')}</span>`; }
 function agDias(){ const t=today(), ks=new Set([t]); for(let i=1;i<7;i++){ const d=new Date(); d.setDate(d.getDate()+i); ks.add(iso(d)); }
   agPosts().forEach(p=>{ if(p.dia&&(p.dia>=t||!p.postado)) ks.add(p.dia); }); return [...ks].sort(); }
 function agCount(arr){ const c={}; arr.forEach(p=>{ const s=agStatus(p); c[s]=(c[s]||0)+1; }); return ['pend','apr','ok','err'].filter(s=>c[s]).map(s=>`<u class="u-${s}">${c[s]}</u>`).join(''); }
