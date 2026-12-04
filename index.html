@@ -1851,6 +1851,10 @@ html body .rdata{margin-top:4px!important}
 html body .rdata span,html body .row .rdata span,html body .rsv .rdata span{height:24px!important;padding:0 9px!important;border-radius:8px!important;font:700 10px/1 var(--body,Inter)!important;letter-spacing:.06em!important;box-sizing:border-box}
 /* v130: divisória do ⏱ (entre o 00 e o nº do post) na MESMA cor e neon do contorno */
 html body .pill.perto u{border-left:1px solid var(--dc)!important;box-shadow:-6px 0 8px -3px rgba(0,0,0,.6),-1px 0 6px color-mix(in srgb,var(--dc) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.35)!important}
+/* v131: AGENDA (dia) — o horário volta pro lugar: a caixa .ag-hw (horário + ⏱) ocupa a coluna do texto, alinhada à esquerda, embaixo do nome (antes ela caía na coluna da capa e vazava pra esquerda). TODOS = à direita; PC = linha inteira. */
+html body .ag-p>.ag-hw{grid-column:2!important;justify-self:start!important;align-items:flex-start!important;flex-direction:row!important;gap:6px!important;min-width:0}
+html body .ag-todos .ag-p>.ag-hw{grid-column:auto!important;justify-self:end!important;flex-direction:column!important;align-items:flex-end!important}
+@media (min-width:760px){html body .ag-cols .ag-p>.ag-hw{grid-column:1/-1!important}}
 </style>
 </head>
 <body>
