@@ -1713,11 +1713,24 @@ html body .sheet .sh-head .icon-btn[aria-label^="Voltar"],html body #sheetUnder 
 html body .hpk-g{margin:0!important;padding:10px!important;border-radius:18px;background:linear-gradient(180deg,rgba(103,232,249,.07),rgba(103,232,249,.03)),#0b0f14;
  box-shadow:inset 0 0 0 1.5px rgba(103,232,249,.45),inset 0 8px 14px -8px rgba(0,0,0,.8),inset 0 -8px 14px -8px rgba(0,0,0,.8),0 0 14px rgba(103,232,249,.12)!important;max-height:259px!important}
 html body .hpk-t{color:#a5f3fc!important}
+/* v105 (04/12): ESTRUTURA DO APP = degradê da marca SEM o dourado (rosa → roxo → ciano): alça/contorno do DOCK e a CAIXA da grade de horário. ‹ voltar = LARANJA vibrante (o do PENDENTE) */
+@media (max-width:759px){
+  html body .dk-line{stroke:url(#dkgrad)!important;stroke-width:2!important;filter:drop-shadow(0 0 3px rgba(244,114,182,.85)) drop-shadow(0 0 9px rgba(192,132,252,.6)) drop-shadow(0 0 14px rgba(103,232,249,.35))!important}
+  html body .dock-bg{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 42%),linear-gradient(90deg,rgba(244,114,182,.62) 0,rgba(192,132,252,.48) 22%,rgba(40,24,60,.78) 46%,rgba(16,14,26,.86) 100%)!important}
+}
+html body .hpk-g{background:linear-gradient(160deg,rgba(244,114,182,.07),rgba(192,132,252,.05) 50%,rgba(103,232,249,.07)),#0d0b14!important;border:1.5px solid transparent;
+ background-clip:padding-box!important;box-shadow:inset 0 8px 14px -8px rgba(0,0,0,.8),inset 0 -8px 14px -8px rgba(0,0,0,.8),0 0 14px rgba(192,132,252,.18)!important;position:relative}
+html body .hpk-g::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,#f472b6,#c084fc 50%,#67e8f9);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+html body .hpk-t{color:#e9d5ff!important}
+html body .sheet .sh-head .icon-btn[aria-label^="Voltar"],html body #sheetUnder .sh-head .icon-btn[aria-label^="Voltar"]{
+ text-shadow:0 0 8px rgba(255,159,28,.95)!important;background:linear-gradient(160deg,rgba(255,170,40,.86),rgba(255,92,0,.6)),#170a02!important;
+ box-shadow:0 0 0 1.5px #FFD1A3,0 0 14px rgba(255,140,30,.6),0 0 28px rgba(255,92,0,.25),inset 0 1px 0 rgba(255,255,255,.22)!important;color:#fff4e8!important}
 </style>
 </head>
 <body>
 <span class="envtag" id="envtag" hidden>DEV</span>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="augold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e08e"/><stop offset=".55" stop-color="#d9b855"/><stop offset="1" stop-color="#a98742"/></linearGradient><linearGradient id="aucolor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d977"/><stop offset=".35" stop-color="#fb7185"/><stop offset=".7" stop-color="#a78bfa"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="augold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e08e"/><stop offset=".55" stop-color="#d9b855"/><stop offset="1" stop-color="#a98742"/></linearGradient><linearGradient id="dkgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset=".5" stop-color="#c084fc"/><stop offset="1" stop-color="#67e8f9"/></linearGradient><linearGradient id="aucolor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d977"/><stop offset=".35" stop-color="#fb7185"/><stop offset=".7" stop-color="#a78bfa"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs></svg>
 <div class="bg" aria-hidden="true"></div>
 <header class="top" id="top" hidden>
   <div class="bar glass">
