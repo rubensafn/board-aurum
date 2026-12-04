@@ -1770,12 +1770,15 @@ html body .opc-w .opc-z{width:22px!important;height:22px!important;top:8px!impor
 html body .opc-w .opc-z svg{width:11px!important;height:11px!important}
 /* v110: celular — abas com 3 letras (PND/RSV/APR/PST); largura pelo conteúdo + sobra dividida igual; número de 3 dígitos 1px menor */
 @media (max-width:480px){.bar .seg .tab{flex:1 1 auto!important}.bar .seg .tab b.n3{font-size:8px!important;letter-spacing:0}}
-/* v115: DOCK no MATERIAL CLARO do iPhone (tema claro): branco leitoso translúcido (~60–80%), desfoque 24 px — painel claro, não vidro transparente; seta da alça roxa.
-   + NOVO = vidro rosa → roxo com ícone BRANCO e neon na cor do botão (receita dos outros botões); 📅 filtro = vidro ciano, ícone branco. Contorno neon da estrutura continua. Só celular. */
+/* v116: DOCK em VIDRO LIMPO (o mais perto de liquid glass que o iPhone mostra): quase sem desfoque (3 px), véu branco bem leve, borda de vidro grossa (brilho forte em cima/esquerda, sombra interna embaixo) + leve arco-íris na borda. Seta da alça branca com brilho.
+   + NOVO = vidro rosa → roxo com ícone BRANCO; 📅 filtro = vidro ciano, ícone branco. Contorno neon da estrutura continua. Só celular. */
 @media (max-width:759px){
-  html body .dock-bg{background:linear-gradient(180deg,rgba(255,255,255,.80) 0,rgba(250,247,255,.66) 40%,rgba(243,238,252,.60) 100%)!important;
-    -webkit-backdrop-filter:blur(24px) saturate(1.8)!important;backdrop-filter:blur(24px) saturate(1.8)!important}
-  html body .dock-alca i{border-color:#6d28d9!important;filter:none!important}
+  html body .dock-bg{background:
+      radial-gradient(120% 60% at 30% 0%,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),
+      linear-gradient(115deg,rgba(255,120,200,.10) 0,rgba(140,200,255,.08) 35%,rgba(255,255,255,0) 60%),
+      linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 50%,rgba(255,255,255,.06))!important;
+    -webkit-backdrop-filter:blur(3px) saturate(1.6) brightness(1.12) contrast(1.05)!important;backdrop-filter:blur(3px) saturate(1.6) brightness(1.12) contrast(1.05)!important}
+  html body .dock-alca i{border-color:#fff!important;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px rgba(217,70,239,.9))!important}
   html body #dock #dockBox #fabNovo{color:#fff!important;border:1.5px solid #fbcfe8!important;background:linear-gradient(160deg,rgba(236,72,153,.88),rgba(168,85,247,.66)),#14081a!important;box-shadow:0 0 14px rgba(236,72,153,.55),0 0 22px rgba(168,85,247,.35),inset 0 1px 0 rgba(255,255,255,.35)!important}
   html body #dock #dockBox #fabNovo svg{stroke:#fff!important;color:#fff!important;filter:drop-shadow(0 0 4px rgba(244,114,182,.95))!important}
   html body #dock #dockBox #fab{color:#fff!important;border:1.5px solid #a5f3fc!important;background:linear-gradient(160deg,rgba(103,232,249,.62),rgba(8,145,178,.42)),#07121a!important;box-shadow:0 0 14px rgba(103,232,249,.5),inset 0 1px 0 rgba(255,255,255,.3)!important}
