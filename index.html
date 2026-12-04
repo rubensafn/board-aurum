@@ -1929,6 +1929,8 @@ html body .ag-sl.cheia .ag-h::after{top:50%!important;transform:translateY(-50%)
 /* v141: horário SEM % = BRANCO NEON (não é especial; magenta liberado) */
 html body .pill.hora.set:not([class*=" hn"]),html body .ag-p .pill.ag-hr.set:not([class*=" hn"]){--hc:#F2F0FF!important;border:1px solid #F2F0FF!important;background:linear-gradient(160deg,rgba(242,240,255,.20),rgba(242,240,255,.06))!important;box-shadow:0 0 12px rgba(242,240,255,.35)!important}
 html body .pill.hora.set:not([class*=" hn"]) svg,html body .ag-p .pill.ag-hr.set:not([class*=" hn"]) svg{color:#F2F0FF!important;stroke:#F2F0FF!important}
+/* v142: +30% ou mais = MAGENTA (horário excepcional, topo da escala) */
+html body .pill.hora.hn0,html body .ag-p .pill.ag-hr.hn0{--hc:#FF3FD2!important}
 </style>
 </head>
 <body>
@@ -2464,7 +2466,7 @@ function horaQual(p){ if(ehStory(p)) return null; /* story não usa a tabela do 
   let perto=null; if(!ehStory(p)&&p.dia) for(const q of S.posts){ if(q===p||q.id===p.id||q.arquivado||q.dia!==p.dia||!q.hora||ehStory(q)) continue; const d=Math.abs(+q.hora.slice(0,2)*60+ +q.hora.slice(3)-m); if(d<60&&(!perto||d<perto.d)) perto={d,num:q.num,id:q.id}; }
   /* v73: verde ≥ +5% · claro na média · laranja < −10% · laranja forte < −25% · EST = contorno tracejado (palpite) · perto de outro post = ⏱ laranja */
   if(!x&&!perto) return null;
-  const nivel=!x?'':x.a>=1.15?'n1':x.a>=1.05?'n2':x.a>=1?'n3':x.a>=.9?'n6':x.a>=.75?'n4':'n5';
+  const nivel=!x?'':x.a>=1.3?'n0':x.a>=1.15?'n1':x.a>=1.05?'n2':x.a>=1?'n3':x.a>=.9?'n6':x.a>=.75?'n4':'n5';
   const t=(x?`<b class="${nivel}">${pct(x.a)}</b>${x.est?'<s>EST</s>':''}`:'');
   /* v118: o ⏱ de post perto saiu de DENTRO da pílula do horário (tocar nele mudava o horário / no aprovado não funcionava) — virou botão próprio ao lado, ida e volta */
   const pb=perto?`<button class="pill perto" data-act="irpost" data-id="${esc(perto.id)}" aria-label="Ir pro post perto">${I.clock}<b>${perto.d?perto.d:'00'}</b><u>${pad(perto.num??0)}</u></button>`:'';
