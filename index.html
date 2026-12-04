@@ -1726,6 +1726,16 @@ html body .hpk-t{color:#e9d5ff!important}
 html body .sheet .sh-head .icon-btn[aria-label^="Voltar"],html body #sheetUnder .sh-head .icon-btn[aria-label^="Voltar"]{
  text-shadow:0 0 8px rgba(255,159,28,.95)!important;background:linear-gradient(160deg,rgba(255,170,40,.86),rgba(255,92,0,.6)),#170a02!important;
  box-shadow:0 0 0 1.5px #FFD1A3,0 0 14px rgba(255,140,30,.6),0 0 28px rgba(255,92,0,.25),inset 0 1px 0 rgba(255,255,255,.22)!important;color:#fff4e8!important}
+/* v106: VERSÕES no card — miniaturas lado a lado, a escolhida com contorno MAGENTA (arte) */
+.opc{margin:10px 0 2px;padding:10px;border-radius:14px;background:rgba(255,63,210,.06);box-shadow:0 0 0 1px rgba(255,63,210,.4)}
+.opc-t{display:flex;align-items:center;gap:6px;font:700 10.5px/1 var(--display);letter-spacing:.12em;color:#ffc7f1}
+.opc-t svg{width:13px;height:13px}
+.opc-r{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:9px}
+.opc-b{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:5px 5px 7px;border-radius:11px;background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.opc-b img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:7px;display:block}
+.opc-b b{font:700 8.5px/1.1 var(--display);letter-spacing:.03em;white-space:nowrap;color:var(--ink-2);text-align:center}
+.opc-b.on{background:rgba(255,63,210,.14);box-shadow:0 0 0 2px #FF3FD2,0 0 14px rgba(255,63,210,.5)}
+.opc-b.on b{color:#fff}
 </style>
 </head>
 <body>
@@ -1914,6 +1924,7 @@ function rowHTML(p){
       <div class="fname">${esc(p.nome||'')}</div>
       ${p.postado_distribuidora?`<div class="rdata"><span>PRODUTORA <i>—</i> <b>${dmh(p.postado_distribuidora)}</b></span></div>`:''}
       <div class="meta">${p.a_fazer?'<span class="pill afz">A FAZER</span>':''}${p.manual&&!p.postado?'<span class="pill man">VOCÊ POSTA</span>':''}${p.subido&&!p.postado?'<span class="pill sub">SEU POST</span>':''}${p.selo_pendente&&!p.postado?'<span class="pill selo">SELO AU PEDIDO</span>':''}${dayPill}${destPills}${horaPill?`<span class="hrow">${horaPill}</span>`:''}${stPill}${S.copied===p.id?`<span class="pill cp">${I.check} COPIADA</span>`:''}${p.legenda_refazer&&!p.postado?'<span class="pill apr">NOVA LEGENDA PEDIDA</span>':''}${p.comprimido&&fs.length?'<span class="pill comp">COMPRIMIDO</span>':''}${p.arquivos_apagados?'<span class="pill">ARQUIVO APAGADO</span>':''}</div>
+      ${Array.isArray(p.opcoes)&&p.opcoes.length>1&&!p.postado?`<div class="opc"><span class="opc-t">${I.wand} ESCOLHE A VERSÃO</span><div class="opc-r">${p.opcoes.map((o,i)=>{ const f=(o.arquivos||[])[0]||{}; return `<button class="opc-b${(p.opcao??0)===i?' on':''}" data-act="opc" data-id="${esc(p.id)}" data-i="${i}" aria-pressed="${(p.opcao??0)===i}"><img src="${esc(f.poster||f.url||'')}" alt="" loading="lazy"><b>${esc(o.nome||('VERSÃO '+(i+1)))}</b></button>`; }).join('')}</div></div>`:''}
       ${p.a_fazer?`<div class="aviso aj afz">${I.link}<span><b>A FAZER · </b>a próxima varredura (11h, 15h ou 18h) baixa o link e faz${p.seguir_padrao?' no nosso padrão':''}${p.pedido_arte?': “'+esc(p.pedido_arte)+'”':'.'} <a href="${esc(p.link_origem||'')}" target="_blank" rel="noopener">ABRIR LINK ›</a></span></div>`:''}
       ${p.ajuste_pedido&&!p.postado?`<div class="aviso aj">${I.wand}<span><b>Ajuste pedido:</b> “${esc(p.ajuste_pedido)}” · sai na próxima varredura (11h, 15h ou 18h).</span></div>`:p.ajuste_resposta&&!p.postado?`<div class="aviso aj">${I.wand}<span>${esc(p.ajuste_resposta)}</span></div>`:''}
       ${p.aviso&&!p.postado?`<div class="aviso">${I.hand}<span>${esc(p.aviso)}</span></div>`:p.selo_pendente&&!p.postado?`<div class="aviso">${I.hand}<span>Selo AU pedido: entra na próxima varredura (11h, 15h ou 18h). Se o post sair antes, vai sem selo.</span></div>`:longo(p)&&!p.postado?`<div class="aviso hot">${I.hand}<span><i class="lg">Vídeo de ${durTxt(durOf(p.arquivos[0]))}: vai só no FEED. O Story não aceita +60 s, encaminha à mão.</i><i class="sm">Só FEED · story à mão</i></span></div>`:''}
@@ -2826,6 +2837,7 @@ document.addEventListener('click',e=>{
   else if(a==='ver'){ S.ver[id]=b.dataset.v; openSheet(id,'cap'); }
   else if(a==='vrow'){ S.ver[id]=b.dataset.v; patchRow(id); }
   else if(a==='copy') doCopy(id);
+  else if(a==='opc') escolherOpcao(id,+b.dataset.i);
   else if(a==='dl') doDownload(id,null);
   else if(a==='posted') setPostado(id,true);
   else if(a==='undo') setPostado(id,false);
@@ -3149,6 +3161,12 @@ function agDetalhe(id){ const p=find(id); if(!p) return abrirAgenda(); const fs=
     else { s.style.translate=''; s.style.opacity=''; setTimeout(()=>{ s.style.transition=''; },230); } };
   document.addEventListener('touchend',fim,{passive:true}); document.addEventListener('touchcancel',fim,{passive:true});
 })();
+
+/* v106 (04/12): VERSÕES — post com várias versões da arte (ex.: molde NOTÍCIA B/C/D); o Rubão toca na que quer e ela vira o arquivo do post */
+async function escolherOpcao(id,i){ const p=find(id); if(!p||!p.opcoes||!p.opcoes[i]) return; if(p.aprovado){ toast('Desaprova antes de trocar a versão'); return; }
+  const antes={a:p.arquivos,o:p.opcao}; p.arquivos=p.opcoes[i].arquivos; p.opcao=i; patchRow(id);
+  try{ await rpc('fila_escolher_opcao',{p_pin:S.pin,p_id:id,p_i:i}); toast('Versão '+(p.opcoes[i].nome||i+1)+' escolhida'); }
+  catch(_){ p.arquivos=antes.a; p.opcao=antes.o; patchRow(id); toast('Não trocou. Tenta de novo.'); } }
 </script>
 </body>
 </html>
