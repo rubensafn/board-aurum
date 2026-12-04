@@ -1768,6 +1768,8 @@ html body .hpk-g{border:1.5px solid transparent!important;
 /* v109: ⤢ menor; segurar a miniatura = menu do iPhone (permitido) e NÃO entra no modo SELECIONAR VÁRIOS */
 html body .opc-w .opc-z{width:22px!important;height:22px!important;top:8px!important;right:8px!important}
 html body .opc-w .opc-z svg{width:11px!important;height:11px!important}
+/* v110: celular — abas com 3 letras (PND/RSV/APR/PST); largura pelo conteúdo + sobra dividida igual; número de 3 dígitos 1px menor */
+@media (max-width:480px){.bar .seg .tab{flex:1 1 auto!important}.bar .seg .tab b.n3{font-size:8px!important;letter-spacing:0}}
 </style>
 </head>
 <body>
@@ -1778,10 +1780,10 @@ html body .opc-w .opc-z svg{width:11px!important;height:11px!important}
   <div class="bar glass">
     <div class="brand"><button type="button" class="au" id="logo" aria-label="Voltar pro topo" title="Voltar pro topo"></button></div>
     <div class="seg" role="tablist"><span class="seg-ind" id="segInd" aria-hidden="true"></span>
-      <button class="tab t-pend on" id="tab-pend" role="tab"><span class="lg">PENDENTES</span><span class="sm">PEND</span> <b id="c-pend">0</b></button>
-      <button class="tab t-resv" id="tab-resv" role="tab"><span class="lg">RESERVAS</span><span class="sm">RESV</span> <b id="c-resv">·</b></button>
-      <button class="tab t-apr" id="tab-apr" role="tab"><span class="lg">APROVADOS</span><span class="sm">APROV</span> <b id="c-apr">0</b></button>
-      <button class="tab t-done" id="tab-done" role="tab"><span class="lg">POSTADOS</span><span class="sm">POST</span> <b id="c-done">0</b></button>
+      <button class="tab t-pend on" id="tab-pend" role="tab"><span class="lg">PENDENTES</span><span class="sm">PND</span> <b id="c-pend">0</b></button>
+      <button class="tab t-resv" id="tab-resv" role="tab"><span class="lg">RESERVAS</span><span class="sm">RSV</span> <b id="c-resv">·</b></button>
+      <button class="tab t-apr" id="tab-apr" role="tab"><span class="lg">APROVADOS</span><span class="sm">APR</span> <b id="c-apr">0</b></button>
+      <button class="tab t-done" id="tab-done" role="tab"><span class="lg">POSTADOS</span><span class="sm">PST</span> <b id="c-done">0</b></button>
     </div>
     <button class="hbtn hfilmes hhor" id="btnHor" data-act="horarios" aria-label="Horários" title="Horários que mais engajam"></button>
     <button class="hbtn hfilmes" id="btnFilmes" data-act="filmes" aria-label="Filmes" title="Filmes da varredura"></button>
@@ -2005,7 +2007,7 @@ const order=(a,b)=>(b.lote||'').localeCompare(a.lote||'')||(a.num??0)-(b.num??0)
 function emptyHTML(t,m){return `<div class="empty glass"><div class="au">${AU}</div><strong>${t}</strong>${m}</div>`;}
 function render(){
   const pend=S.posts.filter(p=>!p.postado&&!p.aprovado), apr=S.posts.filter(p=>!p.postado&&p.aprovado), done=S.posts.filter(p=>p.postado);
-  $('#c-pend').textContent=pend.length; $('#c-apr').textContent=apr.length; $('#c-done').textContent=done.length;
+  $('#c-pend').textContent=pend.length; $('#c-apr').textContent=apr.length; $('#c-done').textContent=done.length; ['c-pend','c-resv','c-apr','c-done'].forEach(k=>{const e=$('#'+k); if(e) e.classList.toggle('n3',(e.textContent||'').length>2);});
   ['pend','resv','apr','done'].forEach(k=>$('#tab-'+k).classList.toggle('on',S.view===k)); moveInd();
   $('#c-resv').textContent=S.resv?S.resv.length:(S.resvN??'·'); document.body.classList.toggle('v-resv',S.view==='resv');
   if(S.view==='resv'){ renderDays(); requestAnimationFrame(syncChip); $('#list').innerHTML=resvHTML(); return; } /* v81: RESV também tem filtro de dia (data da produtora) */
