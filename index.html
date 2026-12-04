@@ -1883,6 +1883,16 @@ html body .pill.hora s{display:none!important}
 html body .ag-p:not(.ag-todos .ag-p)>.ag-hw{flex-direction:row!important;align-items:center!important}
 html body .ag-p .pill.ag-hr,html body .ag-hw .pill.perto{height:22px!important;min-height:22px!important;max-height:22px!important;font-size:9.5px!important;line-height:1!important;box-sizing:border-box!important;border-width:1px!important}
 html body .hrow .pill.hora,html body .hrow .pill.perto{height:24px!important;min-height:24px!important;max-height:24px!important;box-sizing:border-box!important;border-width:1px!important;font-size:10px!important;line-height:1!important}
+/* v134: AGENDA por DIA = cards MAIORES (mais detalhe que o TODOS): capa 46 px, nome/status maiores, horário do tamanho do card (24 px) à direita e o ⏱ logo EMBAIXO do horário (o card cresce um pouco). TODOS continua compacto, lado a lado. */
+@media (max-width:759px){
+html body .ag-p:not(.ag-todos .ag-p){grid-template-columns:46px minmax(0,1fr) auto!important;padding:8px 10px 8px 12px!important;gap:10px!important;min-height:64px}
+html body .ag-p:not(.ag-todos .ag-p) img,html body .ag-p:not(.ag-todos .ag-p) .ag-sem{width:46px!important;height:46px!important;border-radius:10px!important}
+html body .ag-p:not(.ag-todos .ag-p) .ag-t b{font-size:14px!important}
+html body .ag-p:not(.ag-todos .ag-p) .ag-t small{font-size:10.5px!important;margin-top:3px}
+html body .ag-p:not(.ag-todos .ag-p)>.ag-hw{flex-direction:column!important;align-items:flex-end!important;gap:5px!important}
+html body .ag-p:not(.ag-todos .ag-p) .pill.ag-hr,html body .ag-p:not(.ag-todos .ag-p) .ag-hw .pill.perto{height:24px!important;min-height:24px!important;max-height:24px!important;font-size:10.5px!important}
+html body .ag-p:not(.ag-todos .ag-p) .pill.ag-hr svg,html body .ag-p:not(.ag-todos .ag-p) .ag-hw .pill.perto svg{width:11px!important;height:11px!important}
+}
 </style>
 </head>
 <body>
