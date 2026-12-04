@@ -1736,6 +1736,28 @@ html body .sheet .sh-head .icon-btn[aria-label^="Voltar"],html body #sheetUnder 
 .opc-b b{font:700 8.5px/1.1 var(--display);letter-spacing:.03em;white-space:nowrap;color:var(--ink-2);text-align:center}
 .opc-b.on{background:rgba(255,63,210,.14);box-shadow:0 0 0 2px #FF3FD2,0 0 14px rgba(255,63,210,.5)}
 .opc-b.on b{color:#fff}
+/* v107 (04/12): CAIXA da grade — contorno no PRÓPRIO elemento (não rola junto, não some no fim) + fundo de outra cor (lilás escuro) pra ver que é outro scroll */
+html body .hpk-g::before{display:none!important;content:none!important}
+html body .hpk-g{border:1.5px solid transparent!important;
+ background:linear-gradient(180deg,rgba(192,132,252,.16),rgba(103,232,249,.10)) padding-box,linear-gradient(#1a1326,#1a1326) padding-box,linear-gradient(135deg,#f472b6,#c084fc 50%,#67e8f9) border-box!important;
+ box-shadow:inset 0 10px 14px -10px rgba(0,0,0,.85),inset 0 -10px 14px -10px rgba(0,0,0,.85),0 0 14px rgba(192,132,252,.2)!important;overscroll-behavior:contain!important}
+/* v107: DOCK — botões CENTRADOS no box (o box encosta na borda direita) + recheio de vidro igual ao da caixa da grade */
+@media (max-width:759px){
+  html body .dock-box{padding-left:13px!important;padding-right:11px!important}
+  html body .dock-bg{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%),linear-gradient(90deg,rgba(244,114,182,.55) 0,rgba(192,132,252,.42) 20%,rgba(150,100,220,.20) 40%,rgba(103,232,249,.10) 100%),rgba(26,19,38,.72)!important;
+   -webkit-backdrop-filter:blur(14px) saturate(1.6)!important;backdrop-filter:blur(14px) saturate(1.6)!important}
+}
+/* v107: VERSÕES — botão de ampliar em cada miniatura + visualizador em tela cheia (segurar a miniatura também abre) */
+.opc-b .opc-z{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:999px;display:grid;place-items:center;color:#fff;background:rgba(10,8,16,.72);box-shadow:0 0 0 1px rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.opc-b .opc-z svg{width:13px;height:13px}
+#opcView{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);background:rgba(4,3,8,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .2s}
+#opcView.on{opacity:1;pointer-events:auto}
+#opcView img{max-width:100%;max-height:calc(100dvh - 170px);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#opcView .ov-n{font:700 12px/1 var(--display);letter-spacing:.14em;color:#ffc7f1}
+#opcView .ov-b{display:flex;gap:10px}
+#opcView .ov-b button{height:42px;padding:0 18px;border-radius:999px;font:700 11px/1 var(--display);letter-spacing:.1em;color:#fff}
+#opcView .ov-usar{background:linear-gradient(160deg,rgba(255,63,210,.7),rgba(190,24,140,.5)),#1a0614;box-shadow:0 0 0 1.5px #ffc7f1,0 0 14px rgba(255,63,210,.5)}
+#opcView .ov-x{background:linear-gradient(160deg,rgba(255,59,59,.66),rgba(200,16,16,.44)),#160606;box-shadow:0 0 0 1.5px rgba(255,170,170,.95),0 0 14px rgba(255,59,59,.5)}
 </style>
 </head>
 <body>
@@ -1802,6 +1824,7 @@ const I={
   dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  expand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
   agl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M3 12h5M3 18h6"/><circle cx="16.5" cy="15.5" r="5"/><path d="M16.5 13v2.6l1.7 1"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
   pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
@@ -1924,7 +1947,7 @@ function rowHTML(p){
       <div class="fname">${esc(p.nome||'')}</div>
       ${p.postado_distribuidora?`<div class="rdata"><span>PRODUTORA <i>—</i> <b>${dmh(p.postado_distribuidora)}</b></span></div>`:''}
       <div class="meta">${p.a_fazer?'<span class="pill afz">A FAZER</span>':''}${p.manual&&!p.postado?'<span class="pill man">VOCÊ POSTA</span>':''}${p.subido&&!p.postado?'<span class="pill sub">SEU POST</span>':''}${p.selo_pendente&&!p.postado?'<span class="pill selo">SELO AU PEDIDO</span>':''}${dayPill}${destPills}${horaPill?`<span class="hrow">${horaPill}</span>`:''}${stPill}${S.copied===p.id?`<span class="pill cp">${I.check} COPIADA</span>`:''}${p.legenda_refazer&&!p.postado?'<span class="pill apr">NOVA LEGENDA PEDIDA</span>':''}${p.comprimido&&fs.length?'<span class="pill comp">COMPRIMIDO</span>':''}${p.arquivos_apagados?'<span class="pill">ARQUIVO APAGADO</span>':''}</div>
-      ${Array.isArray(p.opcoes)&&p.opcoes.length>1&&!p.postado?`<div class="opc"><span class="opc-t">${I.wand} ESCOLHE A VERSÃO</span><div class="opc-r">${p.opcoes.map((o,i)=>{ const f=(o.arquivos||[])[0]||{}; return `<button class="opc-b${(p.opcao??0)===i?' on':''}" data-act="opc" data-id="${esc(p.id)}" data-i="${i}" aria-pressed="${(p.opcao??0)===i}"><img src="${esc(f.poster||f.url||'')}" alt="" loading="lazy"><b>${esc(o.nome||('VERSÃO '+(i+1)))}</b></button>`; }).join('')}</div></div>`:''}
+      ${Array.isArray(p.opcoes)&&p.opcoes.length>1&&!p.postado?`<div class="opc"><span class="opc-t">${I.wand} ESCOLHE A VERSÃO</span><div class="opc-r">${p.opcoes.map((o,i)=>{ const f=(o.arquivos||[])[0]||{}; return `<button class="opc-b${(p.opcao??0)===i?' on':''}" data-act="opc" data-id="${esc(p.id)}" data-i="${i}" aria-pressed="${(p.opcao??0)===i}"><img src="${esc(f.poster||f.url||'')}" alt="" loading="lazy"><b>${esc(o.nome||('VERSÃO '+(i+1)))}</b><span class="opc-z" data-act="opcz" data-id="${esc(p.id)}" data-i="${i}" role="button" aria-label="Ampliar">${I.expand||'⤢'}</span></button>`; }).join('')}</div></div>`:''}
       ${p.a_fazer?`<div class="aviso aj afz">${I.link}<span><b>A FAZER · </b>a próxima varredura (11h, 15h ou 18h) baixa o link e faz${p.seguir_padrao?' no nosso padrão':''}${p.pedido_arte?': “'+esc(p.pedido_arte)+'”':'.'} <a href="${esc(p.link_origem||'')}" target="_blank" rel="noopener">ABRIR LINK ›</a></span></div>`:''}
       ${p.ajuste_pedido&&!p.postado?`<div class="aviso aj">${I.wand}<span><b>Ajuste pedido:</b> “${esc(p.ajuste_pedido)}” · sai na próxima varredura (11h, 15h ou 18h).</span></div>`:p.ajuste_resposta&&!p.postado?`<div class="aviso aj">${I.wand}<span>${esc(p.ajuste_resposta)}</span></div>`:''}
       ${p.aviso&&!p.postado?`<div class="aviso">${I.hand}<span>${esc(p.aviso)}</span></div>`:p.selo_pendente&&!p.postado?`<div class="aviso">${I.hand}<span>Selo AU pedido: entra na próxima varredura (11h, 15h ou 18h). Se o post sair antes, vai sem selo.</span></div>`:longo(p)&&!p.postado?`<div class="aviso hot">${I.hand}<span><i class="lg">Vídeo de ${durTxt(durOf(p.arquivos[0]))}: vai só no FEED. O Story não aceita +60 s, encaminha à mão.</i><i class="sm">Só FEED · story à mão</i></span></div>`:''}
@@ -2837,6 +2860,7 @@ document.addEventListener('click',e=>{
   else if(a==='ver'){ S.ver[id]=b.dataset.v; openSheet(id,'cap'); }
   else if(a==='vrow'){ S.ver[id]=b.dataset.v; patchRow(id); }
   else if(a==='copy') doCopy(id);
+  else if(a==='opcz') opcVer(id,+b.dataset.i);
   else if(a==='opc') escolherOpcao(id,+b.dataset.i);
   else if(a==='dl') doDownload(id,null);
   else if(a==='posted') setPostado(id,true);
@@ -3167,6 +3191,17 @@ async function escolherOpcao(id,i){ const p=find(id); if(!p||!p.opcoes||!p.opcoe
   const antes={a:p.arquivos,o:p.opcao}; p.arquivos=p.opcoes[i].arquivos; p.opcao=i; patchRow(id);
   try{ await rpc('fila_escolher_opcao',{p_pin:S.pin,p_id:id,p_i:i}); toast('Versão '+(p.opcoes[i].nome||i+1)+' escolhida'); }
   catch(_){ p.arquivos=antes.a; p.opcao=antes.o; patchRow(id); toast('Não trocou. Tenta de novo.'); } }
+
+/* v107: ver a versão em tela cheia (botão ⤢ ou segurar a miniatura) — USAR ESSA escolhe ali mesmo */
+function opcVer(id,i){ const p=find(id); if(!p||!p.opcoes||!p.opcoes[i]) return; const o=p.opcoes[i], f=(o.arquivos||[])[0]||{};
+  let v=$('#opcView'); if(!v){ v=document.createElement('div'); v.id='opcView'; document.body.appendChild(v); v.addEventListener('click',e=>{ if(e.target===v||e.target.tagName==='IMG') opcFecha(); }); }
+  v.innerHTML=`<span class="ov-n">${esc(o.nome||'VERSÃO '+(i+1))}${(p.opcao??0)===i?' · ESCOLHIDA':''}</span><img src="${esc(f.url||f.poster||'')}" alt=""><div class="ov-b"><button class="ov-x" aria-label="Fechar">✕ FECHAR</button>${(p.opcao??0)===i?'':'<button class="ov-usar">USAR ESSA</button>'}</div>`;
+  v.querySelector('.ov-x').onclick=opcFecha; const u=v.querySelector('.ov-usar'); if(u) u.onclick=()=>{ opcFecha(); escolherOpcao(id,i); };
+  requestAnimationFrame(()=>v.classList.add('on')); lockScroll(true); }
+function opcFecha(){ const v=$('#opcView'); if(v) v.classList.remove('on'); lockScroll(false); }
+(function(){ let t=null,alvo=null; document.addEventListener('touchstart',e=>{ const b=e.target.closest&&e.target.closest('.opc-b'); if(!b||e.target.closest('.opc-z')) return; alvo=b; t=setTimeout(()=>{ alvo._long=true; opcVer(b.dataset.id,+b.dataset.i); },450); },{passive:true});
+  const c=()=>{ clearTimeout(t); t=null; }; document.addEventListener('touchmove',c,{passive:true}); document.addEventListener('touchend',()=>{ c(); },{passive:true});
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.opc-b'); if(b&&b._long){ b._long=false; e.stopPropagation(); e.preventDefault(); } },true); })();
 </script>
 </body>
 </html>
