@@ -1896,6 +1896,11 @@ html body .ag-p:not(.ag-todos .ag-p) .pill.ag-hr svg,html body .ag-p:not(.ag-tod
 /* v135: ícone (relógio) SEMPRE na cor do contorno — horário sem % (magenta) e ⏱ (laranja-avermelhado) também */
 html body .pill.hora.set:not([class*=" hn"]) svg,html body .ag-p .pill.ag-hr.set:not([class*=" hn"]) svg{color:#FF3FD2!important;stroke:#FF3FD2!important}
 html body .pill.perto svg,html body .ag-hw .pill.perto svg{color:#FF6B35!important;stroke:#FF6B35!important}
+/* v136: ÍCONE de TODA pílula na cor do CONTORNO (DIA/HOJE/AMANHÃ, horário, ⏱, formato) — texto continua branco */
+html body .pill.day svg,html body .meta .pill.day svg{color:var(--dc)!important;stroke:var(--dc)!important}
+html body .pill.hora[class*=" hn"] svg{color:var(--hc)!important;stroke:var(--hc)!important}
+html body .pill.fmt svg{color:var(--fc,currentColor)!important;stroke:var(--fc,currentColor)!important}
+.pill.day{--dc:#67e8f9}.pill.day[data-tone="today"]{--dc:#FF9F1C}.pill.day[data-tone="tomorrow"]{--dc:#a78bfa}.pill.day[data-tone="late"]{--dc:#FF6B35}
 </style>
 </head>
 <body>
