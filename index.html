@@ -1763,8 +1763,11 @@ html body .hpk-g{border:1.5px solid transparent!important;
 .opc-w .opc-b{flex:1}
 .opc-w .opc-z{position:absolute;top:9px;right:9px;z-index:2;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;color:#fff;background:rgba(10,8,16,.78);box-shadow:0 0 0 1.5px rgba(255,255,255,.45),0 0 10px rgba(0,0,0,.6)}
 .opc-w .opc-z svg{width:14px;height:14px}
-.opc-b img,#opcView img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+
 #opcView{z-index:300!important;background:#07050c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* v109: ⤢ menor; segurar a miniatura = menu do iPhone (permitido) e NÃO entra no modo SELECIONAR VÁRIOS */
+html body .opc-w .opc-z{width:22px!important;height:22px!important;top:8px!important;right:8px!important}
+html body .opc-w .opc-z svg{width:11px!important;height:11px!important}
 </style>
 </head>
 <body>
@@ -3105,7 +3108,7 @@ function selRejeitar(){ const ids=[...S.sel]; confirmar('REJEITAR '+ids.length+(
   fetch(SB_URL+'/functions/v1/fila-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cleanup',pin:S.pin})}).catch(()=>{});
   S.sig=''; render(); toast(n+(n>1?' rejeitados':' rejeitado')+' · não voltam nas sugestões'); },true); }
 (()=>{ let tm=null,x0=0,y0=0;
-  document.addEventListener('touchstart',e=>{ const r=e.target.closest('[data-row],[data-serie]'); if(!r||S.sel||S.sheet||e.touches.length>1) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY;
+  document.addEventListener('touchstart',e=>{ const r=e.target.closest('[data-row],[data-serie]'); if(!r||S.sel||S.sheet||e.touches.length>1||e.target.closest('.opc')) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY;
     tm=setTimeout(()=>{ tm=null; selEntra(r.dataset.row||serieIds(r.dataset.serie)); },480); },{passive:true});
   document.addEventListener('touchmove',e=>{ if(tm&&Math.hypot(e.touches[0].clientX-x0,e.touches[0].clientY-y0)>8){ clearTimeout(tm); tm=null; } },{passive:true});
   ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{ if(tm){ clearTimeout(tm); tm=null; } }));
