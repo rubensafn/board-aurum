@@ -1703,6 +1703,16 @@ html body .sheet .sh-head .icon-btn[aria-label^="Voltar"],html body #sheetUnder 
  background:linear-gradient(160deg,rgba(103,232,249,.62),rgba(8,145,178,.42)),#06161b!important;
  box-shadow:0 0 0 1.5px rgba(186,248,255,.95),0 0 14px rgba(103,232,249,.55),0 0 28px rgba(8,145,178,.25),inset 0 1px 0 rgba(255,255,255,.2)!important}
 html body .sheet .sh-head .sh-volta{margin-right:6px}
+/* v104 (04/12): ✕ fechar (vermelho) e ‹ voltar (AMARELO) um pouco menores, 36 px · ✕ também no topo do pop-up de HORÁRIO/EDITAR (descarta, igual ao ✕ do pé) */
+html body .sheet .sh-head .icon-btn[aria-label="Fechar"],html body #sheetUnder .sh-head .icon-btn[aria-label="Fechar"],html body [data-act=selsai]{width:36px!important;height:36px!important}
+html body .sheet .sh-head .icon-btn[aria-label="Fechar"] svg,html body [data-act=selsai] svg{width:16px!important;height:16px!important}
+html body .sheet .sh-head .icon-btn[aria-label^="Voltar"],html body #sheetUnder .sh-head .icon-btn[aria-label^="Voltar"]{width:36px!important;height:36px!important;font-size:24px!important;
+ text-shadow:0 0 8px rgba(250,204,21,.95)!important;background:linear-gradient(160deg,rgba(250,204,21,.72),rgba(202,138,4,.5)),#191202!important;
+ box-shadow:0 0 0 1.5px rgba(254,240,138,.95),0 0 14px rgba(250,204,21,.55),0 0 28px rgba(202,138,4,.25),inset 0 1px 0 rgba(255,255,255,.22)!important}
+/* v104: GRADE DE HORÁRIOS = CAIXA própria (fundo e contorno) — dentro rola a grade, fora rola o pop-up */
+html body .hpk-g{margin:0!important;padding:10px!important;border-radius:18px;background:linear-gradient(180deg,rgba(103,232,249,.07),rgba(103,232,249,.03)),#0b0f14;
+ box-shadow:inset 0 0 0 1.5px rgba(103,232,249,.45),inset 0 8px 14px -8px rgba(0,0,0,.8),inset 0 -8px 14px -8px rgba(0,0,0,.8),0 0 14px rgba(103,232,249,.12)!important;max-height:259px!important}
+html body .hpk-t{color:#a5f3fc!important}
 </style>
 </head>
 <body>
@@ -2214,7 +2224,7 @@ function hpkHTML(ctx,d,sel,id){
     :!x?`<b>${sel}</b> · sem dado nesse horário`
     :`<b>${sel}</b> · <span class="${x.a>=1.05?'up':x.a<=.95?'dn':''}">${pct(x.a)} de alcance</span>${x.i!=null?` · ${pct(x.i)} de interações`:''} · ${d.t.toLowerCase()}<br><small>${x.est?`ESTIMATIVA: ${x.n?`só ${x.n} post${x.n>1?'s':''}`:'nenhum post'} nessa hora. Conta com os horários vizinhos e o padrão de uso do Instagram no Brasil.`:`média de ${x.n??'vários'} posts nessa hora (× média do perfil).`}</small>`;
   const passo=ctx!=='nv'&&sel?`<div class="hpk-pas"><button class="act" data-act="hstep" data-ctx="${ctx}" data-v="-30"${id?` data-id="${esc(id)}"`:''} aria-label="30 minutos antes">‹ 30 MIN</button><span></span><button class="act" data-act="hstep" data-ctx="${ctx}" data-v="30"${id?` data-id="${esc(id)}"`:''} aria-label="30 minutos depois">30 MIN ›</button></div>`:'';
-  return `<div class="hpk" id="hpk-${ctx}"><span class="hpk-t">ROLA A GRADE · 09:00 ATÉ 22:00 · <i>EST</i> = ESTIMATIVA</span><div class="hpk-g">${tiles}</div><div class="hpk-info">${info}</div>${passo}</div>`;
+  return `<div class="hpk" id="hpk-${ctx}"><span class="hpk-t">↕ ROLA NA CAIXA · 09:00–22:00 · <i>EST</i> = ESTIMATIVA</span><div class="hpk-g">${tiles}</div><div class="hpk-info">${info}</div>${passo}</div>`;
 }
 function hpkSel(ctx){ return ctx==='sh'?S.hsel:ctx==='ed'?(S.ed&&S.ed.hora):(S.nv&&S.nv.hora); }
 function hpkSet(ctx,h,id){
@@ -2311,7 +2321,7 @@ function openSheet(id,mode){
   /* v78: horário/editar = ✕ e ✓ FIXOS embaixo do box (só a grade rola); sem o ✕ do topo */
   const fixa=mode==='hora'||mode==='edit'||mode==='serie';
   const foot=fixa?`<div class="sh-foot"><button class="sf-x" data-act="close" aria-label="Descartar">${I.x}</button><button class="sf-ok" data-act="${mode==='edit'?'esave':mode==='serie'?'sesave':'hsalvar'}" data-id="${esc(p.id)}" aria-label="Salvar">${I.check}</button></div>`:'';
-  $('#sheet').innerHTML=(fixa?head.replace(/<button class="icon-btn glass" data-act="close"[^]*?<\/button>/,''):head)+`<div class="sh-body">${body}</div>`+foot;
+  $('#sheet').innerHTML=head+`<div class="sh-body">${body}</div>`+foot;
   $('#sheet').classList.toggle('sh-fixa',fixa);
   $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open'); lockScroll(true);
   const tr=$('#track'); if(tr) tr.addEventListener('scroll',()=>slideUI(tr),{passive:true});
