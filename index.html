@@ -1838,6 +1838,9 @@ html body .hrow .pill.perto{height:24px!important;min-height:0;font-size:10px!im
 html body .pill.perto u{border-radius:5px;padding:2px 5px}
 .ag-hw{display:inline-flex!important;flex-direction:column;align-items:flex-end;gap:4px}
 html body .ag-hw .pill.perto{min-height:20px;font-size:9.5px!important;padding:0 7px!important}
+/* v120: box PROD (quando a produtora postou) no estilo PÍLULA PREENCHIDA (magenta) */
+html body .rdata span{color:#fff!important;background:linear-gradient(160deg,color-mix(in srgb,#FF3FD2 70%,transparent),color-mix(in srgb,#FF3FD2 38%,transparent)),#160616!important;box-shadow:0 0 0 1px #FF3FD2,0 0 12px rgba(255,63,210,.45),inset 0 1px 0 rgba(255,255,255,.2)!important}
+html body .rdata span i,html body .rdata span b{color:#fff!important}
 </style>
 </head>
 <body>
@@ -2029,7 +2032,7 @@ function rowHTML(p){
     <div class="info">
       <div class="l1"><span class="num">${esc(numTxt(p))}</span><span class="film" data-act="tit">${esc(p.filme||p.nome||'Post')}</span></div>
       <div class="fname">${esc(p.nome||'')}</div>
-      ${p.postado_distribuidora?`<div class="rdata"><span>PRODUTORA <i>—</i> <b>${dmh(p.postado_distribuidora)}</b></span></div>`:''}
+      ${p.postado_distribuidora?`<div class="rdata"><span>PROD <i>—</i> <b>${dmh(p.postado_distribuidora)}</b></span></div>`:''}
       <div class="meta">${p.a_fazer?'<span class="pill afz">A FAZER</span>':''}${p.manual&&!p.postado?'<span class="pill man">VOCÊ POSTA</span>':''}${p.subido&&!p.postado?'<span class="pill sub">SEU POST</span>':''}${p.selo_pendente&&!p.postado?'<span class="pill selo">SELO AU PEDIDO</span>':''}${dayPill}${destPills}${horaPill?`<span class="hrow">${horaPill}${hq&&hq.pb?hq.pb:''}</span>`:''}${stPill}${S.copied===p.id?`<span class="pill cp">${I.check} COPIADA</span>`:''}${p.legenda_refazer&&!p.postado?'<span class="pill apr">NOVA LEGENDA PEDIDA</span>':''}${p.comprimido&&fs.length?'<span class="pill comp">COMPRIMIDO</span>':''}${p.arquivos_apagados?'<span class="pill">ARQUIVO APAGADO</span>':''}</div>
       ${Array.isArray(p.opcoes)&&p.opcoes.length>1&&!p.postado?`<div class="opc"><span class="opc-t">${I.wand} ESCOLHE A VERSÃO</span><div class="opc-r">${p.opcoes.map((o,i)=>{ const f=(o.arquivos||[])[0]||{}; return `<div class="opc-w"><button class="opc-b${(p.opcao??0)===i?' on':''}" data-act="opc" data-id="${esc(p.id)}" data-i="${i}" aria-pressed="${(p.opcao??0)===i}"><img src="${esc(f.poster||f.url||'')}" alt="" loading="lazy"><b>${esc(o.nome||('VERSÃO '+(i+1)))}</b></button><button class="opc-z" data-act="opcz" data-id="${esc(p.id)}" data-i="${i}" aria-label="Ver em tela cheia">${I.expand||'⤢'}</button></div>`; }).join('')}</div></div>`:''}
       ${p.a_fazer?`<div class="aviso aj afz">${I.link}<span><b>A FAZER · </b>a próxima varredura (11h, 15h ou 18h) baixa o link e faz${p.seguir_padrao?' no nosso padrão':''}${p.pedido_arte?': “'+esc(p.pedido_arte)+'”':'.'} <a href="${esc(p.link_origem||'')}" target="_blank" rel="noopener">ABRIR LINK ›</a></span></div>`:''}
@@ -2845,7 +2848,7 @@ function resvRow(r){
     <div class="info">
       <div class="l1"><span class="film">${esc(r.filme||'Sem filme')}</span></div>
       <div class="fname">@${esc(r.conta||'')}</div>
-      ${r.postado_distribuidora?`<div class="rdata"><span>PRODUTORA <i>—</i> <b>${dmh(r.postado_distribuidora)}</b></span></div>`:''}
+      ${r.postado_distribuidora?`<div class="rdata"><span>PROD <i>—</i> <b>${dmh(r.postado_distribuidora)}</b></span></div>`:''}
       <div class="meta"><span class="pill rtipo">${reel?'REELS':'POST'}</span>${r.quero?`<span class="pill rok">${I.check} QUERO</span>`:''}</div>
       <button class="capprev" data-act="rver" data-sc="${sc}"><span class="clamp">${r.caption?esc(r.caption):'<i>Sem legenda</i>'}</span><span class="more">VER NO INSTAGRAM ›</span></button>
       ${r.quero
@@ -3269,7 +3272,7 @@ function agDetalhe(id){ const p=find(id); if(!p) return abrirAgenda(); const fs=
   <div class="sh-body pn-body ag-det u-${st}">${med}
    <div class="ag-dl"><span class="ag-stp u-${st}">${stt}</span>${fi?`<span class="pill fmt${fi.st?' fst':''}">${fi.t}</span>`:''}<span class="pill day">${I.cal} ${esc(p.dia?dayText(p.dia):'SEM DIA')}</span>${agHora(p)}</div>
    ${agTrava(p)?'':`<button class="aprov ag-mudar" data-act="agh" data-id="${esc(p.id)}">${I.clock} MUDAR DIA E HORÁRIO</button>`}
-   ${p.postado_distribuidora?`<div class="rdata"><span>PRODUTORA <i>—</i> <b>${dmh(p.postado_distribuidora)}</b></span></div>`:''}
+   ${p.postado_distribuidora?`<div class="rdata"><span>PROD <i>—</i> <b>${dmh(p.postado_distribuidora)}</b></span></div>`:''}
    ${p.aviso&&!p.postado?`<div class="aviso">${I.hand}<span>${esc(p.aviso)}</span></div>`:''}
    <div class="ag-sec">LEGENDA</div><div class="captext">${c?esc(c):'<i>Sem legenda</i>'}</div>
    <div class="sh-acts">${c?`<button class="act" data-act="copy" data-id="${esc(p.id)}">${I.copy} COPIAR LEGENDA</button>`:''}<button class="act primary" data-act="agcard" data-id="${esc(p.id)}">IR PRO CARD ›</button></div>
