@@ -380,7 +380,7 @@ body:has(.sheet.open) .fchip,body:has(.toast.show) .fchip{opacity:0;pointer-even
   box-shadow:0 0 0 1px rgba(167,139,250,.55),0 0 14px rgba(167,139,250,.20),inset 0 0 12px rgba(167,139,250,.06);transition:transform .12s}
 .aprov svg{width:15px;height:15px;flex:none;filter:drop-shadow(0 0 6px rgba(167,139,250,.5))}
 .aprov:active{transform:scale(.98)}
-.aprov.ok{justify-content:space-between;color:#c4b5fd;background:rgba(167,139,250,.06);box-shadow:0 0 0 1px rgba(167,139,250,.28)}
+.aprov.ok{justify-content:space-between;color:#ff8fa3;background:rgba(167,139,250,.06);box-shadow:0 0 0 1px rgba(167,139,250,.28)}
 .aprov.ok span{letter-spacing:.06em;font-size:10px;display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .aprov.ok button{flex:none;color:var(--mute);padding:6px 2px 6px 8px;display:grid;place-items:center}.aprov.ok button svg{width:16px;height:16px;filter:none}
 .hpick{grid-template-columns:repeat(5,1fr)}
@@ -467,7 +467,7 @@ body:has(.sheet.open) .fchip,body:has(.toast.show) .fchip{opacity:0;pointer-even
 .pill.man{color:var(--rose);border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.08)}
 .aprov .apl{font-style:normal}
 .ed-sec{font-family:var(--display);font-weight:700;font-size:10px;letter-spacing:.12em;color:var(--ink-2);margin:2px 0 -2px}
-.ed-res{padding:12px;border-radius:14px;text-align:center;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;color:#c4b5fd;box-shadow:0 0 0 1px rgba(167,139,250,.3);background:rgba(167,139,250,.06)}
+.ed-res{padding:12px;border-radius:14px;text-align:center;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;color:#ff8fa3;box-shadow:0 0 0 1px rgba(167,139,250,.3);background:rgba(167,139,250,.06)}
 .ed-save{width:100%;min-height:50px;flex:none;justify-content:center}
 .edw{display:grid;gap:10px}
 .edw .dpick .dtile{height:56px}.edw .hpick .dtile{height:56px}
@@ -832,7 +832,7 @@ body:has(.cfm.show) .fchip{opacity:0;pointer-events:none}
 .flt b{font-size:14px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .flrow:not(.on) .flt b{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
 .flt small{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
-.flt small.c{color:#86efac}.flt small.b{color:#a5f3fc}.flt small.m{color:#c4b5fd}
+.flt small.c{color:#86efac}.flt small.b{color:#a5f3fc}.flt small.m{color:#ff8fa3}
 .sw{flex:none;width:46px;height:28px;border-radius:999px;position:relative;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:background .2s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:999px;background:#d4d4d8;transition:transform .2s,background .2s}
 .flrow.on .sw{background:linear-gradient(135deg,#4ade80,#16a34a);box-shadow:0 0 10px rgba(74,222,128,.5)}
@@ -1006,7 +1006,7 @@ body:has(.cfm.show) .fchip{opacity:0;pointer-events:none}
 .rsv .acts .ib{flex:1 1 0}
 /* v50: valor de alcance do horário digitado (pendente e editar aprovado) */
 .hval{font-size:12px;line-height:1.4;color:var(--ink-2);padding:2px 2px 0}
-.hval b{color:#fff;font-weight:700}.hval .up{color:#4ade80;font-weight:700}.hval .dn{color:#f87171;font-weight:700}.hval i{color:#c4b5fd;font-style:normal}
+.hval b{color:#fff;font-weight:700}.hval .up{color:#4ade80;font-weight:700}.hval .dn{color:#f87171;font-weight:700}.hval i{color:#ff8fa3;font-style:normal}
 .edw .hdata{margin:2px 0}
 /* v50: aviso de baixo menor e todo redondo (pílula) */
 .toast{min-height:40px!important;padding:5px 6px 5px 6px!important;gap:9px!important;border-radius:999px!important;font-size:12.5px!important;max-width:min(460px,calc(100vw - 32px))!important}
@@ -1027,7 +1027,7 @@ body:has(.cfm.show) .fchip{opacity:0;pointer-events:none}
 /* v51: botão + (novo post) no celular com cor própria (violeta cheio, igual ao NOVO POST do PC) e desce pro lugar do calendário quando ele não existe (aba RESV) */
 @media (max-width:759px){
   .fabnovo:not([hidden]){color:#fff!important;background:linear-gradient(160deg,rgba(167,139,250,.75),rgba(124,58,237,.55)),#110c1a!important;
-    box-shadow:0 0 0 1.5px #c4b5fd,0 0 16px rgba(167,139,250,.6),0 10px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25)!important}
+    box-shadow:0 0 0 1.5px #ff8fa3,0 0 16px rgba(167,139,250,.6),0 10px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25)!important}
   .fabnovo::after{display:none!important}
   .fabnovo svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))!important}
   body.v-resv .fabnovo:not([hidden]),body:has(#fab[hidden]) .fabnovo:not([hidden]){bottom:calc(16px + env(safe-area-inset-bottom))!important}
@@ -1216,15 +1216,15 @@ body:has(.cfm.show) .fchip{opacity:0;pointer-events:none}
 .hpt b{font-family:Inter,sans-serif;font-size:15px;font-weight:700;color:#fff;letter-spacing:.01em;line-height:1}
 .hpt i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.03em;line-height:1;white-space:nowrap;color:var(--mute)}
 .hpt i.up{color:#4ade80}.hpt i.dn{color:#f87171}.hpt i.est{opacity:.72}
-.hpt i s{text-decoration:none;font-size:8px;margin-left:3px;letter-spacing:.06em;color:#c4b5fd}
+.hpt i s{text-decoration:none;font-size:8px;margin-left:3px;letter-spacing:.06em;color:#ff8fa3}
 .hpt.best{box-shadow:inset 0 0 0 1.5px rgba(74,222,128,.55)}
-.hpt.on{background:linear-gradient(180deg,rgba(167,139,250,.55),rgba(124,58,237,.35));box-shadow:inset 0 0 0 1.5px #c4b5fd,0 0 14px rgba(167,139,250,.45)}
+.hpt.on{background:linear-gradient(180deg,rgba(167,139,250,.55),rgba(124,58,237,.35));box-shadow:inset 0 0 0 1.5px #ff8fa3,0 0 14px rgba(167,139,250,.45)}
 .hpt.on i{color:#f5f3ff}
 .hpk-info{font-size:12.5px;line-height:1.45;color:var(--ink-2);padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);min-height:44px}
 .hpk-info b{color:#fff}.hpk-info .up{color:#4ade80;font-weight:700}.hpk-info .dn{color:#f87171;font-weight:700}
 .hpk-info small{display:block;margin-top:3px;font-size:11px;color:var(--mute)}
 .hpk-dica{color:var(--mute)}
-.hpk-t{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--mute)}.hpk-t i{font-style:normal;color:#c4b5fd}
+.hpk-t{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--mute)}.hpk-t i{font-style:normal;color:#ff8fa3}
 .hpk-pas{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
 .hpk-pas .act{white-space:nowrap;justify-content:center;min-width:0}
 @media (max-width:374px){.hpt b{font-size:14px}.hpt i{font-size:9px}.hpk-pas .act{padding-left:10px;padding-right:10px;font-size:11px}}
@@ -1253,7 +1253,7 @@ button,a,label,input,textarea{touch-action:manipulation}
 .pill.hora{white-space:nowrap!important;max-width:none!important;flex:none}
 .pill.hora .hpct{display:inline-flex;align-items:center;gap:5px}
 .pill.hora .hpct b{font-weight:800}.pill.hora .hpct b.up{color:#4ade80}.pill.hora .hpct b.ok{color:var(--ink-2)}.pill.hora .hpct b.w{color:#FF9A73}.pill.hora .hpct b.ww{color:#FFD2A8;text-shadow:0 0 8px rgba(255,107,53,.9)}
-.pill.hora .hpct s{text-decoration:none;font-size:.82em;font-weight:800;letter-spacing:.06em;color:#c4b5fd}
+.pill.hora .hpct s{text-decoration:none;font-size:.82em;font-weight:800;letter-spacing:.06em;color:#ff8fa3}
 .pill.hora .hpct em{font-style:normal;display:inline-flex;align-items:center;gap:3px;color:#FF9A73;font-weight:800}
 .pill.hora .hpct em svg{width:11px;height:11px;color:#FF6B35!important}
 .pill.hora.hest{border-style:dashed!important}
@@ -1368,7 +1368,7 @@ body.sel-on .dock,body.sel-on #fab,body.sel-on .fabnovo{opacity:0;pointer-events
 .sheet .sh-head .film.tit-on{white-space:normal!important}
 /* v78b: alça em VIDRO com degradê vertical (claro em cima → escuro embaixo), some no vidro do box quando abre. Cores no tema: --dk-a (claro) --dk-b (meio) --dk-c (escuro) --dk-l (contorno) --dk-g (neon) */
 @media (max-width:759px){
-  .dock{--dk-a:#c4b5fd;--dk-b:#7c3aed;--dk-c:#3b0d8f;--dk-l:#ddd6fe;--dk-g:124,58,237}
+  .dock{--dk-a:#ff8fa3;--dk-b:#7c3aed;--dk-c:#3b0d8f;--dk-l:#ddd6fe;--dk-g:124,58,237}
   .dock.ciano{--dk-a:#a5f3fc;--dk-b:#06b6d4;--dk-c:#0b4a5e;--dk-l:#cffafe;--dk-g:6,182,212}
   .dk-s1{stop-color:var(--dk-a);stop-opacity:calc(.82 * (1 - var(--p)))}
   .dk-s2{stop-color:var(--dk-b);stop-opacity:calc(.72 * (1 - var(--p)))}
@@ -1536,7 +1536,7 @@ html body #dock #dockBox #fabNovo,html body #dock #dockBox #fab{bottom:auto!impo
 .sh-body,html{scrollbar-width:thin;scrollbar-color:rgba(167,139,250,.75) transparent}
 .sh-body::-webkit-scrollbar,html::-webkit-scrollbar{width:6px;height:6px}
 .sh-body::-webkit-scrollbar-track,html::-webkit-scrollbar-track{background:transparent;margin:18px 0}
-.sh-body::-webkit-scrollbar-thumb,html::-webkit-scrollbar-thumb{border-radius:999px;background:linear-gradient(180deg,#c4b5fd,#67e8f9);box-shadow:0 0 6px rgba(167,139,250,.6)}
+.sh-body::-webkit-scrollbar-thumb,html::-webkit-scrollbar-thumb{border-radius:999px;background:linear-gradient(180deg,#ff8fa3,#67e8f9);box-shadow:0 0 6px rgba(167,139,250,.6)}
 .sh-body::-webkit-scrollbar-button,html::-webkit-scrollbar-button{display:none;height:0}
 .sheet .sh-body{margin-right:-8px!important;padding-right:12px!important}
 /* v93 (01/12, escolhido pelo Rubão — não mudar): HORÁRIOS azul · FILMES verde-menta · PRODUTORAS magenta-rosa — vidro forte, texto/ícone brancos com o brilho da cor */
@@ -1664,7 +1664,7 @@ body.menu-on .mmenu .hbtn:nth-child(5){transition-delay:.2s}
 .ag-dl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ag-dl .pill.day{pointer-events:none}
 .ag-stp{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.1em;padding:7px 11px;border-radius:999px;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 60%,transparent),color-mix(in srgb,var(--c) 25%,transparent)),#13101b;box-shadow:0 0 0 1.4px color-mix(in srgb,var(--c) 85%,#fff),0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}
-.ag-sec{font-family:var(--display);font-size:10.5px;letter-spacing:.14em;color:#c4b5fd;margin-bottom:-6px}
+.ag-sec{font-family:var(--display);font-size:10.5px;letter-spacing:.14em;color:#ff8fa3;margin-bottom:-6px}
 .ag-det .captext{max-height:none}
 .ag-volta{font-size:22px;line-height:1;margin-right:4px}
 @media (min-width:760px){ .sheet.sh-agd{width:min(620px,calc(100vw - 48px))!important} }
@@ -1939,8 +1939,12 @@ html body .ag-sl.cheia .ag-h::after{background:#fff!important;box-shadow:0 0 8px
 /* v145: escala sem magenta — ≥+30% = VERDE NEON FORTE (brilho intenso) · +15 a +30% = VERDE-MENTA; PROD = LILÁS CLARO com claquete */
 html body .pill.hora.hn0,html body .ag-p .pill.ag-hr.hn0{--hc:#22ff88!important;box-shadow:0 0 16px rgba(34,255,136,.7),0 0 4px rgba(34,255,136,.9)!important}
 html body .pill.hora.hn1,html body .ag-p .pill.ag-hr.hn1{--hc:#6ee7b7!important}
-html body .rdata span{--dc:#c4b5fd!important;color:#fff!important}
-html body .rdata span svg{color:#c4b5fd!important;stroke:#c4b5fd!important}
+html body .rdata span{--dc:#ff8fa3!important;color:#fff!important}
+html body .rdata span svg{color:#ff8fa3!important;stroke:#ff8fa3!important}
+
+/* v146: segmento STORY ligado = mesma lógica do segmento ⏱ (pêssego, divisória neon na cor do contorno, texto branco, ícone na cor do contorno) */
+html body .pill.fmt.ftg .fsg:not(.off){background:linear-gradient(160deg,rgba(255,170,110,.62),rgba(255,120,60,.38))!important;color:#fff!important;border-left:1px solid var(--fc)!important;box-shadow:-6px 0 8px -3px rgba(0,0,0,.6),-1px 0 6px color-mix(in srgb,var(--fc) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.35)!important;text-shadow:0 1px 2px rgba(80,20,0,.5)!important}
+html body .pill.fmt.ftg .fsg:not(.off) svg{color:var(--fc)!important;stroke:var(--fc)!important;filter:drop-shadow(0 0 3px rgba(0,0,0,.5))}
 </style>
 </head>
 <body>
