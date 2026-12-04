@@ -1691,6 +1691,18 @@ body.menu-on .mmenu .hbtn:nth-child(5){transition-delay:.2s}
 }
 /* v102: PRODUTORAS — seção NOTÍCIAS (conta que a varredura LÊ; a arte é a nossa, nunca o post dela) */
 .pcrow small.g{color:#fde68a!important;text-shadow:0 0 8px rgba(251,191,36,.45)}
+/* v103 (04/12): ✕ e ‹ VISÍVEIS em todo pop-up — ✕ = vidro VERMELHO (mesmo da lixeira) · ‹ = vidro CIANO; 40 px, ícone branco grosso, igual no celular e no PC */
+html body .sheet .sh-head .icon-btn[aria-label="Fechar"],html body #sheetUnder .sh-head .icon-btn[aria-label="Fechar"],html body [data-act=selsai]{
+ width:40px!important;height:40px!important;border-radius:999px!important;border:0!important;color:#fff!important;
+ background:linear-gradient(160deg,rgba(255,59,59,.66),rgba(200,16,16,.44)),#160606!important;
+ box-shadow:0 0 0 1.5px rgba(255,170,170,.95),0 0 14px rgba(255,59,59,.6),0 0 28px rgba(220,20,20,.25),inset 0 1px 0 rgba(255,255,255,.2)!important}
+html body .sheet .sh-head .icon-btn[aria-label="Fechar"] svg,html body #sheetUnder .sh-head .icon-btn[aria-label="Fechar"] svg,html body [data-act=selsai] svg{width:18px!important;height:18px!important;stroke-width:2.8;color:#fff!important;filter:drop-shadow(0 0 6px rgba(255,59,59,.9))}
+html body .sheet .sh-head .icon-btn[aria-label^="Voltar"],html body #sheetUnder .sh-head .icon-btn[aria-label^="Voltar"]{
+ width:40px!important;height:40px!important;border-radius:999px!important;border:0!important;color:#fff!important;font:700 26px/1 Inter,system-ui,sans-serif!important;padding-bottom:3px!important;
+ text-shadow:0 0 8px rgba(103,232,249,.95);
+ background:linear-gradient(160deg,rgba(103,232,249,.62),rgba(8,145,178,.42)),#06161b!important;
+ box-shadow:0 0 0 1.5px rgba(186,248,255,.95),0 0 14px rgba(103,232,249,.55),0 0 28px rgba(8,145,178,.25),inset 0 1px 0 rgba(255,255,255,.2)!important}
+html body .sheet .sh-head .sh-volta{margin-right:6px}
 </style>
 </head>
 <body>
@@ -2254,7 +2266,7 @@ window.addEventListener('scroll',syncChip,{passive:true}); window.addEventListen
 function openSheet(id,mode){
   const p=find(id); if(!p) return; S.sheet={id,mode};
   const fs=files(p), c=caps(p), v=verOf(p);
-  const head=`<div class="grab"></div><div class="sh-head"><span class="num">${esc(pad(p.num??0))}</span><span class="film" data-act="tit">${esc(p.filme||'')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="close" aria-label="Fechar">${I.x}</button></div>`;
+  const head=`<div class="grab"></div><div class="sh-head">${S.agVolta?`<button class="icon-btn glass sh-volta" data-act="close" aria-label="Voltar">‹</button>`:''}<span class="num">${esc(pad(p.num??0))}</span><span class="film" data-act="tit">${esc(p.filme||'')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="close" aria-label="Fechar">${I.x}</button></div>`;
   let body='';
   if(mode==='day'){
     body=daySheetHTML(p);
