@@ -1873,6 +1873,16 @@ html body .ag-p .pill.ag-hr svg,html body .ag-hw .pill.perto svg{width:10px!impo
 html body .ag-p:not(.ag-todos .ag-p)>.ag-hw{flex-direction:column!important;align-items:flex-end!important;gap:4px!important}
 html body .ag-todos .ag-p>.ag-hw{flex-direction:row!important}
 html body .ag-p .ag-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+/* v133: HORÁRIO — escala de cores VIVA (sem azul bebê/apagado) e horário sem % (média sem dado) em MAGENTA (nunca cinza = parece "sem horário"). EST some da pílula (estimativa = só o contorno tracejado; o "EST" fica só na grade de escolher horário). ⏱ sempre da MESMA altura/letra do horário. AGENDA por dia = igual ao TODOS (horário e ⏱ lado a lado). */
+html body .pill.hora.hn1{--hc:#22ff88!important}html body .pill.hora.hn2{--hc:#00e5ff!important}html body .pill.hora.hn3{--hc:#4f8bff!important}html body .pill.hora.hn4{--hc:#FF6B35!important}html body .pill.hora.hn5{--hc:#FF3B3B!important}
+html body .pill.hora.set:not([class*=" hn"]),html body .ag-p .pill.ag-hr.set:not([class*=" hn"]){--hc:#FF3FD2!important;color:#fff!important;border:1px solid #FF3FD2!important;background:linear-gradient(160deg,rgba(255,63,210,.34),rgba(255,63,210,.12))!important;box-shadow:0 0 12px rgba(255,63,210,.4)!important}
+html body .pill.hora.set:not([class*=" hn"]) svg{color:#fff!important}
+html body .pill.hora[class*=" hn"]{border-color:var(--hc)!important;box-shadow:0 0 12px color-mix(in srgb,var(--hc) 45%,transparent)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--hc) 34%,transparent),color-mix(in srgb,var(--hc) 12%,transparent))!important}
+html body .pill.hora[class*=" hn"] .hpct{color:var(--hc)!important;filter:brightness(1.15)}
+html body .pill.hora s{display:none!important}
+html body .ag-p:not(.ag-todos .ag-p)>.ag-hw{flex-direction:row!important;align-items:center!important}
+html body .ag-p .pill.ag-hr,html body .ag-hw .pill.perto{height:22px!important;min-height:22px!important;max-height:22px!important;font-size:9.5px!important;line-height:1!important;box-sizing:border-box!important;border-width:1px!important}
+html body .hrow .pill.hora,html body .hrow .pill.perto{height:24px!important;min-height:24px!important;max-height:24px!important;box-sizing:border-box!important;border-width:1px!important;font-size:10px!important;line-height:1!important}
 </style>
 </head>
 <body>
