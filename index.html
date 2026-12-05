@@ -2478,7 +2478,7 @@ function hpkRolar(){ document.querySelectorAll('.hpk-g').forEach(g=>{ const on=g
 /* v72: % do horário em TODA pílula de horário do card; LARANJA (atenção) quando: abaixo de −10%, estimativa (EST) ou a menos de 1 h de outro post de feed do mesmo dia */
 const ehStory=p=>p.destino==='story'||destFixo(p)==='story';
 function horaQual(p){ if(ehStory(p)) return null; /* story não usa a tabela do feed */ if(!p.hora||!/^\d{2}:\d{2}$/.test(p.hora)) return null; const x=hv(hdOf(p),p.hora); const m=+p.hora.slice(0,2)*60+ +p.hora.slice(3);
-  let perto=null; if(!ehStory(p)&&p.dia) for(const q of S.posts){ if(q===p||q.id===p.id||q.arquivado||q.dia!==p.dia||!q.hora||ehStory(q)) continue; const d=Math.abs(+q.hora.slice(0,2)*60+ +q.hora.slice(3)-m); if(d<60&&(!perto||d<perto.d)) perto={d,num:q.num,id:q.id}; }
+  let perto=null; if(!ehStory(p)&&p.dia) for(const q of S.posts){ if(q===p||q.id===p.id||q.arquivado||q.dia!==p.dia||!q.hora||ehStory(q)||(p.postado&&q.postado)) continue; /* v148: os dois já postados = sem ⏱ */ const d=Math.abs(+q.hora.slice(0,2)*60+ +q.hora.slice(3)-m); if(d<60&&(!perto||d<perto.d)) perto={d,num:q.num,id:q.id}; }
   /* v73: verde ≥ +5% · claro na média · laranja < −10% · laranja forte < −25% · EST = contorno tracejado (palpite) · perto de outro post = ⏱ laranja */
   if(!x&&!perto) return null;
   const nivel=!x?'':x.a>=1.3?'n0':x.a>=1.15?'n1':x.a>=1.05?'n2':x.a>=1?'n3':x.a>=.9?'n6':x.a>=.75?'n4':'n5';
@@ -3316,7 +3316,7 @@ const agMin=h=>{ const m=/^(\d{1,2}):(\d{2})/.exec(h||''); return m?+m[1]*60+ +m
 const agSlot=h=>{ const m=agMin(h); if(m==null) return null; const s=Math.min(Math.max(m,540),1320); return Math.floor(s/30)*30; };
 const agHH=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 function agPosts(){ return S.posts.filter(p=>!p.arquivado); }
-function agPerto(p,arr){ const m=agMin(p.hora); if(m==null||!p.dia) return null; let r=null; arr.forEach(q=>{ if(q===p||q.dia!==p.dia) return; const n=agMin(q.hora); if(n==null) return; const d=Math.abs(n-m); if(d<30&&(!r||d<r.d)) r={d,num:q.num,id:q.id}; }); return r; }
+function agPerto(p,arr){ const m=agMin(p.hora); if(m==null||!p.dia) return null; let r=null; arr.forEach(q=>{ if(q===p||q.dia!==p.dia||(p.postado&&q.postado)) return; const n=agMin(q.hora); if(n==null) return; const d=Math.abs(n-m); if(d<30&&(!r||d<r.d)) r={d,num:q.num,id:q.id}; }); return r; }
 function agPill(p,arr){ const f=files(p)[0], st=agStatus(p), fi=fmtInfo(p,destFixo(p)), hq=horaQual(p), pt=hq?null:agPerto(p,arr);
   const stt={pend:'PENDENTE',apr:'APROVADO',ok:'POSTADO',err:'ERRO'}[st];
   return `<div class="ag-p u-${st}" role="button" tabindex="0" data-act="agp" data-id="${esc(p.id)}" title="Ver detalhes">${f&&!p.arquivos_apagados?`<img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=ag-sem></span>'">`:'<span class="ag-sem"></span>'}
