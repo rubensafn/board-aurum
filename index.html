@@ -1945,6 +1945,28 @@ html body .rdata span svg{color:#ff8fa3!important;stroke:#ff8fa3!important}
 /* v146: segmento STORY ligado = mesma lógica do segmento ⏱ (pêssego, divisória neon na cor do contorno, texto branco, ícone na cor do contorno) */
 html body .pill.fmt.ftg .fsg:not(.off){background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 55%,#04141a),color-mix(in srgb,var(--fc) 30%,#04141a))!important;color:#fff!important;border-left:1px solid var(--fc)!important;box-shadow:-6px 0 8px -3px rgba(0,0,0,.6),-1px 0 6px color-mix(in srgb,var(--fc) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.35)!important;text-shadow:0 1px 2px rgba(0,30,40,.6)!important}
 html body .pill.fmt.ftg .fsg:not(.off) svg{color:#fff!important;stroke:#fff!important;filter:drop-shadow(0 0 3px rgba(0,0,0,.5))}
+
+/* v149: TOPO EM FAIXA em todo pop-up — cabeçalho colado no topo do box, vidro na cor do menu; AGENDA: LEGENDA no topo + balão que some sozinho */
+html body :is(.sheet,#sheetUnder) .sh-head{--hd:#a855f7;--hd2:#ec4899;margin:-14px -14px 12px!important;padding:11px 14px 11px 20px!important;min-height:62px;border-radius:23px 23px 18px 18px;
+ background:linear-gradient(120deg,color-mix(in srgb,var(--hd) 42%,transparent),color-mix(in srgb,var(--hd2) 26%,transparent) 60%,color-mix(in srgb,var(--hd) 15%,transparent)),#14101d;
+ border-bottom:1px solid color-mix(in srgb,var(--hd) 45%,#fff0);box-shadow:0 8px 20px -9px color-mix(in srgb,var(--hd) 70%,transparent)}
+html body :is(.sheet,#sheetUnder) .sh-head[data-h=hor]{--hd:#3b82f6;--hd2:#6366f1}
+html body :is(.sheet,#sheetUnder) .sh-head[data-h=fil]{--hd:#34d399;--hd2:#14b8a6}
+html body :is(.sheet,#sheetUnder) .sh-head[data-h=prod]{--hd:#f43f5e;--hd2:#db2777}
+html body :is(.sheet,#sheetUnder) .sh-head[data-h=pend]{--hd:#FF9F1C;--hd2:#FF5C00}
+html body :is(.sheet,#sheetUnder) .sh-head[data-h=novo]{--hd:#a78bfa;--hd2:#7c3aed}
+html body :is(.sheet,#sheetUnder) .sh-head[data-h=alt]{--hd:#FF3FD2;--hd2:#a21caf}
+.hd-ic{flex:none;display:flex;width:20px;height:20px;color:#fff;filter:drop-shadow(0 0 6px var(--hd))}.hd-ic svg{width:20px;height:20px}
+html body :is(.sheet,#sheetUnder) .sh-head[data-h]:not([data-h=post]) .film,html body :is(.sheet,#sheetUnder) .sh-head .hd-ic+.film{letter-spacing:.1em}
+html body :is(.sheet,#sheetUnder) .sh-head[data-h=ag] .hd-ic+.film{flex:0 1 auto!important}
+.hd-leg{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 6px;margin-right:auto;border-radius:999px;border:1px solid rgba(103,232,249,.6);background:linear-gradient(160deg,rgba(103,232,249,.24),rgba(103,232,249,.07)),#0b1a20;color:#fff;font:700 9.5px/1 Inter,sans-serif;letter-spacing:.1em;box-shadow:0 0 10px rgba(103,232,249,.3)}
+.hd-leg s{text-decoration:none;width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid #67e8f9;color:#67e8f9;font:italic 800 10px/1 Georgia,serif}
+.ag-tip{position:absolute;z-index:9;width:264px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,#14222b,#10151d);border:1px solid rgba(103,232,249,.65);box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 14px rgba(103,232,249,.25);display:flex;flex-direction:column;gap:9px;font:500 12px/1.25 Inter,sans-serif;color:#e9e5f5;animation:shPopIn .2s ease}
+.ag-tip::before{content:"";position:absolute;top:-6px;left:var(--ax);width:10px;height:10px;transform:rotate(45deg);background:#14222b;border-left:1px solid rgba(103,232,249,.65);border-top:1px solid rgba(103,232,249,.65)}
+.ag-tip span{display:flex;align-items:center;gap:8px}.ag-tip span::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+/* v149: horário do card da SÉRIE = o mesmo BRANCO NEON do horário sem % (story), igual aos dias expandidos — estava roxo */
+html body .pill.fmt.shora{--fc:#F2F0FF!important;color:#fff!important;border:1px solid #F2F0FF!important;background:linear-gradient(160deg,rgba(242,240,255,.20),rgba(242,240,255,.06))!important;box-shadow:0 0 12px rgba(242,240,255,.35)!important}
+html body .pill.fmt.shora svg{color:#F2F0FF!important;stroke:#F2F0FF!important}
 </style>
 </head>
 <body>
@@ -2502,7 +2524,7 @@ function horaSheetHTML(p){
 /* ---- filtro no painel (quando os dias já saíram da tela) ---- */
 function openFilterSheet(){
   S.fsheet=true;
-  $('#sheet').innerHTML=`<div class="grab"></div><div class="sh-head"><span class="film">FILTRAR POR DIA</span><button class="icon-btn glass" data-act="fclose" aria-label="Fechar">${I.x}</button></div><div class="sh-body"><div class="fgrid">${[...$('#days').querySelectorAll('.dtile')].map(e=>e.outerHTML).join('')}</div>${S.view==='done'&&S.posts.some(p=>p.postado)?`<div class="popsep"></div><button class="popclear" data-act="clearpop">${I.trash}<span>APAGAR TODOS OS POSTADOS</span></button>`:''}</div>`;
+  $('#sheet').innerHTML=`<div class="grab"></div><div class="sh-head" data-h="post"><span class="hd-ic">${I.cal}</span><span class="film">FILTRAR POR DIA</span><button class="icon-btn glass" data-act="fclose" aria-label="Fechar">${I.x}</button></div><div class="sh-body"><div class="fgrid">${[...$('#days').querySelectorAll('.dtile')].map(e=>e.outerHTML).join('')}</div>${S.view==='done'&&S.posts.some(p=>p.postado)?`<div class="popsep"></div><button class="popclear" data-act="clearpop">${I.trash}<span>APAGAR TODOS OS POSTADOS</span></button>`:''}</div>`;
   $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open'); lockScroll(true);
 }
 function closeFilterSheet(){
@@ -2517,7 +2539,7 @@ window.addEventListener('scroll',syncChip,{passive:true}); window.addEventListen
 function openSheet(id,mode){
   const p=find(id); if(!p) return; S.sheet={id,mode};
   const fs=files(p), c=caps(p), v=verOf(p);
-  const head=`<div class="grab"></div><div class="sh-head">${S.agVolta?`<button class="icon-btn glass sh-volta" data-act="close" aria-label="Voltar">‹</button>`:''}<span class="num">${esc(numTxt(p))}</span><span class="film" data-act="tit">${esc(p.filme||'')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="close" aria-label="Fechar">${I.x}</button></div>`;
+  const head=`<div class="grab"></div><div class="sh-head" data-h="post">${S.agVolta?`<button class="icon-btn glass sh-volta" data-act="close" aria-label="Voltar">‹</button>`:''}<span class="num">${esc(numTxt(p))}</span><span class="film" data-act="tit">${esc(p.filme||'')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="close" aria-label="Fechar">${I.x}</button></div>`;
   let body='';
   if(mode==='day'){
     body=daySheetHTML(p);
@@ -2636,7 +2658,8 @@ function openPanel(kind,html){ $('#sheet').classList.toggle('sh-serie',kind==='s
 function panelBody(html){ const b=$('#sheet .sh-body'); if(b&&S.panel) b.innerHTML=html; }
 function closePanel(){ if(!S.panel) return; agDesempilha(); $('#sheet').classList.remove('sh-ag','sh-agd'); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); S.panel=null; $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); lockScroll(false);
   setTimeout(()=>{ if(!S.sheet&&!S.fsheet&&!S.panel) $('#sheet').innerHTML=''; },320); }
-const panelHead=(t,sub)=>`<div class="grab"></div><div class="sh-head"><span class="film">${t}${sub?`<small class="fname sh">${sub}</small>`:''}</span><button class="icon-btn glass" data-act="pclose" aria-label="Fechar">${I.x}</button></div>`;
+const HDK={'AGENDA':['ag','agl'],'HORÁRIOS':['hor','chart'],'FILMES':['fil','film'],'PRODUTORAS':['prod','at'],'PENDÊNCIAS':['pend','pend'],'NOVO POST':['novo','plus'],'PEDIR ALTERAÇÃO':['alt','wand']};
+const panelHead=(t,sub,extra)=>{ const k=HDK[t]||['post','cal']; return `<div class="grab"></div><div class="sh-head" data-h="${k[0]}"><span class="hd-ic">${I[k[1]]||''}</span><span class="film">${t}${sub?`<small class="fname sh">${sub}</small>`:''}</span>${extra||''}<button class="icon-btn glass" data-act="pclose" aria-label="Fechar">${I.x}</button></div>`; };
 
 /* FILMES: puxa do site só quando abre (no máx. 1x a cada 10 min); marcar/desmarcar salva na hora e o site nunca muda a sua escolha */
 async function carregarFilmes(forcar){
@@ -3117,6 +3140,7 @@ document.addEventListener('click',e=>{
   else if(a==='pcok') contaConfirmar(+b.dataset.k,b.dataset.v==='1');
   else if(a==='horarios') abrirHorarios();
   else if(a==='agenda'){ S.agScroll=0; abrirAgenda(); }
+  else if(a==='agleg'){ agLeg(b); }
   else if(a==='agdia'){ S.agDia=b.dataset.d; agRefaz(); }
   else if(a==='agp') agToque(id);
   else if(a==='agh'){ e.stopPropagation(); agHoraToque(id); }
@@ -3352,14 +3376,19 @@ function agTodosHTML(ds,arr){ const t=today(); let h='';
 function agCorpo(){ const arr=agPosts(), ds=agDias(); if(S.agDia!=='todos'&&!ds.includes(S.agDia)) S.agDia=today(); const t=today(), pc=matchMedia('(min-width:760px)').matches;
   const atrasados=arr.filter(p=>!p.postado&&p.dia&&p.dia<t);
   const dias=`<div class="ag-dias${pc?' pc-off':''}"><button class="ag-d ag-all${S.agDia==='todos'?' on':''}" data-act="agdia" data-d="todos"><b>TODOS</b><span>${arr.filter(p=>p.dia&&(p.dia>=t||!p.postado)).length}</span>${(n=>n?`<i><u class="u-pend">${n}</u></i>`:'')(arr.filter(p=>p.dia&&agStatus(p)==='pend').length)}</button>${ds.map(d=>{const q=parts(d), n=agCount(arr.filter(p=>p.dia===d));return `<button class="ag-d${d===S.agDia?' on':''}${d<t?' late':''}" data-act="agdia" data-d="${d}"><b>${d===t?'HOJE':d<t?'ATRASO':q.w}</b><span>${q.d}/${pad(+d.slice(5,7))}</span><i>${n||'&nbsp;'}</i></button>`;}).join('')}</div>`;
-  const leg=`<details class="ag-legd"><summary><span>i</span>LEGENDA</summary><div class="ag-leg"><span class="u-pend">pendente</span><span class="u-apr">aprovado</span><span class="u-ok">postado</span><span class="u-err">erro</span><span style="--c:#FF6B35">⏱ = menos de 30 min de outro post</span></div></details>`;
   const sem=arr.filter(p=>!p.dia&&!p.postado);
   const semDia=sem.length?`<div class="ag-sem-h">SEM DIA</div><div class="ag-ps" style="margin-bottom:10px">${sem.map(p=>agPill(p,arr)).join('')}</div>`:'';
   const atr=pc&&atrasados.length?`<div class="ag-sem-h">ATRASADOS</div><div class="ag-ps" style="margin-bottom:10px">${atrasados.map(p=>agPill(p,arr)).join('')}</div>`:'';
-  return dias+leg+semDia+atr+(pc?agPcHTML(arr):S.agDia==='todos'?agTodosHTML(ds,arr):agDiaHTML(S.agDia,arr)); }
+  return dias+semDia+atr+(pc?agPcHTML(arr):S.agDia==='todos'?agTodosHTML(ds,arr):agDiaHTML(S.agDia,arr)); }
 function abrirAgenda(){ menuAbre(false); S.agVolta=false; agDesempilha();
-  openPanel('agenda',panelHead('AGENDA','Toca no horário pra mudar · no post pra ver os detalhes')+`<div class="sh-body pn-body" id="agBody">${agCorpo()}</div>`); $('#sheet').classList.add('sh-ag'); const bd=$('#agBody'); if(bd&&S.agScroll) requestAnimationFrame(()=>{ bd.scrollTop=S.agScroll; }); }
+  openPanel('agenda',panelHead('AGENDA','Toca no horário pra mudar · no post pra ver os detalhes','<button class="hd-leg" data-act="agleg" aria-label="Legenda das cores"><s>i</s>LEGENDA</button>')+`<div class="sh-body pn-body" id="agBody">${agCorpo()}</div>`); $('#sheet').classList.add('sh-ag'); const bd=$('#agBody'); if(bd&&S.agScroll) requestAnimationFrame(()=>{ bd.scrollTop=S.agScroll; }); }
 function agRefaz(){ const u=$('#sheetUnder .pn-body'); if(u){ u.innerHTML=agCorpo(); u.scrollTop=S.agScroll||0; } const b=$('#agBody'); if(b&&S.panel==='agenda'){ const st=b.scrollTop; b.innerHTML=agCorpo(); b.scrollTop=st; } }
+function agLegFecha(){ clearTimeout(S.agLegT); document.querySelectorAll('.ag-tip').forEach(e=>e.remove()); }
+function agLeg(bt){ if(document.querySelector('.ag-tip')) return agLegFecha(); const sh=$('#sheet'), d=document.createElement('div'); d.className='ag-tip'; d.setAttribute('role','status');
+  d.innerHTML='<span class="u-pend">pendente</span><span class="u-apr">aprovado</span><span class="u-ok">postado</span><span class="u-err">erro</span><span style="--c:#FF6B35">⏱ = menos de 30 min de outro post</span>';
+  sh.appendChild(d); const cx=bt.offsetLeft+bt.offsetWidth/2, top=bt.offsetTop+bt.offsetHeight+10, w=d.offsetWidth, left=Math.max(12,Math.min(cx-w/2,sh.clientWidth-w-12));
+  d.style.left=left+'px'; d.style.top=top+'px'; d.style.setProperty('--ax',(cx-left-5)+'px'); S.agLegT=setTimeout(agLegFecha,5000); }
+document.addEventListener('pointerdown',e=>{ if(!e.target.closest('.ag-tip,[data-act=agleg]')) agLegFecha(); },true);
 function agGuarda(){ const bd=$('#agBody'); S.agScroll=bd?bd.scrollTop:0; }
 function agHoraToque(id){ const p=find(id); if(!p) return;
   if(agTrava(p)){ toast(p.postado?'Esse já foi postado.':p.a_fazer?'Espera a varredura fazer esse post.':'Esse está saindo agora no Instagram.'); return; }
@@ -3373,7 +3402,7 @@ function agTroca(fn){ const s=$('#sheet'); if(document.activeElement&&document.a
 function agDetalhe(id){ const p=find(id); if(!p) return abrirAgenda(); const fs=files(p), f=fs[0], c=capOf(p), st=agStatus(p), fi=fmtInfo(p,destFixo(p));
   const stt={pend:'PENDENTE',apr:'APROVADO',ok:'POSTADO',err:'ERRO AO POSTAR'}[st];
   const med=!p.arquivos_apagados&&f?`<button class="ag-dm" data-act="agmedia" data-id="${esc(p.id)}" style="--ar:${ar(f)}"><img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="">${fs.length>1?`<span class="multi">${fs.length}</span>`:''}${f.kind==='video'?`<span class="play">${I.play}</span>`:''}</button>`:'';
-  openPanel('agdet',`<div class="grab"></div><div class="sh-head"><button class="icon-btn glass ag-volta" data-act="agvolta" aria-label="Voltar pra agenda">‹</button><span class="num">${esc(numTxt(p))}</span><span class="film">${esc(p.filme||p.nome||'Post')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="agvolta" aria-label="Fechar">${I.x}</button></div>
+  openPanel('agdet',`<div class="grab"></div><div class="sh-head" data-h="ag"><button class="icon-btn glass ag-volta" data-act="agvolta" aria-label="Voltar pra agenda">‹</button><span class="num">${esc(numTxt(p))}</span><span class="film">${esc(p.filme||p.nome||'Post')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="agvolta" aria-label="Fechar">${I.x}</button></div>
   <div class="sh-body pn-body ag-det u-${st}">${med}
    <div class="ag-dl"><span class="ag-stp u-${st}">${stt}</span>${fi?`<span class="pill fmt${fi.st?' fst':''}">${fi.h||fi.t}</span>`:''}<span class="pill day">${I.cal} ${esc(p.dia?dayText(p.dia):'SEM DIA')}</span>${agHora(p)}</div>
    ${agTrava(p)?'':`<button class="aprov ag-mudar" data-act="agh" data-id="${esc(p.id)}">${I.clock} MUDAR DIA E HORÁRIO</button>`}
