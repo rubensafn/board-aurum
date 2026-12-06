@@ -2047,6 +2047,25 @@ html body .ag-pull .agp-t{min-width:0;overflow:hidden}html body .ag-pull .agp-t 
 html body .ag-pull{animation:agpIn .42s cubic-bezier(.22,1,.36,1) both!important}
 html body .ag-pull.out{animation:agpOut .26s cubic-bezier(.4,0,.8,.4) both!important;pointer-events:none}
 html body #agBody{transition:padding-bottom .38s cubic-bezier(.22,1,.36,1)}
+
+/* v156: DETALHES da AGENDA = mesmo desenho do card (linha 1 PROD + FORMATO · linha 2 DIA + HORÁRIO · linha 3 STATUS), tudo PÍLULA PADRÃO 24 px. Aprovar na pílula: o espaço até o horário é o MESMO do card (4 px no celular, 6 no PC). PUXAR: encostado no fundo da caixa da AGENDA. */
+html body .ag-meta{gap:5px 4px!important;margin:2px 0 4px}
+@media (min-width:760px){html body .ag-meta{gap:5px 6px!important}}
+html body .ag-meta .pill{height:24px!important;min-height:24px!important;box-sizing:border-box}
+html body .ag-meta .ml3{display:flex;flex:0 0 100%;gap:4px}
+html body .ag-meta .ml3 .pill.stp{font:700 10px/1 Inter,sans-serif!important;letter-spacing:.08em!important;padding:0 10px!important;border-radius:8px!important;display:inline-flex;align-items:center}
+html body .ag-meta .ml3 .pill.stp.u-pend{--tc:#FF9F1C}html body .ag-meta .ml3 .pill.stp.u-apr{--tc:#a78bfa}html body .ag-meta .ml3 .pill.stp.u-ok{--tc:#4ade80}html body .ag-meta .ml3 .pill.stp.u-err{--tc:#FF3B3B}
+html body .ag-p.has-ap>.ag-hw{margin-right:32px!important}
+html body .ag-todos .ag-p.has-ap>.ag-hw{margin-right:30px!important}
+@media (min-width:760px){html body .ag-cols .ag-p.has-ap>.ag-hw{margin-right:0!important}}
+html body .ag-pull{left:0!important;right:0!important;bottom:0!important;border-radius:24px 24px 24px 24px!important;border-bottom:1px solid rgba(167,139,250,.6)!important;padding-bottom:16px!important}
+html body .ag-todos .ag-td-ps .ag-p.has-ap>.ag-hw{margin-right:34px!important}
+html body .ag-meta .ml1{flex:0 0 100%;display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+@media (min-width:760px){html body .ag-meta .ml1{gap:6px}}
+html body .ag-meta .rdata{margin:0!important;display:inline-flex!important;flex:none}
+html body .ag-meta .rdata>span{height:24px!important;min-height:24px!important;box-sizing:border-box!important;padding:0 9px!important;border-radius:8px!important;display:inline-flex!important;align-items:center!important;gap:6px!important;font:700 10px/1 Inter,sans-serif!important;letter-spacing:.06em!important;white-space:nowrap}
+html body .ag-meta .rdata>span svg{width:12px!important;height:12px!important;flex:none}
+@media (max-width:380px){html body .ag-det .sh-acts .act{font-size:10px!important;letter-spacing:.05em!important;white-space:nowrap!important;gap:6px!important;padding-left:8px!important;padding-right:8px!important}}
 </style>
 </head>
 <body>
@@ -3554,9 +3573,8 @@ function agDetalhe(id){ const p=find(id); if(!p) return abrirAgenda(); const fs=
   const med=!p.arquivos_apagados&&f?`<button class="ag-dm" data-act="agmedia" data-id="${esc(p.id)}" style="--ar:${ar(f)}"><img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="">${fs.length>1?`<span class="multi">${fs.length}</span>`:''}${f.kind==='video'?`<span class="play">${I.play}</span>`:''}</button>`:'';
   openPanel('agdet',`<div class="grab"></div><div class="sh-head" data-h="ag"><button class="icon-btn glass ag-volta" data-act="agvolta" aria-label="Voltar pra agenda">‹</button><span class="num">${esc(numTxt(p))}</span><span class="film">${esc(p.filme||p.nome||'Post')}<small class="fname sh">${esc(p.nome||'')}</small></span><button class="icon-btn glass" data-act="agvolta" aria-label="Fechar">${I.x}</button></div>
   <div class="sh-body pn-body ag-det u-${st}">${med}
-   <div class="ag-dl"><span class="ag-stp u-${st}">${stt}</span>${fi?`<span class="pill fmt${fi.st?' fst':''}">${fi.h||fi.t}</span>`:''}<span class="pill day">${I.cal} ${esc(p.dia?dayText(p.dia):'SEM DIA')}</span>${agHora(p)}</div>
+   <div class="meta ag-meta">${(p.postado_distribuidora||fi)?`<span class="ml1">${p.postado_distribuidora?`<span class="rdata"><span title="Quando a produtora postou">${I.clap}<b>${dmh(p.postado_distribuidora)}</b></span></span>`:''}${fi?`<span class="pill fmt${fi.st?' fst':''}">${fi.h||fi.t}</span>`:''}</span>`:''}<span class="dhrow"><span class="pill day">${I.cal} ${esc(p.dia?dayText(p.dia):'SEM DIA')}</span>${agHora(p)}</span><span class="ml3"><span class="pill stp u-${st}">${stt}</span></span></div>
    ${agTrava(p)?'':`<button class="aprov ag-mudar" data-act="agh" data-id="${esc(p.id)}">${I.clock} MUDAR DIA E HORÁRIO</button>`}
-   ${p.postado_distribuidora?`<div class="rdata"><span title="Quando a produtora postou">${I.clap}<b>${dmh(p.postado_distribuidora)}</b></span></div>`:''}
    ${p.aviso&&!p.postado?`<div class="aviso">${I.hand}<span>${esc(p.aviso)}</span></div>`:''}
    <div class="ag-sec">LEGENDA</div><div class="captext">${c?esc(c):'<i>Sem legenda</i>'}</div>
    <div class="sh-acts">${c?`<button class="act" data-act="copy" data-id="${esc(p.id)}">${I.copy} COPIAR LEGENDA</button>`:''}<button class="act primary" data-act="agcard" data-id="${esc(p.id)}">IR PRO CARD ›</button></div>

@@ -1,0 +1,45 @@
+<!-- CÓPIA de segurança (06/12/2026). O PRINCIPAL é `claude/BOARD-VISUAL.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
+# BOARD-VISUAL — padrão visual do board (LER ANTES DE QUALQUER COISA VISUAL)
+
+**Pra que serve:** as MEDIDAS e RECEITAS fixas do visual do board.aurumcinema.com.br. Tudo que o Rubão já definiu e não pode ser pedido de novo. Vale pra QUALQUER elemento novo: pop-up, painel que cresce, gaveta, modal, nova sessão, botão, pílula, etiqueta, linha de lista.
+**Quem lê:** sempre que o pedido mexer em visual do board (junto com o `claude/BOARD-SISTEMA.md`, que tem o que cada tela faz). Cada regra fica SÓ aqui; o BOARD-SISTEMA só aponta.
+
+## 1. Checagem fixa (antes de entregar QUALQUER elemento novo)
+Renderizar em 360, 393 e PC, olhar o print LADO A LADO com o que já existe e conferir:
+1. ✕ de fechar = bolinha VERMELHA 36 px; se tem voltar, ‹ = bolinha LARANJA 36 px. Em TODA superfície que abre (pop-up, painel, gaveta, modal, sessão).
+2. Cabeçalho = FAIXA arredondada colada no topo, com o título.
+3. Todos os cantos arredondados; NADA cortado, nada encostando na borda, nada sobrando vazio.
+4. Pílula/etiqueta = PÍLULA PADRÃO (seção 3). Botão dentro de linha = MESMA altura, MESMO raio e MESMA distância das pílulas vizinhas (seção 2).
+5. Texto NUNCA quebra em 2 linhas nem sai do botão (medir `scrollWidth <= clientWidth`; pior caso: todas as pílulas ligadas, nome longo, 360 px).
+6. Abre e fecha com animação fluida (seção 5).
+7. Celular E PC avaliados; o que mudar em cada um é avisado.
+Código: o cabeçalho é `.sh-head` (`data-h`), o ✕ é `<button class="icon-btn glass" aria-label="Fechar">` e o voltar `aria-label="Voltar…"` — o vermelho/laranja SÓ pega com esses nomes (nunca inventar outro `aria-label` nem outra classe).
+
+## 2. Medidas (tabela)
+| O quê | Medida |
+|---|---|
+| Altura da pílula (card, detalhes, AGENDA dia) | 24 px |
+| Altura da pílula na AGENDA compacta (TODOS) e no PC das colunas | 22 px |
+| Raio da pílula e do botão de linha | 8 px |
+| Espaço entre pílulas vizinhas | 4 px no celular · 6 px no PC (`.meta`) |
+| Linha a linha de pílulas (quando desce) | 5 px |
+| Margem do botão/pílula até o canto do card | 8 px |
+| Botão só-ícone dentro de linha (aprovar na AGENDA) | altura = a da pílula vizinha (24/22), largura 30/28, centralizado nela, 4 px (celular) / 6 px (PC) de espaço até o horário |
+| ✕ e ‹ | bolinha 36 px |
+| Caixa grande (pop-up, painel) | raio 24 px; faixa de topo 52–62 px |
+| Card do card principal | 3 linhas fixas: PROD+FORMATO · DIA+HORÁRIO · ETIQUETAS |
+Detalhes da AGENDA (card aberto) = as MESMAS 3 linhas do card, em pílulas de 24 px; a produtora (claquete + data/hora) é pílula padrão rosa coral na linha 1, nunca embaixo nem pequena.
+
+## 3. PÍLULA PADRÃO (receita)
+Fundo tingido da cor (degradê 34% → 12%), contorno 1 px na cor, brilho leve, DADO PRINCIPAL em BRANCO, ícone e complemento na cor do contorno. Nunca texto colorido em fundo escuro, nunca fundo cheio/forte, nunca bolinha redonda. Contorno é `border` (nunca anel de `box-shadow`). Vale pra: DIA, FORMATO, HORÁRIO, PROD, ⏱ e TODAS as etiquetas (A FAZER ciano · VOCÊ laranja · SEU POST azul · SELO AU/NOVA LEG./SAI roxo · NO AR verde · ERRO vermelho · COPIADA amarelo · COMP. verde-água · APAGADO cinza) e o STATUS (PENDENTE laranja · APROVADO roxo · POSTADO verde · ERRO vermelho). Referência de estilos: GitHub `docs/referencias/pilulas-estilos.md`.
+
+## 4. Cores fixas
+Roxo `#a78bfa` = ação sua (APROVAR; único roxo com avião) · laranja `#FF9F1C` = PENDENTE/HOJE/voltar · laranja-avermelhado `#FF6B35` = atenção · vermelho `#FF3B3B` = apagar/erro/fechar · verde `#4ade80` = ok · ciano `#67e8f9` = info/baixar · magenta `#FF3FD2` = arte. Receita de vidro com texto CLARO; nunca amarelo com texto preto; dourado evitado.
+
+## 5. Abrir e fechar
+- Pop-up: abre no MEIO da tela, fundo travado (NÃO mudar).
+- Painel que cresce (ex.: PUXAR na AGENDA): NÃO é pop-up; não tampa o fundo (o fundo continua rolando); encostado no fundo da caixa que o contém, cantos de baixo iguais aos dela, mesma identidade (faixa, ✕ vermelho). Animação fluida obrigatória: sobe e abre ~0,4 s (`cubic-bezier(.22,1,.36,1)`), some descendo ~0,25 s, e o fundo ganha/perde espaço suave. Nunca cortar, nunca deixar faixa vazia embaixo.
+- Troca de tela: a AGENDA nunca fecha e reabre (fica no fundo).
+
+## 6. Como entregar
+Mostrar UMA peça-chave antes de derivar o resto; renderizar com as fontes reais; mandar o print ao Rubão com as medidas conferidas. Regra visual nova entra AQUI (no mesmo arquivo, substituindo a antiga), e a cópia do GitHub `docs/BOARD-VISUAL.md` é atualizada na mesma hora.
