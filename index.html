@@ -1984,6 +1984,15 @@ html body .pill.fmt.shora svg{color:#F2F0FF!important;stroke:#F2F0FF!important}
 .agp-im{flex:none;width:30px;height:38px;border-radius:7px;overflow:hidden;background:#2a2340}.agp-im img{width:100%;height:100%;object-fit:cover;display:block}
 .agp-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.agp-t b{font:700 11.5px/1.1 Inter,sans-serif;color:#fff;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agp-t em{font-style:normal;font-family:Cinzel,serif;color:#e8c16a;margin-right:6px}.agp-t small{font:600 10px/1 Inter,sans-serif;letter-spacing:.06em;color:#FF9A6B;white-space:nowrap}
 .agp-b{all:unset;box-sizing:border-box;cursor:pointer;flex:none;height:32px;padding:0 11px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid rgba(167,139,250,.75);background:linear-gradient(160deg,rgba(167,139,250,.4),rgba(167,139,250,.14)),#1b1530;color:#fff;font:800 9.5px/1 Inter,sans-serif;letter-spacing:.08em;white-space:nowrap}.agp-b svg{width:12px;height:12px}
+
+/* v153: card em 3 linhas fixas — 1) PROD + FORMATO  2) DIA + HORÁRIO  3) etiquetas (ícone + texto curto). Pílula nunca quebra o texto. */
+.meta .ml1{flex:0 0 100%;display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap}.meta .ml1>*{flex:none}.meta .ml1 .rdata{margin:0}
+.meta .ml3{flex:0 0 100%;display:flex;align-items:center;gap:5px 6px;flex-wrap:wrap;min-width:0}.meta .ml3 .pill{flex:none;display:inline-flex;align-items:center;gap:5px}.meta .ml3 .pill svg{width:11px;height:11px;flex:none}
+.meta .pill,.meta .rdata span{white-space:nowrap}
+@media (max-width:420px){.meta .ml1{gap:4px}}
+/* telas até 380 px: a pílula PROD perde o ícone da claquete (a data e a hora ficam) pra PROD + FORMATO caberem na MESMA linha; abaixo de 350 px (raríssimo) as pílulas descem inteiras, sem cortar */
+@media (max-width:380px){html body .meta .ml1 .rdata span{padding:0 7px!important}html body .meta .ml1 .rdata svg{display:none}}
+@media (max-width:349px){.meta .ml1{flex-wrap:wrap;row-gap:5px}}
 </style>
 </head>
 <body>
@@ -2064,6 +2073,8 @@ const I={
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></svg>',
   film:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',
+  pkg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+  stamp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"/><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13"/></svg>',
   info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 11v6M12 7.5v.5"/></svg>'
 };
 const $=s=>document.querySelector(s);
@@ -2148,9 +2159,9 @@ function rowHTML(p){
   const trava = p.ig_status==='criando'||p.ig_status==='publicado';
   const hq = p.postado ? null : horaQual(p);
   const horaPill = p.postado ? '' : `<button class="pill hora${p.hora?' set':''}${hq&&hq.nivel?' h'+hq.nivel:''}${hq&&hq.est?' hest':''}" data-act="editar" data-id="${esc(p.id)}" aria-label="Mudar dia e horário" ${trava||p.aprovado?'disabled':''}>${I.clock} ${esc(p.hora||'HORÁRIO')}${hq?`<i class="hpct ${hq.c}">${hq.t}</i>`:''}</button>`;
-  const stPill = p.ig_status==='publicado' ? (p.ig_permalink?`<a class="pill igok" href="${esc(p.ig_permalink)}" data-act="igopen" data-url="${esc(p.ig_permalink)}" target="_blank" rel="noopener">${I.ig} NO INSTAGRAM ›</a>`:`<span class="pill igok">${I.ig} NO INSTAGRAM</span>`)
-    : p.ig_status==='criando' ? `<span class="pill apr">${I.send} ${p.dia&&p.hora&&new Date(p.dia+'T'+p.hora+':00-03:00')>Date.now()?'PRONTO · SAI '+esc(p.hora):'POSTANDO…'}</span>`
-    : p.ig_status==='erro' ? `<span class="pill erro" title="${esc(p.ig_erro||'')}">ERRO AO POSTAR</span>` : '';
+  const stPill = p.ig_status==='publicado' ? (p.ig_permalink?`<a class="pill igok" href="${esc(p.ig_permalink)}" data-act="igopen" data-url="${esc(p.ig_permalink)}" target="_blank" rel="noopener">${I.ig} NO AR ›</a>`:`<span class="pill igok">${I.ig} NO AR</span>`)
+    : p.ig_status==='criando' ? `<span class="pill apr">${I.send} ${p.dia&&p.hora&&new Date(p.dia+'T'+p.hora+':00-03:00')>Date.now()?'SAI '+esc(p.hora):'POSTANDO…'}</span>`
+    : p.ig_status==='erro' ? `<span class="pill erro" title="${esc(p.ig_erro||'')}">${I.warn} ERRO</span>` : '';
   const dFeed=p.destino==='feed'||p.destino==='feed_story', dStory=p.destino==='story'||p.destino==='feed_story', travaDest=trava||p.aprovado||p.postado;
   const fixo=destFixo(p);
   /* v78: FORMATO no lugar do FEED/STORY — destino sai do formato; só Reels 9:16 até 60 s tem o "+ STORY" (toque liga/desliga) */
@@ -2171,13 +2182,23 @@ function rowHTML(p){
        ${p.postado?`<button class="ib mute" data-act="undo" data-id="${esc(p.id)}" aria-label="Desfazer postado" title="Desfazer postado">${I.undo}</button>`
                   :`<button class="ib green" data-act="posted" data-id="${esc(p.id)}" aria-label="Marcar como postado" title="Marcar como postado">${I.check}</button>`}
        <button class="ib red" data-act="del" data-id="${esc(p.id)}" aria-label="Apagar post" title="Apagar post e arquivos">${I.trash}</button>`;
+  /* v153: estrutura FIXA em 3 linhas — 1) PROD + FORMATO · 2) DIA + HORÁRIO · 3) etiquetas curtas com ícone (nenhum texto de pílula quebra) */
+  const prodP = p.postado_distribuidora ? `<span class="rdata"><span title="Quando a produtora postou">${I.clap}<b>${dmh(p.postado_distribuidora)}</b></span></span>` : '';
+  const tags = (p.a_fazer?`<span class="pill afz" title="A varredura ainda vai fazer esse post">${I.clock} A FAZER</span>`:'')
+    +(p.manual&&!p.postado?`<span class="pill man" title="Você posta esse à mão">${I.hand} VOCÊ</span>`:'')
+    +(p.subido&&!p.postado?`<span class="pill sub" title="Post que você subiu">${I.up} SEU POST</span>`:'')
+    +(p.selo_pendente&&!p.postado?`<span class="pill selo" title="Selo AU pedido">${I.stamp} SELO AU</span>`:'')
+    +stPill
+    +(S.copied===p.id?`<span class="pill cp">${I.check} COPIADA</span>`:'')
+    +(p.legenda_refazer&&!p.postado?`<span class="pill apr" title="Nova legenda pedida">${I.pen} NOVA LEG.</span>`:'')
+    +(p.comprimido&&fs.length?`<span class="pill comp" title="Vídeo comprimido">${I.pkg} COMP.</span>`:'')
+    +(p.arquivos_apagados?`<span class="pill" title="Arquivo apagado">${I.trash} APAGADO</span>`:'');
   return `<article class="row glass${S.copied===p.id?' copied':''}${S.erroAberto.has(p.id)&&!p.postado&&p.ig_status==='erro'?' erro-open':''}${p.a_fazer?' rafz':''}${S.sel&&S.sel.has(p.id)?' selon':''}" data-row="${esc(p.id)}">
     ${thumb}
     <div class="info">
       <div class="l1"><span class="num">${esc(numTxt(p))}</span><span class="film" data-act="tit">${esc(p.filme||p.nome||'Post')}</span></div>
       <div class="fname">${esc(p.nome||'')}</div>
-      ${p.postado_distribuidora?`<div class="rdata"><span title="Quando a produtora postou">${I.clap}<b>${dmh(p.postado_distribuidora)}</b></span></div>`:''}
-      <div class="meta">${p.a_fazer?'<span class="pill afz">A FAZER</span>':''}${p.manual&&!p.postado?'<span class="pill man">VOCÊ POSTA</span>':''}${p.subido&&!p.postado?'<span class="pill sub">SEU POST</span>':''}${p.selo_pendente&&!p.postado?'<span class="pill selo">SELO AU PEDIDO</span>':''}${destPills}<span class="dhrow">${dayPill}${horaPill?`<span class="hrow">${horaPill}${hq&&hq.pb?hq.pb:''}</span>`:''}</span>${stPill}${S.copied===p.id?`<span class="pill cp">${I.check} COPIADA</span>`:''}${p.legenda_refazer&&!p.postado?'<span class="pill apr">NOVA LEGENDA PEDIDA</span>':''}${p.comprimido&&fs.length?'<span class="pill comp">COMPRIMIDO</span>':''}${p.arquivos_apagados?'<span class="pill">ARQUIVO APAGADO</span>':''}</div>
+      <div class="meta">${(prodP||destPills)?`<span class="ml1">${prodP}${destPills}</span>`:''}<span class="dhrow">${dayPill}${horaPill?`<span class="hrow">${horaPill}${hq&&hq.pb?hq.pb:''}</span>`:''}</span>${tags?`<span class="ml3">${tags}</span>`:''}</div>
       ${Array.isArray(p.opcoes)&&p.opcoes.length>1&&!p.postado?`<div class="opc"><span class="opc-t">${I.wand} ESCOLHE A VERSÃO</span><div class="opc-r">${p.opcoes.map((o,i)=>{ const f=(o.arquivos||[])[0]||{}; return `<div class="opc-w"><button class="opc-b${(p.opcao??0)===i?' on':''}" data-act="opc" data-id="${esc(p.id)}" data-i="${i}" aria-pressed="${(p.opcao??0)===i}"><img src="${esc(f.poster||f.url||'')}" alt="" loading="lazy"><b>${esc(o.nome||('VERSÃO '+(i+1)))}</b></button><button class="opc-z" data-act="opcz" data-id="${esc(p.id)}" data-i="${i}" aria-label="Ver em tela cheia">${I.expand||'⤢'}</button></div>`; }).join('')}</div></div>`:''}
       ${p.a_fazer?`<div class="aviso aj afz">${I.link}<span><b>A FAZER · </b>a próxima varredura (11h, 15h ou 18h) baixa o link e faz${p.seguir_padrao?' no nosso padrão':''}${p.pedido_arte?': “'+esc(p.pedido_arte)+'”':'.'} <a href="${esc(p.link_origem||'')}" target="_blank" rel="noopener">ABRIR LINK ›</a></span></div>`:''}
       ${p.ajuste_pedido&&!p.postado?`<div class="aviso aj">${I.wand}<span><b>Ajuste pedido:</b> “${esc(p.ajuste_pedido)}” · sai na próxima varredura (11h, 15h ou 18h).</span></div>`:p.ajuste_resposta&&!p.postado?`<div class="aviso aj">${I.wand}<span>${esc(p.ajuste_resposta)}</span></div>`:''}
