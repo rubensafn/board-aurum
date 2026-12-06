@@ -2023,6 +2023,30 @@ html body .meta .ml3 .pill.igok{--tc:#4ade80}
 html body .meta .ml3 .pill.erro{--tc:#FF3B3B}
 html body .meta .ml3 .pill.cp{--tc:#ffd60a}
 html body .meta .ml3 .pill.comp{--tc:#2dd4bf}
+
+/* v155: (1) painel PUXAR = MESMO cabeçalho/✕ vermelho dos pop-ups (.sh-head + aria-label "Fechar"), todo arredondado e DENTRO da área segura (nada cortado). (2) botão de aprovar da AGENDA = MESMA altura e raio da pílula do horário (24 px; 22 no TODOS), com a MESMA margem do canto do card. */
+html body .ag-pull{left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;padding:14px!important;border-radius:24px!important;border:1px solid rgba(167,139,250,.6)!important;gap:10px!important;max-height:52%!important;overflow:hidden}
+html body .ag-pull .sh-head.agp-h{margin:-14px -14px 0!important;min-height:52px!important;padding:8px 10px 8px 16px!important;flex:none}
+html body .ag-pull .sh-head .film{font-size:12px!important;white-space:nowrap}
+html body .ag-pull .sh-head .film small{font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+@media (min-width:760px){html body .ag-pull{max-height:340px!important;left:12px!important;right:12px!important}}
+html body .ag-p .ag-ap{right:8px!important;width:30px!important;height:24px!important;border-radius:8px!important}
+html body .ag-todos .ag-p .ag-ap{height:22px!important;width:28px!important}
+html body .ag-p .ag-ap svg{width:14px!important;height:14px!important}
+html body .ag-p.has-ap>.ag-hw{margin-right:44px!important}
+html body .ag-todos .ag-p.has-ap>.ag-hw{margin-right:42px!important}
+@media (min-width:760px){html body .ag-cols .ag-p.has-ap>.ag-t{margin-right:44px!important}}
+@media (min-width:760px){html body .ag-p .ag-ap{height:22px!important}}
+html body .ag-pull .sh-head.agp-h>span{flex:none;color:inherit;font:inherit;overflow:visible;text-overflow:clip;white-space:nowrap;min-width:0}
+html body .ag-pull .sh-head.agp-h>.film{flex:1;min-width:0;color:#fff!important;text-align:left;overflow:hidden;text-overflow:ellipsis}
+html body .ag-pull .sh-head.agp-h .hd-ic{color:#fff!important;opacity:1}
+html body .ag-pull .agp-t{min-width:0;overflow:hidden}html body .ag-pull .agp-t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* v155: PUXAR cresce de baixo (sobe + abre) e some descendo, bem fluido; o fundo da AGENDA ganha/perde espaço junto, suave. */
+@keyframes agpIn{0%{opacity:0;transform:translateY(46px) scale(.96);transform-origin:50% 100%}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes agpOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(40px) scale(.97);transform-origin:50% 100%}}
+html body .ag-pull{animation:agpIn .42s cubic-bezier(.22,1,.36,1) both!important}
+html body .ag-pull.out{animation:agpOut .26s cubic-bezier(.4,0,.8,.4) both!important;pointer-events:none}
+html body #agBody{transition:padding-bottom .38s cubic-bezier(.22,1,.36,1)}
 </style>
 </head>
 <body>
@@ -3497,10 +3521,11 @@ function agPullHTML(){ const t=today(), pc=matchMedia('(min-width:760px)').match
   const lista=arr.filter(p=>agStatus(p)==='pend'&&!agTrava(p)&&!p.serie&&p.dia!==alvo).sort((a,b)=>(a.dia||'9999').localeCompare(b.dia||'9999')||(agMin(a.hora)??9999)-(agMin(b.hora)??9999));
   const q=parts(alvo), nome=alvo===t?'HOJE':alvo===iso(new Date(Date.now()+864e5))?'AMANHÃ':q.w+' '+q.d;
   const chips=fixo?'':`<div class="agp-ds">${ds.map(d=>{const z=parts(d);return `<button class="agp-d${d===alvo?' sel':''}" data-act="agpd" data-d="${d}">${d===t?'HOJE':z.w} ${z.d}</button>`;}).join('')}</div>`;
-  const it=lista.map(p=>{ const f=files(p)[0]; return `<div class="agp-i"><span class="agp-im">${f&&!p.arquivos_apagados?`<img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="" onerror="this.remove()">`:''}</span><span class="agp-t"><b><em>${esc(numTxt(p))}</em>${esc(agSigla(p.filme||p.nome))}</b><small>${esc(p.dia?dayText(p.dia):'SEM DIA')} · ${esc(p.hora||'SEM HORÁRIO')}</small></span><button class="agp-b" data-act="agpuxa" data-id="${esc(p.id)}">${I.cal} ${alvo===t?'PUXAR PRA HOJE':'PUXAR'}</button></div>`; }).join('');
-  return `<div class="agp-h"><b>PUXAR PRA ${nome}</b><span>${lista.length} pendente${lista.length===1?'':'s'} em outros dias</span><button class="icon-btn glass" data-act="agpull" aria-label="Fechar painel">${I.x}</button></div>${chips}<div class="agp-l">${it||'<span class="ag-vazio">nenhum pendente em outros dias</span>'}</div>`; }
+  const it=lista.map(p=>{ const f=files(p)[0]; return `<div class="agp-i"><span class="agp-im">${f&&!p.arquivos_apagados?`<img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="" onerror="this.remove()">`:''}</span><span class="agp-t"><b><em>${esc(numTxt(p))}</em>${esc(agSigla(p.filme||p.nome))}</b><small>${esc(p.dia?dayText(p.dia):'SEM DIA')} · ${esc(p.hora||'SEM HORÁRIO')}</small></span><button class="agp-b" data-act="agpuxa" data-id="${esc(p.id)}">${I.cal} PUXAR</button></div>`; }).join('');
+  return `<div class="sh-head agp-h" data-h="post"><span class="hd-ic">${I.cal}</span><span class="film">PUXAR PRA ${nome}<small class="fname sh">${lista.length} pendente${lista.length===1?'':'s'} em outros dias</small></span><button class="icon-btn glass" data-act="agpull" aria-label="Fechar">${I.x}</button></div>${chips}<div class="agp-l">${it||'<span class="ag-vazio">nenhum pendente em outros dias</span>'}</div>`; }
 function agPullMonta(){ const sh=$('#sheet'), b=$('#agBody'); if(!sh||S.panel!=='agenda') return; let d=$('#agPull');
-  if(!S.agPull){ if(d){ d.remove(); if(b&&!S.agSel) b.style.paddingBottom=''; } return; }
+  if(!S.agPull){ if(d&&!d.classList.contains('out')){ d.classList.add('out'); if(b&&!S.agSel) b.style.paddingBottom=''; setTimeout(()=>{ if(d.classList.contains('out')) d.remove(); },300); } return; }
+  if(d&&d.classList.contains('out')){ d.remove(); d=null; }
   if(!d){ d=document.createElement('div'); d.id='agPull'; d.className='ag-pull'; d.setAttribute('role','region'); d.setAttribute('aria-label','Puxar pendentes'); sh.appendChild(d); }
   const l=d.querySelector('.agp-l'), st=l?l.scrollTop:0; d.innerHTML=agPullHTML(); const l2=d.querySelector('.agp-l'); if(l2) l2.scrollTop=st;
   if(b) b.style.paddingBottom=(d.offsetHeight+14)+'px'; }
