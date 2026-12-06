@@ -2432,11 +2432,14 @@ async function edSalvar(id,agoraOk){
   if(!d||!h24ok(h)){ toast('Escolhe o dia e o horário (24 h, ex.: 18:45)'); return; }
   const quando=new Date(d+'T'+h+':00');
   if(!agoraOk&&quando.getTime()<=Date.now()+5*60e3){ confirmar(quando<Date.now()?'ESSE HORÁRIO JÁ PASSOU':'FALTA MENOS DE 5 MIN',(quando<Date.now()?'O horário '+h+' já passou.':'Fica marcado pra '+h+'.')+' Salvando, o post vai pro Instagram em 1 minutos.','POSTAR AGORA',()=>edSalvar(id,true)); return; }
-  closeSheet();
-  try{ if(d!==p.dia) await rpc('fila_set_dia',{p_pin:S.pin,p_id:id,p_dia:d}); if(h!==p.hora) await rpc('fila_set_hora',{p_pin:S.pin,p_id:id,p_hora:h});
+  /* v150: o dado muda NA TELA antes de fechar — a AGENDA (e o detalhe) são redesenhados ao fechar e mostravam o dia/horário velho. Se não gravar, volta. */
+  const antes={dia:p.dia,hora:p.hora};
+  const redesenha=()=>{ S.posts.sort(order); S.sig=''; render(); agRefaz(); };
+  p.dia=d; p.hora=h; S.posts.sort(order); closeSheet(); render(); agRefaz();
+  try{ if(d!==antes.dia) await rpc('fila_set_dia',{p_pin:S.pin,p_id:id,p_dia:d}); if(h!==antes.hora) await rpc('fila_set_hora',{p_pin:S.pin,p_id:id,p_hora:h});
     if(p.ig_status==='erro'){ await rpc('fila_set_aprovado',{p_pin:S.pin,p_id:id,p_aprovado:true}); p.ig_status=null; p.ig_erro=null; p.ig_refeito=false; }
-    p.dia=d; p.hora=h; S.sig=''; render(); toast('Alteração salva · posta '+dayText(d)+' às '+h); }
-  catch(_){ toast('Não salvou. Tenta de novo.'); load(); }
+    const q=find(id); if(q){ q.dia=d; q.hora=h; } redesenha(); toast('Alteração salva · posta '+dayText(d)+' às '+h); }
+  catch(_){ p.dia=antes.dia; p.hora=antes.hora; redesenha(); toast('Não salvou. Tenta de novo.'); load(); }
 }
 
 /* ---- seletor rápido de horário ---- */
