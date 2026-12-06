@@ -1993,6 +1993,36 @@ html body .pill.fmt.shora svg{color:#F2F0FF!important;stroke:#F2F0FF!important}
 /* telas até 380 px: a pílula PROD perde o ícone da claquete (a data e a hora ficam) pra PROD + FORMATO caberem na MESMA linha; abaixo de 350 px (raríssimo) as pílulas descem inteiras, sem cortar */
 @media (max-width:380px){html body .meta .ml1 .rdata span{padding:0 7px!important}html body .meta .ml1 .rdata svg{display:none}}
 @media (max-width:349px){.meta .ml1{flex-wrap:wrap;row-gap:5px}}
+
+/* v154: botão APROVAR na pílula da AGENDA (só o ícone do APROVAR roxo do card) + seleção em lote */
+.ag-p{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html body .ag-p.has-ap>.ag-hw{margin-right:38px!important}
+html body .ag-p.has-ap>.ag-t{margin-right:0}
+@media (min-width:760px){html body .ag-cols .ag-p.has-ap>.ag-hw{margin-right:0!important}html body .ag-cols .ag-p.has-ap>.ag-t{margin-right:40px!important}}
+/* telas até 380 px: o cabeçalho da AGENDA (título + LEGENDA + PUXAR + ✕) tira o ícone da esquerda e aperta as pílulas, pra nada ficar em cima de nada */
+@media (max-width:380px){html body #agBody .ag-grade .ag-p>.ag-hw{grid-column:2/-1!important;grid-row:2;justify-self:start!important;margin-right:0!important;flex-direction:row!important;align-items:center!important}html body #agBody .ag-grade .ag-p.has-ap>.ag-t{margin-right:40px}html body .sh-ag .sh-head .hd-ic{display:none}html body .hd-lw{gap:4px}html body .hd-leg{padding:0 8px 0 5px;gap:4px;letter-spacing:.06em}}
+.ag-p .ag-ap{all:unset;box-sizing:border-box;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#f5f3ff;border:1px solid rgba(167,139,250,.75);background:linear-gradient(160deg,rgba(167,139,250,.5),rgba(124,58,237,.3)),#110c1a;box-shadow:0 0 12px rgba(167,139,250,.35)}
+.ag-p .ag-ap svg{width:17px;height:17px;filter:drop-shadow(0 0 6px rgba(167,139,250,.8))}
+.ag-p .ag-ap:active{transform:translateY(-50%) scale(.94)}
+.ag-p .ag-ck{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:2px solid rgba(167,139,250,.8);display:flex;align-items:center;justify-content:center;color:#fff}.ag-p .ag-ck.on{background:linear-gradient(160deg,#a78bfa,#7c3aed);box-shadow:0 0 12px rgba(167,139,250,.6)}.ag-p .ag-ck svg{width:14px;height:14px}
+html body .ag-p.selon{outline:2px solid #a78bfa;outline-offset:-1px;box-shadow:0 0 14px rgba(167,139,250,.45)}
+.ag-selbar{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;border:1px solid rgba(167,139,250,.6);border-bottom:0;background:linear-gradient(180deg,#1c1633,#110e1e);box-shadow:0 -12px 30px rgba(0,0,0,.55),0 0 16px rgba(167,139,250,.25);animation:shPopIn .2s ease}
+.asb-n{flex:1;min-width:0;font:600 12px/1.2 Inter,sans-serif;color:#d7d2e8;white-space:nowrap}.asb-n b{font:800 15px/1 Inter,sans-serif;color:#fff;margin-right:4px}
+.asb-ok{all:unset;box-sizing:border-box;cursor:pointer;flex:none;height:40px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;border-radius:12px;border:1px solid rgba(167,139,250,.75);background:linear-gradient(160deg,rgba(167,139,250,.55),rgba(124,58,237,.35)),#110c1a;color:#f5f3ff;font:800 11px/1 Inter,sans-serif;letter-spacing:.1em;box-shadow:0 0 14px rgba(167,139,250,.4)}.asb-ok svg{width:16px;height:16px}.asb-ok[disabled]{opacity:.45}
+.ag-selbar .icon-btn{flex:none;width:36px;height:36px}
+
+/* v153b: ETIQUETAS (linha 3) = PÍLULA PADRÃO, igual ao HORÁRIO/ESTÁTICO/DIA/PROD: fundo tingido da cor (34% → 12%), contorno 1 px na cor, brilho leve, texto BRANCO, ícone na cor do contorno. Nunca o estilo velho (fundo escuro + texto colorido). */
+html body .meta .ml3 .pill{--tc:#9ca3af;color:#fff!important;border:1px solid var(--tc)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 34%,transparent),color-mix(in srgb,var(--tc) 12%,transparent))!important;box-shadow:0 0 12px color-mix(in srgb,var(--tc) 40%,transparent)!important;text-shadow:none!important;text-decoration:none}
+html body .meta .ml3 .pill svg{color:var(--tc)!important;stroke:var(--tc)!important;filter:none}
+html body .meta .ml3 .pill.afz{--tc:#67e8f9}
+html body .meta .ml3 .pill.man{--tc:#FF6B35}
+html body .meta .ml3 .pill.sub{--tc:#38bdf8}
+html body .meta .ml3 .pill.selo{--tc:#a78bfa}
+html body .meta .ml3 .pill.apr{--tc:#a78bfa}
+html body .meta .ml3 .pill.igok{--tc:#4ade80}
+html body .meta .ml3 .pill.erro{--tc:#FF3B3B}
+html body .meta .ml3 .pill.cp{--tc:#ffd60a}
+html body .meta .ml3 .pill.comp{--tc:#2dd4bf}
 </style>
 </head>
 <body>
@@ -2327,7 +2357,7 @@ async function setAprovado(id,v,agoraOk){
   if(v&&!p.destino){ toast('Escolhe FEED, STORY ou os dois antes de aprovar'); return; }
   const el=document.querySelector(`[data-row="${CSS.escape(id)}"]`);
   if(el){ el.classList.add('leaving'); await new Promise(r=>setTimeout(r,280)); }
-  p=find(id)||p; p.aprovado=v; if(v&&p.ig_status==='erro'){p.ig_status=null;p.ig_erro=null;} render();
+  p=find(id)||p; p.aprovado=v; if(v&&p.ig_status==='erro'){p.ig_status=null;p.ig_erro=null;} render(); agRefaz();
   toast(v?'Aprovado · posta '+dayText(p.dia)+' às '+p.hora:'Aprovação desfeita', v?'DESFAZER':'', v?()=>setAprovado(id,false):null);
   try{ await rpc('fila_set_aprovado',{p_pin:S.pin,p_id:id,p_aprovado:v}); S.sig=''; }catch(_){ toast('Não salvou. Tenta de novo.'); }
   }finally{ S.destN--; S.sig=''; if(!S.destN) load(); }
@@ -2700,7 +2730,7 @@ async function edge(body){ const r=await fetch(EDGE,{method:'POST',headers:{'Con
 const chaveFilme=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function openPanel(kind,html){ $('#sheet').classList.toggle('sh-serie',kind==='serie'); S.panel=kind; $('#sheet').innerHTML=html; $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open'); lockScroll(true); }
 function panelBody(html){ const b=$('#sheet .sh-body'); if(b&&S.panel) b.innerHTML=html; }
-function closePanel(){ if(!S.panel) return; S.agPull=false; agDesempilha(); $('#sheet').classList.remove('sh-ag','sh-agd'); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); S.panel=null; $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); lockScroll(false);
+function closePanel(){ if(!S.panel) return; S.agPull=false; S.agSel=null; agDesempilha(); $('#sheet').classList.remove('sh-ag','sh-agd'); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); S.panel=null; $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); lockScroll(false);
   setTimeout(()=>{ if(!S.sheet&&!S.fsheet&&!S.panel) $('#sheet').innerHTML=''; },320); }
 const HDK={'AGENDA':['ag','agl'],'HORÁRIOS':['hor','chart'],'FILMES':['fil','film'],'PRODUTORAS':['prod','at'],'PENDÊNCIAS':['pend','pend'],'NOVO POST':['novo','plus'],'PEDIR ALTERAÇÃO':['alt','wand']};
 const panelHead=(t,sub,extra)=>{ const k=HDK[t]||['post','cal']; return `<div class="grab"></div><div class="sh-head" data-h="${k[0]}"><span class="hd-ic">${I[k[1]]||''}</span><span class="film">${t}${sub?`<small class="fname sh">${sub}</small>`:''}</span>${extra||''}<button class="icon-btn glass" data-act="pclose" aria-label="Fechar">${I.x}</button></div>`; };
@@ -3185,11 +3215,14 @@ document.addEventListener('click',e=>{
   else if(a==='horarios') abrirHorarios();
   else if(a==='agenda'){ S.agScroll=0; abrirAgenda(); }
   else if(a==='agleg'){ agLeg(b); }
-  else if(a==='agpull'){ S.agPull=!S.agPull; agPullMonta(); }
+  else if(a==='agpull'){ S.agPull=!S.agPull; if(S.agPull&&S.agSel){ S.agSel=null; agRefaz(); } agPullMonta(); }
   else if(a==='agpd'){ S.agPullD=b.dataset.d; agPullMonta(); }
   else if(a==='agpuxa') agPuxar(id);
   else if(a==='agdia'){ S.agDia=b.dataset.d; agRefaz(); }
-  else if(a==='agp') agToque(id);
+  else if(a==='agp'){ if(Date.now()-(S.agSelT||0)<700) return; if(S.agSel) agSelToggle(id); else agToque(id); }
+  else if(a==='agap'){ e.stopPropagation(); setAprovado(id,true); }
+  else if(a==='agselok') agSelAprova();
+  else if(a==='agselx') agSelSai();
   else if(a==='agh'){ e.stopPropagation(); agHoraToque(id); }
   else if(a==='agpp'){ e.stopPropagation(); agToque(id); }
   else if(a==='agvolta'){ agTroca(abrirAgenda); }
@@ -3388,11 +3421,15 @@ const agSlot=h=>{ const m=agMin(h); if(m==null) return null; const s=Math.min(Ma
 const agHH=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 function agPosts(){ return S.posts.filter(p=>!p.arquivado); }
 function agPerto(p,arr){ const m=agMin(p.hora); if(m==null||!p.dia) return null; let r=null; arr.forEach(q=>{ if(q===p||q.dia!==p.dia||(p.postado&&q.postado)) return; const n=agMin(q.hora); if(n==null) return; const d=Math.abs(n-m); if(d<30&&(!r||d<r.d)) r={d,num:q.num,id:q.id}; }); return r; }
+const agPodeAprovar=p=>agStatus(p)==='pend'&&!agTrava(p)&&!p.manual&&!p.serie&&!p.a_fazer;
 function agPill(p,arr){ const f=files(p)[0], st=agStatus(p), fi=fmtInfo(p,destFixo(p)), hq=horaQual(p), pt=hq?null:agPerto(p,arr);
+  /* v154: botão roxo de APROVAR (só o ícone do APROVAR do card) em todo pendente; em modo seleção vira a bolinha de marcar */
+  const pod=agPodeAprovar(p), sel=!!S.agSel, on=sel&&S.agSel.has(p.id);
+  const ap=!pod?'':sel?`<span class="ag-ck${on?' on':''}" aria-hidden="true">${on?I.check:''}</span>`:`<button class="ag-ap" data-act="agap" data-id="${esc(p.id)}" aria-label="Aprovar" title="Aprovar">${I.send}</button>`;
   const stt={pend:'PENDENTE',apr:'APROVADO',ok:'POSTADO',err:'ERRO'}[st];
-  return `<div class="ag-p u-${st}" role="button" tabindex="0" data-act="agp" data-id="${esc(p.id)}" title="Ver detalhes">${f&&!p.arquivos_apagados?`<img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=ag-sem></span>'">`:'<span class="ag-sem"></span>'}
+  return `<div class="ag-p u-${st}${pod?' has-ap':''}${on?' selon':''}" role="button" tabindex="0" data-act="agp" data-id="${esc(p.id)}" title="Ver detalhes">${f&&!p.arquivos_apagados?`<img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=ag-sem></span>'">`:'<span class="ag-sem"></span>'}
     <span class="ag-t"><b><em>${esc(numTxt(p))}</em>${esc(agSigla(p.filme||p.nome))}</b><small><i class="ag-st">${stt}</i>${fi?esc(fi.t):''}</small></span>
-    ${agHora(p,hq,pt)}</div>`; }
+    ${agHora(p,hq,pt)}${ap}</div>`; }
 function agTrava(p){ return p.postado||p.a_fazer||['criando','publicado'].includes(p.ig_status||''); }
 function agHora(p,hq,pt){ if(hq===undefined) hq=horaQual(p); const tv=agTrava(p);
   return `<span class="ag-hw"><button class="pill hora ag-hr${p.hora?' set':''}${hq&&hq.nivel?' h'+hq.nivel:''}${hq&&hq.est?' hest':''}${tv?' trv':''}" data-act="agh" data-id="${esc(p.id)}" aria-label="${tv?'Horário':'Mudar dia e horário'}">${I.clock} ${esc(p.hora||'HORÁRIO')}${hq?`<i class="hpct">${hq.t}</i>`:''}</button>${hq&&hq.pb?hq.pb.replace('data-act="irpost"','data-act="agpp"'):(pt&&pt.id?`<button class="pill perto" data-act="agpp" data-id="${esc(pt.id)}" aria-label="Ir pro post perto">${I.clock}<b>${pt.d?pad(pt.d):'00'}</b><u>${pad(pt.num??0)}</u></button>`:'')}</span>`; }
@@ -3428,14 +3465,32 @@ function agCorpo(){ const arr=agPosts(), ds=agDias(); if(S.agDia!=='todos'&&!ds.
   const atr=pc&&atrasados.length?`<div class="ag-sem-h">ATRASADOS</div><div class="ag-ps" style="margin-bottom:10px">${atrasados.map(p=>agPill(p,arr)).join('')}</div>`:'';
   return dias+semDia+atr+(pc?agPcHTML(arr):S.agDia==='todos'?agTodosHTML(ds,arr):agDiaHTML(S.agDia,arr)); }
 function abrirAgenda(){ menuAbre(false); S.agVolta=false; agDesempilha();
-  openPanel('agenda',panelHead('AGENDA','Toca no horário pra mudar · no post pra ver os detalhes','<span class="hd-lw"><button class="hd-leg" data-act="agleg" aria-label="Legenda das cores"><s>i</s>LEGENDA</button><button class="hd-leg hd-pull" data-act="agpull" aria-label="Puxar pendentes de outros dias pra este dia"><s>↓</s>PUXAR</button></span>')+`<div class="sh-body pn-body" id="agBody">${agCorpo()}</div>`); $('#sheet').classList.add('sh-ag'); const bd=$('#agBody'); if(bd&&S.agScroll) requestAnimationFrame(()=>{ bd.scrollTop=S.agScroll; }); if(S.agPull) agPullMonta(); }
-function agRefaz(){ const u=$('#sheetUnder .pn-body'); if(u){ u.innerHTML=agCorpo(); u.scrollTop=S.agScroll||0; } const b=$('#agBody'); if(b&&S.panel==='agenda'){ const st=b.scrollTop; b.innerHTML=agCorpo(); b.scrollTop=st; agPullMonta(); } }
+  openPanel('agenda',panelHead('AGENDA','Toca no horário pra mudar · no post pra ver os detalhes','<span class="hd-lw"><button class="hd-leg" data-act="agleg" aria-label="Legenda das cores"><s>i</s>LEGENDA</button><button class="hd-leg hd-pull" data-act="agpull" aria-label="Puxar pendentes de outros dias pra este dia"><s>↓</s>PUXAR</button></span>')+`<div class="sh-body pn-body" id="agBody">${agCorpo()}</div>`); $('#sheet').classList.add('sh-ag'); const bd=$('#agBody'); if(bd&&S.agScroll) requestAnimationFrame(()=>{ bd.scrollTop=S.agScroll; }); if(S.agPull) agPullMonta(); if(S.agSel) agSelMonta(); }
+function agRefaz(){ const u=$('#sheetUnder .pn-body'); if(u){ u.innerHTML=agCorpo(); u.scrollTop=S.agScroll||0; } const b=$('#agBody'); if(b&&S.panel==='agenda'){ const st=b.scrollTop; b.innerHTML=agCorpo(); b.scrollTop=st; agPullMonta(); agSelMonta(); } }
 function agLegFecha(){ clearTimeout(S.agLegT); document.querySelectorAll('.ag-tip').forEach(e=>e.remove()); }
 function agLeg(bt){ if(document.querySelector('.ag-tip')) return agLegFecha(); const sh=$('#sheet'), d=document.createElement('div'); d.className='ag-tip'; d.setAttribute('role','status');
   d.innerHTML='<span class="u-pend">pendente</span><span class="u-apr">aprovado</span><span class="u-ok">postado</span><span class="u-err">erro</span><span style="--c:#FF6B35">⏱ = menos de 30 min de outro post</span>';
   sh.appendChild(d); const cx=bt.offsetLeft+bt.offsetWidth/2, top=bt.offsetTop+bt.offsetHeight+10, w=d.offsetWidth, left=Math.max(12,Math.min(cx-w/2,sh.clientWidth-w-12));
   d.style.left=left+'px'; d.style.top=top+'px'; d.style.setProperty('--ax',(cx-left-5)+'px'); S.agLegT=setTimeout(agLegFecha,5000); }
 document.addEventListener('pointerdown',e=>{ if(!e.target.closest('.ag-tip,[data-act=agleg]')) agLegFecha(); },true);
+/* v154: SELECIONAR NA AGENDA — segurar (~0,5 s) um pendente marca; depois tocar marca/desmarca; barra roxa no pé: APROVAR · ✕. Mesma regra do aprovar em lote da lista (pula sem dia/horário/horário passado). */
+function agSelMonta(){ const sh=$('#sheet'), b=$('#agBody'); if(!sh||S.panel!=='agenda') return; let d=$('#agSelBar');
+  if(!S.agSel){ if(d){ d.remove(); if(b&&!S.agPull) b.style.paddingBottom=''; } return; }
+  if(!d){ d=document.createElement('div'); d.id='agSelBar'; d.className='ag-selbar'; d.setAttribute('role','region'); d.setAttribute('aria-label','Selecionados'); sh.appendChild(d); }
+  const n=S.agSel.size; d.innerHTML=`<span class="asb-n"><b>${n}</b> selecionado${n===1?'':'s'}</span><button class="asb-ok" data-act="agselok" ${n?'':'disabled'}>${I.send} APROVAR</button><button class="icon-btn glass" data-act="agselx" aria-label="Sair da seleção">${I.x}</button>`;
+  if(b) b.style.paddingBottom=(d.offsetHeight+14)+'px'; }
+function agSelEntra(id){ const p=find(id); if(!p||!agPodeAprovar(p)) return; S.agPull=false; agPullMonta(); S.agSel=new Set([id]); if(navigator.vibrate) navigator.vibrate(12); agRefaz(); }
+function agSelSai(){ S.agSel=null; agRefaz(); }
+function agSelToggle(id){ const p=find(id); if(!p||!agPodeAprovar(p)||!S.agSel) return; S.agSel.has(id)?S.agSel.delete(id):S.agSel.add(id); agRefaz(); }
+async function agSelAprova(){ if(!S.agSel||!S.agSel.size) return; S.sel=new Set(S.agSel); S.agSel=null; S.destN=(S.destN||0)+1;
+  try{ await selAprovar(); } finally{ S.destN--; S.sig=''; agRefaz(); if(!S.destN) load(); } }
+(()=>{ let tm=null,x0=0,y0=0,id0=null;
+  const limpa=()=>{ if(tm){ clearTimeout(tm); tm=null; } };
+  document.addEventListener('pointerdown',e=>{ const el=e.target.closest('#agBody .ag-p'); if(!el||S.panel!=='agenda'||e.target.closest('.ag-ap,.ag-hr,.pill')||(e.pointerType==='mouse'&&e.button!==0)||S.agSel) return; const id=el.dataset.id; if(!id) return;
+    x0=e.clientX; y0=e.clientY; id0=id; limpa(); tm=setTimeout(()=>{ tm=null; S.agSelT=Date.now(); agSelEntra(id0); },480); },true);
+  document.addEventListener('pointermove',e=>{ if(tm&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) limpa(); },true);
+  ['pointerup','pointercancel','scroll'].forEach(t=>document.addEventListener(t,limpa,true));
+  document.addEventListener('contextmenu',e=>{ if(e.target.closest('#agBody .ag-p')&&matchMedia('(pointer:coarse)').matches) e.preventDefault(); }); })();
 /* v152: PUXAR — painel que sobe de BAIXO da AGENDA (não tampa nem trava o fundo: dá pra rolar o dia) com os PENDENTES de outros dias; um toque troca o dia, o horário fica o da varredura */
 function agPullAlvo(){ const pc=matchMedia('(min-width:760px)').matches, t=today(); if(!pc&&S.agDia!=='todos') return S.agDia; return S.agPullD&&S.agPullD>=t&&agDias().includes(S.agPullD)?S.agPullD:t; }
 function agPullHTML(){ const t=today(), pc=matchMedia('(min-width:760px)').matches, alvo=agPullAlvo(), fixo=!pc&&S.agDia!=='todos', ds=agDias().filter(d=>d>=t), arr=agPosts();
@@ -3445,7 +3500,7 @@ function agPullHTML(){ const t=today(), pc=matchMedia('(min-width:760px)').match
   const it=lista.map(p=>{ const f=files(p)[0]; return `<div class="agp-i"><span class="agp-im">${f&&!p.arquivos_apagados?`<img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="" onerror="this.remove()">`:''}</span><span class="agp-t"><b><em>${esc(numTxt(p))}</em>${esc(agSigla(p.filme||p.nome))}</b><small>${esc(p.dia?dayText(p.dia):'SEM DIA')} · ${esc(p.hora||'SEM HORÁRIO')}</small></span><button class="agp-b" data-act="agpuxa" data-id="${esc(p.id)}">${I.cal} ${alvo===t?'PUXAR PRA HOJE':'PUXAR'}</button></div>`; }).join('');
   return `<div class="agp-h"><b>PUXAR PRA ${nome}</b><span>${lista.length} pendente${lista.length===1?'':'s'} em outros dias</span><button class="icon-btn glass" data-act="agpull" aria-label="Fechar painel">${I.x}</button></div>${chips}<div class="agp-l">${it||'<span class="ag-vazio">nenhum pendente em outros dias</span>'}</div>`; }
 function agPullMonta(){ const sh=$('#sheet'), b=$('#agBody'); if(!sh||S.panel!=='agenda') return; let d=$('#agPull');
-  if(!S.agPull){ if(d) d.remove(); if(b) b.style.paddingBottom=''; return; }
+  if(!S.agPull){ if(d){ d.remove(); if(b&&!S.agSel) b.style.paddingBottom=''; } return; }
   if(!d){ d=document.createElement('div'); d.id='agPull'; d.className='ag-pull'; d.setAttribute('role','region'); d.setAttribute('aria-label','Puxar pendentes'); sh.appendChild(d); }
   const l=d.querySelector('.agp-l'), st=l?l.scrollTop:0; d.innerHTML=agPullHTML(); const l2=d.querySelector('.agp-l'); if(l2) l2.scrollTop=st;
   if(b) b.style.paddingBottom=(d.offsetHeight+14)+'px'; }
@@ -3466,7 +3521,7 @@ function agHoraToque(id){ const p=find(id); if(!p) return;
 function agToque(id){ const p=find(id); if(!p) return; if(S.panel==='agenda'){ agGuarda(); agEmpilha(); } agTroca(()=>agDetalhe(id)); }
 /* v102: a AGENDA fica NO FUNDO (escurecida) enquanto o pop-up do post/horário abre por cima — nunca fecha e reabre */
 function agEmpilha(){ const s=$('#sheet'); let u=$('#sheetUnder'); if(!u){ u=document.createElement('section'); u.id='sheetUnder'; u.setAttribute('aria-hidden','true'); s.before(u); }
-  u.className=s.className+' sh-under'; u.innerHTML=s.innerHTML; u.querySelectorAll('.ag-pull').forEach(e=>e.remove()); u.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id')); const b=u.querySelector('.pn-body'); if(b) b.scrollTop=S.agScroll||0; requestAnimationFrame(()=>u.classList.add('sob')); }
+  u.className=s.className+' sh-under'; u.innerHTML=s.innerHTML; u.querySelectorAll('.ag-pull,.ag-selbar').forEach(e=>e.remove()); u.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id')); const b=u.querySelector('.pn-body'); if(b) b.scrollTop=S.agScroll||0; requestAnimationFrame(()=>u.classList.add('sob')); }
 function agDesempilha(){ const u=$('#sheetUnder'); if(u) u.remove(); }
 function agTroca(fn){ const s=$('#sheet'); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); S.panel=null; S.sheet=null; s.classList.remove('sh-ag','sh-agd','sh-serie','sh-fixa','sh-pop'); fn(); void s.offsetWidth; s.classList.add('sh-pop'); }
 function agDetalhe(id){ const p=find(id); if(!p) return abrirAgenda(); const fs=files(p), f=fs[0], c=capOf(p), st=agStatus(p), fi=fmtInfo(p,destFixo(p));
