@@ -69,7 +69,7 @@ def video(src, dst, col, Y=1560):
                     '-crf', '17', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', dst], check=True)
 
 # ---------- IMAGEM: selo 92px r20 x=66, setinha 84x44 ----------
-def image(src, dst, col, au, arrow=None, firme=False):  # firme: carrossel com lâminas claras e escuras (mesmo tom em todas)
+def image(src, dst, col, au, arrow=None, firme=False):  # firme: SÓ exceção (carrossel com lâmina muito clara); o padrão é False
     im = Image.open(src); W, H = im.size
     S, R, B, AUW = 92, 20, 4, 72
     X, Y = au
