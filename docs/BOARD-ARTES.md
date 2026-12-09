@@ -59,7 +59,10 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 - Setinha de arrastar em TODAS as lâminas, menos na última. Post único: só o AU.
 - Setinha: cápsula 84x44, raio total, mesmo vidro, borda 2,5 px, chevrons ››› com opacidade 0.32 / 0.62 / 1.0; padrão canto inferior direito (x=930).
 - O selo segue um padrão entre as lâminas.
-- **Mesma cor em todas as lâminas:** selo e setinha ficam no MESMO tom da identidade do filme, com fundo claro ou escuro atrás. Conferir as lâminas lado a lado antes de subir.
+- **Um tom só pro carrossel inteiro:** antes de aplicar, olhar TODAS as lâminas. O tom (da identidade do filme, quem escolhe é quem faz) é decidido pela lâmina MAIS DIFÍCIL (ex.: rodapé branco) e repetido igual em todas, no selo e na setinha, mesmo que nas outras desse pra usar um tom mais claro.
+  - Fundos muito diferentes entre as lâminas (clara e escura): o vidro comum muda de tom sozinho, então usar o VIDRO FIRME em todas (`image(..., firme=True)` no au-make).
+  - Conferir os selos lado a lado antes de subir. Post único não precisa disso.
+  - Única exceção: Se Eu Fosse Você 3, que usa a cor oposta ao fundo (seção 4).
 - **Carrossel-panorama** (pôsteres que emendam um no outro): preservar a emenda — ordem original, sem repetir pôster. Mais de 10: usar do 1 ao 10. Selo igual em todas, num lugar que não tampa rosto (pôster Marvel: centro, acima do logo MARVEL STUDIOS). Conferir se emendam antes de reordenar.
 
 ### Cor do selo
@@ -106,7 +109,7 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 ## 2. NÃO DESFAZER
 - Nada de faixa preta dentro do arquivo.
 - Selo sem sombra preta; vidro de verdade (desfoque), nunca vidro chapado.
-- AU e setinha sempre brancos; mesmo tom em todas as lâminas.
+- AU e setinha sempre brancos; carrossel com um tom só, decidido pela lâmina mais difícil.
 - Selo nunca em cima de fala/legenda do vídeo.
 - Posição do selo analisada arte por arte (não existe canto fixo).
 - O Gatola da Cartola: turquesa SEMPRE, nunca vermelho.
