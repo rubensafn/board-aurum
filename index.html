@@ -2072,6 +2072,29 @@ html body .meta .rdata{margin:0!important}
 html body .meta .ml3 .pill.rok{--tc:#4ade80}
 html body .meta .pill.done{color:#fff!important;border:1px solid #4ade80!important;background:linear-gradient(160deg,color-mix(in srgb,#4ade80 34%,transparent),color-mix(in srgb,#4ade80 12%,transparent))!important;box-shadow:0 0 12px color-mix(in srgb,#4ade80 40%,transparent)!important}
 html body .meta .pill.done svg{color:#4ade80!important;stroke:#4ade80!important}
+/* v158: (1) tela de LOGIN não mostra nada do board — a linha de dias (PENDÊNCIAS / SELECIONAR) só aparece depois de entrar. (2) PC: a barra do topo cabe inteira — a partir de 1260 px os botões ficam com 8 px entre si (era 16) e 12 px de miolo, SAIR só com o ícone (igual ao tablet/celular) e abas mais justas: sobra folga mesmo com contadores de 3 e 4 dígitos e o SAIR fica DENTRO da barra; de 760 a 1259 px só ícones, inclusive a AGENDA até 949 px (antes só até 1199 e a AGENDA ficava com texto). */
+body:not(.app-on) .daysbar{display:none!important}
+@media (min-width:1260px){html body .top .bar{gap:8px!important} html body .top .hbtn:not(.hmenu):not(.hagm){padding-left:12px!important;padding-right:12px!important} html body .top #logout{width:38px!important;padding:0!important;justify-content:center;gap:0} html body .top #logout span{display:none!important} html body .top .tab{padding:0 10px}}
+@media (min-width:1200px) and (max-width:1259px){
+  .top #btnHor,.top #btnFilmes,.top #btnProd,.top #btnNovo,.top #logout{width:38px!important;padding:0!important;justify-content:center;gap:0}
+  .top #btnHor span,.top #btnFilmes span,.top #btnProd span,.top #btnNovo span,.top #logout span{display:none!important}
+}
+@media (min-width:760px) and (max-width:949px){
+  .top #btnAg{width:38px!important;padding:0!important;justify-content:center;gap:0}
+  .top #btnAg span{display:none!important}
+  .top .seg{min-width:0;flex:0 1 auto}
+  .top .tab{padding:0 9px}
+}
+/* v158 (PC, 760+): LINHA DE DIAS numa fila só e organizada — [dias rolando] [PENDÊNCIAS ●] [SELECIONAR ou APAGAR TODOS]. Nada flutua por cima dos dias nem cai pra linha de baixo. Tudo com 38 px de altura, e o último botão encosta na MESMA borda direita da barra do topo. Celular não muda. */
+@media (min-width:760px){
+  html body .daysbar{display:flex!important;align-items:center;gap:8px;width:calc(100% - 28px);max-width:1240px;padding:0;margin:0 auto}
+  html body .daysbar #days{flex:1 1 auto;min-width:0;margin:0!important;padding:10px 14px 10px 0!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  html body .daysbar #days.has-clr{padding-right:28px!important}
+  html body .daysbar #btnPend,html body .daysbar .selpc:not([hidden]),html body .daysbar #clrAll:not([hidden]){flex:none;height:38px!important;margin:0!important;position:static!important;transform:none!important;inset:auto!important}
+  html body .daysbar .selpc:not([hidden]),html body .daysbar #clrAll:not([hidden]){display:flex!important;align-items:center;justify-content:center;gap:7px;width:auto!important;padding:0 16px!important;border-radius:999px!important}
+  html body .daysbar #clrAll span{display:inline!important}
+  html body .daysbar #clrAll[hidden]{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -3064,7 +3087,7 @@ function abrirIG(url){ const sc=(/instagram\.com\/(?:[^/]+\/)?(?:p|reel|reels|tv
 /* ---- login ---- */
 function logout(msg){ S.pin=''; store.set('fila_sess',null); closeSheet(); showLogin(msg); }
 function showLogin(msg){ const _fb=document.getElementById('fab'); if(_fb) _fb.hidden=true; const _fn=document.getElementById('fabNovo'); if(_fn) _fn.hidden=true; const _dt=document.getElementById('dock'); if(_dt) _dt.hidden=true; closePanel();
-  $('#top').hidden=true; clearInterval(poll);
+  $('#top').hidden=true; document.body.classList.remove('app-on'); clearInterval(poll);
   $('#list').innerHTML=`<form class="login glass" id="login"><div class="au">${AU}</div><strong>BOARD</strong>
     <input class="field" id="pin" type="password" autocomplete="current-password" placeholder="SENHA" aria-label="Senha" required>
     <button class="act primary" type="submit">ENTRAR</button><div class="err">${esc(msg||'')}</div></form>`;
@@ -3354,7 +3377,7 @@ if(!/^board\.aurumcinema\.com\.br$/.test(location.hostname)) $('#envtag').hidden
 let poll;
 function start(){
   if(!S.pin){ showLogin(); return; }
-  $('#top').hidden=false; $('#fabNovo').hidden=false; setTimeout(()=>window.dockSync&&dockSync(),0); S.loaded=false; render(); load();
+  document.body.classList.add('app-on'); $('#top').hidden=false; $('#fabNovo').hidden=false; setTimeout(()=>window.dockSync&&dockSync(),0); S.loaded=false; render(); load();
   rpc('fila_reservas_list',{p_pin:S.pin}).then(r=>{ S.resvN=(r||[]).length; if(!S.resv) $('#c-resv').textContent=S.resvN; }).catch(()=>{}); /* v49: só a contagem da aba RESV, 1x ao abrir o board */
   if(S.view==='resv') abrirResv();
   rpc('fila_horarios',{p_pin:S.pin}).then(h=>{ aplicarHorarios(h); if(S.horarios&&S.loaded){ S.sig=''; render(); } }).catch(()=>{}); /* v72: redesenha os cards com o % da tabela ao vivo */ /* v64: tabela ao vivo, 1x ao abrir (só lê o banco, nunca a Meta) */
