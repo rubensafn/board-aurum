@@ -40,6 +40,7 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 - Vidro de verdade: o trecho atrás do selo desfocado (no vídeo, frame a frame: gblur sigma 14, saturação 1.2) + tinta da cor do filme + brilho diagonal + borda + glow na cor.
 - **Nunca sombra preta** atrás do selo nem da setinha.
 - AU sempre CENTRADO no quadrado e nunca cortado.
+- **AU e chevrons da setinha SEMPRE BRANCOS**, em imagem, vídeo e capa, seja qual for o fundo (inclusive branco): o vidro colorido existe pra isso. Nunca AU preto no selo. (AU preto só quando vai SEM shape direto em fundo branco, ou sobre vidro totalmente branco.) Conferir na peça pronta antes de subir.
 - **Imagem:** quadrado de 92 px (raio 20, borda 4, AU 72 px). Margem de canto 66 px. Estático NÃO anima.
 - **Vídeo em pé (1080x1920):** quadrado de 132 px (raio 26, borda 5, AU 112 px). Padrão x=474, y=1560 (acima da barra de responder dos Stories), indo pra onde tiver mais espaço, fugindo das interfaces do Reels e dos Stories.
 - **Vídeo de feed (1080x1440):** selo animado no tamanho de imagem (92 px, AU 72 px).
@@ -58,6 +59,7 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 - Setinha de arrastar em TODAS as lâminas, menos na última. Post único: só o AU.
 - Setinha: cápsula 84x44, raio total, mesmo vidro, borda 2,5 px, chevrons ››› com opacidade 0.32 / 0.62 / 1.0; padrão canto inferior direito (x=930).
 - O selo segue um padrão entre as lâminas.
+- **Mesma cor em todas as lâminas:** selo e setinha ficam no MESMO tom da identidade do filme, com fundo claro ou escuro atrás. Conferir as lâminas lado a lado antes de subir.
 - **Carrossel-panorama** (pôsteres que emendam um no outro): preservar a emenda — ordem original, sem repetir pôster. Mais de 10: usar do 1 ao 10. Selo igual em todas, num lugar que não tampa rosto (pôster Marvel: centro, acima do logo MARVEL STUDIOS). Conferir se emendam antes de reordenar.
 
 ### Cor do selo
@@ -104,6 +106,7 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 ## 2. NÃO DESFAZER
 - Nada de faixa preta dentro do arquivo.
 - Selo sem sombra preta; vidro de verdade (desfoque), nunca vidro chapado.
+- AU e setinha sempre brancos; mesmo tom em todas as lâminas.
 - Selo nunca em cima de fala/legenda do vídeo.
 - Posição do selo analisada arte por arte (não existe canto fixo).
 - O Gatola da Cartola: turquesa SEMPRE, nunca vermelho.

@@ -23,11 +23,13 @@ Código: o cabeçalho é `.sh-head` (`data-h`), o ✕ é `<button class="icon-bt
 | Raio da pílula e do botão de linha | 8 px |
 | Espaço entre pílulas vizinhas | 4 px no celular · 6 px no PC (`.meta`) |
 | Linha a linha de pílulas (quando desce) | 5 px |
+| Alinhamento | pílulas da mesma linha com o MESMO topo e a mesma altura (nenhuma margem própria numa só) |
 | Margem do botão/pílula até o canto do card | 8 px |
 | Botão só-ícone dentro de linha (aprovar na AGENDA) | altura = a da pílula vizinha (24/22), largura 30/28, centralizado nela, 4 px (celular) / 6 px (PC) de espaço até o horário |
 | ✕ e ‹ | bolinha 36 px |
 | Caixa grande (pop-up, painel) | raio 24 px; faixa de topo 52–62 px |
 | Card do card principal | 3 linhas fixas: PROD+FORMATO · DIA+HORÁRIO · ETIQUETAS |
+| Card da RESERVA | PROD+FORMATO na linha 1 · QUERO embaixo, tudo PÍLULA PADRÃO |
 Detalhes da AGENDA (card aberto) = as MESMAS 3 linhas do card, em pílulas de 24 px; a produtora (claquete + data/hora) é pílula padrão rosa coral na linha 1, nunca embaixo nem pequena.
 
 ## 3. PÍLULA PADRÃO (receita)

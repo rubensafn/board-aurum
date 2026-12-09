@@ -2,7 +2,7 @@
 Selo AU (padrão 25/10/2026) — posts de 26/10.
 Uso: python3 make.py [--only nome] ; precisa de au.svg (AURUM_ENAGRAMA_AU.svg branco) nesta pasta.
 Sem au.svg, gera um AU provisório só pra testar posição (PROVISORIO no nome de saída)."""
-import os, sys, subprocess, base64, glob
+import os, re, sys, subprocess, base64, glob
 from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 
@@ -31,7 +31,15 @@ def au_data():
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60"><text x="50" y="47" '
                'font-family="DejaVu Serif" font-weight="bold" font-size="46" text-anchor="middle" fill="#fff">AU</text></svg>')
         return 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode()
-    return 'data:image/svg+xml;base64,' + base64.b64encode(open(AU, 'rb').read()).decode()
+    # AU SEMPRE BRANCO: remonta o SVG só com o desenho (mesmos paths e viewBox) e força fill branco,
+    # senão um au.svg sem o <style> sai PRETO (o padrão do SVG).
+    src = open(AU, encoding='utf-8').read()
+    vb = re.search(r'viewBox="([^"]+)"', src).group(1)
+    paths = re.findall(r'\sd="([^"]+)"', src)
+    assert paths, 'au.svg sem desenho'
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">'
+           + ''.join(f'<path fill="#fff" d="{d}"/>' for d in paths) + '</svg>')
+    return 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode()
 
 def glass_css(col, S, R, B):
     t, b, g = col
