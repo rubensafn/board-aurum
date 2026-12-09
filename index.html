@@ -2066,6 +2066,12 @@ html body .ag-meta .rdata{margin:0!important;display:inline-flex!important;flex:
 html body .ag-meta .rdata>span{height:24px!important;min-height:24px!important;box-sizing:border-box!important;padding:0 9px!important;border-radius:8px!important;display:inline-flex!important;align-items:center!important;gap:6px!important;font:700 10px/1 Inter,sans-serif!important;letter-spacing:.06em!important;white-space:nowrap}
 html body .ag-meta .rdata>span svg{width:12px!important;height:12px!important;flex:none}
 @media (max-width:380px){html body .ag-det .sh-acts .act{font-size:10px!important;letter-spacing:.05em!important;white-space:nowrap!important;gap:6px!important;padding-left:8px!important;padding-right:8px!important}}
+/* v157: pílulas do card alinhadas (a PROD tinha 4px de margem e descia 2px) · 4px entre vizinhas no celular nas 3 linhas · RESERVAS e POSTADO na PÍLULA PADRÃO */
+html body .meta .rdata{margin:0!important}
+@media (max-width:759px){html body .meta .ml1,html body .meta .dhrow,html body .meta .ml3{column-gap:4px}}
+html body .meta .ml3 .pill.rok{--tc:#4ade80}
+html body .meta .pill.done{color:#fff!important;border:1px solid #4ade80!important;background:linear-gradient(160deg,color-mix(in srgb,#4ade80 34%,transparent),color-mix(in srgb,#4ade80 12%,transparent))!important;box-shadow:0 0 12px color-mix(in srgb,#4ade80 40%,transparent)!important}
+html body .meta .pill.done svg{color:#4ade80!important;stroke:#4ade80!important}
 </style>
 </head>
 <body>
@@ -3093,8 +3099,7 @@ function resvRow(r){
     <div class="info">
       <div class="l1"><span class="film">${esc(r.filme||'Sem filme')}</span></div>
       <div class="fname">@${esc(r.conta||'')}</div>
-      ${r.postado_distribuidora?`<div class="rdata"><span title="Quando a produtora postou">${I.clap}<b>${dmh(r.postado_distribuidora)}</b></span></div>`:''}
-      <div class="meta"><span class="pill rtipo">${reel?'REELS':'POST'}</span>${r.quero?`<span class="pill rok">${I.check} QUERO</span>`:''}</div>
+      <div class="meta"><span class="ml1">${r.postado_distribuidora?`<span class="rdata"><span title="Quando a produtora postou">${I.clap}<b>${dmh(r.postado_distribuidora)}</b></span></span>`:''}<span class="pill fmt">${reel?'REELS':'POST'}</span></span>${r.quero?`<span class="ml3"><span class="pill rok">${I.check} QUERO</span></span>`:''}</div>
       <button class="capprev" data-act="rver" data-sc="${sc}"><span class="clamp">${r.caption?esc(r.caption):'<i>Sem legenda</i>'}</span><span class="more">VER NO INSTAGRAM ›</span></button>
       ${r.quero
         ?`<div class="aprov ok rqok"><span>${I.check} QUERO<i class="apl"> · SAI NA PRÓXIMA VARREDURA</i></span><span class="aprov-bts"><button data-act="rdesq" data-sc="${sc}" aria-label="Desfazer QUERO ESSA" title="Desfazer">${I.undo}</button></span></div>${r.quero_pedido?`<button class="rqped" data-act="rped" data-sc="${sc}">${I.wand}<span><b>ALTERAÇÃO PEDIDA:</b> “${esc(r.quero_pedido)}”</span></button>`:''}`
