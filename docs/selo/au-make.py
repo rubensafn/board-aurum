@@ -69,16 +69,13 @@ def video(src, dst, col, Y=1560):
                     '-crf', '17', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', dst], check=True)
 
 # ---------- IMAGEM: selo 92px r20 x=66, setinha 84x44 ----------
-def image(src, dst, col, au, arrow=None, firme=False):  # firme: SÓ exceção (carrossel com lâmina muito clara); o padrão é False
+def image(src, dst, col, au, arrow=None):
     im = Image.open(src); W, H = im.size
     S, R, B, AUW = 92, 20, 4, 72
     X, Y = au
     t, b, g = col
-    if firme:
-        t = re.sub(r'[\d.]+\)$', '0.80)', t); col = (t, b, g)
     bg = 'data:image/jpeg;base64,' + base64.b64encode(open(src, 'rb').read()).decode()
-    fx = "blur(14px) saturate(1.2)" + (" contrast(.22) brightness(.84)" if firme else "")
-    bd = f"backdrop-filter:{fx};-webkit-backdrop-filter:{fx};"
+    bd = "backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);"
     pill = '' if not arrow else f"""
     <div style="position:absolute;left:{arrow[0]}px;top:{arrow[1]}px;width:84px;height:44px;border-radius:22px;{bd}
       background:linear-gradient(150deg,rgba(255,255,255,0.12) 0%,rgba(255,255,255,0.02) 50%,rgba(0,0,0,0.08) 100%),{t};

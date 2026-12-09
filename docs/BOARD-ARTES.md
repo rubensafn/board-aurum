@@ -59,9 +59,7 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 - Setinha de arrastar em TODAS as lâminas, menos na última. Post único: só o AU.
 - Setinha: cápsula 84x44, raio total, mesmo vidro, borda 2,5 px, chevrons ››› com opacidade 0.32 / 0.62 / 1.0; padrão canto inferior direito (x=930).
 - O selo segue um padrão entre as lâminas.
-- **Um tom só pro carrossel inteiro:** antes de aplicar, olhar TODAS as lâminas. A mesma cor vai em todas, no selo e na setinha. O vidro é o PADRÃO (o de sempre), e o fundo aparecendo através dele é normal.
-  - **Só como exceção:** alguma lâmina com área muito clara (ex.: rodapé branco), onde o vidro padrão não segura. Aí quem faz ajusta a cor pensando nessa lâmina, pode usar o vidro um pouco mais escuro (`image(..., firme=True)` no au-make) e repete IGUAL em todas as lâminas daquele carrossel. Isso não vira padrão nem passa pra outro post.
-  - Conferir os selos lado a lado antes de subir. Post único não precisa disso.
+- **Um tom só pro carrossel inteiro:** o vidro é sempre o mesmo. Se em alguma lâmina o selo ou a setinha cair numa parte branca, usar um tom mais escuro da cor do filme, e esse mesmo tom vai em TODAS as lâminas.
   - Única exceção: Se Eu Fosse Você 3, que usa a cor oposta ao fundo (seção 4).
 - **Carrossel-panorama** (pôsteres que emendam um no outro): preservar a emenda — ordem original, sem repetir pôster. Mais de 10: usar do 1 ao 10. Selo igual em todas, num lugar que não tampa rosto (pôster Marvel: centro, acima do logo MARVEL STUDIOS). Conferir se emendam antes de reordenar.
 
@@ -110,7 +108,7 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 - Nada de faixa preta dentro do arquivo.
 - Selo sem sombra preta; vidro de verdade (desfoque), nunca vidro chapado.
 - AU e setinha sempre brancos; carrossel com um tom só.
-- O vidro padrão não muda: o mais escuro é só exceção de lâmina muito clara.
+- O vidro do selo não muda (transparência e desfoque): em parte branca só a cor escurece.
 - Selo nunca em cima de fala/legenda do vídeo.
 - Posição do selo analisada arte por arte (não existe canto fixo).
 - O Gatola da Cartola: turquesa SEMPRE, nunca vermelho.
