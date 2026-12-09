@@ -2088,9 +2088,8 @@ body:not(.app-on) .daysbar{display:none!important}
 /* v158 (PC, 760+): LINHA DE DIAS numa fila só e organizada — [dias rolando] [PENDÊNCIAS ●] [SELECIONAR ou APAGAR TODOS]. Nada flutua por cima dos dias nem cai pra linha de baixo. Tudo com 38 px de altura, e o último botão encosta na MESMA borda direita da barra do topo. Celular não muda. */
 @media (min-width:760px){
   html body .daysbar{display:flex!important;align-items:center;gap:8px;width:calc(100% - 28px);max-width:1240px;padding:0;margin:0 auto}
-  html body .daysbar #days{flex:1 1 auto;min-width:0;margin:0!important;padding:10px 14px 10px 0!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-  html body .daysbar #days.has-clr{padding-right:28px!important}
-  html body .daysbar #btnPend,html body .daysbar .selpc:not([hidden]),html body .daysbar #clrAll:not([hidden]){flex:none;height:38px!important;margin:0!important;position:static!important;transform:none!important;inset:auto!important}
+  html body .daysbar #days{flex:1 1 auto;min-width:0;margin:0 0 0 -14px!important;padding:10px 28px 10px 14px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+    html body .daysbar #btnPend,html body .daysbar .selpc:not([hidden]),html body .daysbar #clrAll:not([hidden]){flex:none;height:38px!important;margin:0!important;position:static!important;transform:none!important;inset:auto!important}
   html body .daysbar .selpc:not([hidden]),html body .daysbar #clrAll:not([hidden]){display:flex!important;align-items:center;justify-content:center;gap:7px;width:auto!important;padding:0 16px!important;border-radius:999px!important}
   html body .daysbar #clrAll span{display:inline!important}
   html body .daysbar #clrAll[hidden]{display:none!important}

@@ -46,7 +46,7 @@ Roxo `#a78bfa` = ação sua (APROVAR; único roxo com avião) · laranja `#FF9F1
 
 ## 6. Barra do topo e linha de dias (PC e tablet)
 - **Barra do topo** (largura máx. 1240 px, centralizada): tudo dentro dela, a última peça (SAIR) a 10 px da borda direita. Até 1259 px: só ÍCONES (38 px) nos botões; de 1260 px pra cima: botões com texto, 8 px entre si, SAIR só com o ícone (igual tablet/celular). De 760 a 949 px a AGENDA também só ícone. Menos de 760 px é o menu do celular (não mexe).
-- **Linha de dias** (abaixo da barra, mesma largura e mesmas bordas dela): UMA fila só, nesta ordem: [dias rolando, com esmaecido no fim] · [PENDÊNCIAS bolinha laranja 38 px] · [SELECIONAR (PENDENTES/APROVADOS) ou APAGAR TODOS (POSTADOS)], os botões com 38 px de altura e a borda direita alinhada com a da barra. Nada `absolute`/`fixed` no PC; no celular o APAGAR TODOS continua fixo embaixo.
+- **Linha de dias** (abaixo da barra, mesma largura e mesmas bordas dela): UMA fila só, nesta ordem: [dias rolando, com esmaecido no fim e 14 px de folga à esquerda pro brilho do TODOS nunca cortar; o TODOS encosta na borda esquerda da barra] · [PENDÊNCIAS bolinha laranja 38 px] · [SELECIONAR (PENDENTES/APROVADOS) ou APAGAR TODOS (POSTADOS)], os botões com 38 px de altura e a borda direita alinhada com a da barra. Nada `absolute`/`fixed` no PC; no celular o APAGAR TODOS continua fixo embaixo.
 - **Tela de login:** não mostra nada do board (nem barra, nem linha de dias, nem botões). A linha de dias só existe depois de entrar (classe `app-on` no `body`).
 
 ## 7. Como entregar
