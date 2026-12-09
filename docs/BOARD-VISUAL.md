@@ -13,6 +13,7 @@ Renderizar em 360, 393 e PC, olhar o print LADO A LADO com o que já existe e co
 5. Texto NUNCA quebra em 2 linhas nem sai do botão (medir `scrollWidth <= clientWidth`; pior caso: todas as pílulas ligadas, nome longo, 360 px).
 6. Abre e fecha com animação fluida (seção 5).
 7. Celular E PC avaliados; o que mudar em cada um é avisado.
+8. PC/tablet (760 a 1920 px, abas PENDENTES/RESERVAS/APROVADOS/POSTADOS): NADA passa da borda direita da barra do topo, nada flutua por cima de outra coisa e nada cai pra linha de baixo. Medir com contador grande (ex.: POSTADOS 1.000) e conferir a seção 6.
 Código: o cabeçalho é `.sh-head` (`data-h`), o ✕ é `<button class="icon-btn glass" aria-label="Fechar">` e o voltar `aria-label="Voltar…"` — o vermelho/laranja SÓ pega com esses nomes (nunca inventar outro `aria-label` nem outra classe).
 
 ## 2. Medidas (tabela)
@@ -43,5 +44,10 @@ Roxo `#a78bfa` = ação sua (APROVAR; único roxo com avião) · laranja `#FF9F1
 - Painel que cresce (ex.: PUXAR na AGENDA): NÃO é pop-up; não tampa o fundo (o fundo continua rolando); encostado no fundo da caixa que o contém, cantos de baixo iguais aos dela, mesma identidade (faixa, ✕ vermelho). Animação fluida obrigatória: sobe e abre ~0,4 s (`cubic-bezier(.22,1,.36,1)`), some descendo ~0,25 s, e o fundo ganha/perde espaço suave. Nunca cortar, nunca deixar faixa vazia embaixo.
 - Troca de tela: a AGENDA nunca fecha e reabre (fica no fundo).
 
-## 6. Como entregar
+## 6. Barra do topo e linha de dias (PC e tablet)
+- **Barra do topo** (largura máx. 1240 px, centralizada): tudo dentro dela, a última peça (SAIR) a 10 px da borda direita. Até 1259 px: só ÍCONES (38 px) nos botões; de 1260 px pra cima: botões com texto, 8 px entre si, SAIR só com o ícone (igual tablet/celular). De 760 a 949 px a AGENDA também só ícone. Menos de 760 px é o menu do celular (não mexe).
+- **Linha de dias** (abaixo da barra, mesma largura e mesmas bordas dela): UMA fila só, nesta ordem: [dias rolando, com esmaecido no fim] · [PENDÊNCIAS bolinha laranja 38 px] · [SELECIONAR (PENDENTES/APROVADOS) ou APAGAR TODOS (POSTADOS)], os botões com 38 px de altura e a borda direita alinhada com a da barra. Nada `absolute`/`fixed` no PC; no celular o APAGAR TODOS continua fixo embaixo.
+- **Tela de login:** não mostra nada do board (nem barra, nem linha de dias, nem botões). A linha de dias só existe depois de entrar (classe `app-on` no `body`).
+
+## 7. Como entregar
 Mostrar UMA peça-chave antes de derivar o resto; renderizar com as fontes reais; mandar o print ao Rubão com as medidas conferidas. Regra visual nova entra AQUI (no mesmo arquivo, substituindo a antiga), e a cópia do GitHub `docs/BOARD-VISUAL.md` é atualizada na mesma hora.
