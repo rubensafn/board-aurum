@@ -3028,9 +3028,12 @@ function putArquivo(url,blob,type,onp){ return new Promise((ok,ko)=>{ const x=ne
 async function nvSubir(){
   const n=S.nv; n.tentou=true; const falta=nvFalta(); if(falta.length){ nvRender(); toast('Falta: '+falta.join(', ')); return; }
   n.busy=true; n.prog=0; nvRender();
+  /* v159: série = TUDO OU NADA. Sobra de uma tentativa anterior que não deu pra desfazer sai ANTES de recomeçar (nunca duplica). */
+  if((n.criados||[]).length){ let ok=false; try{ ok=await nvDesfazer(n); }catch(e){ if(e.code==='28000'){closePanel();logout('Senha inválida');return;} }
+    if(!ok){ n.busy=false; nvRender(); toast('Não consegui limpar a tentativa anterior. Confere a internet e toca de novo.'); return; } }
   try{
     const dest=nvFixo()||n.destino, dias=dest==='story'&&(n.dias||[]).length>1?n.dias.slice():[n.dia||null];
-    const serie=dias.length>1?'S'+Date.now().toString(36):null, ids=[];
+    const serie=dias.length>1?'S'+Date.now().toString(36):null, ids=n.criados=[];
     for(let di=0;di<dias.length;di++){ /* v78: um card por dia, cada um com a SUA cópia dos arquivos (a limpeza de um dia não apaga o outro) */
     const ups=[]; n.files.forEach((f,i)=>{ ups.push({i,tipo:'f',blob:f.file,type:f.file.type||(f.kind==='video'?'video/mp4':'image/jpeg'),nome:f.nome}); if(f.kind==='video'&&f.posterBlob) ups.push({i,tipo:'p',blob:f.posterBlob,type:'image/jpeg',nome:f.nome.replace(/\.[^.]+$/,'')+'_THUMB.jpg'}); });
     const sg=await edge({action:'upload_sign',pin:S.pin,nomes:ups.map(u=>u.nome)});
@@ -3040,12 +3043,19 @@ async function nvSubir(){
     const arquivos=n.files.map((f,i)=>{ const a=ups.find(u=>u.i===i&&u.tipo==='f'), p=ups.find(u=>u.i===i&&u.tipo==='p');
       const o={kind:f.kind,url:a.pub,path:a.path,nome:a.path.split('/').pop()}; if(f.w&&f.h){o.w=f.w;o.h=f.h;} if(f.dur) o.dur=Math.round(f.dur*10)/10; o.poster=f.kind==='video'?(p?p.pub:''):a.pub; if(p) o.poster_path=p.path; return o; });
     const nid=await rpc('fila_novo_post',{p_pin:S.pin,p_filme:n.filme.trim(),p_arquivos:arquivos,p_legenda:dest==='story'||n.gerar?null:n.leg,p_pedir_legenda:dest!=='story'&&n.gerar,p_pedido:n.gerar?n.pedido:null,p_destino:dest,p_dia:dias[di],p_hora:n.hora||null,p_selo:n.selo});
-      if(serie&&nid) ids.push(typeof nid==='string'?nid:(nid&&nid.id)||nid); }
-    if(serie) for(const id of ids){ try{ await rpc('fila_set_serie',{p_pin:S.pin,p_id:id,p_serie:serie}); }catch(_){} }
+      if(serie){ const id=typeof nid==='string'?nid:(nid&&nid.id)||nid; if(!id) throw new Error('sem id'); ids.push(id); await rpc('fila_set_serie',{p_pin:S.pin,p_id:id,p_serie:serie}); } }
+    n.criados=[];
     n.files.forEach(f=>{ try{URL.revokeObjectURL(f.url);}catch(_){} }); S.nv=null; closePanel();
     toast(dias.length>1?dias.length+' dias subidos · estão em PENDENTES':'Post subido · está em PENDENTES'); S.sig=''; if(S.view!=='pend') goView('pend'); setTimeout(load,350);
-  }catch(e){ n.busy=false; if(e.code==='28000'){closePanel();logout('Senha inválida');return;} nvRender(); toast('Não subiu. Confere a internet e tenta de novo.'); }
+  }catch(e){ n.busy=false; if(e.code==='28000'){closePanel();logout('Senha inválida');return;}
+    let ok=true; if((n.criados||[]).length){ try{ ok=await nvDesfazer(n); }catch(_){ ok=false; } S.sig=''; setTimeout(load,350); }
+    nvRender(); toast(ok?'Não subiu, e nada ficou no board. Confere a internet e tenta de novo.':'Não subiu e sobrou dia no board. Toca em SUBIR POST que eu limpo antes de recomeçar.'); }
 }
+/* v159: desfaz os dias de uma série que não terminou de subir (arquiva igual à lixeira; o que não der fica em n.criados pra tentar de novo) */
+async function nvDesfazer(n){ const sobra=[];
+  for(const id of (n.criados||[])){ try{ await rpc('fila_apagar',{p_pin:S.pin,p_id:id}); }catch(e){ if(e.code==='28000') throw e; sobra.push(id); } }
+  n.criados=sobra; fetch(SB_URL+'/functions/v1/fila-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cleanup',pin:S.pin})}).catch(()=>{});
+  return sobra.length===0; }
 
 /* ---- v64: pop-up HORÁRIOS (tabela ao vivo, fila_config.horarios — só lê o banco) ---- */
 function noiteHTML(){ const h=S.horarios; if(!h) return '';
