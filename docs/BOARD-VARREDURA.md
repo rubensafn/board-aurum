@@ -24,15 +24,15 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 
 ### Pendentes × reserva × pulado
 - **Preferência é sempre PENDENTES.** Melhor o Rubão rejeitar ou mandar pra reserva do que ficar sem conteúdo depois (a produtora não posta tanto). O selo pesa pouco em token.
-- **PULADO = só o que não serve e nunca vai servir:** filme fora da aba FILMES · MESMA PEÇA já postada · texto vencido que não tem mais como sair (ex.: "falta uma semana" postado há 5 dias) · conteúdo de OUTRA REDE DE CINEMA · reserva com mais de 7 dias. **Peça boa de filme marcado NUNCA é pulada.**
+- **PULADO = só o que não serve e nunca vai servir:** filme fora da aba FILMES · MESMA PEÇA já postada · conteúdo de OUTRA REDE DE CINEMA · reserva com mais de 7 dias. **Peça boa de filme marcado NUNCA é pulada — nem por texto de tempo (ver Prazo do texto).**
 - **Pendente nunca trava a varredura.** Quantos posts já tem em PENDENTES ou APROVADOS (de hoje ou de outro dia) nunca trava nem diminui o que a rodada puxa — só serve pra encaixar dia/horário e não repetir a mesma peça. O Rubão não precisa aprovar nem descartar: pendente fica lá o tempo que ele quiser. Pendente antigo: não apagar, não trocar sozinho, não mudar o dia.
 - **Peça boa vai pra PENDENTES**, espalhada nos dias (hoje, amanhã, depois) pelos horários livres — pra filme com pouco e com muito material.
 - **RESERVA só quando fica exagerado** de um filme (ex.: 15 peças do mesmo filme pros mesmos dias): as melhores vão pra PENDENTES espalhadas e o excesso fica na RESERVA (sem selo; o Rubão marca QUERO ESSA ou descarta). Reserva nunca é o padrão.
 - Material NOVO da produtora tem prioridade sobre o antigo, mas o antigo bom também entra.
-- **Reserva dura 7 dias** contados de quando a PRODUTORA postou (`postado_distribuidora`). Passou → `pulado` ("reserva com mais de 7 dias"). Antes disso só sai se o texto vencer ou o filme sair da aba FILMES. Nunca tirar reserva por "o filme já tem pendentes".
+- **Reserva dura 7 dias** contados de quando a PRODUTORA postou (`postado_distribuidora`). Passou → `pulado` ("reserva com mais de 7 dias"). Antes disso só sai se o filme sair da aba FILMES. Nunca tirar reserva por "o filme já tem pendentes".
 
 ### Filme marcado depois (repescagem)
-- Filme que não estava marcado (não se sabia se ia passar) e foi marcado agora tem material antigo da produtora gravado como `pulado` "fora da aba FILMES". Toda rodada: reavaliar esses posts dos filmes HOJE marcados, pela regra acima (o vencido continua pulado).
+- Filme que não estava marcado (não se sabia se ia passar) e foi marcado agora tem material antigo da produtora gravado como `pulado` "fora da aba FILMES". Toda rodada: reavaliar esses posts dos filmes HOJE marcados, pela regra acima (texto de tempo segue o Prazo do texto: nunca pula).
 - Na 1ª rodada depois de marcar: varrer a conta da produtora/do filme com `limit` 30 (uma vez) pra pegar o que já saiu da janela dos 12.
 - Depois segue o normal (peças novas primeiro).
 
@@ -52,10 +52,14 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - Post da produtora feito com outra rede (Cinemark, UCI, Cinépolis, Kinoplex etc. — colaboração, promoção, sala, ingresso deles) não serve pro AURUM (não é o nosso cinema e dá problema de direito autoral). Olhar a legenda E a peça.
 
 ### Prazo do texto
-- **Nenhum post pode sair num dia em que o texto dele já esteja errado.** Antes de decidir pendente/reserva/dia, ler a legenda da distribuidora e o texto da arte procurando referência de tempo.
-- A legenda da distribuidora é a base do tempo (não precisa ver o vídeo).
-- "Amanhã" num post de hoje só vale HOJE → entra hoje como POST QUENTE no próximo horário livre, ou é pulado com aviso se não der mais. Nunca reserva nem outro dia.
-- "Só hoje", "últimos dias", "estreia nesta quinta", data próxima → só antes da data. Data distante → curadoria normal.
+- **Texto de tempo NUNCA faz pular peça boa.** Antes de decidir dia/horário, ler a legenda da distribuidora e o texto da arte procurando referência de tempo.
+- **Legenda da distribuidora** serve só pra pegar a DATA (estreia, pré-venda etc.). Ela nunca sai igual: a nossa legenda é sempre escrita pro dia em que o post sai (BOARD-ARTES, Legenda). Por isso o que está escrito nela nunca é motivo pra pular nem pra mudar de dia.
+- **"Hoje nos cinemas", "em cartaz", "já nos cinemas"** de filme que já estreou não vencem: valem até o filme sair de cartaz.
+- **Texto NA PEÇA (arte/vídeo) com prazo** ("estreia amanhã", "só hoje", "falta uma semana", data próxima):
+  - Dá pra postar no dia em que o texto vale → entra nesse dia. "Amanhã" num post de hoje = HOJE, como POST QUENTE no melhor horário livre, mesmo que o filme já tenha post hoje (é material pronto e forte, não perder).
+  - Não deu (a produtora postou depois da última rodada, ex.: 22h; ou soltou várias peças no mesmo dia e não cabem todas) → NÃO pula: trocar o texto na peça pro dia em que vai sair ("ESTREIA AMANHÃ" → "ESTREIA HOJE" / "JÁ EM CARTAZ"), seguindo os docs como no PEDIR AJUSTE, e subir em PENDENTES. Notificação: "<filme>: troquei '<antes>' por '<depois>' na peça".
+  - Data distante → curadoria normal.
+- **Repescagem:** post que ficou `pulado` por texto de tempo (motivo com "vencid", "hoje", "amanhã" ou "prazo") é reavaliado na próxima rodada por esta regra.
 - Como escrever o tempo na nossa legenda: `claude/BOARD-ARTES.md` (Legenda).
 - **Aviso de texto vencido (só avisar):** toda rodada, conferir os posts NÃO aprovados: se a legenda ou o texto da arte ficou errado pro dia em que vai sair (ou pra hoje, se o dia já passou) → 1 linha na notificação: "Texto vencido: <nº> <filme> — fala '<trecho>' e sairia <dia>". Não corrigir, não mudar dia, não apagar, não mandar pra reserva. Avisar o mesmo post uma vez por dia. Mais importante perto de ESTREIA.
 
@@ -110,6 +114,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 
 ## 2. NÃO DESFAZER
 - Peça boa nunca é pulada; preferência é PENDENTES; reserva só pro excesso.
+- Texto de tempo nunca faz pular: legenda da distribuidora só dá a data; "hoje nos cinemas" de filme em cartaz não vence; prazo na peça que passou → troca o texto na peça e sobe.
 - Pendente/aprovado nunca trava nem diminui o que a rodada puxa.
 - Filme marcado depois: repescagem dos pulados "fora da aba FILMES" + varredura de 30 uma vez.
 - Só pula a MESMA PEÇA; assunto parecido não é repetição.
@@ -134,7 +139,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - POST `https://gdtfwmqbvsqtxtccrydv.supabase.co/functions/v1/fila-admin` com o FILA_TOKEN (o token da Meta NUNCA sai do servidor):
   - `{"action":"varrer","token":"…","users":[…],"limit":12}` → `{contas:{arroba:[{permalink,media_type,media_product_type,timestamp,caption,children}]}}` (não traz o arquivo de vídeo; horários em UTC).
   - `{"action":"feed","token":"…","limit":60,"insights":true}` → últimos posts do @aurum.cinema com reach/total_interactions/saved/shares. `insights` vem como texto `{'data':[{name, values:[{value}]}]}` → `ast.literal_eval`.
-- Shortcodes já em `fila_vistos` não são reavaliados, exceto os de status `falha` (tentar baixar de novo) e a repescagem: `select shortcode, conta, permalink, filme, caption, postado_distribuidora from fila_vistos where status='pulado' and motivo like 'fora da aba FILMES%'`.
+- Shortcodes já em `fila_vistos` não são reavaliados, exceto os de status `falha` (tentar baixar de novo) e a repescagem: `select shortcode, conta, permalink, filme, caption, postado_distribuidora from fila_vistos where status='pulado' and (motivo like 'fora da aba FILMES%' or motivo ~* '(vencid|hoje|amanh|prazo)')`.
 - Contra repetição: feed + `select id, nome, filme, dia, hora, aprovado, postado, arquivado from fila_posts order by id desc limit 80`. Olhar a PEÇA (frame/imagem), não só a legenda.
 
 ### Download
