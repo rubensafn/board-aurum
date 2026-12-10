@@ -57,7 +57,8 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - **"Hoje nos cinemas", "em cartaz", "já nos cinemas"** de filme que já estreou não vencem: valem até o filme sair de cartaz.
 - **Texto NA PEÇA (arte/vídeo) com prazo** ("estreia amanhã", "só hoje", "falta uma semana", data próxima):
   - Dá pra postar no dia em que o texto vale → entra nesse dia. "Amanhã" num post de hoje = HOJE, como POST QUENTE no melhor horário livre, mesmo que o filme já tenha post hoje (é material pronto e forte, não perder).
-  - Não deu (a produtora postou depois da última rodada, ex.: 22h; ou soltou várias peças no mesmo dia e não cabem todas) → NÃO pula: trocar o texto na peça pro dia em que vai sair ("ESTREIA AMANHÃ" → "ESTREIA HOJE" / "JÁ EM CARTAZ"), seguindo os docs como no PEDIR AJUSTE, e subir em PENDENTES. Notificação: "<filme>: troquei '<antes>' por '<depois>' na peça".
+  - Várias peças de "amanhã" no mesmo dia (ex.: Doutor Destino na véspera da estreia): TODAS entram HOJE em PENDENTES. Filme em alta tem prioridade nos horários (dia cheio, 30 min se precisar); o Rubão aprova ou exclui.
+  - Não deu (a produtora postou depois da última rodada, ex.: 22h) → NÃO pula: trocar o texto na peça pro dia em que vai sair ("ESTREIA AMANHÃ" → "ESTREIA HOJE" / "JÁ EM CARTAZ"), seguindo os docs como no PEDIR AJUSTE, e subir em PENDENTES. Notificação: "<filme>: troquei '<antes>' por '<depois>' na peça".
   - Data distante → curadoria normal.
 - **Repescagem:** post que ficou `pulado` por texto de tempo (motivo com "vencid", "hoje", "amanhã" ou "prazo") é reavaliado na próxima rodada por esta regra.
 - Como escrever o tempo na nossa legenda: `claude/BOARD-ARTES.md` (Legenda).
