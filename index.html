@@ -2087,8 +2087,8 @@ body:not(.app-on) .daysbar{display:none!important}
 }
 /* v158 (PC, 760+): LINHA DE DIAS numa fila só e organizada — [dias rolando] [PENDÊNCIAS ●] [SELECIONAR ou APAGAR TODOS]. Nada flutua por cima dos dias nem cai pra linha de baixo. Tudo com 38 px de altura, e o último botão encosta na MESMA borda direita da barra do topo. Celular não muda. */
 @media (min-width:760px){
-  html body .daysbar{display:flex!important;align-items:center;gap:8px;width:calc(100% - 28px);max-width:1240px;padding:0;margin:0 auto}
-  html body .daysbar #days{flex:1 1 auto;min-width:0;margin:0 0 0 -14px!important;padding:10px 28px 10px 14px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  html body .daysbar{display:flex!important;align-items:center;gap:8px;width:calc(100% - 28px);max-width:1240px;padding:0 10px;box-sizing:border-box;margin:0 auto} /* v162: 10 px de folga dos dois lados, igual ao recheio da barra do topo (AU e SAIR) */
+  html body .daysbar #days{flex:1 1 auto;min-width:0;margin:0 0 0 -10px!important;padding:10px 28px 10px 10px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
     html body .daysbar #btnPend,html body .daysbar .selpc:not([hidden]),html body .daysbar #clrAll:not([hidden]){flex:none;height:38px!important;margin:0!important;position:static!important;transform:none!important;inset:auto!important}
   html body .daysbar .selpc:not([hidden]),html body .daysbar #clrAll:not([hidden]){display:flex!important;align-items:center;justify-content:center;gap:7px;width:auto!important;padding:0 16px!important;border-radius:999px!important}
   html body .daysbar #clrAll span{display:inline!important}
@@ -2144,6 +2144,10 @@ body:not(.app-on) .daysbar{display:none!important}
   body.top-menu .mmenu .hbtn[data-act=agenda],body.top-menu .mmenu .hbtn[data-act=pendencias]{display:none!important}
   body.top-menu .top #btnAg{margin-left:auto!important} /* os botões que ficam vão pra direita da barra, igual ao normal */
   body.top-curto .tab .lg{display:none!important} body.top-curto .tab .sm{display:inline!important}
+}
+/* v162 (Rubão 11/12): PC — a linha de dias respeita a folga da barra do topo (10 px, igual AU e SAIR) e NUNCA passa da borda da barra; rolou pro lado = esmaece na esquerda também (nunca corte seco) */
+@media (min-width:760px){
+  html body .daysbar #days.rolou{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent)}
 }
 </style>
 </head>
@@ -2409,6 +2413,7 @@ function topoCabe(){ const B=document.body, bar=document.querySelector('.top .ba
   if(!cabe()){ B.classList.add('top-menu'); if(!cabe()) B.classList.add('top-curto'); }
   if(era!==B.classList.contains('top-menu')+'/'+B.classList.contains('top-curto')){ if(!B.classList.contains('top-menu')&&S.menu) menuAbre(false); }
   moveInd(); }
+(()=>{ const d=document.getElementById('days'); if(d) d.addEventListener('scroll',()=>d.classList.toggle('rolou',d.scrollLeft>4),{passive:true}); })(); /* v162: esmaece a esquerda só quando rolou */
 let topoRaf=0; window.addEventListener('resize',()=>{ cancelAnimationFrame(topoRaf); topoRaf=requestAnimationFrame(topoCabe); });
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>topoCabe());
 /* ---- render geral (só quando os dados ou a aba/filtro mudam) ---- */
