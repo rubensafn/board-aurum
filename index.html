@@ -2094,6 +2094,29 @@ body:not(.app-on) .daysbar{display:none!important}
   html body .daysbar #clrAll span{display:inline!important}
   html body .daysbar #clrAll[hidden]{display:none!important}
 }
+/* v160 (Rubão 11/12): APAGAR TODOS no DOCK (celular) + bolinha na linha dos dias (PC) em toda aba; e o iPhone não trava mais (menos desfoque empilhado, card fora da tela não é desenhado) */
+#fabDel{display:none}
+@media (max-width:759px){
+  html body #dock #dockBox #fabDel{display:grid;place-items:center;position:relative!important;inset:auto!important;transform:none!important;margin:0!important;width:42px!important;height:42px!important;border-radius:999px;padding:0;color:#fff!important;border:1.5px solid #fecaca!important;
+    background:linear-gradient(160deg,rgba(255,59,59,.8),rgba(200,16,16,.56)),#160606!important;box-shadow:0 0 14px rgba(255,59,59,.55),0 0 22px rgba(220,20,20,.3),inset 0 1px 0 rgba(255,255,255,.3)!important}
+  html body #dock #dockBox #fabDel svg{width:19px!important;height:19px!important;stroke:#fff!important;color:#fff!important;filter:drop-shadow(0 0 4px rgba(255,90,90,.95))!important}
+  html body #dock #dockBox #fabDel[hidden]{display:none!important}
+  html body #dock #dockBox #fabDel:disabled{opacity:.38;filter:saturate(.5)}
+  html body #dock #dockBox #fabDel:active{transform:scale(.94)!important}
+  html body .dock-box{min-height:165px!important}
+  .dock:not([hidden]){bottom:calc(40vh - 83px)!important} /* box cresceu 52 px: o centro da alça fica no MESMO lugar */
+  /* o travamento: duas camadas de desfoque de tela cheia por cima de 100+ cards estouravam a memória do iPhone → fundo escurecido sem desfoque */
+  html body .cfm{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(4,4,8,.84)!important}
+  html body .sheet-bg{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(4,4,8,.78)!important}
+}
+/* card fora da tela não é desenhado até chegar perto (mesmo visual, bem mais leve com muitos posts) */
+.list>.row{content-visibility:auto;contain-intrinsic-size:auto 276px}
+@media (min-width:760px){ .list>.row{contain-intrinsic-size:auto 330px} }
+@media (min-width:760px){
+  html body .daysbar #clrAll:not([hidden]){width:38px!important;min-width:38px;padding:0!important;gap:0;border-radius:999px!important;justify-content:center}
+  html body .daysbar #clrAll span{display:none!important}
+  html body .daysbar #clrAll svg{width:16px!important;height:16px!important}
+}
 </style>
 </head>
 <body>
@@ -2131,6 +2154,7 @@ body:not(.app-on) .daysbar{display:none!important}
 <button class="fchip glass" id="fchip" data-act="fsheet" aria-label="Filtrar por dia"></button>
 <button class="fab" id="fab" data-act="fsheet" aria-label="Filtrar por dia" hidden></button>
 <button class="fabnovo" id="fabNovo" data-act="novo" aria-label="Novo post" hidden></button>
+<button class="fabdel" id="fabDel" data-act="clearall" aria-label="Apagar todos" title="Apagar todos" hidden></button>
 <div class="dock" id="dock" hidden><div class="dock-alca" id="dockTab" aria-label="Arrasta pra abrir os atalhos (novo post e filtro)" role="button"><i></i><b hidden></b></div><svg class="dock-sh" id="dockSh" aria-hidden="true"></svg><div class="dock-bg" id="dockBg"></div><div class="dock-box" id="dockBox"></div><svg class="dock-linha" id="dockLinha" aria-hidden="true"><defs><linearGradient id="dockTagG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="46"><stop offset="0" class="dk-s1"/><stop offset=".3" class="dk-s2"/><stop offset="1" class="dk-s3"/></linearGradient></defs><path id="dkTagFill" fill="url(#dockTagG)"/><path id="dkBoxLine" class="dk-line dk-box-line"/><path id="dkTagLine" class="dk-line"/></svg></div>
 <main class="wrap"><div class="list" id="list"></div></main>
 <div class="sheet-bg" id="sheetBg"></div>
@@ -2334,7 +2358,9 @@ function renderDays(){
     return `<button class="dtile glass${cur===k?' on':''}" ${tn?`data-tone="${tn}"`:''} data-act="filtro" data-f="${k}" aria-pressed="${cur===k}"><span class="wn"><span class="w">${w}</span>${num?`<span class="n">(${num})</span>`:''}</span><span class="c"><i>${n(k)}</i></span></button>`;
   }).join('');
   const fb=$('#fab'); if(fb){ fb.hidden=!S.pin; fb.innerHTML=I.cal+'<b>'+n(cur)+'</b>'; } if(window.dockSync) dockSync();
-  const cb=$('#clrAll'), tem=v==='done'&&arr.length>0; cb.hidden=!tem; cb.disabled=false; nav.classList.toggle('has-clr',tem);
+  S.ftxt=cur==='todos'?'':tc; const alvo=cur==='todos'?arr.length:n(cur), CL={pend:'Rejeitar todos os pendentes',apr:'Apagar todos os aprovados',done:'Apagar todos os postados',resv:'Excluir todas as reservas'}[v]||'Apagar todos';
+  const fd=$('#fabDel'); if(fd){ fd.hidden=!S.pin; fd.disabled=!alvo; fd.title=CL+(S.ftxt?' · '+S.ftxt:''); fd.setAttribute('aria-label',fd.title); }
+  const cb=$('#clrAll'), tem=alvo>0; cb.hidden=!tem; cb.disabled=false; cb.title=CL+(S.ftxt?' · '+S.ftxt:''); cb.setAttribute('aria-label',cb.title); nav.classList.toggle('has-clr',tem); /* v160: APAGAR TODOS em toda aba, respeita o filtro de dia */
 }
 const filtrar=(arr,v)=>{const f=S.filtros[v]; return f==='todos'?arr:arr.filter(p=>keyOf(p,v)===f);};
 
@@ -2543,6 +2569,39 @@ async function limparPostados(){
     toast((n||ids.size)+((n||ids.size)>1?' postados saíram':' postado saiu')+' do board · histórico salvo');
   }catch(e){ if(bt) bt.disabled=false; if(e.code==='28000'){logout('Senha inválida');return;} toast('Não apagou. Tenta de novo.'); }
 }
+/* v160 (Rubão 11/12): APAGAR TODOS no DOCK (celular) e na linha dos dias (PC), em TODA aba, sempre com confirmação.
+   Apaga o que está NA TELA: filtro de dia ligado = só aquele dia. PEND = rejeita (igual à lixeira) · APROV = apaga (não vai pro Instagram) · POST = sai do board (histórico salvo) · RESV = exclui. */
+function pedeApagarTudo(){
+  const v=S.view, f=S.filtros[v]||'todos', lista=viewList(v).filter(p=>f==='todos'||keyOf(p,v)===f), n=lista.length; if(!n) return;
+  const dia=S.ftxt?' · '+S.ftxt:'', so=S.ftxt?' Só '+(S.ftxt==='ATRASO'?'os atrasados':'os de '+S.ftxt)+'.':'';
+  const T={pend:['REJEITAR '+n+(n>1?' PENDENTES':' PENDENTE')+dia+'?','Saem do board e essas peças não voltam nas sugestões.'+so,'REJEITAR TODOS'],
+    apr:['APAGAR '+n+(n>1?' APROVADOS':' APROVADO')+dia+'?','Saem do board e NÃO vão mais pro Instagram. As peças não voltam nas sugestões.'+so,'APAGAR TODOS'],
+    done:['APAGAR '+n+(n>1?' POSTADOS':' POSTADO')+dia+'?',(n>1?'Saem':'Sai')+' do board. O histórico fica salvo.'+so,'APAGAR TODOS'],
+    resv:['EXCLUIR '+n+(n>1?' RESERVAS':' RESERVA')+dia+'?','A varredura não sugere essas peças de novo. Material novo continua chegando.'+so,'EXCLUIR TODAS']}[v];
+  if(T) confirmar(T[0],T[1],T[2],()=>apagarTudo(v,f,lista),true);
+}
+async function apagarTudo(v,f,lista){
+  const list=$('#list'), bt=$('#clrAll'), fd=$('#fabDel'); if(bt) bt.disabled=true; if(fd) fd.disabled=true;
+  if(v==='resv'){ const bk=S.resv; const sc=new Set(lista.map(r=>r.shortcode)); S.resv=S.resv.filter(r=>!sc.has(r.shortcode)); S.resvN=S.resv.length; render();
+    let erro=0; if(f==='todos'){ try{ await rpc('fila_reservas_excluir_todas',{p_pin:S.pin}); }catch(e){ erro=lista.length; } }
+    else for(const r of lista){ try{ await rpc('fila_reserva_rejeitar',{p_pin:S.pin,p_shortcode:r.shortcode}); }catch(_){ erro++; } }
+    if(erro===lista.length){ S.resv=bk; S.resvN=bk.length; render(); toast('Não salvou. Tenta de novo.'); return; }
+    toast(erro?'Excluí '+(lista.length-erro)+' · '+erro+' não saíram, tenta de novo':(lista.length>1?'Reservas excluídas':'Reserva excluída')); return; }
+  S.destN=(S.destN||0)+1; let ok=0, erro=0, agora=0;
+  try{
+    if(v==='done'&&f==='todos'){ ok=await rpc('fila_arquivar_postados',{p_pin:S.pin})||lista.length; S.posts=S.posts.filter(p=>!p.postado); }
+    else { const fila=lista.map(p=>p.id); const um=async()=>{ while(fila.length){ const id=fila.shift();
+        try{ await rpc('fila_apagar',{p_pin:S.pin,p_id:id}); S.posts=S.posts.filter(x=>x.id!==id); ok++; }
+        catch(e){ if(e.code==='28000') throw e; if(/publicado agora/.test(e.message||'')) agora++; else erro++; } } };
+      await Promise.all([um(),um(),um()]); /* 3 de cada vez: rápido sem pesar o banco */
+      if(ok) fetch(SB_URL+'/functions/v1/fila-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cleanup',pin:S.pin})}).catch(()=>{}); }
+    if(list){ list.classList.add('clearing'); await new Promise(r=>setTimeout(r,280)); list.classList.remove('clearing'); }
+    if(S.copied&&!find(S.copied)){S.copied='';store.set('fila_copied',null);}
+    const nome={pend:ok>1?' rejeitados · não voltam nas sugestões':' rejeitado · não volta nas sugestões',apr:ok>1?' aprovados apagados':' aprovado apagado',done:ok>1?' postados saíram do board · histórico salvo':' postado saiu do board · histórico salvo'}[v];
+    toast(!ok?'Não apagou. Tenta de novo.':ok+nome+(agora?' · '+agora+' postando agora ficou':'')+(erro?' · '+erro+' não saiu, tenta de novo':''));
+  }catch(e){ if(e.code==='28000'){ S.destN--; logout('Senha inválida'); return; } toast('Não apagou. Tenta de novo.'); }
+  finally{ if(S.destN>0) S.destN--; S.sig=''; render(); if(!S.destN) load(); }
+}
 function perguntaPostou(id,msg){ const p=find(id); if(!p||p.postado){ toast(msg); return; } toast(msg+' · Postou?','SIM, POSTEI',()=>setPostado(id,true),10000); }
 
 /* ---- seletor rápido de dia ---- */
@@ -2669,7 +2728,7 @@ function horaSheetHTML(p){
 /* ---- filtro no painel (quando os dias já saíram da tela) ---- */
 function openFilterSheet(){
   S.fsheet=true;
-  $('#sheet').innerHTML=`<div class="grab"></div><div class="sh-head" data-h="post"><span class="hd-ic">${I.cal}</span><span class="film">FILTRAR POR DIA</span><button class="icon-btn glass" data-act="fclose" aria-label="Fechar">${I.x}</button></div><div class="sh-body"><div class="fgrid">${[...$('#days').querySelectorAll('.dtile')].map(e=>e.outerHTML).join('')}</div>${S.view==='done'&&S.posts.some(p=>p.postado)?`<div class="popsep"></div><button class="popclear" data-act="clearpop">${I.trash}<span>APAGAR TODOS OS POSTADOS</span></button>`:''}</div>`;
+  $('#sheet').innerHTML=`<div class="grab"></div><div class="sh-head" data-h="post"><span class="hd-ic">${I.cal}</span><span class="film">FILTRAR POR DIA</span><button class="icon-btn glass" data-act="fclose" aria-label="Fechar">${I.x}</button></div><div class="sh-body"><div class="fgrid">${[...$('#days').querySelectorAll('.dtile')].map(e=>e.outerHTML).join('')}</div></div>`;
   $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open'); lockScroll(true);
 }
 function closeFilterSheet(){
@@ -3246,7 +3305,7 @@ document.addEventListener('click',e=>{
   else if(a==='dl') doDownload(id,null);
   else if(a==='posted') setPostado(id,true);
   else if(a==='undo') setPostado(id,false);
-  else if(a==='clearall') pedeLimpar();
+  else if(a==='clearall') pedeApagarTudo();
   else if(a==='clearpop'){ closeFilterSheet(); setTimeout(pedeLimpar,180); }
   else if(a==='del') pedeApagar(id);
   else if(a==='slide'){ const tr=$('#track'); if(tr) tr.scrollBy({left:tr.clientWidth*(+b.dataset.d),behavior:'smooth'}); }
@@ -3378,7 +3437,7 @@ $('#tab-pend').onclick=()=>goView('pend');
 $('#tab-done').onclick=()=>goView('done');
 $('#tab-apr').onclick=()=>goView('apr');
 $('#tab-resv').onclick=()=>goView('resv');
-$('#logout').innerHTML=I.out+'<span>SAIR</span>'; $('#btnFilmes').innerHTML=I.film+'<span>FILMES</span>'; $('#btnHor').innerHTML=I.chart+'<span>HORÁRIOS</span>'; $('#btnNovo').innerHTML=I.plus+'<span>NOVO POST</span>'; $('#fabNovo').innerHTML=I.plus; $('#clrAll').innerHTML=I.trash+'<span>APAGAR TODOS</span>'; $('#logout').onclick=()=>logout(''); $('#btnMenu').innerHTML=I.grid+I.x2; const mm=$('#mmenu').children; mm[0].innerHTML=I.chart+'<span>HORÁRIOS</span>'; mm[1].innerHTML=I.film+'<span>FILMES</span>'; mm[2].innerHTML=I.at+'<span>PRODUTORAS</span>'; mm[5].innerHTML=I.out+'<span>SAIR</span>'; mm[4].innerHTML=I.pend+'<span>PENDÊNCIAS</span>'; $('#btnPend').innerHTML=I.pend+'<span>PENDÊNCIAS</span>'; mm[3].innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnAg').innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnAgM').innerHTML=I.agl; $('#btnProd').innerHTML=I.at+'<span>PRODUTORAS</span>';
+$('#logout').innerHTML=I.out+'<span>SAIR</span>'; $('#btnFilmes').innerHTML=I.film+'<span>FILMES</span>'; $('#btnHor').innerHTML=I.chart+'<span>HORÁRIOS</span>'; $('#btnNovo').innerHTML=I.plus+'<span>NOVO POST</span>'; $('#fabNovo').innerHTML=I.plus; $('#fabDel').innerHTML=I.trash; $('#clrAll').innerHTML=I.trash+'<span>APAGAR TODOS</span>'; $('#logout').onclick=()=>logout(''); $('#btnMenu').innerHTML=I.grid+I.x2; const mm=$('#mmenu').children; mm[0].innerHTML=I.chart+'<span>HORÁRIOS</span>'; mm[1].innerHTML=I.film+'<span>FILMES</span>'; mm[2].innerHTML=I.at+'<span>PRODUTORAS</span>'; mm[5].innerHTML=I.out+'<span>SAIR</span>'; mm[4].innerHTML=I.pend+'<span>PENDÊNCIAS</span>'; $('#btnPend').innerHTML=I.pend+'<span>PENDÊNCIAS</span>'; mm[3].innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnAg').innerHTML=I.cal+'<span>AGENDA</span>'; $('#btnAgM').innerHTML=I.agl; $('#btnProd').innerHTML=I.at+'<span>PRODUTORAS</span>';
 document.addEventListener('click',e=>{ if(S.menu&&!e.target.closest('#mmenu,#btnMenu')) menuAbre(false); },true);
 $('#logo').innerHTML=AU;
 if(!/^board\.aurumcinema\.com\.br$/.test(location.hostname)) $('#envtag').hidden=false; // selo DEV fora do link oficial
@@ -3411,7 +3470,7 @@ start();
 /* v76: dock do celular (só arrastar; progresso --p 0..1) */
 (function(){ const dk=$('#dock'), al=$('#dockTab'), box=$('#dockBox'); if(!dk) return;
   const mob=()=>innerWidth<760;
-  function mover(){ const fn=$('#fabNovo'), fb=$('#fab'); if(mob()){ if(fn&&fn.parentElement!==box) box.appendChild(fn); if(fb&&fb.parentElement!==box) box.appendChild(fb); } else { if(fn&&fn.parentElement===box) document.body.appendChild(fn); if(fb&&fb.parentElement===box) document.body.appendChild(fb); } }
+  function mover(){ const fn=$('#fabNovo'), fb=$('#fab'), fd=$('#fabDel'); if(mob()){ if(fn&&fn.parentElement!==box) box.appendChild(fn); if(fb&&fb.parentElement!==box) box.appendChild(fb); if(fd&&fd.parentElement!==box) box.appendChild(fd); } else { if(fn&&fn.parentElement===box) document.body.appendChild(fn); if(fb&&fb.parentElement===box) document.body.appendChild(fb); if(fd&&fd.parentElement===box) document.body.appendChild(fd); } } /* v160: lixeira APAGAR TODOS no DOCK (Rubão 11/12) */
   mover(); addEventListener('resize',mover);
   function linha(){ const sv=$('#dockLinha'); if(!sv) return; const t=24, W=box.offsetWidth, H=box.offsetHeight, h=al.offsetHeight||46, f=8; if(!W||!H) return;
     /* v81 (Rubão 30/11): box PÍLULA (todos os cantos redondos) + alça MEIA-LUA (meia elipse) + curva CÔNCAVA ligando a alça ao box. UM shape só. */
@@ -3436,7 +3495,7 @@ start();
   const mexe=e=>{ if(x0==null) return; const dx=x0-e.touches[0].clientX; if(!mov&&Math.abs(dx)>5){ mov=true; dk.classList.add('arrasta'); } if(!mov) return; e.preventDefault(); const p=Math.max(0,Math.min(1,base+dx/W)); dk.style.setProperty('--p',p); };
   const fim=()=>{ if(x0==null) return; x0=null; dk.classList.remove('arrasta'); if(!mov) return; const p=parseFloat(dk.style.getPropertyValue('--p'))||0; abre(p>.5); };
   [al,box].forEach(el=>{ el.addEventListener('touchstart',ini,{passive:true}); el.addEventListener('touchmove',mexe,{passive:false}); el.addEventListener('touchend',fim); el.addEventListener('touchcancel',fim); });
-  box.addEventListener('click',e=>{ if(e.target.closest('#fab,#fabNovo')) setTimeout(()=>abre(false),80); });
+  box.addEventListener('click',e=>{ if(e.target.closest('#fab,#fabNovo,#fabDel')) setTimeout(()=>abre(false),80); });
   let sy=scrollY; addEventListener('scroll',()=>{ if(aberto()&&Math.abs(scrollY-sy)>30) abre(false); if(!aberto()) sy=scrollY; },{passive:true});
   setTimeout(off,500);
   if(window.ResizeObserver) new ResizeObserver(()=>off()).observe(box); /* v79: troca de aba muda o box → redesenha na hora (a alça nunca sai do lugar) */
