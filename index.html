@@ -2117,6 +2117,34 @@ body:not(.app-on) .daysbar{display:none!important}
   html body .daysbar #clrAll span{display:none!important}
   html body .daysbar #clrAll svg{width:16px!important;height:16px!important}
 }
+/* v161 (Rubão 11/12): no PC/tablet, quando a barra do topo NÃO CABE (janela estreita ou número grande nas abas), ela vira o MENU DO iPHONE:
+   HORÁRIOS · FILMES · PRODUTORAS · SAIR vão pro botão de menu (grade/X ciano); AGENDA e + NOVO POST ficam na barra. Ainda não coube → abas com nome curto (PND · RSV · APR · PST).
+   Quem decide é a função topoCabe() (mede de verdade; nada de largura fixa). */
+@media (min-width:760px){
+  body.top-menu .top #btnHor,body.top-menu .top #btnFilmes,body.top-menu .top #btnProd,body.top-menu .top #logout{display:none!important}
+  body.top-menu .hmenu{display:grid!important;place-items:center;position:relative;flex:0 0 auto;width:38px!important;height:38px!important;padding:0!important;border-radius:999px!important;color:#e6fbff;
+    background:linear-gradient(160deg,rgba(103,232,249,.42),rgba(8,145,178,.26)),#06161b!important;box-shadow:0 0 0 1.5px rgba(165,243,252,.85),0 0 12px rgba(103,232,249,.35)!important;transition:transform .25s}
+  body.top-menu .hmenu svg{position:absolute;width:18px;height:18px;transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+  body.top-menu .hmenu .mi-x{opacity:0;transform:rotate(-90deg) scale(.6)}
+  body.top-menu.menu-on .hmenu .mi-g{opacity:0;transform:rotate(90deg) scale(.6)}
+  body.top-menu.menu-on .hmenu .mi-x{opacity:1;transform:none}
+  body.top-menu .mmenu{display:flex;flex-direction:column;align-items:flex-end;gap:10px;position:fixed;z-index:70;right:calc(14px + 8px);top:calc(env(safe-area-inset-top) + 72px);pointer-events:none}
+  body.top-menu .mmenu .hbtn{display:inline-flex!important;align-items:center;gap:9px;height:44px!important;width:auto!important;padding:0 18px 0 14px!important;border-radius:999px!important;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.12em;white-space:nowrap;
+    opacity:0;transform:translateY(-14px) scale(.85);transition:transform .34s cubic-bezier(.25,1.5,.45,1),opacity .2s}
+  body.top-menu .mmenu .hbtn svg{width:18px;height:18px;flex:none}
+  body.top-menu .mmenu .hbtn span{display:inline!important}
+  body.top-menu::after{content:'';position:fixed;inset:0;z-index:65;background:rgba(4,4,10,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+  body.top-menu.menu-on::after{opacity:1}
+  body.top-menu.menu-on .top{z-index:71!important}
+  body.top-menu.menu-on .mmenu{pointer-events:auto}
+  body.top-menu.menu-on .mmenu .hbtn{opacity:1;transform:none}
+  body.top-menu.menu-on .mmenu .hbtn:nth-child(2){transition-delay:.05s}
+  body.top-menu.menu-on .mmenu .hbtn:nth-child(3){transition-delay:.1s}
+  body.top-menu.menu-on .mmenu .hbtn:nth-child(4){transition-delay:.15s}
+  body.top-menu .mmenu .hbtn[data-act=agenda],body.top-menu .mmenu .hbtn[data-act=pendencias]{display:none!important}
+  body.top-menu .top #btnAg{margin-left:auto!important} /* os botões que ficam vão pra direita da barra, igual ao normal */
+  body.top-curto .tab .lg{display:none!important} body.top-curto .tab .sm{display:inline!important}
+}
 </style>
 </head>
 <body>
@@ -2369,6 +2397,20 @@ function moveInd(){ const ind=$('#segInd'), on=document.querySelector('.seg .tab
   ind.style.width=on.offsetWidth+'px'; ind.style.transform='translateX('+on.offsetLeft+'px)'; ind.dataset.v=S.view;
   if(!ind.classList.contains('ready')) requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.add('ready'))); }
 window.addEventListener('resize',moveInd);
+/* v161: barra do topo do PC que não cabe vira o menu do iPhone (e, se precisar, abas com nome curto). Mede de verdade: vale pra qualquer largura e qualquer número nas abas. */
+function topoCabe(){ const B=document.body, bar=document.querySelector('.top .bar'); if(!bar) return;
+  if(innerWidth<760||!bar.offsetParent){ if(innerWidth<760) B.classList.remove('top-menu','top-curto'); return; }
+  const cabe=()=>{ const br=bar.getBoundingClientRect(), sg=bar.querySelector('.seg'); if(sg&&sg.scrollWidth>sg.clientWidth+1) return false;
+    const r=[...bar.children].filter(e=>e.offsetParent&&getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect()).filter(q=>q.width);
+    for(let i=0;i<r.length;i++){ if(r[i].right>br.right-6||r[i].left<br.left) return false;
+      for(let j=i+1;j<r.length;j++) if(r[i].right>r[j].left-3&&r[j].right>r[i].left-3&&r[i].bottom>r[j].top&&r[j].bottom>r[i].top) return false; }
+    return true; };
+  const era=B.classList.contains('top-menu')+'/'+B.classList.contains('top-curto'); B.classList.remove('top-menu','top-curto');
+  if(!cabe()){ B.classList.add('top-menu'); if(!cabe()) B.classList.add('top-curto'); }
+  if(era!==B.classList.contains('top-menu')+'/'+B.classList.contains('top-curto')){ if(!B.classList.contains('top-menu')&&S.menu) menuAbre(false); }
+  moveInd(); }
+let topoRaf=0; window.addEventListener('resize',()=>{ cancelAnimationFrame(topoRaf); topoRaf=requestAnimationFrame(topoCabe); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>topoCabe());
 /* ---- render geral (só quando os dados ou a aba/filtro mudam) ---- */
 const order=(a,b)=>(b.lote||'').localeCompare(a.lote||'')||(a.num??0)-(b.num??0);
 function emptyHTML(t,m){return `<div class="empty glass"><div class="au">${AU}</div><strong>${t}</strong>${m}</div>`;}
@@ -2376,7 +2418,7 @@ function render(){
   const pend=S.posts.filter(p=>!p.postado&&!p.aprovado), apr=S.posts.filter(p=>!p.postado&&p.aprovado), done=S.posts.filter(p=>p.postado);
   $('#c-pend').textContent=pend.length; $('#c-apr').textContent=apr.length; $('#c-done').textContent=done.length; ['c-pend','c-resv','c-apr','c-done'].forEach(k=>{const e=$('#'+k); if(e) e.classList.toggle('n3',(e.textContent||'').length>2);});
   ['pend','resv','apr','done'].forEach(k=>$('#tab-'+k).classList.toggle('on',S.view===k)); moveInd();
-  $('#c-resv').textContent=S.resv?S.resv.length:(S.resvN??'·'); document.body.classList.toggle('v-resv',S.view==='resv');
+  $('#c-resv').textContent=S.resv?S.resv.length:(S.resvN??'·'); document.body.classList.toggle('v-resv',S.view==='resv'); topoCabe();
   if(S.view==='resv'){ renderDays(); requestAnimationFrame(syncChip); $('#list').innerHTML=resvHTML(); return; } /* v81: RESV também tem filtro de dia (data da produtora) */
   renderDays(); requestAnimationFrame(syncChip); { const sp=$('#selPc'); if(sp) sp.hidden=!['pend','apr'].includes(S.view); }
   const filtrado=S.filtros[S.view]!=='todos';
@@ -3121,7 +3163,7 @@ function noiteHTML(){ const h=S.horarios; if(!h) return '';
   const lin=(g,t)=>['20:30','21:30'].map(k=>{ const x=(g.noite||{})[k]||{}; const v=x.alcance==null?null:Math.round((x.alcance-1)*100);
     return `<div class="hr ${v==null?'':v>0?'up':v<0?'dn':''}"><span>${t} ${k}</span><b style="width:${x.alcance?Math.min(100,Math.round(x.alcance*50)):0}%"></b><span>${v==null?'sem post':(v>0?'+':'')+v+'% · '+x.n}</span></div>`; }).join('');
   return `<div class="hdata glass"><span class="ht">TESTE DA NOITE · ÚLTIMOS 7 DIAS</span>${lin(h.reels,'REELS')}${lin(h.estatico,'ESTÁT.')}<span class="hn">Alcance × média e nº de posts no horário.</span></div>`; }
-function menuAbre(on){ S.menu=on; document.body.classList.toggle('menu-on',on); $('#btnMenu').setAttribute('aria-expanded',on); $('#mmenu').setAttribute('aria-hidden',!on); }
+function menuAbre(on){ S.menu=on; const mm=$('#mmenu'); if(on&&innerWidth>=760){ const r=document.querySelector('.top .bar').getBoundingClientRect(); mm.style.top=Math.round(r.bottom+10)+'px'; mm.style.right=Math.round(innerWidth-r.right+8)+'px'; } else if(innerWidth<760){ mm.style.top=''; mm.style.right=''; } document.body.classList.toggle('menu-on',on); $('#btnMenu').setAttribute('aria-expanded',on); $('#mmenu').setAttribute('aria-hidden',!on); }
 function abrirHorarios(){ menuAbre(false);
   const corpo=S.horarios?`${hdataHTML(HDADOS.reels)}${hdataHTML(HDADOS.est)}${noiteHTML()}`:`${hdataHTML(HDADOS.reels)}${hdataHTML(HDADOS.est)}<p class="pn-note">Tabela ao vivo ainda não carregou: mostrando a de 14/11.</p>`;
   openPanel('hor',panelHead('HORÁRIOS','Alcance × média do @aurum.cinema · atualiza todo dia de madrugada')+`<div class="sh-body pn-body">${corpo}</div>`); }
