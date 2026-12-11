@@ -2195,6 +2195,9 @@ body:not(.app-on) .daysbar{display:none!important}
 <div class="toast glass" id="toast" role="status" aria-live="polite"><span class="t-ic" id="toastIc"></span><span id="toastMsg"></span><button id="toastBtn"></button><i class="t-bar" id="toastBar"></i></div>
 
 <div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></div>
+<script>/* v164: se der erro no board, mostra o erro na tela (nunca tela vazia) */
+window.addEventListener('error',function(e){ try{ var d=document.getElementById('erroFatal'); if(!d){ d=document.createElement('div'); d.id='erroFatal'; d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:99999;padding:12px 14px;border-radius:14px;background:rgba(60,0,0,.92);border:1px solid #FF3B3B;color:#ffe4e4;font:600 12px/1.4 Inter,system-ui,sans-serif;word-break:break-word'; (document.body||document.documentElement).appendChild(d); } d.textContent='ERRO NO BOARD (manda print pro Claude): '+(e.message||'')+' · linha '+(e.lineno||'?'); }catch(_){} });
+</script>
 <script>
 const SB_URL='https://gdtfwmqbvsqtxtccrydv.supabase.co', SB_KEY='sb_publishable_siBXDugL8v3hXhCEfZHW9g_WBln-WFt';
 const SESSAO_HORAS=8;
@@ -2437,7 +2440,9 @@ function render(){
     if(!items.length){ list.innerHTML=filtrado&&done.length?emptyHTML('NADA NESSE DIA','Nenhum post marcado como postado nesse dia.'):emptyHTML('NADA POSTADO AINDA','O que você marcar como postado aparece aqui.'); return; }
     list.innerHTML=items.map(rowHTML).join(''); return; }
   else { items=filtrar(pend,'pend');
-    if(!items.length){ list.innerHTML=!S.posts.length?emptyHTML('FILA VAZIA','O próximo lote com selo AU entra aqui.'):!pend.length?emptyHTML('TUDO POSTADO','O próximo lote entra aqui assim que ficar pronto.'):emptyHTML('NADA NESSE DIA','Nenhum post pendente marcado pra esse dia.'); return; } }
+    let ea=''; try{ ea=envHTML(); }catch(_){}
+    if(!items.length){ list.innerHTML=ea+(ea&&!S.posts.length?'':!S.posts.length?emptyHTML('FILA VAZIA','O próximo lote com selo AU entra aqui.'):!pend.length?emptyHTML('TUDO POSTADO','O próximo lote entra aqui assim que ficar pronto.'):emptyHTML('NADA NESSE DIA','Nenhum post pendente marcado pra esse dia.')); return; }
+    list.innerHTML=ea+listHTML(items,filtrado); return; }
   list.innerHTML=listHTML(items,filtrado);
 }
 
@@ -2463,7 +2468,7 @@ async function load(){
   if(S.destN>0) return; // v50: tem FEED/STORY gravando — não sobrescreve com dado velho
   try{
     const rows=await rpc('fila_list',{p_pin:S.pin}); const sig=JSON.stringify(rows);
-    if(S.loaded&&sig===S.sig) return; S.sig=sig; S.posts=(rows||[]).sort(order); S.loaded=true; render(); if(window.agRefaz) agRefaz();
+    if(S.loaded&&sig===S.sig) return; S.sig=sig; S.posts=(rows||[]).sort(order); S.loaded=true; try{ envConfere(); }catch(_){} render(); if(window.agRefaz) agRefaz();
   }catch(e){ if(e.code==='28000'){logout('Senha inválida');return;} if(!S.loaded){S.loaded=true;render();} toast('Sem conexão com a fila.'); }
 }
 async function setDia(id,dia){
@@ -3104,7 +3109,7 @@ function novoHTML(){
 ${lk?'':`    <div class="pn-sec">SELO AU <i>(obrigatório escolher)</i></div>
     <div class="nv-selo${n.tentou&&n.selo===null?' falta':''}"><button class="sim${n.selo===true?' on':''}" data-act="nvselo" data-v="1"><span class="au-m">${AU}</span><b>✓</b></button><button class="nao${n.selo===false?' on':''}" data-act="nvselo" data-v="0"><span class="au-m">${AU}</span><b>✗</b></button></div>
     ${n.selo===true?'<p class="pn-note">Com selo: a próxima varredura coloca o AU no arquivo. Aprova depois que o selo entrar.</p>':''}`}
-    ${n.busy?`<div class="nv-prog"><i style="width:${Math.round(n.prog*100)}%"></i></div><p class="pn-note" style="text-align:center">Subindo… ${Math.round(n.prog*100)}% · não fecha o board</p>`:''}
+    ${n.busy&&!lk?`<div class="nv-prog"><i style="width:${Math.round(n.prog*100)}%"></i></div><p class="pn-note" style="text-align:center">${n.parado?'Internet caiu · esperando voltar pra continuar':'Subindo… '+Math.round(n.prog*100)+'% · não fecha o board'}</p>`:''}
     <button class="act primary nv-go" data-act="nvgo" ${n.busy?'disabled':''}>${lk?I.link:I.up} ${n.busy?(lk?'SALVANDO…':'SUBINDO…'):(lk?'MANDAR PRA VARREDURA':'SUBIR POST')}</button>
     ${falta.length&&n.tentou?`<p class="nv-falta">Falta: ${falta.join(' · ')}</p>`:''}`;
 }
@@ -3133,7 +3138,8 @@ function putArquivo(url,blob,type,onp){ return new Promise((ok,ko)=>{ const x=ne
   x.upload.onprogress=e=>{ if(e.lengthComputable) onp(e.loaded); }; x.onload=()=>x.status<300?ok():ko(new Error('upload '+x.status)); x.onerror=()=>ko(new Error('rede')); x.send(blob); }); }
 async function nvSubir(){
   const n=S.nv; n.tentou=true; const falta=nvFalta(); if(falta.length){ nvRender(); toast('Falta: '+falta.join(', ')); return; }
-  n.busy=true; n.prog=0; nvRender();
+  n.busy=true; n.prog=0; n.parado=false; nvRender();
+  let ultP=-1, ultT=Date.now(); const vigia=setInterval(()=>{ if(!S.nv||S.nv!==n||!n.busy){ clearInterval(vigia); return; } if(n.prog!==ultP){ ultP=n.prog; ultT=Date.now(); if(n.parado){ n.parado=false; nvRender(); } } else if(!n.parado&&Date.now()-ultT>20000){ n.parado=true; nvRender(); } },1000); /* v163: barra parada 20 s = avisa que a internet caiu */
   /* v159: série = TUDO OU NADA. Sobra de uma tentativa anterior que não deu pra desfazer sai ANTES de recomeçar (nunca duplica). */
   if((n.criados||[]).length){ let ok=false; try{ ok=await nvDesfazer(n); }catch(e){ if(e.code==='28000'){closePanel();logout('Senha inválida');return;} }
     if(!ok){ n.busy=false; nvRender(); toast('Não consegui limpar a tentativa anterior. Confere a internet e toca de novo.'); return; } }
@@ -3185,108 +3191,32 @@ function nvMic(){ if(!SR){ toast('Sem gravação neste navegador. Usa o microfon
     S.nv.ped2=(base?base+' ':'')+txt; const ta=$('#nvped2'); if(ta) ta.value=S.nv.ped2; };
   r.onend=()=>{ S.rec=null; nvRender(); }; r.onerror=()=>{ S.rec=null; nvRender(); toast('Não deu pra gravar. Libera o microfone ou usa o do teclado.'); };
   try{ r.start(); nvRender(); toast('Gravando… fala o que quer. Toca no microfone pra parar.'); }catch(_){ S.rec=null; } }
+/* v163: ENVIO EM ANDAMENTO — internet caiu no meio: o pedido fica guardado (o iPhone termina sozinho quando a internet volta).
+   O board mostra o card EM ANDAMENTO em PENDENTES (e lembra mesmo fechando o app) até o post aparecer na fila. Nunca manda o mesmo link duas vezes. */
+const envLer=()=>{ try{ return JSON.parse(localStorage.getItem('fila_envio')||'null'); }catch(_){ return null; } };
+const envGravar=v=>{ try{ v?localStorage.setItem('fila_envio',JSON.stringify(v)):localStorage.removeItem('fila_envio'); }catch(_){} };
+const linkKey=u=>{ const m=String(u||'').match(/instagram\.com\/(?:[^\/]+\/)?(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/); return m?m[1]:String(u||'').trim(); };
+const linkNaFila=u=>{ const k=linkKey(u); return S.posts.find(p=>p.link_origem&&linkKey(p.link_origem)===k&&!p.arquivado); };
+function envHTML(){ const e=envLer(); if(!e) return '';
+  return `<div class="aviso aj afz" style="margin:0 0 12px">${I.link}<span><b>EM ANDAMENTO · </b>${esc(e.filme||'link')}: a internet caiu na hora de salvar. Assim que ela voltar, termina sozinho e o card aparece aqui. Não precisa mandar de novo.</span></div>`; }
+function envConfere(){ const e=envLer(); if(!e) return;
+  if(linkNaFila(e.link)){ envGravar(null); toast('Chegou: '+(e.filme||'o link')+' está em PENDENTES'); return; }
+  if(!S.envVivo&&Date.now()-e.em>10*60*1000){ envGravar(null); toast('Não chegou: '+(e.filme||'o link')+'. Manda de novo pelo + NOVO POST.'); } }
 async function nvSubirLink(){
   const n=S.nv; n.tentou=true; const falta=nvFalta(); if(falta.length){ nvRender(); toast('Falta: '+falta.join(', ')); return; }
+  if(linkNaFila(n.link)){ toast('Esse link já está na fila · está em PENDENTES'); return; }
+  const e0=envLer(); if(e0&&linkKey(e0.link)===linkKey(n.link)){ toast('Esse link já está EM ANDAMENTO · não precisa mandar de novo'); return; }
   n.busy=true; nvRender();
-  try{ await rpc('fila_novo_link',{p_pin:S.pin,p_link:n.link.trim(),p_filme:n.filme.trim(),p_pedido:n.ped2||null,p_padrao:n.padrao,p_destino:n.destino||null,p_dia:n.dia||null,p_hora:n.hora||null,p_legenda:n.destino==='story'||n.gerar?null:n.leg,p_pedir_legenda:n.destino!=='story'&&n.gerar,p_pedido_legenda:n.gerar?n.pedido:null});
-    S.nv=null; closePanel(); toast('Link salvo · a próxima varredura faz o post'); S.sig=''; if(S.view!=='pend') goView('pend'); setTimeout(load,350);
-  }catch(e){ n.busy=false; if(e.code==='28000'){closePanel();logout('Senha inválida');return;} nvRender(); toast(/link/.test(e.message||'')?'Não é um link de post do Instagram.':'Não salvou. Confere a internet e tenta de novo.'); } }
-
-/* v66: abrir post do Instagram. No modo APP do iPhone, window.open/_blank abre uma janela por cima do board que fica EM BRANCO quando o app do Instagram assume
-   (ao voltar, tinha que fechar). Agora, no modo app, abre direto o app do Instagram (instagram://media?id=… calculado do código do link) e o board fica intacto. Navegador normal: nova aba. */
-const IG_AB='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-const modoApp=()=>window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-function abrirIG(url){ const sc=(/instagram\.com\/(?:[^/]+\/)?(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/.exec(url||'')||[])[1];
-  if(modoApp()&&sc&&typeof BigInt==='function'){ let id=0n; for(const ch of sc.slice(0,11)){ const v=IG_AB.indexOf(ch); if(v<0) break; id=id*64n+BigInt(v); } location.href='instagram://media?id='+id; return; }
-  window.open(url,'_blank','noopener'); }
-/* ---- login ---- */
-function logout(msg){ S.pin=''; store.set('fila_sess',null); closeSheet(); showLogin(msg); }
-function showLogin(msg){ const _fb=document.getElementById('fab'); if(_fb) _fb.hidden=true; const _fn=document.getElementById('fabNovo'); if(_fn) _fn.hidden=true; const _dt=document.getElementById('dock'); if(_dt) _dt.hidden=true; closePanel();
-  $('#top').hidden=true; document.body.classList.remove('app-on'); clearInterval(poll);
-  $('#list').innerHTML=`<form class="login glass" id="login"><div class="au">${AU}</div><strong>BOARD</strong>
-    <input class="field" id="pin" type="password" autocomplete="current-password" placeholder="SENHA" aria-label="Senha" required>
-    <button class="act primary" type="submit">ENTRAR</button><div class="err">${esc(msg||'')}</div></form>`;
-  $('#login').addEventListener('submit',async ev=>{ ev.preventDefault(); const v=$('#pin').value.trim(); if(!v) return;
-    try{ await rpc('fila_list',{p_pin:v}); S.pin=v; saveSession(v); start(); }catch(e){ $('.login .err').textContent=e.code==='28000'?'Senha errada':'Sem conexão. Tenta de novo.'; } });
-  setTimeout(()=>$('#pin')&&$('#pin').focus(),50);
-}
-
-/* ---- v49: aba RESV (reservas da varredura) + QUERO ESSA + RODAR VARREDURA ----
-   Lista e miniaturas só quando o Rubão abre a aba (no máx. 1x a cada 10 min). QUERO ESSA só marca: a próxima varredura baixa e põe em PENDENTES. */
-const RODADAS=['11:22','15:22','18:22'];
-function proxRodada(){ const n=new Date(), hm=n.toTimeString().slice(0,5); const h=RODADAS.find(x=>x>hm); return h?('às '+h.replace(':','h')):'amanhã às 11h22'; }
-async function carregarResv(forcar){
-  if(!forcar&&S.resv&&Date.now()-(S.resvAt||0)<600e3) return;
-  const r=await edge({action:'reservas',pin:S.pin}); S.resv=r.reservas||[]; S.resvAt=Date.now(); S.resvN=S.resv.length;
-}
-async function abrirResv(){
-  const tinha=!!S.resv; S.resvErro='';
-  try{ await carregarResv(); }catch(e){ if(e.code==='28000'){logout('Senha inválida');return;} S.resvErro='x'; if(!tinha) S.resv=null; toast('Não carregou as reservas. Tenta de novo.'); }
-  if(S.view==='resv'&&!S.sheet&&!S.panel){ $('#c-resv').textContent=S.resv?S.resv.length:(S.resvN??'·'); renderDays(); $('#list').innerHTML=resvHTML(); }
-}
-const dm=t=>{ if(!t) return ''; const d=new Date(t); return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); };
-/* v62: data/hora em que a PRODUTORA postou (fila_vistos.postado_distribuidora), visível também no celular */
-const dmh=t=>{ if(!t) return ''; const d=new Date(t); return dm(t)+' · '+String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'); };
-const findR=sc=>(S.resv||[]).find(r=>r.shortcode===sc);
-function resvRow(r){
-  const reel=/\/reel\//.test(r.permalink||''), sc=esc(r.shortcode);
-  return `<article class="row glass rsv${r.quero?' quero':''}" data-rsv="${sc}">
-    <button class="thumb" data-act="rver" data-sc="${sc}" aria-label="Ver no Instagram">
-      ${r.thumb?`<img src="${esc(r.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="th-ig" aria-hidden="true">${I.ig}</span>
-      ${reel?`<span class="play">${I.play}</span>`:''}</button>
-    <div class="info">
-      <div class="l1"><span class="film">${esc(r.filme||'Sem filme')}</span></div>
-      <div class="fname">@${esc(r.conta||'')}</div>
-      <div class="meta"><span class="ml1">${r.postado_distribuidora?`<span class="rdata"><span title="Quando a produtora postou">${I.clap}<b>${dmh(r.postado_distribuidora)}</b></span></span>`:''}<span class="pill fmt">${reel?'REELS':'POST'}</span></span>${r.quero?`<span class="ml3"><span class="pill rok">${I.check} QUERO</span></span>`:''}</div>
-      <button class="capprev" data-act="rver" data-sc="${sc}"><span class="clamp">${r.caption?esc(r.caption):'<i>Sem legenda</i>'}</span><span class="more">VER NO INSTAGRAM ›</span></button>
-      ${r.quero
-        ?`<div class="aprov ok rqok"><span>${I.check} QUERO<i class="apl"> · SAI NA PRÓXIMA VARREDURA</i></span><span class="aprov-bts"><button data-act="rdesq" data-sc="${sc}" aria-label="Desfazer QUERO ESSA" title="Desfazer">${I.undo}</button></span></div>${r.quero_pedido?`<button class="rqped" data-act="rped" data-sc="${sc}">${I.wand}<span><b>ALTERAÇÃO PEDIDA:</b> “${esc(r.quero_pedido)}”</span></button>`:''}`
-        :`<button class="aprov rq" data-act="rquero" data-sc="${sc}">${I.plus} QUERO ESSA</button>`}
-      <div class="acts"><button class="ib cyan" data-act="rver" data-sc="${sc}" aria-label="Ver no Instagram" title="Ver no Instagram">${I.ig}</button>
-        <button class="ib vio${r.quero_pedido?' ajon':''}" data-act="rped" data-sc="${sc}" aria-label="Pedir alteração na peça" title="Pedir alteração na peça (já marca QUERO ESSA)">${I.wand}</button>
-        <button class="ib red" data-act="rrej" data-sc="${sc}" aria-label="Rejeitar essa peça" title="Rejeitar (a varredura não sugere de novo)">${I.trash}</button></div>
-    </div>
-  </article>`;
-}
-function resvHTML(){
-  if(!S.resv) return S.resvErro?emptyHTML('NÃO CARREGOU','Confere a internet e abre a aba de novo.'):'<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
-  const q=S.resv.filter(r=>r.quero).length;
-  const top=`<div class="rsv-top glass"><div class="rt-txt"><b>RESERVAS DA VARREDURA</b><span>${q?`${q} marcada${q>1?'s':''} · `:''}Marca QUERO ESSA e a varredura ${proxRodada()} baixa e põe em PENDENTES.</span></div>
-    <div class="rt-bts"><button class="aprov rodar" data-act="rodar">${I.send} RODAR VARREDURA AGORA</button>${S.resv.length?`<button class="rclear" data-act="rclear">${I.trash} EXCLUIR TODAS</button>`:''}</div></div>`;
-  if(!S.resv.length) return top+emptyHTML('NENHUMA RESERVA','Quando a varredura achar peça boa que não coube no dia, ela fica guardada aqui.');
-  const lst=filtrar(S.resv,'resv'); return top+(lst.length?lst.map(resvRow).join(''):emptyHTML('NADA NESSE DIA','Nenhuma reserva que a produtora postou nesse dia.'));
-}
-async function setQuero(sc,v){
-  const r=findR(sc); if(!r) return; r.quero=v; $('#list').innerHTML=resvHTML();
-  if(!v) r.quero_pedido=null;
-  toast(v?'Marcada · sai na varredura '+proxRodada():'Desmarcada', v?'DESFAZER':'', v?()=>setQuero(sc,false):null);
-  try{ await rpc('fila_reserva_quero',{p_pin:S.pin,p_shortcode:sc,p_quero:v}); }catch(_){ r.quero=!v; if(S.view==='resv') $('#list').innerHTML=resvHTML(); toast('Não salvou. Tenta de novo.'); }
-}
-/* v95: QUERO ESSA com pedido de alteração (escreve ou fala; a varredura muda a peça antes de subir) */
-function rpedHTML(r){ return `<div class="sh-body pn-body">${rpedInner(r)}</div>`; }
-function rpedInner(r){ const sc=esc(r.shortcode);
-  return `<div class="capnote">O QUE MUDAR NA PEÇA?</div>
-    <div class="nv-micw"><textarea class="nv-ta" id="rpedta" placeholder="Fala ou escreve. Ex.: trocar “26 de novembro nos cinemas” por “hoje nos cinemas”." aria-label="O que mudar na peça">${esc(S.rped??r.quero_pedido??'')}</textarea><button class="nv-mic${S.rec?' on':''}" data-act="rpedmic" data-sc="${sc}" aria-label="${S.rec?'Parar gravação':'Gravar voz'}">${I.mic}</button></div>
-    <div class="capinfo">${I.clock}<span>A varredura ${proxRodada()} baixa a peça, faz a mudança e põe em PENDENTES. Se ficar dúvida, ela avisa no card e na notificação.</span></div>
-    <div class="sh-acts">${r.quero_pedido?`<button class="act" data-act="rpedrm" data-sc="${sc}">${I.x} TIRAR PEDIDO</button>`:`<button class="act" data-act="pclose">${I.x} VOLTAR</button>`}<button class="act primary" data-act="rpedok" data-sc="${sc}">${I.check} ${r.quero_pedido?'ATUALIZAR':'SALVAR PEDIDO'}</button></div>`; }
-function abrirRped(sc){ const r=findR(sc); if(!r) return; S.rped=null; openPanel('rped',panelHead('PEDIR ALTERAÇÃO',esc(r.filme||'Sem filme'))+rpedHTML(r)); }
-function micEm(btn,taId){ if(!SR){ toast('Sem gravação neste navegador. Usa o microfone do teclado.'); return; }
-  if(S.rec){ try{S.rec.stop();}catch(_){} return; }
-  const ta=$('#'+taId); if(!ta) return; const base=(ta.value||'').trim();
-  const rec=new SR(); rec.lang='pt-BR'; rec.continuous=true; rec.interimResults=false; S.rec=rec; let txt='';
-  const fim=()=>{ S.rec=null; btn.classList.remove('on'); btn.setAttribute('aria-label','Gravar voz'); };
-  rec.onresult=e=>{ for(let i=e.resultIndex;i<e.results.length;i++) if(e.results[i].isFinal) txt+=(txt?' ':'')+e.results[i][0].transcript.trim();
-    const t=$('#'+taId); if(t) t.value=(base?base+' ':'')+txt; };
-  rec.onend=fim; rec.onerror=()=>{ fim(); toast('Não deu pra gravar. Libera o microfone ou usa o do teclado.'); };
-  try{ rec.start(); btn.classList.add('on'); btn.setAttribute('aria-label','Parar gravação'); toast('Gravando… fala o que mudar. Toca no microfone pra parar.'); }catch(_){ S.rec=null; } }
-async function rpedSalvar(sc,tirar){
-  const r=findR(sc); if(!r) return; const ped=tirar?'':((($('#rpedta')||{}).value)||'').trim();
-  if(!tirar&&!ped){ toast('Escreve ou fala o que mudar'); const t=$('#rpedta'); if(t) t.focus(); return; }
-  if(S.rec){ try{S.rec.stop();}catch(_){} }
-  try{ await rpc('fila_reserva_pedido',{p_pin:S.pin,p_shortcode:sc,p_pedido:ped});
-    r.quero=true; r.quero_pedido=ped||null; S.rped=null; closePanel(); if(S.view==='resv') $('#list').innerHTML=resvHTML();
-    toast(tirar?'Pedido tirado · sai do jeito que está':'Pedido salvo · sai na varredura '+proxRodada()); }
-  catch(e){ if(e.code==='28000'){closePanel();logout('Senha inválida');return;} toast('Não salvou. Tenta de novo.'); } }
+  const env={link:n.link.trim(),filme:n.filme.trim(),em:Date.now()};
+  const pedido=rpc('fila_novo_link',{p_pin:S.pin,p_link:n.link.trim(),p_filme:n.filme.trim(),p_pedido:n.ped2||null,p_padrao:n.padrao,p_destino:n.destino||null,p_dia:n.dia||null,p_hora:n.hora||null,p_legenda:n.destino==='story'||n.gerar?null:n.leg,p_pedir_legenda:n.destino!=='story'&&n.gerar,p_pedido_legenda:n.gerar?n.pedido:null});
+  const fim=()=>{ S.sig=''; if(S.view!=='pend') goView('pend'); else render(); setTimeout(load,350); };
+  let virou=false; const t=setTimeout(()=>{ virou=true; S.envVivo=true; envGravar(env); S.nv=null; closePanel(); fim(); toast('Internet caiu · ficou EM ANDAMENTO. Termina sozinho quando voltar.'); },20000);
+  try{ await pedido; clearTimeout(t); S.envVivo=false;
+    if(virou){ envGravar(null); fim(); toast('Chegou: '+(env.filme||'o link')+' está em PENDENTES'); return; }
+    S.nv=null; closePanel(); toast('Link salvo · a próxima varredura faz o post'); fim();
+  }catch(e){ clearTimeout(t); S.envVivo=false; if(e.code==='28000'){envGravar(null);closePanel();logout('Senha inválida');return;}
+    if(virou){ envGravar(null); fim(); toast('Não chegou: '+(env.filme||'o link')+'. Manda de novo pelo + NOVO POST.'); return; }
+    n.busy=false; nvRender(); toast(/link/.test(e.message||'')?'Não é um link de post do Instagram.':'Não salvou. Confere a internet e tenta de novo.'); } }
 function excluirTodasResv(){
   const n=(S.resv||[]).length; if(!n) return;
   confirmar('EXCLUIR TODAS AS RESERVAS?','Sai'+(n>1?'m as '+n+' reservas':' a reserva')+' da aba e a varredura não sugere essas peças de novo. Filme nenhum é afetado: material novo continua chegando.','EXCLUIR TODAS',async()=>{
@@ -3426,7 +3356,7 @@ document.addEventListener('click',e=>{
   else if(a==='nvrm'){ S.nv.files.splice(+b.dataset.i,1); if(!nvFixo()&&['story','feed'].includes(S.nv.destino)&&!S.nv.files.length) S.nv.destino=''; nvRender(); }
   else if(a==='nvfilme'){ S.nv.filme=b.dataset.t; S.nv.outro=false; nvRender(); }
   else if(a==='nvoutro'){ S.nv.outro=true; S.nv.filme=''; nvRender(); setTimeout(()=>{const i=$('#nvfilmein'); if(i) i.focus();},40); }
-  else if(a==='nvdest'){ S.nv.destino=b.dataset.v; nvRender(); }
+  else if(a==='nvdest'){ S.nv.destino=S.nv.destino===b.dataset.v?'':b.dataset.v; nvRender(); } /* v163: tocar de novo desmarca (escolhe no card depois) */
   else if(a==='nvgerar'){ S.nv.gerar=!S.nv.gerar; nvRender(); }
   else if(a==='nvdia'){ const n=S.nv, k=b.dataset.d;
     if((nvFixo()||n.destino)==='story'){ n.dias=n.dias||[]; n.dias=n.dias.includes(k)?n.dias.filter(x=>x!==k):n.dias.concat(k).sort(); n.dia=n.dias[0]||''; }
