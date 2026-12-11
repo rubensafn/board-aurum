@@ -481,3 +481,6 @@ begin
   return query select * from public.fila_pendencias where not feita or feita_em > now() - interval '7 days' order by feita, tipo, criado_em;
 end $$;
 grant execute on function public.fila_pendencias_list(text) to anon, authenticated;
+
+-- cor do selo AU por filme (escolhida 1x e reusada)
+alter table public.fila_filmes add column if not exists cor_selo text;

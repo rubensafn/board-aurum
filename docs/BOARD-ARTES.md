@@ -65,7 +65,9 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 
 ### Cor do selo
 - Sai da marca do filme: VIVA e saturada. Borda num tom mais claro da mesma cor. Brilho branco bem leve.
-- Filme novo sem cor definida: NÃO perguntar. Escolher a cor mais marcante do filme (P&B/neutro → vidro escuro), registrar na tabela da seção 4 e avisar na entrega.
+- **Onde fica a cor:** no banco, `fila_filmes.cor_selo` (texto `tinta / borda / glow`, com tema/nome da cor na frente quando tiver). ANTES de aplicar o selo: `select cor_selo from fila_filmes where chave = <chave do filme>`. Tem cor → usa ESSA, sempre a mesma em todo post do filme.
+- **Filme sem cor (`cor_selo` vazio):** NÃO perguntar. Escolher a cor mais marcante do filme (P&B/neutro → vidro escuro) e GRAVAR NA HORA, antes de subir o post: `update fila_filmes set cor_selo = '<nome da cor>: rgba(..) / rgb(..) / rgba(..)' where chave = '<chave>' and cor_selo is null`. Avisar na notificação qual cor escolheu. Nunca dizer que "registrar é com o Rubão".
+- Filmes que NÃO estão na aba FILMES (campanhas, casos especiais): seção 4 deste doc.
 - Conteúdo SEM FILME: tema `dourado`.
 
 ### Capa do Reels
@@ -112,6 +114,7 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 - Selo nunca em cima de fala/legenda do vídeo.
 - Posição do selo analisada arte por arte (não existe canto fixo).
 - O Gatola da Cartola: turquesa SEMPRE, nunca vermelho.
+- Cor do filme: uma só por filme, gravada em `fila_filmes.cor_selo` na primeira vez (nunca escolher de novo).
 - Reels até 60 s = REELS + STORY por padrão (não voltar pra "nada pré-marcado").
 - Música nunca gera aviso nem VOCÊ POSTA.
 - Legenda sempre nas duas versões, sem perguntar.
@@ -128,20 +131,11 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 - **Script de capa:** amostra a 2 fps, nota nitidez + luz, pula 1 s do início e 1,5 s do fim, folha com 6 candidatos espaçados ≥ 2 s; olhar a folha e escolher.
 - Arquivo maior que 50 MB: cópia de ~45 MB (`-b:v 2500k`) marcada `"comprimido": true`.
 
-## 4. Cores por filme (tinta / borda / glow)
-- Cara de Barro: rgba(196,0,12,0.66) / rgb(255,36,48) / rgba(255,0,20,0.55).
+## 4. Cores fora da aba FILMES (o resto está em `fila_filmes.cor_selo`)
 - O Outro Lado das Redes: rgba(52,132,228,0.60) / rgb(150,206,255) / rgba(56,146,245,0.55).
-- Vingadores: Doutor Destino (verde neon): rgba(14,150,44,0.64) / rgb(76,255,108) / rgba(40,255,80,0.55).
 - Carros (vermelho McQueen): rgba(214,14,22,0.68) / rgb(255,70,70) / rgba(255,20,30,0.55).
 - Verity: rgba(200,16,40,0.62) / rgb(255,64,82) / rgba(230,18,44,0.50).
 - Sessão Unimed: verde Unimed #00995D.
-- Ebenezer (gelo, tema `gelo`): rgba(56,160,214,0.64) / rgb(176,234,255) / rgba(90,196,255,0.55).
 - Street Fighter: rgba(255,72,12,0.64) / rgb(255,150,70) / rgba(255,80,16,0.55).
-- O Gatola da Cartola (turquesa SEMPRE, tema `gatola`): rgba(0,168,162,0.74) / rgb(70,240,226) / rgba(0,210,198,0.6).
-- Eu Sou o Rocky (âmbar, tema `rocky`): rgba(226,120,20,0.64) / rgb(255,184,92) / rgba(240,130,30,0.52).
-- Jogos Vorazes: Amanhecer na Colheita (roxo): rgba(112,36,178,0.64) / rgb(190,130,255) / rgba(140,60,230,0.55).
 - Se Eu Fosse Você 3: vidro na cor OPOSTA ao fundo — rosa rgba(228,30,138,0.64) / rgb(255,120,192); azul rgba(18,150,228,0.66) / rgb(120,210,255).
-- Os Farofeiros 3 (laranja da campanha): rgba(255,96,10,0.68) / rgb(255,176,80) / rgba(255,110,20,0.55).
-- Star Wars: Starfighter (amarelo do logo, tema `starwars`): rgba(255,206,0,0.64) / rgb(255,236,110) / rgba(255,214,0,0.55).
-- O Nascimento de Cristo: Zero D.C. (azul-petróleo, tema `nascimento`): rgba(24,128,150,0.66) / rgb(124,222,236) / rgba(40,184,205,0.55).
 - SEM FILME (tema `dourado`, o #FFC200 do AURUM): rgba(255,194,0,0.62) / rgb(255,224,130) / rgba(255,194,0,0.50).

@@ -22,7 +22,7 @@ VARREDURA AUTOMÁTICA DO AURUM CINEMA (@aurum.cinema) — sessão agendada, ning
 
 4. Token da Edge Function `fila-admin` e do `fila_push.py` (FILA_TOKEN): <FILA_TOKEN> — nunca escreva esse token em doc, notificação ou resposta.
 
-5. Limites: só sobe em PENDENTES; NUNCA aprova, marca postado ou apaga. No banco (Supabase gdtfwmqbvsqtxtccrydv, o MESMO das CORTESIAS) só mexe em `fila_posts`, `fila_vistos` e `fila_contas`, do jeito que o doc manda. Nunca pg_cron, Edge Functions ou estrutura do banco.
+5. Limites: só sobe em PENDENTES; NUNCA aprova, marca postado ou apaga. No banco (Supabase gdtfwmqbvsqtxtccrydv, o MESMO das CORTESIAS) só mexe em `fila_posts`, `fila_vistos`, `fila_contas` e na coluna `fila_filmes.cor_selo` (gravar a cor do filme que ainda não tem), do jeito que o doc manda. Nunca pg_cron, Edge Functions ou estrutura do banco.
 
 6. A resposta final vira push no celular do Rubão: siga a seção "Notificação" do BOARD-VARREDURA. Sem nada pra contar: resposta final "nada novo".
 
@@ -44,6 +44,6 @@ AURUM Cinema — ARTES QUE FICAM NO PC (pastas de arte do Rubão). Tarefa MANUAL
 
 6. Cópia no PC: D:\AURUM - DSKP\<MÊS>\<DD.MM>\FINAIS (com selo + legendas). Não criar outras pastas.
 
-7. Banco: só fila_posts / fila_vistos (nunca tocar nas tabelas das CORTESIAS). Nada de cron novo.
+7. Banco: só fila_posts / fila_vistos e a coluna fila_filmes.cor_selo (gravar a cor do filme que ainda não tem, como manda o BOARD-ARTES) — nunca tocar nas tabelas das CORTESIAS. Nada de cron novo.
 
 8. Ao terminar, notificar em 1 mensagem curta: o que subiu (filme, peça, horário; se usou horário fraco, dizer) ou "nada novo nas artes do PC hoje".
