@@ -3786,12 +3786,11 @@ function opcFecha(){ const v=$('#opcView'); if(v) v.classList.remove('vis'); loc
 <style>
 /* v167 (DEV): modo JOBS — quadro de trabalhos do Rubão (tabela fila_jobs). Só celular por enquanto. */
 body:not(.jobs-on) #jseg, body:not(.jobs-on) #jdays, body:not(.jobs-on) #jlist{display:none!important}
-html body.jobs-on #top .bar .seg, html body.jobs-on #top #btnAgM, html body.jobs-on .daysbar, html body.jobs-on main.wrap, html body.jobs-on #fab, html body.jobs-on #fabDel{display:none!important}
-#jseg{position:relative;display:flex;align-items:center;padding:3px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.1);flex:1;min-width:0;margin:0 8px}
-#jseg .jt{position:relative;z-index:1;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;padding:0 6px;border-radius:999px;font:700 11px/1 Cinzel,serif;letter-spacing:.06em;color:#a6a3b8;white-space:nowrap}
-#jseg .jt b{font:700 12px/1 Inter,sans-serif;color:var(--c)}
+html body.jobs-on #top .bar .seg:not(#jseg), html body.jobs-on .daysbar, html body.jobs-on main.wrap, html body.jobs-on #fab, html body.jobs-on #fabDel{display:none!important}
+#jseg{position:relative}
+#jseg .jt b{color:var(--c)}
 #jseg .jt.ativo,#jseg .jt.ativo b{color:#fff}
-#jseg .jind{position:absolute;top:2px;bottom:2px;left:0;border-radius:999px;z-index:0;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,transparent),color-mix(in srgb,var(--c) 34%,transparent)),#06121a;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 55%,#fff),0 0 16px color-mix(in srgb,var(--c) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .5s cubic-bezier(.6,-.12,.2,1.18),width .5s cubic-bezier(.6,-.12,.2,1.18)}
+#jseg .jind{position:absolute;top:2px;bottom:2px;left:0;width:0;border-radius:999px;z-index:0;pointer-events:none;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,transparent),color-mix(in srgb,var(--c) 34%,transparent)),#06121a;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 55%,#fff),0 0 16px color-mix(in srgb,var(--c) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .5s cubic-bezier(.6,-.12,.2,1.18),width .5s cubic-bezier(.6,-.12,.2,1.18)}
 #jdays,#jlist{position:relative;z-index:2}
 #jdays{display:flex;gap:8px;overflow-x:auto;padding:14px 12px 4px;scrollbar-width:none}
 #jdays::-webkit-scrollbar{display:none}
@@ -3996,7 +3995,7 @@ function card(j){
  <div class="jbt"><button class="jmove" data-j="move" style="--c:${nx[2]}">${nx[0]}${sv(nx[3],2.4)}</button><button class="jib mic" data-j="mic" aria-label="Nota por voz">${sv('mic')}</button><button class="jib red" data-j="del" aria-label="Apagar job">${sv('trash')}</button></div>
 </article>`; }
 const bar=$q('#top .bar'), seg=bar.querySelector('.seg');
-const js=document.createElement('div'); js.id='jseg'; seg.after(js);
+const js=document.createElement('div'); js.id='jseg'; js.className='seg'; js.setAttribute('role','tablist'); seg.after(js);
 const jd=document.createElement('div'); jd.id='jdays';
 const L=document.createElement('div'); L.id='jlist';
 $q('main.wrap').after(jd); jd.after(L);
@@ -4004,8 +4003,8 @@ function mi(){ const o=js.querySelector('.jt.ativo'), ind=js.querySelector('.jin
 function filtros(lst){ const out=[['todos','TODOS','#a78bfa',lst.length]]; if(J.col!=='feito'){ out.push(['atraso','ATRASADO','#FF6B35',lst.filter(late).length],['hoje','HOJE','#FF9F1C',lst.filter(j=>j.prazo&&diff(j.prazo)===0).length],['semana','SEMANA','#67e8f9',lst.filter(j=>j.prazo&&diff(j.prazo)>=0&&diff(j.prazo)<=7).length]); }
   [...new Set(lst.map(j=>j.cliente).filter(Boolean))].sort().forEach(c=>out.push(['c:'+c,c.toUpperCase(),'#f472b6',lst.filter(j=>j.cliente===c).length])); return out; }
 function render(){
-  js.innerHTML='<span class="jind"></span>'+COLS.map(c=>`<button class="jt${c[0]===J.col?' ativo':''}" data-col="${c[0]}" style="--c:${c[3]}"><span>${c[2]}</span><b>${J.list.filter(j=>j.status===c[0]).length}</b></button>`).join('');
-  requestAnimationFrame(mi);
+  if(!js.querySelector('.jind')) js.innerHTML='<span class="jind"></span>'; js.querySelectorAll('.jt').forEach(x=>x.remove()); js.insertAdjacentHTML('beforeend',COLS.map(c=>`<button class="tab jt${c[0]===J.col?' ativo':''}" data-col="${c[0]}" style="--c:${c[3]}"><span class="lg">${c[1]}</span><span class="sm">${c[2]}</span> <b>${J.list.filter(j=>j.status===c[0]).length}</b></button>`).join(''));
+  requestAnimationFrame(()=>requestAnimationFrame(mi)); setTimeout(mi,350);
   const col=J.list.filter(j=>j.status===J.col), fs=filtros(col); if(!fs.find(f=>f[0]===J.filt)) J.filt='todos';
   jd.innerHTML=fs.map(f=>`<button class="jf${f[0]===J.filt?' ativo':''}" data-filt="${E(f[0])}" style="--c:${f[2]}">${E(f[1])}<b>${f[3]}</b></button>`).join('');
   let l=col; const f=J.filt;
@@ -4023,8 +4022,8 @@ function setKey(){ const j=on(), np=(($q('#c-pend')||{}).textContent||'').trim()
   k.setAttribute('aria-label',j?'Voltar pra fila de posts':'Abrir jobs'); k.title=j?'FILA DE POSTS':'JOBS';
   k.innerHTML=j?`${sv('posts',2.2)}${np&&np!=='0'&&np!=='·'?`<b>${E(np)}</b>`:''}`:`${sv('kanban',2.2)}${nu?`<b>${nu}</b>`:''}`; }
 async function carregar(){ if(!pin()) return; try{ const r=await call('fila_jobs_list'); J.list=Array.isArray(r)?r:[]; J.ok=true; }catch(e){ if(on()) toast('Não carregou os jobs. Tenta de novo.'); } render(); setKey(); }
-function jobsOn(v){ document.body.classList.toggle('jobs-on',v); try{localStorage.setItem('fila_modo',v?'jobs':'fila')}catch(_){} setKey(); if(v){ render(); carregar(); } scrollTo(0,0); }
-window.jobsOn=jobsOn;
+function jobsOn(v){ document.body.classList.toggle('jobs-on',v); try{localStorage.setItem('fila_modo',v?'jobs':'fila')}catch(_){} setKey(); if(v){ render(); carregar(); } else requestAnimationFrame(()=>requestAnimationFrame(()=>{ try{ moveInd(); }catch(_){ } })); scrollTo(0,0); }
+window.jobsOn=jobsOn; addEventListener('resize',()=>{ if(on()) mi(); }); if(document.fonts) document.fonts.ready.then(()=>{ if(on()) mi(); });
 k.addEventListener('click',()=>jobsOn(!on()));
 const cp=$q('#c-pend'); if(cp) new MutationObserver(setKey).observe(cp,{childList:true,characterData:true,subtree:true});
 const find=id=>J.list.find(j=>j.id===id);
