@@ -4032,7 +4032,7 @@ async function subirRefs(files){ const fs=[...files].slice(0,8); if(!fs.length) 
     refsUI(); toast('Referência pronta · toca no ✓ pra salvar'); }catch(_){ toast('Não subiu a referência. Tenta de novo.'); } }
 function editarPrazo(id){ const j=find(id); D={id,prazoOnly:true};
   openPanel('job',head('PRAZO',j.titulo)+`<div class="sh-body jed" id="jed"><div><label>DIA</label>${diasChips(j.prazo||'')}</div><div><label>HORÁRIO (OPCIONAL)</label><input type="text" id="jH" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="${E(String(j.hora||'').slice(0,5))}" style="max-width:120px"></div></div>${foot}`);
-  setTimeout(()=>{ const s=$q('#jed .jdias .sel'); if(s) s.scrollIntoView({inline:'center',block:'nearest'}); },60); }
+  setTimeout(()=>{ const s=$q('#jed .jdias .sel'); if(s) s.scrollIntoView({inline:'nearest',block:'nearest'}); },60); }
 $q('#sheet').addEventListener('click',e=>{ if(S.panel!=='job'||!D) return; const ch=e.target.closest('.jchip');
   if(ch){ const g=ch.parentElement, des=g.dataset.k==='cliente'&&ch.classList.contains('sel'); g.querySelectorAll('.jchip').forEach(x=>x.classList.toggle('sel',x===ch&&!des)); return; }
   const a=e.target.closest('[data-j]'); if(!a) return; const act=a.dataset.j;
