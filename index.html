@@ -3783,5 +3783,122 @@ function opcVer(id,i){ const p=find(id); if(!p||!p.opcoes||!p.opcoes[i]) return;
 function opcFecha(){ const v=$('#opcView'); if(v) v.classList.remove('vis'); lockScroll(false); }
 
 </script>
+<style>
+/* v166 (DEV): modo JOBS — só visual, jobs de EXEMPLO, sem banco ainda */
+:root{--jc-fazer:#67e8f9;--jc-fazendo:#FF9F1C;--jc-espera:#60a5fa;--jc-feito:#4ade80}
+body:not(.jobs-on) #jseg, body:not(.jobs-on) #jdays, body:not(.jobs-on) #jlist{display:none!important}
+html body.jobs-on #top .bar .seg, html body.jobs-on #top #btnAgM, html body.jobs-on .daysbar, html body.jobs-on main.wrap{display:none!important}
+#jseg{position:relative;display:flex;align-items:center;gap:0;padding:3px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.1);flex:1;min-width:0;margin:0 8px}
+#jseg .jt{position:relative;z-index:1;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;padding:0 6px;border-radius:999px;font:700 11px/1 Cinzel,serif;letter-spacing:.06em;color:#a6a3b8;white-space:nowrap}
+#jseg .jt b{font:700 12px/1 Inter,sans-serif;color:var(--c)}
+#jseg .jt.ativo{color:#fff}
+#jseg .jt.ativo b{color:#fff}
+#jseg .jind{position:absolute;top:2px;bottom:2px;left:0;border-radius:999px;z-index:0;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,transparent),color-mix(in srgb,var(--c) 34%,transparent)),#06121a;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 55%,#fff),0 0 16px color-mix(in srgb,var(--c) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .5s cubic-bezier(.6,-.12,.2,1.18),width .5s cubic-bezier(.6,-.12,.2,1.18)}
+#jdays{display:flex;gap:8px;overflow-x:auto;padding:14px 12px 4px;scrollbar-width:none}
+#jdays::-webkit-scrollbar{display:none}
+#jdays .jf{flex:none;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 14px;border-radius:999px;font:700 11px/1 Cinzel,serif;letter-spacing:.1em;color:var(--c);background:rgba(255,255,255,.03);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+#jdays .jf b{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;font:700 11px/1 Inter;color:#fff;background:color-mix(in srgb,var(--c) 30%,#0b0b12);border:1px solid color-mix(in srgb,var(--c) 70%,transparent)}
+#jdays .jf.ativo{color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 55%,transparent),color-mix(in srgb,var(--c) 22%,transparent)),#0d0b18;box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent);border-color:color-mix(in srgb,var(--c) 60%,#fff)}
+#jdays,#jlist{position:relative;z-index:2}
+#jlist{padding:6px 12px calc(120px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.jgrp span{color:var(--c);font:700 11px/1 Cinzel,serif;letter-spacing:.16em}
+.jgrp{display:flex;align-items:center;gap:8px;margin:10px 4px -2px;font:700 11px/1 Cinzel,serif;letter-spacing:.16em;color:var(--c)}
+.jgrp i{flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 50%,transparent),transparent)}
+.jgrp b{font:700 11px/1 Inter;color:#fff;opacity:.85}
+.jcard{position:relative;border-radius:20px;padding:14px 14px 12px;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),rgba(14,13,22,.82);border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.jcard.late{border-color:rgba(255,107,53,.5);box-shadow:0 0 0 1px rgba(255,107,53,.12),0 0 22px rgba(255,107,53,.16),0 10px 30px rgba(0,0,0,.35)}
+.jtop{display:flex;gap:12px;align-items:flex-start}
+.jtile{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#0d0c14;position:relative}
+.jtile:before{content:"";position:absolute;inset:0;border-radius:14px;padding:1.5px;background:linear-gradient(135deg,#f472b6,#c084fc,#67e8f9);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.jtile svg{width:22px;height:22px;stroke:#fff;filter:drop-shadow(0 0 6px rgba(192,132,252,.7))}
+.jhead{flex:1;min-width:0}
+.jtitle{font:700 15px/1.25 Cinzel,serif;letter-spacing:.04em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jsub{margin-top:4px;font:500 12px/1.35 Inter;color:#9c98b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jpl{display:flex;flex-wrap:wrap;gap:5px 4px;margin-top:12px}
+.jp{--tc:#9ca3af;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border-radius:8px;font:700 10px/1 Inter;letter-spacing:.08em;color:#fff;white-space:nowrap;border:1px solid var(--tc);background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 34%,transparent),color-mix(in srgb,var(--tc) 12%,transparent));box-shadow:0 0 12px color-mix(in srgb,var(--tc) 40%,transparent)}
+.jp svg{width:11px;height:11px;stroke:var(--tc);flex:none}
+.jp em{font-style:normal;color:var(--tc)}
+.jprog{display:flex;align-items:center;gap:8px;margin-top:12px}
+.jprog .tr{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.jprog .tr i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#f472b6,#c084fc,#67e8f9);box-shadow:0 0 10px rgba(192,132,252,.7)}
+.jprog span{font:700 11px/1 Inter;color:#cfcbe6}
+.jchk{margin-top:12px;padding:10px 10px 4px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06)}
+.jchk .it{display:flex;align-items:center;gap:10px;min-height:34px;font:500 13px/1.3 Inter;color:#e9e6f7}
+.jchk .it .bx{flex:none;width:20px;height:20px;border-radius:7px;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center}
+.jchk .it.ok{color:#8f8aa8;text-decoration:line-through;text-decoration-color:rgba(74,222,128,.6)}
+.jchk .it.ok .bx{border-color:#4ade80;background:linear-gradient(160deg,rgba(74,222,128,.55),rgba(22,163,74,.3));box-shadow:0 0 10px rgba(74,222,128,.45)}
+.jchk .it.ok .bx svg{width:13px;height:13px;stroke:#fff}
+.jchk .add{display:flex;align-items:center;gap:10px;min-height:38px;font:600 12px/1 Inter;color:#67e8f9;letter-spacing:.04em}
+.jchk .add .bx{border-style:dashed;border-color:rgba(103,232,249,.6)}
+.jnote{margin-top:10px;padding:10px 12px;border-radius:12px;font:500 12.5px/1.45 Inter;color:#d8d4ec;background:linear-gradient(160deg,rgba(255,63,210,.14),rgba(255,63,210,.04));border:1px solid rgba(255,63,210,.35)}
+.jnote b{display:block;font:700 10px/1 Inter;letter-spacing:.12em;color:#FF3FD2;margin-bottom:6px}
+.jbt{display:flex;gap:8px;margin-top:12px;align-items:center}
+.jmove{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;border-radius:12px;font:700 11px/1 Inter;letter-spacing:.1em;color:#fff;--c:#FF9F1C;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 75%,transparent),color-mix(in srgb,var(--c) 40%,transparent)),#170a02;border:1px solid color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 0 16px color-mix(in srgb,var(--c) 45%,transparent);white-space:nowrap}
+.jmove svg{width:15px;height:15px;stroke:#fff}
+.jib{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;--c:#67e8f9;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 45%,transparent),color-mix(in srgb,var(--c) 18%,transparent)),#0a0f16;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--c) 30%,transparent)}
+.jib svg{width:17px;height:17px;stroke:#fff}
+.jib.red{--c:#FF3B3B}.jib.mic{--c:#FF9F1C}
+/* chave FILA/JOBS na borda */
+#jkey{position:fixed;right:0;bottom:calc(40vh + 40px);z-index:60;display:grid;place-items:center;width:30px;height:54px;padding:0 0 0 2px;border-radius:16px 0 0 16px;--c:#a855f7;background:linear-gradient(160deg,rgba(236,72,153,.82),rgba(168,85,247,.6)),#12061a;border:1px solid rgba(251,207,232,.85);border-right:0;box-shadow:0 0 16px rgba(236,72,153,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+#jkey svg{width:16px;height:16px;stroke:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
+#jkey span{display:none}
+@media (min-width:760px){#jkey,#jseg,#jdays,#jlist{display:none!important}}
+#jkey b{position:absolute;top:-8px;left:-8px;display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;font-size:10px!important;border-radius:999px;font:800 11px/1 Inter;color:#fff;background:linear-gradient(160deg,#FF6B35,#c2410c);box-shadow:0 0 10px rgba(255,107,53,.8);border:1px solid #ffd0b8}
+body.jobs-on #jkey{background:linear-gradient(160deg,rgba(255,170,40,.86),rgba(255,92,0,.6)),#170a02;border-color:#FFD1A3;box-shadow:0 0 18px rgba(255,140,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+body.jobs-on #jkey b{background:rgba(0,0,0,.35);border-color:#FFD1A3;box-shadow:none}
+</style>
+<script>
+(function(){
+const I={
+ film:'<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+ layers:'<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+ send:'<path d="M14.5 21.7a.5.5 0 0 0 .9 0l6.5-19a.5.5 0 0 0-.6-.6l-19 6.5a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1z"/><path d="m21.9 2.1-10.9 10.9"/>',
+ cal:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ bars:'<path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ list:'<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/>',
+ arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+ mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+ pen:'<path d="M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"/>',
+ trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+ user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ kanban:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/>',
+ posts:'<path d="M4 10c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2"/><path d="M10 16c-1.1 0-2-.9-2-2v-4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2"/><rect width="8" height="8" x="14" y="14" rx="2"/>'
+};
+const sv=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const COLS=[['fazer','A FAZER','FAZ','#67e8f9',4],['fazendo','EM ANDAMENTO','AND','#FF9F1C',1],['espera','ESPERANDO','ESP','#60a5fa',1],['feito','FEITO','FTO','#4ade80',2]];
+const bar=document.querySelector('#top .bar'), seg=bar.querySelector('.seg');
+const js=document.createElement('div'); js.id='jseg'; js.innerHTML='<span class="jind"></span>'+COLS.map((c,i)=>`<button class="jt${i?'':' ativo'}" style="--c:${c[3]}"><span>${c[2]}</span><b>${c[4]}</b></button>`).join('');
+seg.after(js);
+const ind=js.querySelector('.jind'), on=js.querySelector('.jt.ativo');
+function mi(){ const o=js.querySelector('.jt.ativo'); ind.style.setProperty('--c',o.style.getPropertyValue('--c')); ind.style.width=o.offsetWidth+'px'; ind.style.transform=`translateX(${o.offsetLeft}px)`; }
+const jd=document.createElement("div"); jd.id='jdays';
+jd.innerHTML=[['TODOS','#a78bfa',4,1],['ATRASADO','#FF6B35',1],['HOJE','#FF9F1C',1],['SEMANA','#67e8f9',2],['AURUM','#f472b6',3],['CDL','#e5e7eb',1]].map(f=>`<button class="jf${f[3]?' ativo':''}" style="--c:${f[1]}">${f[0]}<b>${f[2]}</b></button>`).join('');
+
+const P=(c,ic,t,em)=>`<span class="jp" style="--tc:${c}">${ic?sv(ic,2.2):''}${em?`<em>${em}</em>`:''}${t}</span>`;
+function card(o){ const pr=o.d/o.n*100; return `<article class="jcard${o.late?' late':''}">
+ <div class="jtop"><div class="jtile">${sv(o.ic,1.8)}</div><div class="jhead"><div class="jtitle">${o.t}</div><div class="jsub">${o.s}</div></div></div>
+ <div class="jpl">${P(o.pc[1],'cal',o.pc[0],o.pc[2])}${P(o.pri[1],'bars',o.pri[0])}${P('#F2F0FF','user',o.cli)}${P('#FF3FD2',o.ic,o.tipo)}</div>
+ <div class="jprog"><div class="tr"><i style="width:${pr}%"></i></div><span>${o.d}/${o.n}</span></div>
+ ${o.open?`<div class="jchk">${o.items.map(x=>`<div class="it${x[1]?' ok':''}"><span class="bx">${x[1]?sv('check',3):''}</span>${x[0]}</div>`).join('')}<div class="add"><span class="bx"></span>ADICIONAR ITEM</div></div>${o.note?`<div class="jnote"><b>NOTA</b>${o.note}</div>`:''}`:''}
+ <div class="jbt"><button class="jmove" style="--c:${o.mv[1]}">${o.mv[0]}${sv('arrow',2.4)}</button><button class="jib mic">${sv('mic')}</button><button class="jib">${sv('pen')}</button><button class="jib red">${sv('trash')}</button></div>
+</article>`; }
+const G=(t,c,n)=>`<div class="jgrp" style="--c:${c}"><span>${t}</span><b>${n}</b><i></i></div>`;
+const L=document.createElement('div'); L.id='jlist';
+L.innerHTML=G('ATRASADO','#FF6B35',1)+card({late:1,ic:'send',t:'VÍDEO DO CONSELHO',s:'Postar no feed e no story',pc:['12/12','#FF6B35','ATRASO · '],pri:['ALTA','#FFC21A'],cli:'AURUM',tipo:'VÍDEO',d:1,n:2,mv:['EM ANDAMENTO','#FF9F1C']})
+ +G('HOJE','#FF9F1C',1)+card({open:1,ic:'film',t:'VÍDEO DE CONFRATERNIZAÇÃO',s:'Aftermovie da festa de fim de ano',pc:['HOJE','#FF9F1C'],pri:['ALTA','#FFC21A'],cli:'AURUM',tipo:'VÍDEO',d:2,n:5,items:[['Separar as melhores cenas',1],['Corte com a trilha',1],['Legendas e textos',0],['Selo AU no fim',0],['Mandar pra aprovação',0]],note:'Versão 1080x1920 pro Reels e uma 16:9 pro telão.',mv:['EM ANDAMENTO','#FF9F1C']})
+ +G('ESTA SEMANA','#67e8f9',2)+card({ic:'film',t:'VÍDEO DA CDL',s:'Institucional · 60 s',pc:['16/12','#67e8f9','TER · '],pri:['MÉDIA','#60a5fa'],cli:'CDL',tipo:'VÍDEO',d:0,n:4,mv:['EM ANDAMENTO','#FF9F1C']})
+ +card({ic:'layers',t:'CAMPANHA MATINÊ AURUM · VINGADORES',s:'Feed, stories, foyer e telão',pc:['18/12','#67e8f9','QUI · '],pri:['ALTA','#FFC21A'],cli:'AURUM',tipo:'PEÇAS',d:3,n:9,mv:['EM ANDAMENTO','#FF9F1C']});
+document.querySelector('main.wrap').after(jd); jd.after(L);
+const k=document.createElement('button'); k.id='jkey'; document.body.appendChild(k);
+function setKey(){ const j=document.body.classList.contains('jobs-on'); const np=(document.getElementById('c-pend')||{}).textContent||''; k.setAttribute('aria-label',j?'Voltar pra fila de posts':'Abrir jobs'); k.title=j?'FILA DE POSTS':'JOBS'; k.innerHTML=j?`${sv('posts',2.2)}${np&&np!=='0'?`<b>${np}</b>`:''}`:`${sv('kanban',2.2)}<b>2</b>`; }
+window.jobsOn=function(v){ document.body.classList.toggle('jobs-on',v); setKey(); requestAnimationFrame(mi); };
+k.addEventListener('click',()=>{ const v=!document.body.classList.contains('jobs-on'); jobsOn(v); try{localStorage.setItem('fila_modo',v?'jobs':'fila')}catch(_){} scrollTo(0,0); });
+js.addEventListener('click',e=>{ const b=e.target.closest('.jt'); if(!b) return; js.querySelectorAll('.jt').forEach(x=>x.classList.toggle('ativo',x===b)); mi(); });
+jd.addEventListener('click',e=>{ const b=e.target.closest('.jf'); if(!b) return; jd.querySelectorAll('.jf').forEach(x=>x.classList.toggle('ativo',x===b)); });
+setKey(); setInterval(()=>{ if(document.body.classList.contains('jobs-on')) setKey(); },30000);
+try{ if(localStorage.getItem('fila_modo')==='jobs' && innerWidth<760) jobsOn(true); }catch(_){}
+})();
+</script>
 </body>
 </html>
