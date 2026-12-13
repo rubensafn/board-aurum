@@ -3881,7 +3881,7 @@ function card(o){ const pr=o.d/o.n*100; return `<article class="jcard${o.late?' 
  <div class="jpl">${P(o.pc[1],'cal',o.pc[0],o.pc[2])}${P(o.pri[1],'bars',o.pri[0])}${P('#F2F0FF','user',o.cli)}${P('#FF3FD2',o.ic,o.tipo)}</div>
  <div class="jprog"><div class="tr"><i style="width:${pr}%"></i></div><span>${o.d}/${o.n}</span></div>
  ${o.open?`<div class="jchk">${o.items.map(x=>`<div class="it${x[1]?' ok':''}"><span class="bx">${x[1]?sv('check',3):''}</span>${x[0]}</div>`).join('')}<div class="add"><span class="bx"></span>ADICIONAR ITEM</div></div>${o.note?`<div class="jnote"><b>NOTA</b>${o.note}</div>`:''}`:''}
- <div class="jbt"><button class="jmove" style="--c:${o.mv[1]}">${o.mv[0]}${sv('arrow',2.4)}</button><button class="jib mic">${sv('mic')}</button><button class="jib">${sv('pen')}</button><button class="jib red">${sv('trash')}</button></div>
+ <div class="jbt"><button class="jmove" style="--c:${o.mv[1]}">${o.mv[0]}${sv('arrow',2.4)}</button><button class="jib mic">${sv('mic')}</button><button class="jib red">${sv('trash')}</button></div>
 </article>`; }
 const G=(t,c,n)=>`<div class="jgrp" style="--c:${c}"><span>${t}</span><b>${n}</b><i></i></div>`;
 const L=document.createElement('div'); L.id='jlist';
