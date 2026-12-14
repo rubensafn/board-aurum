@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (06/12/2026). O PRINCIPAL é `claude/BOARD-VISUAL.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
+<!-- CÓPIA de segurança (14/12/2026). O PRINCIPAL é `claude/BOARD-VISUAL.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
 # BOARD-VISUAL — padrão visual do board (LER ANTES DE QUALQUER COISA VISUAL)
 
 **Pra que serve:** as MEDIDAS e RECEITAS fixas do visual do board.aurumcinema.com.br. Tudo que o Rubão já definiu e não pode ser pedido de novo. Vale pra QUALQUER elemento novo: pop-up, painel que cresce, gaveta, modal, nova sessão, botão, pílula, etiqueta, linha de lista.
@@ -50,6 +50,13 @@ Roxo `#a78bfa` = ação sua (APROVAR; único roxo com avião) · laranja `#FF9F1
 - **Barra que NÃO CABE vira o menu do iPhone (PC e tablet):** a função `topoCabe()` MEDE a barra (a cada render e ao mudar a janela). Se alguma peça encosta, se sobrepõe, sai da barra ou as abas transbordam (janela estreita ou número grande nas abas, ex.: POSTADOS 116 ou 1.000), a barra ganha `top-menu`: HORÁRIOS · FILMES · PRODUTORAS · SAIR vão pro botão de menu (grade/X ciano, mesma lista e cores do iPhone; PENDÊNCIAS continua na linha dos dias) e AGENDA + NOVO POST ficam na barra, encostados à direita (10 px da borda). Ainda não coube → `top-curto`: abas com nome curto (PND · RSV · APR · PST). Nunca resolver com largura fixa. Teste obrigatório: 760 a 1940 px de 10 em 10, com números normais e com 1.000 em TODAS as abas, zero peça encostando/fora.
 - **Linha de dias** (abaixo da barra, mesma largura e mesmas bordas dela): UMA fila só, com 10 px de folga dos dois lados (o TODOS começa na linha do AU; o último botão termina na linha do SAIR; a rolagem dos dias para na borda da barra, nunca na tela), nesta ordem: [dias rolando, esmaecido no fim e, depois de rolar, também no começo] · [PENDÊNCIAS bolinha laranja 38 px] · [SELECIONAR (PENDENTES/APROVADOS)] · [APAGAR TODOS = bolinha VERMELHA 38 px só com a lixeira, em TODA aba que tem post], os botões com 38 px de altura e a borda direita alinhada com a do SAIR (10 px pra dentro da barra). Nada `absolute`/`fixed` no PC; no celular o APAGAR TODOS fica no DOCK.
 - **Tela de login:** não mostra nada do board (nem barra, nem linha de dias, nem botões). A linha de dias só existe depois de entrar (classe `app-on` no `body`).
+
+## 6b. Modo JOBS (celular)
+- A barra do topo do JOBS é a MESMA do board (classes `.seg`/`.tab`, mesmas medidas): trocar de modo só troca as abas. Nunca uma barra própria maior.
+- Chave FILA/JOBS: abinha 30×54 px colada na borda direita (cantos da esquerda 16 px), acima da alça do DOCK, sempre visível; FILA = vidro rosa → roxo com ícone de quadro; JOBS = vidro laranja com ícone de cards empilhados; bolinha de número 18 px no canto de cima à esquerda.
+- Card do job = mesmo vidro/raio 20 dos cards, pílulas PADRÃO 24 px, botões 40 px (mover = largo, microfone laranja, lixeira vermelha).
+- Pop-up JOB: escolha nunca em fileira de chips espalhada — botão compacto que mostra o escolhido e abre a lista/calendário/grade NO LUGAR (animação 0,25 s), fecha ao escolher. Data e horário = 2 botões lado a lado, 42 px. Calendário e grade em caixa com contorno lilás; escolhido = vidro ciano; hoje = contorno laranja.
+- Texto com acento dentro de caixa com `overflow` precisa `line-height` ≥ 1.3 (senão o til some).
 
 ## 7. Como entregar
 Mostrar UMA peça-chave antes de derivar o resto; renderizar com as fontes reais; mandar o print ao Rubão com as medidas conferidas. Regra visual nova entra AQUI (no mesmo arquivo, substituindo a antiga), e a cópia do GitHub `docs/BOARD-VISUAL.md` é atualizada na mesma hora.

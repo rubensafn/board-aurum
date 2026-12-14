@@ -484,3 +484,17 @@ grant execute on function public.fila_pendencias_list(text) to anon, authenticat
 
 -- cor do selo AU por filme (escolhida 1x e reusada)
 alter table public.fila_filmes add column if not exists cor_selo text;
+
+-- ===== fila_jobs (modo JOBS do board, 13/12/2026) =====
+create table if not exists public.fila_jobs (
+  id uuid primary key default gen_random_uuid(),
+  titulo text not null, sub text, cliente text, tipo text,
+  status text not null default 'fazer' check (status in ('fazer','andamento','espera','feito')),
+  prazo date, hora text,
+  prioridade text not null default 'media' check (prioridade in ('alta','media','baixa')),
+  checklist jsonb not null default '[]'::jsonb, nota text, refs jsonb not null default '[]'::jsonb,
+  varredura boolean not null default false,
+  criado_em timestamptz not null default now(), atualizado_em timestamptz not null default now(), feito_em timestamptz
+);
+alter table public.fila_jobs enable row level security;
+-- RPCs (security definer, checam fila_ok(p_pin)): fila_jobs_list(p_pin), fila_job_salvar(p_pin, p_job jsonb), fila_job_apagar(p_pin, p_id uuid)
