@@ -3854,7 +3854,7 @@ html body.jobs-on #top .bar .seg:not(#jseg), html body.jobs-on .daysbar, html bo
 body.jobs-on #jkey{background:linear-gradient(160deg,rgba(255,170,40,.86),rgba(255,92,0,.6)),#170a02;border-color:#FFD1A3;box-shadow:0 0 18px rgba(255,140,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
 body.jobs-on #jkey b{background:#170a02;border-color:#FFD1A3;box-shadow:none}
 body:not(.app-on) #jkey,#sheet.open~#jkey,#cfm.show~#jkey,body.menu-on #jkey{display:none}
-@media (min-width:760px){#jkey,#jseg,#jdays,#jlist{display:none!important}}
+@media (min-width:760px){#jdays,#jlist{max-width:1240px;margin-left:auto;margin-right:auto;box-sizing:border-box}#jdays{padding:16px 14px 4px}#jlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));align-items:start;gap:14px;padding:8px 14px 60px}#jlist .jgrp,#jlist .jvazio{grid-column:1/-1}#jkey{bottom:auto;top:50%}}
 #sheet .sh-head[data-h="job"]{background:linear-gradient(160deg,rgba(168,85,247,.55),rgba(236,72,153,.32)),#120a1c}
 .jed+.sh-foot{margin:0 16px 14px}
 .jed{display:flex;flex-direction:column;gap:14px;padding-bottom:6px}
@@ -4050,7 +4050,7 @@ L.addEventListener('click',e=>{ const c=e.target.closest('.jcard'); if(!c) retur
   if(act==='mic'){ voz(a,t=>salvar(id,{nota:(j.nota?j.nota+'\n':'')+t},'Nota salva')); return; }
   if(act==='del'){ confirmar('APAGAR JOB?','"'+j.titulo+'" sai do quadro de vez.','APAGAR',async()=>{ const i=J.list.indexOf(j); J.list.splice(i,1); render(); setKey(); try{ await call('fila_job_apagar',{p_id:id}); toast('Job apagado'); }catch(_){ J.list.splice(i,0,j); render(); setKey(); toast('Não apagou. Tenta de novo.'); } },true); return; }
   editar(id); });
-document.addEventListener('click',e=>{ if(!on()) return; const b=e.target.closest('#fabNovo'); if(!b) return; e.preventDefault(); e.stopImmediatePropagation(); editar(null); },true);
+document.addEventListener('click',e=>{ if(!on()) return; const b=e.target.closest('#fabNovo,#btnNovo'); if(!b) return; e.preventDefault(); e.stopImmediatePropagation(); editar(null); },true);
 const head=(t,sub)=>`<div class="grab"></div><div class="sh-head" data-h="job"><span class="hd-ic">${sv('kanban',2)}</span><span class="film">${t}${sub?`<small class="fname sh">${E(sub)}</small>`:''}</span><button class="icon-btn glass" data-act="pclose" aria-label="Fechar">${sv('x',2.4)}</button></div>`;
 const foot=`<div class="sh-foot"><button class="sf-x" data-act="pclose" aria-label="Descartar">${sv('x',2.4)}</button><button class="sf-ok" data-j="ok" aria-label="Salvar">${sv('check',2.6)}</button></div>`;
 let D=null;
@@ -4121,7 +4121,7 @@ async function subirRefs(files){ const fs=[...files].slice(0,8); if(!fs.length) 
     for(let i=0;i<fs.length;i++){ const s2=sg.urls[i]; if(!s2||s2.error) throw 0; await putArquivo(s2.signedUrl,fs[i],fs[i].type||'image/jpeg',()=>{}); D.refs.push({url:s2.url,path:s2.path,nome:fs[i].name,kind:'img'}); }
     refsUI(); toast('Referência pronta · toca no ✓ pra salvar'); }catch(_){ toast('Não subiu a referência. Tenta de novo.'); } }
 $q('#sheet').addEventListener('change',e=>{ if(e.target.id==='jF'&&D){ subirRefs(e.target.files); e.target.value=''; } });
-function ini(){ if(!pin()||!document.body.classList.contains('app-on')){ setTimeout(ini,800); return; } carregar(); try{ if(localStorage.getItem('fila_modo')==='jobs'&&innerWidth<760) jobsOn(true); }catch(_){ } }
+function ini(){ if(!pin()||!document.body.classList.contains('app-on')){ setTimeout(ini,800); return; } carregar(); try{ if(localStorage.getItem('fila_modo')==='jobs') jobsOn(true); }catch(_){ } }
 setKey(); ini();
 })();
 </script>
