@@ -53,10 +53,15 @@ Roxo `#a78bfa` = ação sua (APROVAR; único roxo com avião) · laranja `#FF9F1
 
 ## 6b. Modo JOBS (celular e PC — nunca esconder no PC)
 - A barra do topo do JOBS é a MESMA do board (classes `.seg`/`.tab`, mesmas medidas): trocar de modo só troca as abas. Nunca uma barra própria maior.
+- No lugar das abas: rótulo `JOBS N` (Cinzel 12 px, ícone laranja, número em bolinha laranja 22 px).
+- **QUADRO (celular e PC):** caixa do quadro = MESMAS bordas da barra do topo (`width: calc(100% - 28px)`, máx. 1240 px); a 1ª coluna começa na borda esquerda da barra. Botão FILTRO (38 px, vidro ciano) alinhado com o RECHEIO (10 px pra dentro). Quadro com altura da tela (sem rolar a página); cada coluna rola por dentro. Quando passa da borda: FADE de 40 px no fim (e no começo, depois de rolar) — nunca corte seco, nunca passa da barra.
+- Coluna: 290 px no PC (celular: largura do quadro − 34 px, encaixa ao arrastar), raio 20, contorno 1 px branco 10%, fundo escuro com leve tom da cor no topo; faixa do topo 50 px tingida da cor (bolinha 9 px com brilho, nome Cinzel 12 px, contagem 22 px, + e ⋯ = bolinhas 32 px); 12 px entre colunas (10 no celular); 10 px de recheio e 10 px entre cards. + ADICIONAR COLUNA = 230 px × 50, tracejado lilás.
+- Card no PC (compacto): recheio 11 px, raio 16, título 12,5 px (quebra linha, nunca "…"), sub 11 px, pílulas 22 px (fonte 9,5), botões 32 px. Celular: medidas do card normal. Arrastando: card fantasma inclinado 2° com sombra; lugar de soltar = caixa tracejada na cor da coluna.
+- Lista FILTRO: abre embaixo do botão (270 px, raio 18, contorno ciano, fundo OPACO `#0a0812`), grupos PRAZO/TIPO, opção 40 px com contagem e ✓ ciano.
+- Contorno de quadradinho/ícone = `border` de verdade (1 px; degradê por `background` padding-box/border-box) — NUNCA máscara com `::before` e 1,5 px (fica com espessura diferente em cada lado na escala do Windows).
 - Chave FILA/JOBS: abinha 30×54 px colada na borda direita (cantos da esquerda 16 px), acima da alça do DOCK, sempre visível; FILA = vidro rosa → roxo com ícone de quadro; JOBS = vidro laranja com ícone de cards empilhados; bolinha de número 18 px no canto de cima à esquerda.
 - Card do job = mesmo vidro/raio 20 dos cards, pílulas PADRÃO 24 px, botões 40 px (mover = largo, microfone laranja, lixeira vermelha).
 - Pop-up JOB: escolha nunca em fileira de chips espalhada — botão compacto que mostra o escolhido e abre a lista/calendário/grade NO LUGAR (animação 0,25 s), fecha ao escolher. Data e horário = 2 botões lado a lado, 42 px. Calendário e grade em caixa com contorno lilás; escolhido = vidro ciano; hoje = contorno laranja.
-- PC: lista em grade (`auto-fill`, mínimo 360 px), mesma largura e bordas da barra do topo (1240 px).
 - Texto com acento dentro de caixa com `overflow` precisa `line-height` ≥ 1.3 (senão o til some).
 
 ## 7. Como entregar

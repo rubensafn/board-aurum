@@ -3934,6 +3934,94 @@ body:not(.app-on) #jkey,#sheet.open~#jkey,#cfm.show~#jkey,body.menu-on #jkey{dis
 .jed .jchk .rm{flex:none;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:rgba(255,59,59,.14);border:1px solid rgba(255,59,59,.45)}
 .jed .jchk .rm svg{width:12px;height:12px;stroke:#ff9b9b}
 .jed .jchk .add input{font-size:15px}
+/* v171: JOBS em QUADRO DE COLUNAS (estilo Trello) — celular e PC, colunas editáveis (fila_jobs_colunas) */
+body:not(.jobs-on) #jwrap{display:none!important}
+html body.jobs-on .fchip{display:none!important}
+html body.jobs-on #jdays,html body.jobs-on #jlist{display:none!important}
+#jseg .jlbl{display:inline-flex;align-items:center;gap:8px;height:100%;min-height:34px;padding:0 14px;font:700 12px/1 Cinzel,serif;letter-spacing:.16em;color:#fff;white-space:nowrap}
+#jseg .jlbl svg{width:15px;height:15px;stroke:#FF9F1C;flex:none}
+#jseg .jlbl b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;font:700 11px/1 Inter;color:#fff;background:linear-gradient(160deg,rgba(255,159,28,.45),rgba(255,159,28,.15));border:1px solid #FF9F1C}
+#jwrap{position:relative;z-index:2;width:calc(100% - 28px);max-width:1240px;margin:0 auto;box-sizing:border-box}
+#jtools{position:relative;z-index:6;display:flex;align-items:center;gap:8px;padding:12px 10px 10px}
+.jfb,.jfl{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px 0 14px;border-radius:999px;font:700 11px/1 Inter;letter-spacing:.12em;color:#fff;white-space:nowrap;--tc:#67e8f9;background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 40%,transparent),color-mix(in srgb,var(--tc) 14%,transparent)),#071017;border:1px solid color-mix(in srgb,var(--tc) 70%,#fff);box-shadow:0 0 14px color-mix(in srgb,var(--tc) 32%,transparent)}
+.jfb svg{width:15px;height:15px;stroke:#fff;flex:none}
+.jfb>svg:last-child{width:14px;height:14px;opacity:.75;transition:transform .25s}
+.jfb.ab>svg:last-child{transform:rotate(180deg)}
+.jfb b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;font:800 10px/1 Inter;color:#fff;background:linear-gradient(160deg,#FF9F1C,#c2410c);border:1px solid #FFD1A3}
+.jfl{--tc:#FF3B3B;padding:0 14px 0 11px}
+.jfl svg{width:13px;height:13px;stroke:#fff}
+.jfp{position:absolute;left:10px;top:56px;width:270px;max-width:calc(100% - 20px);max-height:min(70vh,520px);overflow-y:auto;scrollbar-width:none;padding:8px;border-radius:18px;border:1px solid rgba(103,232,249,.5);background:linear-gradient(165deg,rgba(103,232,249,.1),rgba(168,85,247,.06)),#0a0812;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 18px rgba(103,232,249,.18);animation:jab .25s cubic-bezier(.22,1,.36,1)}
+.jfp small{display:block;padding:8px 10px 6px;font:700 9px/1 Inter;letter-spacing:.16em;color:#8f8aa8}
+.jfp .jo{height:40px}
+.jfp .jo small{flex:none;padding:0;font:700 11px/1 Inter;letter-spacing:0;color:#cfcbe6}
+#jboard{--al:1;--ar:1;display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 0 4px;scrollbar-width:none;overscroll-behavior-x:contain;
+ -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,var(--al)) 0,#000 40px,#000 calc(100% - 40px),rgba(0,0,0,var(--ar)) 100%);mask-image:linear-gradient(90deg,rgba(0,0,0,var(--al)) 0,#000 40px,#000 calc(100% - 40px),rgba(0,0,0,var(--ar)) 100%)}
+#jboard::-webkit-scrollbar{display:none}
+.jcol{flex:0 0 290px;width:290px;min-width:0;max-height:100%;display:flex;flex-direction:column;box-sizing:border-box;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(170deg,color-mix(in srgb,var(--c) 7%,transparent),transparent 120px),rgba(12,11,20,.72)}
+.jch{flex:none;display:flex;align-items:center;gap:8px;height:50px;padding:0 8px 0 14px;border-radius:19px 19px 0 0;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,transparent),color-mix(in srgb,var(--c) 6%,transparent));border-bottom:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.jch>i{flex:none;width:9px;height:9px;border-radius:999px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.jch .nm{min-width:0;font:700 12px/1.3 Cinzel,serif;letter-spacing:.14em;color:#fff;white-space:nowrap}
+.jch>svg{flex:none;width:13px;height:13px;stroke:var(--c)}
+.jch>b{flex:none;display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;font:700 11px/1 Inter;color:#fff;background:color-mix(in srgb,var(--c) 22%,#0b0b12);border:1px solid color-mix(in srgb,var(--c) 70%,transparent);margin-right:auto}
+.jcb{flex:none;width:32px;height:32px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16)}
+.jcb svg{width:15px;height:15px;stroke:#fff}
+.jcl>*{min-width:0}
+.jcol .jtitle{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.jcl{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:10px;padding:10px 10px 12px;scrollbar-width:thin;scrollbar-color:rgba(192,132,252,.55) transparent;overscroll-behavior:contain}
+.jcl::-webkit-scrollbar{width:6px}.jcl::-webkit-scrollbar-thumb{border-radius:9px;background:linear-gradient(#c084fc,#67e8f9)}.jcl::-webkit-scrollbar-track{background:transparent;margin:8px 0}
+.jcvz{padding:22px 10px;border-radius:14px;border:1px dashed rgba(255,255,255,.14);text-align:center;font:500 12px/1.4 Inter;color:#8f8aa8}
+.jadd{flex:0 0 230px;height:50px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;border-style:dashed;border-color:rgba(167,139,250,.55);background:rgba(167,139,250,.06);font:700 11px/1 Inter;letter-spacing:.12em;color:#d9ccff}
+.jadd svg{width:16px;height:16px;stroke:#c4b5fd}
+.jcard{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.jtile{border:1px solid transparent;background:linear-gradient(#0d0c14,#0d0c14) padding-box,linear-gradient(135deg,#f472b6,#c084fc,#67e8f9) border-box}
+.jtile:before{display:none!important}
+.jph{flex:none;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--c,#a78bfa) 70%,#fff);background:color-mix(in srgb,var(--c,#a78bfa) 10%,transparent)}
+.jcard.jsai{display:none}
+.jghost{position:fixed;z-index:120;margin:0;pointer-events:none;opacity:.94;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.2)!important;transition:none}
+body.jdrag,body.jdrag *{cursor:grabbing!important}
+body.jdrag #jboard{scroll-snap-type:none!important}
+.jcor{display:flex;flex-wrap:wrap;gap:10px}
+.jcor button{width:34px;height:34px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tc) 70%,#fff);background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 80%,transparent),color-mix(in srgb,var(--tc) 40%,transparent));box-shadow:0 0 10px color-mix(in srgb,var(--tc) 40%,transparent)}
+.jcor button.sel{outline:2px solid #fff;outline-offset:3px}
+.jdb[disabled]{opacity:.35}
+.jdb>span+svg{margin-left:auto}
+.jdb[data-v="-1"]>svg{transform:rotate(180deg)}
+.jcdel p{margin:0 0 8px;font:500 12px/1.4 Inter;color:#cfcbe6}
+.jcdel .jopts{margin:0 0 10px}
+.jcx{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:12px;font:700 11px/1 Inter;letter-spacing:.12em;color:#fff;background:linear-gradient(160deg,rgba(255,59,59,.7),rgba(255,59,59,.35)),#1a0606;border:1px solid #ffb3b3;box-shadow:0 0 14px rgba(255,59,59,.35)}
+.jcx svg{width:15px;height:15px;stroke:#fff}
+#sheet .sh-head[data-h="job"]+.sh-body#jcolEd{gap:16px}
+@media (max-width:759px){
+ #jboard{scroll-snap-type:x mandatory;gap:10px}
+ .jcol{flex:0 0 calc(100% - 34px);width:calc(100% - 34px);scroll-snap-align:start}
+ .jcol:last-child{scroll-snap-align:end}
+ .jadd{flex-basis:200px}
+ #jtools{padding:10px 8px 10px}
+}
+@media (min-width:760px){
+ #jtools{padding:14px 10px 12px}
+ .jcol .jcard{padding:11px 11px 10px;border-radius:16px}
+ .jcol .jtop{gap:10px;align-items:center}
+ .jcol .jtile{width:34px;height:34px;border-radius:10px}
+ .jcol .jtile.noimg{display:none}
+ .jcol .jtitle{font-size:12.5px}
+ .jcol .jsub{font-size:11px;margin-top:3px}
+ .jcol .jpl{margin-top:9px;gap:5px 6px}
+ .jcol .jp{height:22px;padding:0 7px;font-size:9.5px;gap:4px}
+ .jcol .jp svg{width:10px;height:10px}
+ .jcol .jprog{margin-top:9px;min-height:18px}
+ .jcol .jprog span{font-size:10px}
+ .jcol .jchk .it{min-height:32px;font-size:12px}
+ .jcol .jchk .add{min-height:34px;font-size:11px}
+ .jcol .jnote{font-size:11.5px}
+ .jcol .jbt{margin-top:9px;gap:6px}
+ .jcol .jmove{height:32px;border-radius:10px;font-size:9.5px;gap:6px}
+ .jcol .jmove svg{width:13px;height:13px}
+ .jcol .jib{width:32px;height:32px;border-radius:10px}
+ .jcol .jib svg{width:14px;height:14px}
+ .jcol .jvarr{font-size:9px;margin-top:8px}
+ .jcard{cursor:grab}
+}
 </style>
 <script>
 (function(){
@@ -3964,7 +4052,9 @@ const COLS=[['fazer','A FAZER','FAZ','#67e8f9'],['andamento','EM ANDAMENTO','AND
 const TIPOS=[['VIDEO','VÍDEO','film'],['PECAS','PEÇAS','layers'],['POST','POST','send'],['SISTEMA','SISTEMA','code'],['OUTRO','OUTRO','kanban']];
 const PRI={alta:['ALTA','#FFC21A'],media:['MÉDIA','#60a5fa'],baixa:['BAIXA','#9ca3af']};
 const NEXT={fazer:['COMEÇAR','andamento','#FF9F1C','arrow'],andamento:['FEITO','feito','#4ade80','check'],espera:['RETOMAR','andamento','#FF9F1C','arrow'],feito:['REABRIR','fazer','#67e8f9','undo']};
-const J={list:[],col:'fazer',filt:'todos',open:new Set(),ok:false};
+const J={list:[],cols:[],f:new Set(),fOpen:false,cliFiltro:false,open:new Set(),ok:false,noclick:0}; /* v171: cliFiltro=false guarda o filtro por cliente escondido (decisão do Rubão) */
+const DEFCOLS=COLS.map((c,i)=>({id:c[0],nome:c[1],cor:c[3],ordem:i,concluida:c[0]==='feito'}));
+const CORES=['#67e8f9','#FF9F1C','#60a5fa','#4ade80','#a78bfa','#FF3FD2','#f472b6','#FFC21A','#6ee7b7','#FF6B35'];
 const pin=()=>(typeof S!=='undefined'&&S.pin)||'';
 const call=(fn,b)=>rpc(fn,Object.assign({p_pin:pin()},b||{}));
 const hoje=()=>{const d=new Date();d.setHours(0,0,0,0);return d;};
@@ -3973,7 +4063,11 @@ const pd=s=>{ if(!s) return null; const [y,m,d]=String(s).slice(0,10).split('-')
 const diff=s=>{ const d=pd(s); return d?Math.round((d-hoje())/864e5):null; };
 const DS=['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
 const ddmm=s=>{ const d=pd(s); return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); };
-const ativo=j=>j.status!=='feito';
+const colsOrd=()=>(J.cols.length?J.cols:DEFCOLS).slice().sort((a,b)=>(a.ordem-b.ordem)||String(a.criado_em||'').localeCompare(String(b.criado_em||'')));
+const colOf=id=>colsOrd().find(c=>c.id===id);
+const conc=st=>{ const c=colOf(st); return c?!!c.concluida:st==='feito'; };
+const colNome=st=>{ const c=colOf(st); return c?c.nome:'—'; };
+const ativo=j=>!conc(j.status);
 const late=j=>ativo(j)&&j.prazo&&diff(j.prazo)<0;
 const urg=j=>ativo(j)&&j.prazo&&diff(j.prazo)<=0;
 function prazoPill(j){
@@ -3984,46 +4078,96 @@ function prazoPill(j){
   else if(n===0){ c='#FF9F1C'; t=''; v='HOJE'+h; }
   else if(n===1){ c='#a78bfa'; t=''; v='AMANHÃ'+h; }
   return `<span class="jp" data-j="prazo" style="--tc:${c}">${sv('cal',2.2)}${t?`<em>${t}</em>`:''}${v}</span>`; }
+function prox(j){ const cs=colsOrd(), i=cs.findIndex(c=>c.id===j.status);
+  if(i>=0&&i===cs.length-1){ const f=cs[0]; return [conc(j.status)?'REABRIR':f.nome,f.id,f.cor,'undo']; }
+  const nx=cs[i+1]||cs[0]; return [nx.nome,nx.id,nx.cor,nx.concluida?'check':'arrow']; }
 function card(j){
-  const ck=j.checklist||[], d=ck.filter(x=>x.ok).length, n=ck.length, op=J.open.has(j.id), tp=TIPOS.find(t=>t[0]===j.tipo)||TIPOS[4], img=(j.refs||[]).find(r=>r.kind==='img'), nx=NEXT[j.status]||NEXT.fazer, pr=PRI[j.prioridade]||PRI.media;
-  return `<article class="jcard${late(j)?' late':''}${j.status==='feito'?' feito':''}${op?' aberto':''}" data-jid="${E(j.id)}">
- <div class="jtop"><div class="jtile">${img?`<img src="${E(img.url)}" alt="" loading="lazy">`:sv(tp[2],1.8)}</div><div class="jhead"><div class="jtitle">${E(j.titulo)}</div>${j.sub?`<div class="jsub">${E(j.sub)}</div>`:''}</div></div>
+  const ck=j.checklist||[], d=ck.filter(x=>x.ok).length, n=ck.length, op=J.open.has(j.id), tp=TIPOS.find(t=>t[0]===j.tipo)||TIPOS[4], img=(j.refs||[]).find(r=>r.kind==='img'), nx=prox(j), pr=PRI[j.prioridade]||PRI.media;
+  return `<article class="jcard${late(j)?' late':''}${conc(j.status)?' feito':''}${op?' aberto':''}" data-jid="${E(j.id)}">
+ <div class="jtop"><div class="jtile${img?'':' noimg'}">${img?`<img src="${E(img.url)}" alt="" loading="lazy">`:sv(tp[2],1.8)}</div><div class="jhead"><div class="jtitle">${E(j.titulo)}</div>${j.sub?`<div class="jsub">${E(j.sub)}</div>`:''}</div></div>
  <div class="jpl">${prazoPill(j)}<span class="jp" style="--tc:${pr[1]}">${sv('bars',2.2)}${pr[0]}</span>${j.cliente?`<span class="jp" style="--tc:#F2F0FF">${sv('user',2.2)}${E(j.cliente)}</span>`:''}<span class="jp" style="--tc:#FF3FD2">${sv(tp[2],2.2)}${tp[1]}</span></div>
- <div class="jprog" data-j="chk"><div class="tr"><i style="width:${n?d/n*100:0}%"></i></div><span>${n?d+'/'+n:'LISTA'}${sv('down',2.4)}</span></div>
+ <div class="jprog" data-j="chk"><div class="tr"><i style="width:${n?d/n*100:0}%"></i></div><span>${n?d+'/'+n:'LISTA'}</span></div>
  ${op?`<div class="jchk">${ck.map((x,i)=>`<div class="it${x.ok?' ok':''}" data-j="tick" data-i="${i}"><span class="bx">${x.ok?sv('check',3):''}</span>${E(x.t)}</div>`).join('')}<div class="add" data-j="addit"><span class="bx"></span>ADICIONAR ITEM</div></div>${(j.refs||[]).length?`<div class="jrefs">${j.refs.map((r,i)=>`<img src="${E(r.url)}" alt="" data-j="ref" data-i="${i}">`).join('')}</div>`:''}${j.nota?`<div class="jnote"><b>NOTA</b>${E(j.nota)}</div>`:''}`:''}
  ${j.varredura?`<div class="jvarr">${sv('radar',2.2)}VAI PRA VARREDURA</div>`:''}
- <div class="jbt"><button class="jmove" data-j="move" style="--c:${nx[2]}">${nx[0]}${sv(nx[3],2.4)}</button><button class="jib mic" data-j="mic" aria-label="Nota por voz">${sv('mic')}</button><button class="jib red" data-j="del" aria-label="Apagar job">${sv('trash')}</button></div>
+ <div class="jbt"><button class="jmove" data-j="move" style="--c:${E(nx[2])}">${E(nx[0])}${sv(nx[3],2.4)}</button><button class="jib mic" data-j="mic" aria-label="Nota por voz">${sv('mic')}</button><button class="jib red" data-j="del" aria-label="Apagar job">${sv('trash')}</button></div>
 </article>`; }
 const bar=$q('#top .bar'), seg=bar.querySelector('.seg');
 const js=document.createElement('div'); js.id='jseg'; js.className='seg'; js.setAttribute('role','tablist'); seg.after(js);
-const jd=document.createElement('div'); jd.id='jdays';
-const L=document.createElement('div'); L.id='jlist';
-$q('main.wrap').after(jd); jd.after(L);
-function mi(){ const o=js.querySelector('.jt.ativo'), ind=js.querySelector('.jind'); if(!o||!ind) return; ind.style.setProperty('--c',o.style.getPropertyValue('--c')); ind.style.width=o.offsetWidth+'px'; ind.style.transform=`translateX(${o.offsetLeft}px)`; }
-function filtros(lst){ const out=[['todos','TODOS','#a78bfa',lst.length]]; if(J.col!=='feito'){ out.push(['atraso','ATRASADO','#FF6B35',lst.filter(late).length],['hoje','HOJE','#FF9F1C',lst.filter(j=>j.prazo&&diff(j.prazo)===0).length],['semana','SEMANA','#67e8f9',lst.filter(j=>j.prazo&&diff(j.prazo)>=0&&diff(j.prazo)<=7).length]); }
-  [...new Set(lst.map(j=>j.cliente).filter(Boolean))].sort().forEach(c=>out.push(['c:'+c,c.toUpperCase(),'#f472b6',lst.filter(j=>j.cliente===c).length])); return out; }
+const W=document.createElement('div'); W.id='jwrap'; W.innerHTML='<div id="jtools"></div><div id="jboard"></div>';
+$q('main.wrap').after(W); const T=W.querySelector('#jtools'), B=W.querySelector('#jboard'), L=B;
+function mi(){}
+const FPRAZO=[['atraso','ATRASADO','#FF6B35',j=>late(j)],['hoje','HOJE','#FF9F1C',j=>ativo(j)&&j.prazo&&diff(j.prazo)===0],['semana','ESTA SEMANA','#67e8f9',j=>ativo(j)&&j.prazo&&diff(j.prazo)>=0&&diff(j.prazo)<=7],['semprazo','SEM PRAZO','#9ca3af',j=>!j.prazo]];
+function filtrar(l){ const f=J.f; if(!f.size) return l; const pz=FPRAZO.filter(x=>f.has(x[0])), tp=TIPOS.filter(t=>f.has('t:'+t[0])), cl=[...f].filter(x=>x.startsWith('c:')).map(x=>x.slice(2));
+  return l.filter(j=>(!pz.length||pz.some(x=>x[3](j)))&&(!tp.length||tp.some(t=>t[0]===j.tipo))&&(!cl.length||cl.includes(j.cliente))); }
+const FUNIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5Z"/></svg>';
+const DOTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="5" cy="12" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="19" cy="12" r=".6"/></svg>';
+function renderTools(){ const n=J.f.size, l=J.list;
+  const op=(k2,t,c,ic,cnt)=>`<button type="button" class="jo${J.f.has(k2)?' sel':''}" data-fk="${E(k2)}" style="--tc:${c}">${ic?sv(ic,2.2):'<i></i>'}<span>${E(t)}</span><small>${cnt}</small>${J.f.has(k2)?sv('check',2.6):''}</button>`;
+  T.innerHTML=`<button type="button" class="jfb${n?' on':''}${J.fOpen?' ab':''}" data-jt="f">${FUNIL}<span>FILTRO</span>${n?`<b>${n}</b>`:''}${sv('down',2.4)}</button>${n?`<button type="button" class="jfl" data-jt="limpar">${sv('x',2.6)}LIMPAR</button>`:''}`+
+   (J.fOpen?`<div class="jfp"><small>PRAZO</small>${FPRAZO.map(x=>op(x[0],x[1],x[2],0,l.filter(x[3]).length)).join('')}<small>TIPO</small>${TIPOS.map(t=>op('t:'+t[0],t[1],'#FF3FD2',t[2],l.filter(j=>j.tipo===t[0]).length)).join('')}${J.cliFiltro?`<small>CLIENTE</small>${[...new Set(l.map(j=>j.cliente).filter(Boolean))].sort().map(c=>op('c:'+c,c.toUpperCase(),'#f472b6',0,l.filter(j=>j.cliente===c).length)).join('')}`:''}</div>`:''); }
+function fades(){ const m=B.scrollWidth-B.clientWidth; B.style.setProperty('--al',B.scrollLeft>2?'0':'1'); B.style.setProperty('--ar',B.scrollLeft<m-2?'0':'1'); }
+function altura(){ if(!on()) return; const t=B.getBoundingClientRect().top; const sb=innerWidth<760?parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab'))||0:0; B.style.height=Math.max(300,innerHeight-t-(innerWidth<760?14:18)-sb)+'px'; fades(); }
+const ordJ=(a,b)=>((a.ordem||0)-(b.ordem||0))||String(a.criado_em||'').localeCompare(String(b.criado_em||''));
 function render(){
-  if(!js.querySelector('.jind')) js.innerHTML='<span class="jind"></span>'; js.querySelectorAll('.jt').forEach(x=>x.remove()); js.insertAdjacentHTML('beforeend',COLS.map(c=>`<button class="tab jt${c[0]===J.col?' ativo':''}" data-col="${c[0]}" style="--c:${c[3]}"><span class="lg">${c[1]}</span><span class="sm">${c[2]}</span> <b>${J.list.filter(j=>j.status===c[0]).length}</b></button>`).join(''));
-  requestAnimationFrame(()=>requestAnimationFrame(mi)); setTimeout(mi,350);
-  const col=J.list.filter(j=>j.status===J.col), fs=filtros(col); if(!fs.find(f=>f[0]===J.filt)) J.filt='todos';
-  jd.innerHTML=fs.map(f=>`<button class="jf${f[0]===J.filt?' ativo':''}" data-filt="${E(f[0])}" style="--c:${f[2]}">${E(f[1])}<b>${f[3]}</b></button>`).join('');
-  let l=col; const f=J.filt;
-  if(f==='atraso') l=l.filter(late); else if(f==='hoje') l=l.filter(j=>j.prazo&&diff(j.prazo)===0); else if(f==='semana') l=l.filter(j=>j.prazo&&diff(j.prazo)>=0&&diff(j.prazo)<=7); else if(f.startsWith('c:')) l=l.filter(j=>j.cliente===f.slice(2));
-  if(!J.ok){ L.innerHTML='<div class="jvazio">carregando…</div>'; return; }
-  if(!l.length){ L.innerHTML=`<div class="jvazio"><b>NADA AQUI</b>${J.col==='fazer'?'Toca no + do DOCK pra criar um job.':'Nenhum job nessa coluna.'}</div>`; return; }
-  if(J.col==='feito'){ L.innerHTML=l.slice().sort((a,b)=>(b.feito_em||'').localeCompare(a.feito_em||'')).map(card).join(''); return; }
-  const G=[['ATRASADO','#FF6B35',j=>late(j)],['HOJE','#FF9F1C',j=>j.prazo&&diff(j.prazo)===0],['AMANHÃ','#a78bfa',j=>j.prazo&&diff(j.prazo)===1],['ESTA SEMANA','#67e8f9',j=>j.prazo&&diff(j.prazo)>1&&diff(j.prazo)<=7],['DEPOIS','#60a5fa',j=>j.prazo&&diff(j.prazo)>7],['SEM PRAZO','#9ca3af',j=>!j.prazo]];
-  const P={alta:0,media:1,baixa:2}, ord=(a,b)=>(P[a.prioridade]-P[b.prioridade])||String(a.hora||'').localeCompare(String(b.hora||''));
-  L.innerHTML=G.map(g=>{ const x=l.filter(g[2]).sort(ord); return x.length?`<div class="jgrp" style="--c:${g[1]}"><span>${g[0]}</span><b>${x.length}</b><i></i></div>`+x.map(card).join(''):''; }).join('');
-}
+  js.innerHTML=`<span class="jlbl">${sv('kanban',2.2)}<span>JOBS</span><b>${J.list.filter(ativo).length}</b></span>`;
+  renderTools();
+  if(!J.ok){ B.innerHTML='<div class="jvazio">carregando…</div>'; requestAnimationFrame(altura); return; }
+  const sl=B.scrollLeft, st={}; B.querySelectorAll('.jcol[data-col]').forEach(c=>{ st[c.dataset.col]=c.querySelector('.jcl').scrollTop; });
+  B.innerHTML=colsOrd().map(c=>{ const l=filtrar(J.list.filter(j=>j.status===c.id)).sort(ordJ);
+    return `<section class="jcol" data-col="${E(c.id)}" style="--c:${E(c.cor)}"><header class="jch"><i></i><span class="nm">${E(c.nome)}</span>${c.concluida?sv('check',2.8):''}<b>${l.length}</b><button type="button" class="jcb" data-jc="novo" aria-label="Novo job em ${E(c.nome)}">${sv('plus',2.4)}</button><button type="button" class="jcb" data-jc="menu" aria-label="Opções da coluna ${E(c.nome)}">${DOTS}</button></header><div class="jcl">${l.map(card).join('')||`<div class="jcvz">${J.f.size?'Nada com esse filtro':'Arrasta um job pra cá'}</div>`}</div></section>`; }).join('')+
+   `<button type="button" class="jcol jadd" data-jc="addcol">${sv('plus',2.4)}<span>ADICIONAR COLUNA</span></button>`;
+  B.scrollLeft=sl; B.querySelectorAll('.jcol[data-col]').forEach(c=>{ if(st[c.dataset.col]) c.querySelector('.jcl').scrollTop=st[c.dataset.col]; });
+  requestAnimationFrame(altura); }
+B.addEventListener('scroll',fades,{passive:true});
+B.addEventListener('wheel',e=>{ if(innerWidth<760) return; const dx=e.shiftKey?(e.deltaY||e.deltaX):e.deltaX; if(!dx||(!e.shiftKey&&Math.abs(e.deltaX)<=Math.abs(e.deltaY))) return; e.preventDefault(); B.scrollLeft+=dx; },{passive:false});
+T.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('[data-jt],[data-fk]'); if(!b) return;
+  if(b.dataset.fk){ const k2=b.dataset.fk; J.f.has(k2)?J.f.delete(k2):J.f.add(k2); render(); return; }
+  if(b.dataset.jt==='f'){ J.fOpen=!J.fOpen; renderTools(); return; }
+  if(b.dataset.jt==='limpar'){ J.f.clear(); J.fOpen=false; render(); } });
+document.addEventListener('click',e=>{ if(J.fOpen&&!e.target.closest('#jtools')){ J.fOpen=false; renderTools(); } });
+/* arrastar card entre colunas (PC: clicar e arrastar · celular: segurar ~0,4 s e arrastar) */
+let drag=null;
+function dStart(){ const d=drag, r=d.el.getBoundingClientRect(); d.on=true; d.x=d.x0; d.y=d.y0;
+  const g=d.el.cloneNode(true); g.classList.add('jghost'); g.style.width=r.width+'px'; g.style.left=r.left+'px'; g.style.top=r.top+'px'; document.body.appendChild(g); d.g=g;
+  const ph=document.createElement('div'); ph.className='jph'; ph.style.height=r.height+'px'; d.el.after(ph); d.ph=ph; d.el.classList.add('jsai'); document.body.classList.add('jdrag');
+  try{ navigator.vibrate&&navigator.vibrate(12); }catch(_){ } d.loop=requestAnimationFrame(dAuto); }
+function dMove(x,y){ const d=drag; d.x=x; d.y=y; d.g.style.transform=`translate(${x-d.x0}px,${y-d.y0}px) rotate(2deg)`;
+  const col=[...B.querySelectorAll('.jcol[data-col]')].find(c=>{ const r=c.getBoundingClientRect(); return x>=r.left-6&&x<=r.right+6; }); if(!col) return;
+  const lst=col.querySelector('.jcl'), cs=[...lst.querySelectorAll('.jcard')].filter(c=>c!==d.el); let bf=null;
+  for(const c of cs){ const r=c.getBoundingClientRect(); if(y<r.top+r.height/2){ bf=c; break; } }
+  const vz=lst.querySelector('.jcvz'); if(vz) vz.remove();
+  if(bf){ if(d.ph.nextSibling!==bf) lst.insertBefore(d.ph,bf); } else if(lst.lastElementChild!==d.ph) lst.appendChild(d.ph); }
+function dAuto(){ const d=drag; if(!d||!d.on) return; const br=B.getBoundingClientRect(), ed=70;
+  if(d.x<br.left+ed) B.scrollLeft-=14; else if(d.x>br.right-ed) B.scrollLeft+=14;
+  const lst=d.ph.parentElement; if(lst){ const r=lst.getBoundingClientRect(); if(d.y<r.top+44) lst.scrollTop-=10; else if(d.y>r.bottom-44) lst.scrollTop+=10; }
+  dMove(d.x,d.y); d.loop=requestAnimationFrame(dAuto); }
+function dEnd(ok){ const d=drag; drag=null; if(!d) return; clearTimeout(d.t); if(!d.on) return; cancelAnimationFrame(d.loop); document.body.classList.remove('jdrag'); d.g.remove(); J.noclick=Date.now();
+  const lst=d.ph.parentElement, col=lst&&lst.closest('.jcol'), stt=col&&col.dataset.col;
+  const ids=lst?[...lst.children].filter(x=>x!==d.el).map(x=>x===d.ph?d.id:x.dataset.jid).filter(Boolean):[];
+  d.ph.remove(); d.el.classList.remove('jsai'); const j=find(d.id); if(!ok||!j||!stt){ render(); return; }
+  const old=J.list.map(x=>({id:x.id,status:x.status,ordem:x.ordem,feito_em:x.feito_em})), mudou=j.status!==stt;
+  ids.forEach((id,i)=>{ const x=find(id); if(!x) return; x.ordem=i; if(x===j&&mudou){ x.status=stt; x.feito_em=conc(stt)?(x.feito_em||new Date().toISOString()):null; } });
+  render(); setKey();
+  call('fila_job_ordem',{p_status:stt,p_ids:ids}).then(()=>{ if(mudou) toast('Foi pra '+colNome(stt)); }).catch(()=>{ old.forEach(o=>{ const x=find(o.id); if(x) Object.assign(x,o); }); render(); setKey(); toast('Não moveu. Tenta de novo.'); }); }
+B.addEventListener('pointerdown',e=>{ if(drag||e.button>0) return; const c=e.target.closest('.jcard'); if(!c||e.target.closest('button,input,textarea,.jchk,.jrefs,.jprog')) return;
+  const touch=e.pointerType!=='mouse'; drag={el:c,id:c.dataset.jid,x0:e.clientX,y0:e.clientY,pid:e.pointerId,on:false,touch};
+  if(touch) drag.t=setTimeout(()=>{ if(drag&&!drag.on) dStart(); },380); });
+addEventListener('pointermove',e=>{ const d=drag; if(!d||e.pointerId!==d.pid) return; const dist=Math.hypot(e.clientX-d.x0,e.clientY-d.y0);
+  if(!d.on){ if(d.touch){ if(dist>10){ clearTimeout(d.t); drag=null; } return; } if(dist<6) return; dStart(); }
+  e.preventDefault(); dMove(e.clientX,e.clientY); },{passive:false});
+addEventListener('touchmove',e=>{ if(drag&&drag.on){ e.preventDefault(); const t=e.touches[0]; if(t) dMove(t.clientX,t.clientY); } },{passive:false});
+addEventListener('pointerup',e=>{ if(drag&&e.pointerId===drag.pid) dEnd(true); });
+addEventListener('pointercancel',e=>{ if(drag&&e.pointerId===drag.pid&&!drag.on){ clearTimeout(drag.t); drag=null; } });
+addEventListener('touchend',()=>{ if(drag&&drag.on) dEnd(true); });
+B.addEventListener('contextmenu',e=>{ if(e.target.closest('.jcard')&&e.pointerType!=='mouse'&&drag) e.preventDefault(); });
 const k=document.createElement('button'); k.id='jkey'; document.body.appendChild(k);
 const on=()=>document.body.classList.contains('jobs-on');
 function setKey(){ const j=on(), np=(($q('#c-pend')||{}).textContent||'').trim(), nu=J.list.filter(urg).length;
   k.setAttribute('aria-label',j?'Voltar pra fila de posts':'Abrir jobs'); k.title=j?'FILA DE POSTS':'JOBS';
   k.innerHTML=j?`${sv('posts',2.2)}${np&&np!=='0'&&np!=='·'?`<b>${E(np)}</b>`:''}`:`${sv('kanban',2.2)}${nu?`<b>${nu}</b>`:''}`; }
-async function carregar(){ if(!pin()) return; try{ const r=await call('fila_jobs_list'); J.list=Array.isArray(r)?r:[]; J.ok=true; }catch(e){ if(on()) toast('Não carregou os jobs. Tenta de novo.'); } render(); setKey(); }
+async function carregar(){ if(!pin()) return; try{ const r=await call('fila_jobs_quadro'); J.list=Array.isArray(r&&r.jobs)?r.jobs:[]; J.cols=Array.isArray(r&&r.colunas)&&r.colunas.length?r.colunas:DEFCOLS; J.ok=true; }catch(e){ if(on()) toast('Não carregou os jobs. Tenta de novo.'); } render(); setKey(); }
 function jobsOn(v){ document.body.classList.toggle('jobs-on',v); try{localStorage.setItem('fila_modo',v?'jobs':'fila')}catch(_){} setKey(); if(v){ render(); carregar(); } else requestAnimationFrame(()=>requestAnimationFrame(()=>{ try{ moveInd(); }catch(_){ } })); scrollTo(0,0); }
-window.jobsOn=jobsOn; addEventListener('resize',()=>{ if(on()) mi(); }); if(document.fonts) document.fonts.ready.then(()=>{ if(on()) mi(); });
+window.jobsOn=jobsOn; addEventListener('resize',()=>{ if(on()) altura(); }); if(document.fonts) document.fonts.ready.then(()=>{ if(on()) altura(); });
 k.addEventListener('click',()=>jobsOn(!on()));
 const cp=$q('#c-pend'); if(cp) new MutationObserver(setKey).observe(cp,{childList:true,characterData:true,subtree:true});
 const find=id=>J.list.find(j=>j.id===id);
@@ -4035,9 +4179,9 @@ function voz(btn,cb){ const R=window.SpeechRecognition||window.webkitSpeechRecog
   if(rec){ try{rec.stop()}catch(_){ } return; } rec=new R(); rec.lang='pt-BR'; rec.interimResults=false; rec.continuous=false; btn.classList.add('rec');
   rec.onresult=e=>{ const t=[...e.results].map(r=>r[0].transcript).join(' ').trim(); if(t) cb(t); };
   rec.onend=()=>{ btn.classList.remove('rec'); rec=null; }; rec.onerror=()=>{}; try{ rec.start(); }catch(_){ btn.classList.remove('rec'); rec=null; } }
-js.addEventListener('click',e=>{ const b=e.target.closest('.jt'); if(!b) return; J.col=b.dataset.col; J.filt='todos'; render(); scrollTo(0,0); });
-jd.addEventListener('click',e=>{ const b=e.target.closest('.jf'); if(!b) return; J.filt=b.dataset.filt; render(); });
-L.addEventListener('click',e=>{ const c=e.target.closest('.jcard'); if(!c) return; const id=c.dataset.jid, j=find(id); if(!j) return; const a=e.target.closest('[data-j]'), act=a&&a.dataset.j;
+L.addEventListener('click',e=>{ if(Date.now()-J.noclick<350) return; const h=e.target.closest('[data-jc]');
+  if(h){ const cl=h.closest('.jcol'), cid=cl&&cl.dataset.col; if(h.dataset.jc==='novo') return editar(null,false,cid); if(h.dataset.jc==='menu') return editCol(cid); if(h.dataset.jc==='addcol') return editCol(null); return; }
+  const c=e.target.closest('.jcard'); if(!c) return; const id=c.dataset.jid, j=find(id); if(!j) return; const a=e.target.closest('[data-j]'), act=a&&a.dataset.j;
   if(e.target.closest('.add input')) return;
   if(act==='prazo') return editarPrazo(id);
   if(act==='chk'){ J.open.has(id)?J.open.delete(id):J.open.add(id); render(); return; }
@@ -4046,16 +4190,46 @@ L.addEventListener('click',e=>{ const c=e.target.closest('.jcard'); if(!c) retur
     const ok=()=>{ const t=inp.value.trim(); inp.onblur=null; if(t) salvar(id,{checklist:[...(j.checklist||[]),{t,ok:false}]}); else render(); };
     inp.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); ok(); } }; inp.onblur=ok; return; }
   if(act==='ref'){ const r=j.refs[+a.dataset.i]; if(r) window.open(r.url,'_blank'); return; }
-  if(act==='move'){ const nx=NEXT[j.status]||NEXT.fazer; salvar(id,{status:nx[1]},nx[1]==='feito'?'Job FEITO':'Foi pra '+COLS.find(x=>x[0]===nx[1])[1]); return; }
+  if(act==='move'){ const nx=prox(j); salvar(id,{status:nx[1]},'Foi pra '+colNome(nx[1])); return; }
   if(act==='mic'){ voz(a,t=>salvar(id,{nota:(j.nota?j.nota+'\n':'')+t},'Nota salva')); return; }
   if(act==='del'){ confirmar('APAGAR JOB?','"'+j.titulo+'" sai do quadro de vez.','APAGAR',async()=>{ const i=J.list.indexOf(j); J.list.splice(i,1); render(); setKey(); try{ await call('fila_job_apagar',{p_id:id}); toast('Job apagado'); }catch(_){ J.list.splice(i,0,j); render(); setKey(); toast('Não apagou. Tenta de novo.'); } },true); return; }
   editar(id); });
 document.addEventListener('click',e=>{ if(!on()) return; const b=e.target.closest('#fabNovo,#btnNovo'); if(!b) return; e.preventDefault(); e.stopImmediatePropagation(); editar(null); },true);
+/* pop-up da COLUNA (nome, cor, posição, conta como concluída, apagar) */
+let C=null;
+function colUI(){ const el=$q('#jcolEd'); if(!el||!C) return; const cs=colsOrd(), i=cs.findIndex(c=>c.id===C.id), n=C.id?J.list.filter(j=>j.status===C.id).length:0, outras=cs.filter(c=>c.id!==C.id);
+  el.innerHTML=`<div><label>NOME</label><input type="text" id="jcN" class="jtt" maxlength="18" value="${E(C.nome)}" placeholder="Ex.: TRÁFEGO PAGO"></div>
+   <div><label>COR</label><div class="jcor">${CORES.map(c=>`<button type="button" class="${c===C.cor?'sel':''}" data-c="cor" data-v="${c}" style="--tc:${c}" aria-label="Cor ${c}"></button>`).join('')}</div></div>
+   ${C.id?`<div><label>POSIÇÃO NO QUADRO</label><div class="jdt"><button type="button" class="jdb" data-c="pos" data-v="-1" ${i<=0?'disabled':''} style="--tc:#67e8f9">${sv('arrow',2.4)}<span>PRA ESQUERDA</span></button><button type="button" class="jdb" data-c="pos" data-v="1" ${i>=cs.length-1?'disabled':''} style="--tc:#67e8f9"><span>PRA DIREITA</span>${sv('arrow',2.4)}</button></div></div>`:''}
+   <div class="jsw${C.concluida?' sel':''}" data-c="conc"><p><b>CONTA COMO CONCLUÍDA</b>Job aqui sai do ATRASADO e da bolinha da chave (igual ao FEITO).</p><i></i></div>
+   ${C.id&&outras.length?`<div class="jcdel"><label>APAGAR COLUNA</label>${n?`<p>Tem ${n} job${n>1?'s':''} aqui. Escolhe pra onde ${n>1?'vão':'vai'}:</p><div class="jopts">${outras.map(c=>`<button type="button" class="jo${C.destino===c.id?' sel':''}" data-c="dest" data-v="${E(c.id)}" style="--tc:${E(c.cor)}"><i></i><span>${E(c.nome)}</span>${C.destino===c.id?sv('check',2.6):''}</button>`).join('')}</div>`:''}<button type="button" class="jcx" data-c="del">${sv('trash',2.2)}APAGAR COLUNA</button></div>`:''}`; }
+function editCol(id){ const c=id?colOf(id):null; C={id:id||'',nome:c?c.nome:'',cor:c?c.cor:CORES[4],concluida:c?!!c.concluida:false,destino:null};
+  openPanel('jcol',head(id?'COLUNA':'NOVA COLUNA',c?c.nome:'')+`<div class="sh-body jed" id="jcolEd"></div><div class="sh-foot"><button class="sf-x" data-act="pclose" aria-label="Descartar">${sv('x',2.4)}</button><button class="sf-ok" data-c="ok" aria-label="Salvar">${sv('check',2.6)}</button></div>`); colUI(); if(!id) setTimeout(()=>{ const n=$q('#jcN'); if(n) n.focus(); },60); }
+$q('#sheet').addEventListener('input',e=>{ if(S.panel==='jcol'&&C&&e.target.id==='jcN') C.nome=e.target.value; });
+$q('#sheet').addEventListener('click',async e=>{ if(S.panel!=='jcol'||!C) return; const a=e.target.closest('[data-c]'); if(!a||a.disabled) return; const act=a.dataset.c, v=a.dataset.v;
+  if(act==='cor'){ C.cor=v; colUI(); return; }
+  if(act==='conc'){ C.concluida=!C.concluida; a.classList.toggle('sel',C.concluida); return; }
+  if(act==='dest'){ C.destino=v; colUI(); return; }
+  if(act==='pos'){ const cs=colsOrd(), i=cs.findIndex(c=>c.id===C.id), k2=i+(+v); if(k2<0||k2>=cs.length) return; const old=cs.map(c=>({id:c.id,ordem:c.ordem}));
+    [cs[i],cs[k2]]=[cs[k2],cs[i]]; cs.forEach((c,n)=>c.ordem=n); render(); colUI();
+    try{ await call('fila_job_colunas_ordem',{p_ids:cs.map(c=>c.id)}); }catch(_){ old.forEach(o=>{ const c=colOf(o.id); if(c) c.ordem=o.ordem; }); render(); colUI(); toast('Não mudou a posição. Tenta de novo.'); } return; }
+  if(act==='del'){ const n=J.list.filter(j=>j.status===C.id).length; if(n&&!C.destino){ toast('Escolhe pra onde vão os jobs.'); return; } const cid=C.id, dest=C.destino, nome=colNome(cid);
+    confirmar('APAGAR COLUNA?','"'+nome+'" sai do quadro'+(n?' e os jobs vão pra '+colNome(dest):'')+'.','APAGAR',async()=>{ const oc=J.cols.slice(), ol=J.list.map(x=>({id:x.id,status:x.status}));
+      J.cols=J.cols.filter(c=>c.id!==cid); J.list.forEach(j=>{ if(j.status===cid) j.status=dest; }); C=null; closePanel(); render(); setKey();
+      try{ await call('fila_job_coluna_apagar',{p_id:cid,p_destino:dest||null}); toast('Coluna apagada'); carregar(); }catch(_){ J.cols=oc; ol.forEach(o=>{ const x=find(o.id); if(x) x.status=o.status; }); render(); setKey(); toast('Não apagou. Tenta de novo.'); } },true); return; }
+  if(act==='ok'){ const nome=(C.nome||'').trim().toUpperCase(); if(!nome){ toast('Escreve o nome da coluna.'); const n=$q('#jcN'); if(n) n.focus(); return; }
+    const pt={id:C.id||null,nome,cor:C.cor,concluida:C.concluida}, novo=!C.id, ant=C.id?Object.assign({},colOf(C.id)):null; C=null; closePanel();
+    if(!novo){ Object.assign(colOf(pt.id),{nome,cor:pt.cor,concluida:pt.concluida}); render(); setKey(); }
+    try{ const r=await call('fila_job_coluna_salvar',{p_col:pt}); const n=Array.isArray(r)?r[0]:r;
+      if(novo&&n&&n.id){ J.cols.push(n); render(); requestAnimationFrame(()=>{ B.scrollTo({left:B.scrollWidth,behavior:'smooth'}); }); toast('Coluna criada'); }
+      else{ if(pt.concluida!==(ant&&ant.concluida)) carregar(); toast('Salvo'); } }
+    catch(_){ if(ant){ Object.assign(colOf(ant.id),ant); render(); setKey(); } toast('Não salvou. Tenta de novo.'); } }
+});
 const head=(t,sub)=>`<div class="grab"></div><div class="sh-head" data-h="job"><span class="hd-ic">${sv('kanban',2)}</span><span class="film">${t}${sub?`<small class="fname sh">${E(sub)}</small>`:''}</span><button class="icon-btn glass" data-act="pclose" aria-label="Fechar">${sv('x',2.4)}</button></div>`;
 const foot=`<div class="sh-foot"><button class="sf-x" data-act="pclose" aria-label="Descartar">${sv('x',2.4)}</button><button class="sf-ok" data-j="ok" aria-label="Salvar">${sv('check',2.6)}</button></div>`;
 let D=null;
 const MES=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
-const SELS={status:['STATUS',()=>COLS.map(c=>[c[0],c[1],c[3]])],prioridade:['PRIORIDADE',()=>Object.entries(PRI).map(([k2,v])=>[k2,v[0],v[1]])],cliente:['CLIENTE',()=>[['','SEM CLIENTE','#9ca3af'],...[...new Set(['AURUM','CRIAS','CDL',...J.list.map(x=>x.cliente).filter(Boolean),D&&D.cliente].filter(Boolean))].map(c=>[c,c,'#f472b6']),['+','OUTRO…','#67e8f9']]],tipo:['TIPO',()=>TIPOS.map(t=>[t[0],t[1],'#FF3FD2',t[2]])]};
+const SELS={status:['COLUNA',()=>colsOrd().map(c=>[c.id,c.nome,c.cor])],prioridade:['PRIORIDADE',()=>Object.entries(PRI).map(([k2,v])=>[k2,v[0],v[1]])],cliente:['CLIENTE',()=>[['','SEM CLIENTE','#9ca3af'],...[...new Set(['AURUM','CRIAS','CDL',...J.list.map(x=>x.cliente).filter(Boolean),D&&D.cliente].filter(Boolean))].map(c=>[c,c,'#f472b6']),['+','OUTRO…','#67e8f9']]],tipo:['TIPO',()=>TIPOS.map(t=>[t[0],t[1],'#FF3FD2',t[2]])]};
 function selVal(k2){ const o=SELS[k2][1]().find(x=>x[0]===(D[k2]||'')); return o||[D[k2],D[k2]||'—','#9ca3af']; }
 function dataTxt(){ if(!D.prazo) return 'SEM PRAZO'; const n=diff(D.prazo); return n===0?'HOJE '+ddmm(D.prazo):n===1?'AMANHÃ '+ddmm(D.prazo):DS[pd(D.prazo).getDay()]+' '+ddmm(D.prazo); }
 function cal(){ const m=D.mes, y=m.getFullYear(), mo=m.getMonth(), ini0=new Date(y,mo,1).getDay(), dias=new Date(y,mo+1,0).getDate(), hj=iso(hoje()); let c='';
@@ -4073,11 +4247,11 @@ function edSel(){ const el=$q('#jedS'); if(!el) return;
   if(D.outro&&D.open==='cliente') setTimeout(()=>{ const i=$q('#jC'); if(i) i.focus(); },0); }
 function edChk(){ const el=$q('#jedK'); if(!el) return; const ck=D.checklist, d=ck.filter(x=>x.ok).length;
   el.innerHTML=`<div class="jprog"><div class="tr"><i style="width:${ck.length?d/ck.length*100:0}%"></i></div><span>${d}/${ck.length}</span></div><div class="jchk">${ck.map((x,i)=>`<div class="it${x.ok?' ok':''}"><span class="bx" data-j="etick" data-i="${i}">${x.ok?sv('check',3):''}</span><span class="tx" data-j="etick" data-i="${i}">${E(x.t)}</span><button type="button" class="rm" data-j="erm" data-i="${i}" aria-label="Tirar item">${sv('x',2.6)}</button></div>`).join('')}<div class="add"><span class="bx"></span><input type="text" id="jK" placeholder="Adicionar subtarefa…" enterkeyhint="done"></div></div>`; }
-function editar(id,soPrazo){ const j=id?find(id):{titulo:'',sub:'',cliente:'',tipo:'VIDEO',status:J.col==='feito'?'fazer':J.col,prazo:'',hora:'',prioridade:'media',nota:'',refs:[],varredura:false,checklist:[]};
+function editar(id,soPrazo,col){ const j=id?find(id):{titulo:'',sub:'',cliente:'',tipo:'VIDEO',status:col||(colsOrd().find(c=>!c.concluida)||colsOrd()[0]).id,prazo:'',hora:'',prioridade:'media',nota:'',refs:[],varredura:false,checklist:[]};
   const pz=j.prazo?String(j.prazo).slice(0,10):'';
   D={id,soPrazo:!!soPrazo,prazo:pz,hora:j.hora?String(j.hora).slice(0,5):'',status:j.status,prioridade:j.prioridade||'media',cliente:j.cliente||'',tipo:j.tipo||'OUTRO',checklist:(j.checklist||[]).map(x=>Object.assign({},x)),refs:(j.refs||[]).slice(),varredura:!!j.varredura,open:soPrazo?'cal':null,mes:pz?new Date(pd(pz).getFullYear(),pd(pz).getMonth(),1):new Date(hoje().getFullYear(),hoje().getMonth(),1)};
   if(soPrazo){ openPanel('job',head('PRAZO',j.titulo)+`<div class="sh-body jed" id="jed"><div id="jedP"></div></div>${foot}`); edPrazo(); return; }
-  openPanel('job',head(id?'JOB':'NOVO JOB',id?COLS.find(c=>c[0]===j.status)[1]:'')+`<div class="sh-body jed" id="jed">
+  openPanel('job',head(id?'JOB':'NOVO JOB',colNome(j.status))+`<div class="sh-body jed" id="jed">
    <input type="text" id="jT" class="jtt" value="${E(j.titulo)}" placeholder="O que é o job?">
    <input type="text" id="jS" class="jst" value="${E(j.sub)}" placeholder="Detalhe (uma linha)">
    <div id="jedP"></div>
@@ -4111,7 +4285,7 @@ $q('#sheet').addEventListener('click',e=>{ if(S.panel!=='job'||!D) return;
     const patch={prazo:D.prazo||null,hora:D.hora||null};
     if(!D.soPrazo){ const t=$q('#jT').value.trim(); if(!t){ toast('Escreve o que é o job.'); $q('#jT').focus(); return; }
       Object.assign(patch,{titulo:t,sub:$q('#jS').value.trim()||null,status:D.status||'fazer',prioridade:D.prioridade||'media',cliente:D.cliente||null,tipo:D.tipo||'OUTRO',checklist:D.checklist,nota:$q('#jN').value.trim()||null,refs:D.refs,varredura:D.varredura}); }
-    const id=D.id; D=null; closePanel(); if(!id&&patch.status) J.col=patch.status; salvar(id,patch,id?'Salvo':'Job criado'); }
+    const id=D.id; D=null; closePanel(); salvar(id,patch,id?'Salvo':'Job criado'); }
 });
 $q('#sheet').addEventListener('input',e=>{ if(e.target.id!=='jH') return; let d=e.target.value.replace(/\D/g,'').slice(0,4); e.target.value=d.length>2?d.slice(0,2)+':'+d.slice(2):d; if(/^([01]\d|2[0-3]):[0-5]\d$/.test(e.target.value)){ D.hora=e.target.value; } });
 function refsUI(){ const r=$q('#jR'); if(!r) return; r.innerHTML=D.refs.map((x,i)=>`<div class="rf"><img src="${E(x.url)}" alt=""><button type="button" data-j="rdel" data-i="${i}" aria-label="Tirar referência">${sv('x',3)}</button></div>`).join('')+`<button type="button" class="rfadd" data-j="radd" aria-label="Adicionar referência">${sv('plus',2.4)}</button>`; }
