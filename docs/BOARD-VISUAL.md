@@ -52,7 +52,7 @@ Roxo `#a78bfa` = ação sua (APROVAR; único roxo com avião) · laranja `#FF9F1
 - **Tela de login:** não mostra nada do board (nem barra, nem linha de dias, nem botões). A linha de dias só existe depois de entrar (classe `app-on` no `body`).
 
 ## 6b. Modo JOBS (celular e PC — nunca esconder no PC)
-- A barra do topo do JOBS é a MESMA do board (classes `.seg`/`.tab`, mesmas medidas): trocar de modo só troca as abas. Nunca uma barra própria maior.
+- A barra do topo do JOBS é a MESMA do board (classes `.seg`/`.tab`, mesmas medidas): trocar de modo só troca as abas pelo botão FILTRO. Nunca uma barra própria maior.
 - No lugar das abas: botão FILTRO (38 px, vidro ciano, encostado no AU) + LIMPAR vermelho quando tem filtro ligado (celular: só ✕ 38 px). Nada de rótulo parado/sem clique na barra. O `#jseg` no JOBS fica sem fundo e sem contorno.
 - **QUADRO (celular e PC):** caixa do quadro = MESMAS bordas da barra do topo (`width: calc(100% - 28px)`, máx. 1240 px); a 1ª coluna começa na borda esquerda da barra. Nada entre a barra e o quadro (12 px de espaço). Quadro com altura da tela (sem rolar a página); cada coluna rola por dentro. Quando passa da borda: FADE de 40 px no fim (e no começo, depois de rolar) — nunca corte seco, nunca passa da barra.
 - Coluna: 290 px no PC (celular: largura do quadro − 34 px, encaixa ao arrastar), raio 20, contorno 1 px branco 10%, fundo escuro com leve tom da cor no topo; faixa do topo 50 px tingida da cor (bolinha 9 px com brilho, nome Cinzel 12 px, contagem 22 px, + e ⋯ = bolinhas 32 px); 12 px entre colunas (10 no celular); 10 px de recheio e 10 px entre cards. + ADICIONAR COLUNA = 230 px × 50, tracejado lilás.

@@ -498,3 +498,15 @@ create table if not exists public.fila_jobs (
 );
 alter table public.fila_jobs enable row level security;
 -- RPCs (security definer, checam fila_ok(p_pin)): fila_jobs_list(p_pin), fila_job_salvar(p_pin, p_job jsonb), fila_job_apagar(p_pin, p_id uuid)
+
+-- ===== fila_jobs_colunas (quadro de colunas do JOBS, estilo Trello) =====
+create table if not exists public.fila_jobs_colunas(
+  id text primary key, nome text not null, cor text not null default '#67e8f9',
+  ordem int not null default 0, concluida boolean not null default false, criado_em timestamptz default now());
+alter table public.fila_jobs_colunas enable row level security;
+-- colunas iniciais: fazer (A FAZER) · andamento (EM ANDAMENTO) · espera (ESPERANDO) · feito (FEITO, concluida=true); novas = 'c_' + 10 hex
+alter table public.fila_jobs add column if not exists ordem int not null default 0; -- posição do card na coluna; fila_jobs.status = id da coluna
+-- RPCs (security definer, checam fila_ok(p_pin)): fila_jobs_quadro(p_pin) -> jsonb {colunas, jobs} (o board usa esta),
+--   fila_job_ordem(p_pin, p_status text, p_ids uuid[]), fila_job_coluna_salvar(p_pin, p_col jsonb),
+--   fila_job_colunas_ordem(p_pin, p_ids text[]), fila_job_coluna_apagar(p_pin, p_id text, p_destino text);
+--   interna: fila_job_conc(status) = coluna conta como concluída. fila_job_salvar/fila_jobs_list usam fila_job_conc no lugar de status='feito'.
