@@ -75,7 +75,7 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 - Capa com selo = frame da cena (do vídeo SEM selo) + selo AU estático MAIS PRA CIMA (o grid corta o meio 3:4), JPG 1080x1920. Vai como imagem separada (`"capa"` no post do `lote.json` → `cover_url`). Sem capa pronta, vale o `capa_ms` (thumb_offset).
 - Vídeo deitado: capa sempre separada.
 - Arte de capa desenhada: NÃO (gasta token), só se o Rubão pedir.
-- **Peça animada NOSSA que tem versão feed (1080x1440) e story (1080x1920):** sobe UM post só, com o vídeo 1080x1920 (REELS + STORY, `destino` NULL) e a CAPA = a ESTÁTICA 1080x1440 da mesma peça (`"capa"` no lote.json), que fica no tamanho certo da grade do perfil. NÃO subir o vídeo 1080x1440 (na tela cheia do Reels ele fica com espaço preto em cima e embaixo) nem um post de story separado.
+- **Peça animada NOSSA que tem versão feed (1080x1440) e story (1080x1920):** sobe UM post só, com o vídeo 1080x1920 (REELS + STORY, `destino` NULL) e a CAPA = a ESTÁTICA 1080x1440 da mesma peça (`"capa"` no lote.json), que fica no tamanho certo da grade do perfil. NÃO subir o vídeo 1080x1440 (na tela cheia do Reels ele fica com espaço preto em cima e embaixo) nem um post de story separado. O arquivo de vídeo NÃO pode ter `STORY_` no nome (o board trava o card em SÓ STORY): renomear pra `REELS_…_1080X1920.mp4`.
 
 ### Legenda
 - **Sempre duas versões, sem perguntar:** CELULAR (máx. 5 hashtags) e PC (~10–11: filme PT + EN, elenco/estúdio, nicho/gênero + #AURUMCinema #CinemaGoiania #Goiania). Mesmo texto, muda só o bloco de hashtags. No board: `legenda_celular` e `legenda_pc` (a publicação usa a `legenda_pc`).
