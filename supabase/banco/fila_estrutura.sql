@@ -510,3 +510,19 @@ alter table public.fila_jobs add column if not exists ordem int not null default
 --   fila_job_ordem(p_pin, p_status text, p_ids uuid[]), fila_job_coluna_salvar(p_pin, p_col jsonb),
 --   fila_job_colunas_ordem(p_pin, p_ids text[]), fila_job_coluna_apagar(p_pin, p_id text, p_destino text);
 --   interna: fila_job_conc(status) = coluna conta como concluída. fila_job_salvar/fila_jobs_list usam fila_job_conc no lugar de status='feito'.
+
+-- v174 (16/12): CAPA DO REELS — ver/trocar a capa (arquivos[0].capa → cover_url) pelo board
+create or replace function public.fila_set_capa(p_pin text, p_id text, p_capa text)
+ returns jsonb language plpgsql security definer set search_path to 'public','extensions' as $f$
+declare a jsonb;
+begin
+  if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode='28000'; end if;
+  if p_capa is not null and p_capa not like 'https://gdtfwmqbvsqtxtccrydv.supabase.co/storage/v1/object/public/fila-posts/%' then raise exception 'capa' using errcode='P0001'; end if;
+  update public.fila_posts
+     set arquivos = case when p_capa is null then arquivos #- '{0,capa}' else jsonb_set(arquivos,'{0,capa}',to_jsonb(p_capa)) end
+   where id=p_id and not postado and coalesce(ig_status,'') not in ('criando','publicado') and jsonb_array_length(arquivos)>0
+   returning arquivos into a;
+  if a is null then raise exception 'travado' using errcode='P0001'; end if;
+  return a;
+end $f$;
+grant execute on function public.fila_set_capa(text,text,text) to anon, authenticated;

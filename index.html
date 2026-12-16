@@ -2208,7 +2208,8 @@ const I={
   x2:'<svg class="mi-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   at:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>',
   chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
-  box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg>',
+  img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>',
+box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg>',
   link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
   mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
   wand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8a9.2 9.2 0 0 0 0 18.4c1.1 0 1.9-.8 1.9-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .9-1.9 1.9-1.9h2.3a4.1 4.1 0 0 0 4.1-4.1c0-4.4-4.1-7.9-9.2-7.9z"/><g fill="currentColor" stroke="none"><circle cx="7.4" cy="11.2" r="1.35"/><circle cx="9" cy="6.9" r="1.35"/><circle cx="13.6" cy="6.3" r="1.35"/><circle cx="17" cy="9.4" r="1.35"/></g></svg>',
@@ -2352,6 +2353,7 @@ function rowHTML(p){
     +(S.copied===p.id?`<span class="pill cp">${I.check} COPIADA</span>`:'')
     +(p.legenda_refazer&&!p.postado?`<span class="pill apr" title="Nova legenda pedida">${I.pen} NOVA LEG.</span>`:'')
     +(p.comprimido&&fs.length?`<span class="pill comp" title="Vídeo comprimido">${I.pkg} COMP.</span>`:'')
+    +(temCapa(p)?(f.capa||p.capa_ms!=null?`<button class="pill capa" data-act="capa" data-id="${esc(p.id)}" title="Capa do Reels (o que aparece na grade)">${I.img} CAPA</button>`:`<button class="pill capa sem" data-act="capa" data-id="${esc(p.id)}" title="Reels sem capa: o Instagram usa um frame">${I.img} SEM CAPA</button>`):'')
     +(p.arquivos_apagados?`<span class="pill" title="Arquivo apagado">${I.trash} APAGADO</span>`:'');
   return `<article class="row glass${S.copied===p.id?' copied':''}${S.erroAberto.has(p.id)&&!p.postado&&p.ig_status==='erro'?' erro-open':''}${p.a_fazer?' rafz':''}${S.sel&&S.sel.has(p.id)?' selon':''}" data-row="${esc(p.id)}">
     ${thumb}
@@ -2838,6 +2840,12 @@ function openSheet(id,mode){
         <div class="dots">${fs.map((_,i)=>`<span class="${i?'':'cur'}"></span>`).join('')}</div><span class="cnt" id="cnt">1/${fs.length}</span>`:slides}</div>
       <div class="sh-acts"><button class="act" data-act="dl" data-id="${esc(p.id)}">${I.dl} ${fs.length>1?'BAIXAR '+fs.length+' LÂMINAS':fs[0]&&fs[0].kind==='video'?'BAIXAR VÍDEO':'BAIXAR POST'}</button>
       <button class="act primary" data-act="copy" data-id="${esc(p.id)}">${I.copy} COPIAR LEGENDA</button></div>`;
+  } else if(mode==='capa'){
+    const f0=fs[0]||{}, cp=f0.capa, trava=p.postado||['criando','publicado'].includes(p.ig_status||'');
+    body=`<div class="cp-w"><div class="cp-img">${cp?`<img src="${esc(cp)}" alt="Capa">`:f0.poster?`<img src="${esc(f0.poster)}" alt="Frame do vídeo">`:''}<span class="cp-tag${cp?'':' fr'}">${cp?'CAPA':'FRAME DO VÍDEO'}</span></div>
+      <div class="cp-txt">${cp?'<b>Essa é a capa do Reels.</b> É o que aparece na grade do perfil.':p.capa_ms!=null?'<b>Sem capa própria.</b> Vai um frame do vídeo (escolhido pela varredura).':'<b>Reels sem capa.</b> O Instagram usa um frame do vídeo e a grade pode cortar as informações.'}<small>Ideal: a estática 1080x1440 da mesma peça.</small></div></div>
+      ${trava?'<div class="capinfo">'+I.clock+'<span>Esse post já está saindo ou saiu: a capa não muda mais.</span></div>':`<input type="file" id="cpF" accept="image/jpeg,image/png,image/webp" hidden data-id="${esc(p.id)}">
+      <div class="sh-acts"><label class="act primary cp-up" for="cpF">${I.up} ${cp?'TROCAR CAPA':'ESCOLHER CAPA'}</label>${cp?`<button class="act" data-act="cptirar" data-id="${esc(p.id)}">${I.x} TIRAR CAPA</button>`:''}</div>`}`;
   } else if(mode==='capedit'){
     body=`<div class="capnote">EDITANDO A LEGENDA${c.cel&&c.pc?' · '+(v==='cel'?'CELULAR':'PC'):''}</div>
       <textarea class="captext capin" id="capin" aria-label="Legenda">${esc(capOf(p))}</textarea>
@@ -3160,6 +3168,19 @@ async function nvArquivos(list){
   S.nv.files=S.nv.files.concat(novos).slice(0,10); if(nvFixo()) S.nv.destino=nvFixo(); nvRender();
   if(novos.some(f=>f.bad)) toast('Tem arquivo acima de 50 MB. Esse não sobe.');
 }
+/* v174: CAPA DO REELS — ver e trocar a capa (cover_url) de um Reels; grava em arquivos[0].capa pela RPC fila_set_capa */
+const temCapa=p=>{ const f=files(p)[0]; return !!f&&f.kind==='video'&&!p.postado&&destFixo(p)!=='story'&&p.destino!=='story'; };
+async function setCapa(id,url){ const p=find(id); if(!p) return; const f=files(p)[0]; if(!f) return; const antes=f.capa;
+  if(url) f.capa=url; else delete f.capa; patchRow(id); if(S.sheet&&S.sheet.id===id) openSheet(id,'capa');
+  try{ await rpc('fila_set_capa',{p_pin:S.pin,p_id:id,p_capa:url}); S.sig=''; toast(url?'Capa trocada':'Capa tirada · vai um frame do vídeo'); }
+  catch(_){ if(antes) f.capa=antes; else delete f.capa; patchRow(id); if(S.sheet&&S.sheet.id===id) openSheet(id,'capa'); toast('Não salvou a capa. Tenta de novo.'); } }
+async function subirCapa(id,file){ if(!file) return; if(!/^image\//.test(file.type)){ toast('Não é imagem. Escolhe JPG ou PNG.'); return; } if(file.size>50*1048576){ toast('Não pode passar de 50 MB.'); return; }
+  const lb=$('#sheet .cp-up'); if(lb){ lb.classList.add('busy'); lb.innerHTML=I.up+' SUBINDO…'; }
+  try{ const ext=(file.type.split('/')[1]||'jpg').replace('jpeg','jpg'), nome='CAPA_'+id.replace(/[^0-9A-Za-z_-]/g,'')+'_'+Date.now().toString(36)+'.'+ext;
+    const sg=await edge({action:'upload_sign',pin:S.pin,nomes:[nome]}), u=sg.urls&&sg.urls[0]; if(!u||u.error) throw new Error('assinatura');
+    await putArquivo(u.signedUrl,file,file.type,()=>{}); await setCapa(id,u.url); }
+  catch(_){ toast('Não subiu a capa. Tenta de novo.'); if(S.sheet&&S.sheet.id===id) openSheet(id,'capa'); } }
+document.addEventListener('change',e=>{ if(e.target.id==='cpF'&&e.target.files&&e.target.files[0]) subirCapa(e.target.dataset.id,e.target.files[0]); });
 function putArquivo(url,blob,type,onp){ return new Promise((ok,ko)=>{ const x=new XMLHttpRequest(); x.open('PUT',url); x.setRequestHeader('Content-Type',type||'application/octet-stream'); x.setRequestHeader('x-upsert','true');
   x.upload.onprogress=e=>{ if(e.lengthComputable) onp(e.loaded); }; x.onload=()=>x.status<300?ok():ko(new Error('upload '+x.status)); x.onerror=()=>ko(new Error('rede')); x.send(blob); }); }
 async function nvSubir(){
@@ -3378,6 +3399,8 @@ document.addEventListener('click',e=>{
   else if(a==='rodar') rodarVarredura();
   else if(a==='rclear') excluirTodasResv();
   else if(a==='open') openSheet(id,'media');
+  else if(a==='capa') openSheet(id,'capa');
+  else if(a==='cptirar') confirmar('TIRAR A CAPA?','O Reels volta a usar um frame do vídeo como capa.','TIRAR',()=>setCapa(id,null),true);
   else if(a==='fclose') closeFilterSheet();
   else if(a==='day') openSheet(id,'day');
   else if(a==='editar') openSheet(id,'edit');
@@ -4080,6 +4103,20 @@ body.jdrag #jboard{scroll-snap-type:none!important}
 .gd-head .gd-s{flex:1;min-width:0;font:600 11px/1.3 Inter,system-ui,sans-serif;color:rgba(234,252,255,.6);white-space:nowrap}
 .gd-head .gd-ch{font-size:22px;line-height:1;color:#67e8f9;transition:transform .25s cubic-bezier(.22,1,.36,1)}
 .gd-head.on-gd .gd-ch{transform:rotate(90deg)}
+/* v174: CAPA DO REELS — etiqueta na linha 3 do card (magenta = arte; SEM CAPA laranja-avermelhado = atenção) + pop-up com a capa em 3:4 */
+html body .meta .ml3 .pill.capa{--tc:#FF3FD2;cursor:pointer}
+html body .meta .ml3 .pill.capa.sem{--tc:#FF6B35}
+.cp-w{display:flex;gap:14px;align-items:flex-start}
+.cp-img{position:relative;flex:none;width:46%;max-width:220px;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1px solid rgba(255,63,210,.55);background:#0d0c14;box-shadow:0 0 16px rgba(255,63,210,.22)}
+.cp-img img{display:block;width:100%;height:100%;object-fit:cover}
+.cp-tag{position:absolute;left:8px;top:8px;height:22px;padding:0 8px;display:inline-flex;align-items:center;border-radius:8px;font:800 10px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;color:#fff;border:1px solid #FF3FD2;background:linear-gradient(160deg,rgba(255,63,210,.5),rgba(40,8,32,.85))}
+.cp-tag.fr{border-color:#FF6B35;background:linear-gradient(160deg,rgba(255,107,53,.5),rgba(40,14,6,.85))}
+.cp-txt{flex:1;min-width:0;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.cp-txt b{display:block;color:#fff;margin-bottom:4px}
+.cp-txt small{display:block;margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.55)}
+html body #sheet .sh-acts .act.cp-up{cursor:pointer;color:#fff!important;border:1px solid #ffc2f0!important;background:linear-gradient(160deg,rgba(255,63,210,.82),rgba(160,24,130,.6)),#1a0616!important;box-shadow:0 0 18px rgba(255,63,210,.4),inset 0 1px 0 rgba(255,255,255,.25)!important}
+html body #sheet .sh-acts .act.cp-up svg{color:#fff!important;stroke:#fff!important}
+.cp-up.busy{opacity:.6;pointer-events:none}
 </style>
 <script>
 (function(){
