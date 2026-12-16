@@ -2443,6 +2443,7 @@ function render(){
   else { items=filtrar(pend,'pend').slice().sort(ordemDia); /* v172: PENDENTES por DIA + HORÁRIO (igual aos APROVADOS); sem dia no fim, sem horário no fim do dia */
     let ea=''; try{ ea=envHTML(); }catch(_){}
     if(!items.length){ list.innerHTML=ea+(ea&&!S.posts.length?'':!S.posts.length?emptyHTML('FILA VAZIA','O próximo lote com selo AU entra aqui.'):!pend.length?emptyHTML('TUDO POSTADO','O próximo lote entra aqui assim que ficar pronto.'):emptyHTML('NADA NESSE DIA','Nenhum post pendente marcado pra esse dia.')); return; }
+    if(!filtrado){ const com=items.filter(p=>p.dia), sem=items.filter(p=>!p.dia); if(sem.length){ list.innerHTML=ea+listHTML(com,false)+gdHTML(sem); return; } } /* v173: sem dia = GUARDADOS no fim, recolhido */
     list.innerHTML=ea+listHTML(items,filtrado); return; }
   list.innerHTML=listHTML(items,filtrado);
 }
@@ -2551,8 +2552,18 @@ async function doDownload(id,only,comCopia){
 function pedeApagar(id){ const p=find(id); if(!p) return; const nm=pad(p.num??0)+' · '+(p.filme||p.nome||'Post');
   /* pendente/aprovado apagado sem postar = REJEITADO: só essa peça não volta nas sugestões da varredura (não é padrão de gosto) */
   if(!p.postado&&!p.aprovado&&p.tem_peca&&!p.a_fazer) confirmar('TIRAR ESSE POST?',nm+' · REJEITAR: a peça não volta mais. RESERVA: volta pra aba RESV (dá pra pedir de novo com QUERO ESSA).','REJEITAR',()=>apagar(id),true,{txt:'RESERVA',fn:()=>mandarReserva(id)}); /* v66: MANDAR PRA RESERVA mora aqui (card com 5 botões) */
+  else if(!p.postado&&!p.aprovado&&!p.a_fazer) confirmar('TIRAR ESSE POST?',nm+' · REJEITAR: sai do board. GUARDAR: tira o dia e o horário e vai pro fim de PENDENTES (GUARDADOS); volta quando você escolher um dia.','REJEITAR',()=>apagar(id),true,{txt:'GUARDAR',fn:()=>guardar(id)}); /* v173: post nosso (sem peça da produtora) não tem RESERVA → GUARDAR PRA DEPOIS */
   else if(!p.postado) confirmar('REJEITAR ESSE POST?',nm+' sai do board e essa peça não volta nas sugestões.','REJEITAR',()=>apagar(id),true);
   else confirmar('APAGAR ESSE POST?',nm+' sai do board e os arquivos são apagados.','APAGAR',()=>apagar(id),true); }
+/* v173: GUARDAR PRA DEPOIS — tira dia e horário (RPCs que já existem); sem dia vai pro bloco GUARDADOS no fim de PENDENTES */
+async function guardar(id){ const p=find(id); if(!p) return; const antes={dia:p.dia,hora:p.hora}; p.dia=null; p.hora=null; S.sig=''; render(); renderDays();
+  try{ await rpc('fila_set_dia',{p_pin:S.pin,p_id:id,p_dia:null}); await rpc('fila_set_hora',{p_pin:S.pin,p_id:id,p_hora:null}); }
+  catch(_){ p.dia=antes.dia; p.hora=antes.hora; render(); toast('Não guardou. Tenta de novo.'); load(); return; }
+  toast('Guardado · fica em GUARDADOS no fim de PENDENTES','DESFAZER',async()=>{ const q=find(id); if(!q) return; q.dia=antes.dia; q.hora=antes.hora; S.sig=''; render(); renderDays();
+    try{ if(antes.dia) await rpc('fila_set_dia',{p_pin:S.pin,p_id:id,p_dia:antes.dia}); if(antes.hora) await rpc('fila_set_hora',{p_pin:S.pin,p_id:id,p_hora:antes.hora}); toast('Voltou pro dia dele'); }catch(_){ toast('Não desfez. Escolhe o dia no card.'); load(); } }); }
+S.gdOpen=(()=>{ try{ return localStorage.getItem('fila_gd')==='1'; }catch(_){ return false; } })();
+function gdHTML(sem){ const n=sem.length, op=S.gdOpen;
+  return `<button class="gd-head${op?' on-gd':''}" data-act="gdtog" aria-expanded="${op}"><span class="gd-ic">${I.box}</span><span class="gd-t">GUARDADOS</span><span class="gd-n">${n}</span><span class="gd-s">sem dia</span><span class="gd-ch">›</span></button>${op?listHTML(sem,false):''}`; }
 async function apagar(id){
   const rej=!(find(id)||{}).postado;
   const el=document.querySelector(`[data-row="${CSS.escape(id)}"]`);
@@ -3397,6 +3408,7 @@ document.addEventListener('click',e=>{
   else if(a==='clearall') pedeApagarTudo();
   else if(a==='clearpop'){ closeFilterSheet(); setTimeout(pedeLimpar,180); }
   else if(a==='del') pedeApagar(id);
+  else if(a==='gdtog'){ S.gdOpen=!S.gdOpen; try{ localStorage.setItem('fila_gd',S.gdOpen?'1':'0'); }catch(_){ } S.sig=''; render(); }
   else if(a==='slide'){ const tr=$('#track'); if(tr) tr.scrollBy({left:tr.clientWidth*(+b.dataset.d),behavior:'smooth'}); }
   else if(a==='hora') openSheet(id,'hora');
   else if(a==='hpk'){ hpkSet(b.dataset.ctx,b.dataset.h,b.dataset.id); }
@@ -4059,6 +4071,15 @@ body.jdrag #jboard{scroll-snap-type:none!important}
 .ed-sec i{font-style:normal;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-2);margin-left:6px}
 .ed-rep .chips{margin:0!important;padding:2px 0!important}
 .ed-rep .pn-note{margin:8px 2px 0}
+/* v173: GUARDADOS (pendentes sem dia) — barra no fim de PENDENTES, recolhida; toque abre/fecha */
+.gd-head{grid-column:1/-1;min-width:0;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 16px;margin-top:6px;border-radius:18px;color:#eafcff;text-align:left;
+  border:1px solid rgba(103,232,249,.55);background:linear-gradient(135deg,rgba(103,232,249,.2),rgba(103,232,249,.06)),rgba(14,14,22,.92);box-shadow:0 0 16px rgba(103,232,249,.16),inset 0 1px 0 rgba(255,255,255,.08)}
+.gd-head .gd-ic{display:grid;place-items:center;color:#67e8f9}.gd-head .gd-ic svg{width:18px;height:18px}
+.gd-head .gd-t{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.14em}
+.gd-head .gd-n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:8px;font:800 12px/1 Inter,system-ui,sans-serif;color:#fff;border:1px solid #67e8f9;background:linear-gradient(160deg,rgba(103,232,249,.34),rgba(103,232,249,.12))}
+.gd-head .gd-s{flex:1;min-width:0;font:600 11px/1.3 Inter,system-ui,sans-serif;color:rgba(234,252,255,.6);white-space:nowrap}
+.gd-head .gd-ch{font-size:22px;line-height:1;color:#67e8f9;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.gd-head.on-gd .gd-ch{transform:rotate(90deg)}
 </style>
 <script>
 (function(){
