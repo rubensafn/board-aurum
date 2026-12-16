@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (14/12/2026). O PRINCIPAL é `claude/BOARD-SISTEMA.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
+<!-- CÓPIA de segurança (16/12/2026). O PRINCIPAL é `claude/BOARD-SISTEMA.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
 # BOARD-SISTEMA — o app board.aurumcinema.com.br
 
 **Pra que serve:** como o app do board funciona e como mexer nele — visual, botões, banco, Edge Function, publicação no Instagram.
@@ -72,10 +72,11 @@ Código: GitHub `rubensafn/board-aurum` (a Vercel publica de lá). Regras: este 
 - **Cards:** altura MÍNIMA igual pra todos (276 px celular / 330 px PC) e CRESCEM o quanto precisar — nunca cortar botão/aviso. A prévia da legenda não cresce: 2 linhas no celular / 4 no PC (legenda inteira só no VER LEGENDA). Pílulas (`.meta`) quebram em 2 linhas. Não usar a classe genérica `.on` em botão novo. No máximo 5 botões na fileira.
 
 ## 2. NÃO DESFAZER (conferir antes de mexer)
-- Aviso de baixo no RODAPÉ (não subir). Arrastar pro LADO (esquerda ou direita) some na hora — nunca voltar pra arrastar pra baixo (no iPhone brigava com o puxar da tela).
+- Aviso de baixo no RODAPÉ (não subir). Arrastar pro LADO (esquerda ou direita) some na hora — nunca voltar pra arrastar pra baixo (no iPhone brigava com o puxar da tela). O aviso NÃO esconde o DOCK nem os botões dele (só pop-up e confirmação escondem): escondido pelo aviso, no iPhone às vezes não voltava até atualizar.
+- **PENDENTES em ordem de DIA + HORÁRIO** (igual aos APROVADOS): primeiro o que sai antes; sem horário vai pro fim do dia; SEM DIA vai pro fim da lista. Empate = ordem de subida. Nunca voltar pra ordem de subida.
 - Menu do celular cabe numa linha (botão que expande). Página só rola pra cima/baixo.
 - Card nunca corta conteúdo (cresce inteiro, botões sempre dentro); prévia da legenda curta; no máximo 5 botões na fileira; MANDAR PRA RESERVA fica no pop-up da lixeira (decisão do Rubão — não mudar); texto/ícone nunca sai do botão (TENTAR DE NOVO/MUDAR HORÁRIO 9 px, sem ícone < 375 px).
-- Nada dentro dos pop-ups encolhe quando o conteúdo cresce: o pop-up rola.
+- Nada dentro dos pop-ups encolhe quando o conteúdo cresce: o pop-up rola. Pop-up SÓ rola pra cima/baixo, nunca arrasta pro lado (`.sh-body` com `overflow-x:hidden` + `touch-action:pan-y`; `.sheet` com `overflow-x:clip`) — o iPhone deixava o conteúdo do + NOVO POST sair pro lado.
 - Pop-ups respeitam a barra do iPhone no modo app (`env(safe-area-inset-*)`). Neon dos botões do card não é cortado (`.row .info{overflow:visible}`).
 - Erro "NÃO POSTOU" com LER/FECHAR que expande o card. Data da PRODUTORA visível no celular (pílula PROD rosa coral com claquete).
 - Puxar pra atualizar (bolinha ciano). Ícone do app = AU do tamanho do Cortesias, sem brilho interno.
@@ -114,6 +115,8 @@ Código: GitHub `rubensafn/board-aurum` (a Vercel publica de lá). Regras: este 
   - Card da série: fileira de pílulas por dia com o status (laranja pendente · roxo aprovado · verde postado · vermelho erro); APROVAR OS N DIAS (roxo, confirmação; mesma regra do aprovar em lote) — no APROV vira DESAPROVAR OS N DIAS; no pé VER DIAS (ciano) + EDITAR (lápis) + lixeira que rejeita a série inteira. Botões no pé (sem meio vazio).
   - ÁLBUM: contorno NEON em degradê SEMPRE; fechado mostra 2 folhas empilhadas atrás; aberto = CASCATA de cartas (cada dia com contorno inteiro, nunca a linha só na esquerda, encaixado ~16 px ATRÁS do de cima). VER DIAS = saem da pilha em cascata; FECHAR = voltam (animação só no toque, não repete no recarregar de 30 s). PC: VER DIAS abre um POP-UP largo com os dias em 2 colunas (pílulas com horário `01/12 · 09:00`) — nunca expande na lista.
   - EDITAR: pop-up com a grade de horário (✕/✓ no pé) que muda o horário de TODOS os dias + chips de 14 dias pra pôr/tirar dia. Dia novo = cópia dos arquivos (o celular baixa e sobe de novo, `fila_novo_post` + `fila_set_serie`), entra PENDENTE; dia tirado = rejeitado (`fila_apagar`, com confirmação). Contorno do selecionado (grade e chips) fica NO botão (`position:relative`).
+  - **STORY SOLTO VIRA SÉRIE:** no pop-up de DIA + HORÁRIO (o EDITAR) de um story sem série (não postado, sem A FAZER), aparece REPETIR EM MAIS DIAS com os chips dos próximos 14 dias (sem o dia escolhido). O resumo mostra `POSTA <dia> ÀS <hora> + N DIAS`. No ✓: grava dia/hora do post, liga ele a uma série nova (`fila_set_serie`) e cria uma cópia por dia marcado (igual ao EDITAR da série), no mesmo horário, em PENDENTES. Dia que falhar avisa e dá pra pôr de novo pelo EDITAR da série.
+  - Conversa/varredura sobem story em vários dias pelo `fila_push.py` com `dias` + `nums` (BOARD-VARREDURA, Subir no board).
 - **RESV — QUERO ESSA com pedido de alteração:** QUERO ESSA continua 1 toque. Fileira de baixo do card da RESV = Instagram (ciano) · PEDIR ALTERAÇÃO (paleta magenta cheia, igual ao PEDIR AJUSTE do PENDENTES, SEMPRE visível) · lixeira. A paleta abre o pop-up "O QUE MUDAR NA PEÇA?" (texto ou microfone) → salvar grava o pedido e JÁ MARCA o QUERO ESSA. O pedido aparece no card num box magenta (toque = editar); TIRAR PEDIDO limpa; desmarcar o QUERO também limpa.
 - **PEDIR AJUSTE (PENDENTES)** tem microfone no campo, igual ao + NOVO POST.
 - Troca de aba rápida (animação 90 + 200 ms). PEND/APROV/POST NÃO consultam o banco ao trocar (a lista já está no celular); só RESV busca. RESV tem filtro por dia = data em que a PRODUTORA postou (`postado_distribuidora`, conta local).

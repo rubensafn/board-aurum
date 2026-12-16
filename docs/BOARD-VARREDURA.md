@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (04/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
+<!-- CÓPIA de segurança (16/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
 # BOARD-VARREDURA — o que escolher, quando postar e como subir no board
 
 **Pra que serve:** regras da postagem do @aurum.cinema pelo board — a varredura das produtoras (nuvem) e a tarefa das artes do PC. Também vale quando uma conversa sobe post no board.
@@ -154,9 +154,10 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 1. `lote.json`: `{"lote":"DD-MM","posts":[{"num","nome","filme","tipo":"POST"|"CARROSSEL"|"VIDEO","legenda_celular","legenda_pc","comprimido","capa"?,"files":["/caminho"]}]}`. Lote = data de hoje.
 2. `FILA_TOKEN=<FILA_TOKEN> python3 fila_push.py lote.json` — script `claude/fila-de-posts/fila_push.py` do projeto (ler com a ferramenta Projects e salvar como fila_push.py; não precisa do GitHub). Precisa de ffmpeg/ffprobe. O FILA_TOKEN fica no texto das 2 tarefas agendadas e, pras conversas, em `claude/CHAVES-BOARD.md` do projeto (nunca no GitHub nem em outro doc).
 3. **Número do post = o MENOR número livre:** `select public.fila_num_livre('<lote>')` (pula os usados por posts no board — pendente/aprovado de qualquer lote — e TODOS os já usados no lote de hoje, inclusive postados). Vários posts na mesma rodada: pegar o livre, e pro próximo pular os que você já reservou nesta rodada. O id fica `<lote>_<num>`.
+3a. **Story em VÁRIOS DIAS (série):** no post do `lote.json`, `"dias":["AAAA-MM-DD",…]` + `"nums":[n1,n2,…]` (um número livre por dia, mesma ordem, regra do item 3) + `"hora":"HH:MM"` (opcional). O push sobe UMA cópia dos arquivos por dia (id e pasta próprios), cada uma com o seu dia/hora, e no fim imprime o SQL pra ligar os dias (`serie` + `destino='story'`) — rodar esse SQL logo depois. No board vira UM card de série.
 3b. **Peça com versão FEED + STORY (feita por nós):** subir em PAR, com números seguidos — o FEED (com legenda) e logo embaixo o STORY correspondente (sem legenda, `destino='story'`) —, nunca todos os feeds e depois todos os stories. O Rubão aprova os dois juntos.
 4. Só posts NOVOS — nunca reenviar id existente (exceto PEDIR AJUSTE, troca e alteração de arte: mesmo lote + num + nome = substitui).
-5. Depois, por SQL e só em não aprovados (o push não manda): `dia`, `hora` (texto SEMPRE `'HH:MM'`, sem segundos — `'19:00'`, nunca `'19:00:00'`: com segundos o board não acha o horário na tabela e some a % e a cor), `capa_ms`, `aviso`, `destino` fixo quando o formato manda (BOARD-ARTES: feed / story / NULL pro Reels até 60 s); `dur` vai no json do vídeo.
+5. Depois, por SQL e só em não aprovados (o push só manda dia/hora no story em vários dias, item 3a): `dia`, `hora` (texto SEMPRE `'HH:MM'`, sem segundos — `'19:00'`, nunca `'19:00:00'`: com segundos o board não acha o horário na tabela e some a % e a cor), `capa_ms`, `aviso`, `destino` fixo quando o formato manda (BOARD-ARTES: feed / story / NULL pro Reels até 60 s); `dur` vai no json do vídeo.
 6. Marcar em `fila_vistos`: `baixado` com o post_id (todo post avaliado TEM que ser gravado: filme, conta, permalink, caption curta, `postado_distribuidora`, `motivo` quando pulado).
 7. Arquivo maior que 50 MB: cópia de ~46 MB com `"comprimido": true`.
 

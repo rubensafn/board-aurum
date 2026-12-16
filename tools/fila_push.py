@@ -11,7 +11,11 @@ lote.json = {"lote": "11-11", "posts": [
 
 - "capa": "/caminho/capa.jpg" (opcional, no post de vídeo) = capa do Reels pronta com selo AU; vai como cover_url.
 - Cada arquivo até 50 MB (limite do plano grátis). Carrossel = vários arquivos no mesmo post, na ordem.
-- Dia e "postado" não são enviados: quem define é o Rubão no app.
+- Dia e "postado" não são enviados: quem define é o Rubão no app (o dia/hora vão por SQL depois, ver BOARD-VARREDURA).
+- STORY EM VÁRIOS DIAS (série): no post, "dias": ["AAAA-MM-DD", ...] + "nums": [n1, n2, ...] (um número livre por dia,
+  mesma ordem) + "hora": "HH:MM" (opcional). Sobe UMA cópia dos arquivos por dia (pasta própria de cada id, a limpeza
+  de um dia não apaga o outro), cada uma com o seu dia/hora. No fim imprime a chave da série e o SQL pra ligar os dias
+  (serie + destino='story'), que tem que ser rodado.
 - ALTERAÇÃO (14/11): cada post tem pasta FIXA no bucket (<lote>/<lote>_<num>/). Subir de novo o mesmo
   lote+num SOBRESCREVE os arquivos da versão anterior (x-upsert) e substitui o post. Não cria post nem
   arquivo duplicado. Manter o MESMO nome de arquivo entre versões. A URL leva ?v=<hora> pra não mostrar
@@ -51,12 +55,32 @@ def dims(f):
         return None, None
 
 
+def expande(posts):
+    """story com "dias" vira um post por dia (cada um com o seu num, dia e hora)."""
+    out, series = [], []
+    for p in posts:
+        dias = p.get("dias") or []
+        if not dias:
+            out.append(p); continue
+        nums = p.get("nums") or []
+        if len(nums) != len(dias):
+            sys.exit(f"{p.get('nome')}: \"dias\" e \"nums\" precisam ter o mesmo tamanho (um número livre por dia)")
+        ids = []
+        for d, n in zip(dias, nums):
+            q = {k: v for k, v in p.items() if k not in ("dias", "nums")}
+            q.update(num=n, dia=d)
+            out.append(q); ids.append(n)
+        series.append((p.get("nome") or "", ids))
+    return out, series
+
+
 def main():
     token = os.environ.get("FILA_TOKEN") or sys.exit("defina FILA_TOKEN")
     spec = json.load(open(sys.argv[1]))
     lote = spec["lote"]
     rows = []
-    for p in spec["posts"]:
+    posts, series = expande(spec["posts"])
+    for p in posts:
         pid = f"{lote}_{int(p['num']):02d}"
         folder = f"{lote}/{pid}"  # pasta fixa por post: versão nova sobrescreve a antiga
         arquivos = []
@@ -85,9 +109,16 @@ def main():
             print("ok", os.path.basename(f), f"{size/1048576:.1f} MB")
         row = {k: p[k] for k in ("num", "nome", "filme", "tipo", "legenda_celular", "legenda_pc") if k in p}
         row.update(id=pid, lote=lote.replace("-", "."), comprimido=bool(p.get("comprimido")), arquivos=arquivos)
+        for k in ("dia", "hora"):  # o servidor só grava se o post ainda não tem e não foi aprovado
+            if p.get(k): row[k] = p[k]
         rows.append(row)
     res = call({"action": "upsert", "token": token, "posts": rows})
     print("fila:", res)
+    for nome, nums in series:
+        chave = "S" + format(int(time.time() * 1000), "x")
+        ids = ", ".join(f"'{lote}_{int(n):02d}'" for n in nums)
+        print(f"SÉRIE {nome} ({len(nums)} dias) -> rodar:\n  update public.fila_posts set serie='{chave}', destino='story' where id in ({ids});")
+        time.sleep(0.002)
 
 
 if __name__ == "__main__":
