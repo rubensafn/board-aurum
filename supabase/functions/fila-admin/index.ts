@@ -4,6 +4,7 @@
 // Erro do Instagram: tenta de novo 1x sozinho; se falhar de novo, marca erro e avisa o Rubão no celular (ntfy, fila_config.notify_url).
 // + NOVO POST (upload_sign, senha da fila) e aba FILMES (filmes: puxa do aurumcinema.com.br só quando o Rubão abre a aba).
 // aba RESV (reservas: miniaturas só quando o Rubão abre a aba; não grava nada).
+// v24: limpeza nunca apaga arquivo usado pela BIBLIOTECA ou por post vivo (cópias usam os mesmos arquivos).
 // PRODUTORAS (v22/v23): conta_check confere um @ novo da lista fila_contas; conta_preview confere ao vivo o @ digitado (não grava).
 // SÓ mexe nas tabelas fila_posts, fila_filmes e fila_contas (+ fila_vistos pelas RPCs da aba RESV), na fila_config (chaves meta_*/cron_key/notify_url/horarios) e no bucket fila-posts. Nunca tocar no SISTEMA DE CORTESIAS (mesmo projeto).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
@@ -28,6 +29,18 @@ const toPath = (u: unknown): string | null => {
   return p && !p.includes("..") && !p.startsWith("/") && !p.startsWith("http") ? decodeURIComponent(p) : null;
 };
 
+
+// v24 (17/12): BIBLIOTECA — uma cópia usa os MESMOS arquivos do post da biblioteca. Arquivo só sai do storage se NENHUM post "vivo" usa:
+// vivo = na biblioteca (não arquivado) OU ainda não postado (pendente/aprovado, não arquivado) OU postado há menos de DIAS_LIMPEZA dias.
+async function emUso(sb: any, foraId?: string): Promise<Set<string>> {
+  const limite = new Date(Date.now() - DIAS_LIMPEZA * 864e5).toISOString();
+  const { data, error } = await sb.from("fila_posts").select("id, arquivos")
+    .eq("arquivado", false).or(`biblioteca.eq.true,postado.eq.false,postado_em.gte."${limite}"`);
+  if (error) throw new Error(error.message);
+  const s = new Set<string>();
+  for (const r of data ?? []) { if (r.id === foraId) continue; for (const a of (r.arquivos ?? []) as any[]) for (const v of [a?.path, a?.url, a?.poster, a?.capa]) { const p = toPath(v); if (p) s.add(p); } }
+  return s;
+}
 
 // ---------- TABELA DE HORÁRIOS AO VIVO (plano 25/11) ----------
 // Roda 1x/dia dentro do cleanup do pg_cron (cron_key) — NUNCA com a senha do board (senão chamaria a Meta a cada abertura).
@@ -371,7 +384,8 @@ Deno.serve(async (req) => {
     if (error) return json({ error: error.message }, 500);
     if (!row) return json({ ok: true, apagados: 0 });
     const paths = new Set<string>();
-    for (const a of (row.arquivos ?? []) as any[]) for (const v of [a?.path, a?.url, a?.poster, a?.capa]) { const p = toPath(v); if (p) paths.add(p); }
+    let usados: Set<string>; try { usados = await emUso(sb, body.id); } catch (e) { return json({ error: String((e as Error).message) }, 500); }
+    for (const a of (row.arquivos ?? []) as any[]) for (const v of [a?.path, a?.url, a?.poster, a?.capa]) { const p = toPath(v); if (p && !usados.has(p)) paths.add(p); }
     if (paths.size) {
       const { error: e2 } = await sb.storage.from(BUCKET).remove([...paths]);
       if (e2) return json({ error: e2.message }, 500);
@@ -505,10 +519,11 @@ Deno.serve(async (req) => {
     const { data: rows, error } = await sb.from("fila_posts").select("id, arquivos")
       .eq("arquivos_apagados", false).or(`and(postado.eq.true,postado_em.lt."${limite}"),arquivado.eq.true`);
     if (error) return json({ error: error.message }, 500);
+    let usados: Set<string>; try { usados = await emUso(sb); } catch (e) { return json({ error: String((e as Error).message) }, 500); } // v24: nunca apaga arquivo que a BIBLIOTECA ou um post vivo usa
     let apagados = 0;
     for (const r of rows ?? []) {
       const paths = new Set<string>();
-      for (const a of (r.arquivos ?? []) as any[]) for (const v of [a?.path, a?.poster, a?.capa]) { const p = toPath(v); if (p) paths.add(p); }
+      for (const a of (r.arquivos ?? []) as any[]) for (const v of [a?.path, a?.poster, a?.capa]) { const p = toPath(v); if (p && !usados.has(p)) paths.add(p); }
       if (paths.size) {
         const { error: e2 } = await sb.storage.from(BUCKET).remove([...paths]);
         if (e2) continue;

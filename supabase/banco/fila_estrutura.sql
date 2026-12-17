@@ -526,3 +526,51 @@ begin
   return a;
 end $f$;
 grant execute on function public.fila_set_capa(text,text,text) to anon, authenticated;
+
+-- v175 (17/12): BIBLIOTECA (post nosso que repete) — colunas + funções. A cópia usa os MESMOS arquivos; a limpeza (edge v24) não apaga arquivo usado pela biblioteca ou por post vivo.
+alter table public.fila_posts add column if not exists biblioteca boolean not null default false,
+  add column if not exists usos integer not null default 0,
+  add column if not exists usado_em timestamptz,
+  add column if not exists biblioteca_de text;
+create or replace function public.fila_num_livre(p_lote text) returns integer language sql stable security definer set search_path to 'public' as $function$
+  select min(n)::int from generate_series(1, 1000) n
+  where not exists (select 1 from public.fila_posts f where f.num = n and ((not f.arquivado and not f.postado and not f.biblioteca) or f.lote = p_lote or replace(f.lote,'.','-') = replace(p_lote,'.','-')));
+$function$;
+create or replace function public.fila_biblioteca_por(p_pin text, p_id text) returns text language plpgsql security definer set search_path to 'public','extensions' as $f$
+declare r public.fila_posts; v_lote text := to_char(now() at time zone 'America/Sao_Paulo','DD.MM'); v_id text;
+begin
+  if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode='28000'; end if;
+  select * into r from public.fila_posts where id=p_id;
+  if r.id is null or r.arquivado or r.biblioteca then raise exception 'post' using errcode='P0001'; end if;
+  if exists(select 1 from public.fila_vistos v where v.post_id=p_id) then raise exception 'produtora' using errcode='P0001'; end if;
+  if r.arquivos_apagados or coalesce(r.ig_status,'')='criando' then raise exception 'arquivos' using errcode='P0001'; end if;
+  if not r.postado and not r.aprovado and coalesce(r.ig_status,'')='' then
+    update public.fila_posts set biblioteca=true, dia=null, hora=null where id=p_id;
+    return p_id;
+  end if;
+  v_id := replace(v_lote,'.','-') || '_B' || to_char(clock_timestamp(),'HH24MISSMS');
+  insert into public.fila_posts(id, num, nome, filme, tipo, lote, legenda_celular, legenda_pc, arquivos, destino, capa_ms, aviso, manual, subido, biblioteca, biblioteca_de)
+  values (v_id, r.num, r.nome, r.filme, r.tipo, v_lote, r.legenda_celular, r.legenda_pc, r.arquivos, r.destino, r.capa_ms, r.aviso, r.manual, true, true, p_id);
+  return v_id;
+end $f$;
+create or replace function public.fila_biblioteca_usar(p_pin text, p_id text, p_dia date, p_hora text, p_destino text) returns text language plpgsql security definer set search_path to 'public','extensions' as $f$
+declare r public.fila_posts; v_lote text := to_char(now() at time zone 'America/Sao_Paulo','DD.MM'); v_id text; v_num int;
+begin
+  if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode='28000'; end if;
+  if p_destino not in ('feed','story','feed_story') then raise exception 'destino' using errcode='P0001'; end if;
+  if p_hora is not null and p_hora !~ '^([01]\d|2[0-3]):[0-5]\d$' then raise exception 'hora' using errcode='P0001'; end if;
+  select * into r from public.fila_posts where id=p_id and biblioteca and not arquivado;
+  if r.id is null then raise exception 'biblioteca' using errcode='P0001'; end if;
+  v_num := public.fila_num_livre(v_lote);
+  v_id := replace(v_lote,'.','-') || '_U' || to_char(clock_timestamp(),'HH24MISSMS');
+  insert into public.fila_posts(id, num, nome, filme, tipo, lote, legenda_celular, legenda_pc, arquivos, destino, dia, hora, capa_ms, aviso, manual, subido, biblioteca_de)
+  values (v_id, v_num, r.nome, r.filme, r.tipo, v_lote, r.legenda_celular, r.legenda_pc, r.arquivos, p_destino, p_dia, p_hora, r.capa_ms, r.aviso, r.manual, true, p_id);
+  update public.fila_posts set usos=usos+1, usado_em=now() where id=p_id;
+  return v_id;
+end $f$;
+create or replace function public.fila_biblioteca_tirar(p_pin text, p_id text) returns void language plpgsql security definer set search_path to 'public','extensions' as $f$
+begin
+  if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode='28000'; end if;
+  update public.fila_posts set arquivado=true, arquivado_em=now() where id=p_id and biblioteca and not arquivado;
+end $f$;
+grant execute on function public.fila_biblioteca_por(text,text), public.fila_biblioteca_usar(text,text,date,text,text), public.fila_biblioteca_tirar(text,text) to anon, authenticated;
