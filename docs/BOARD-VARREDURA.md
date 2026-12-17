@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (16/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
+<!-- CÓPIA de segurança (17/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
 # BOARD-VARREDURA — o que escolher, quando postar e como subir no board
 
 **Pra que serve:** regras da postagem do @aurum.cinema pelo board — a varredura das produtoras (nuvem) e a tarefa das artes do PC. Também vale quando uma conversa sobe post no board.
@@ -111,7 +111,8 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 ### Banco
 - Supabase gdtfwmqbvsqtxtccrydv — MESMO banco do sistema de CORTESIAS: nunca tocar nas tabelas delas.
 - As tarefas só mexem em `fila_posts`, `fila_vistos` e `fila_contas` (nesta, só `status`/`sugerido`/`nota` e a sugestão automática). Nunca pg_cron, Edge Functions ou estrutura do banco. Nada de consulta periódica.
-- Ao olhar PENDENTES/APROVADOS: sempre `not arquivado`. Pra "já foi postado": contar TAMBÉM os arquivados.
+- Ao olhar PENDENTES/APROVADOS: sempre `not arquivado and not biblioteca`. Pra "já foi postado": contar TAMBÉM os arquivados.
+- **BIBLIOTECA (`biblioteca=true`) e GUARDADOS (pendente sem dia):** são do Rubão. A varredura nunca mexe, nunca conta no "todo filme todo dia" nem no peso por filme, não troca, não avisa texto vencido. Cópia de biblioteca (`biblioteca_de` preenchido) é post normal.
 
 ## 2. NÃO DESFAZER
 - Peça boa nunca é pulada; preferência é PENDENTES; reserva só pro excesso.

@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (16/12/2026). O PRINCIPAL é `claude/BOARD-VISUAL.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
+<!-- CÓPIA de segurança (17/12/2026). O PRINCIPAL é `claude/BOARD-VISUAL.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
 # BOARD-VISUAL — padrão visual do board (LER ANTES DE QUALQUER COISA VISUAL)
 
 **Pra que serve:** as MEDIDAS e RECEITAS fixas do visual do board.aurumcinema.com.br. Tudo que o Rubão já definiu e não pode ser pedido de novo. Vale pra QUALQUER elemento novo: pop-up, painel que cresce, gaveta, modal, nova sessão, botão, pílula, etiqueta, linha de lista.
@@ -36,6 +36,11 @@ Detalhes da AGENDA (card aberto) = as MESMAS 3 linhas do card, em pílulas de 24
 
 ## 3. PÍLULA PADRÃO (receita)
 Fundo tingido da cor (degradê 34% → 12%), contorno 1 px na cor, brilho leve, DADO PRINCIPAL em BRANCO, ícone e complemento na cor do contorno. Nunca texto colorido em fundo escuro, nunca fundo cheio/forte, nunca bolinha redonda. Contorno é `border` (nunca anel de `box-shadow`). Vale pra: DIA, FORMATO, HORÁRIO, PROD, ⏱ e TODAS as etiquetas (A FAZER ciano · VOCÊ laranja · SEU POST azul · SELO AU/NOVA LEG./SAI roxo · NO AR verde · ERRO vermelho · COPIADA amarelo · COMP. verde-água · APAGADO cinza) e o STATUS (PENDENTE laranja · APROVADO roxo · POSTADO verde · ERRO vermelho). Referência de estilos: GitHub `docs/referencias/pilulas-estilos.md`.
+
+## 3b. Blocos do fim de PENDENTES e pílula REELS/STORY
+- GUARDADOS e BIBLIOTECA = barra 52 px, raio 18, largura toda da lista: ícone + título Cinzel 13 px + contagem (pílula 24 px) + texto curto + › que gira 90° aberto. GUARDADOS ciano (caixa), BIBLIOTECA magenta `#FF3FD2` (livro). Botão USAR = largura do APROVAR, vidro magenta.
+- REELS | STORY = 2 botões colados de 24 px (raio 8 só nas pontas), REELS ciano `#67e8f9`, STORY magenta `#FF3FD2`, receita da pílula padrão; desligado = cinza tracejado, palavra riscada, ✕.
+- Chip selecionado dentro de pop-up (`.chip.on`) precisa `position:relative` no próprio chip (sem isso o contorno vira uma elipse do tamanho do pop-up).
 
 ## 4. Cores fixas
 Roxo `#a78bfa` = ação sua (APROVAR; único roxo com avião) · laranja `#FF9F1C` = PENDENTE/HOJE/voltar · laranja-avermelhado `#FF6B35` = atenção · vermelho `#FF3B3B` = apagar/erro/fechar · verde `#4ade80` = ok · ciano `#67e8f9` = info/baixar · magenta `#FF3FD2` = arte. Receita de vidro com texto CLARO; nunca amarelo com texto preto; dourado evitado.
