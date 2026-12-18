@@ -4304,6 +4304,30 @@ body.aupick-on #auPick button.ap-fila{transition-delay:.05s,.05s,0s,0s,0s}body.a
 #auPick button.ap-fila.hov{border-color:#fff!important;background:linear-gradient(160deg,rgba(236,72,153,.78),rgba(168,85,247,.45))!important;box-shadow:0 0 22px rgba(217,70,239,.75)}
 #auPick button.ap-jobs.hov{border-color:#fff!important;background:linear-gradient(160deg,rgba(255,170,40,.78),rgba(255,92,0,.45))!important;box-shadow:0 0 22px rgba(255,140,0,.75)}
 #auPick button.esc{scale:.97}
+
+/* v178: JOBS ganha cor própria = AZUL ELÉTRICO (ciano → azul); o laranja saiu dos JOBS. FILA continua rosa → roxo. */
+:root{--jA:rgba(34,211,238,.92);--jB:rgba(37,99,235,.68);--jBg:#03101f;--jL:#bae6fd;--jG:56,189,248}
+.msw.is-jobs .msw-th{background:linear-gradient(160deg,var(--jA),var(--jB)),var(--jBg)!important;box-shadow:0 0 0 1px var(--jL),0 0 14px rgba(var(--jG),.65),inset 0 1px 0 rgba(255,255,255,.3)!important}
+#auPick button.ap-jobs{border-color:rgba(186,230,253,.55)!important;background:linear-gradient(160deg,rgba(34,211,238,.24),rgba(37,99,235,.08))!important}
+#auPick button.ap-jobs .ap-ic{background:linear-gradient(160deg,var(--jA),var(--jB)),var(--jBg)!important;box-shadow:0 0 0 1px var(--jL),0 0 10px rgba(var(--jG),.55)!important}
+#auPick button.ap-jobs.on{border-color:var(--jL)!important;background:linear-gradient(160deg,rgba(34,211,238,.5),rgba(37,99,235,.22))!important;box-shadow:0 0 14px rgba(var(--jG),.5)!important}
+#auPick button.ap-jobs.hov{border-color:#fff!important;background:linear-gradient(160deg,rgba(34,211,238,.78),rgba(37,99,235,.5))!important;box-shadow:0 0 22px rgba(var(--jG),.8)!important}
+/* v178: CHAVE EM PÉ (celular, e PC quando a barra vira menu): embaixo da alça do DOCK, fora do menu. Em cima JOBS, embaixo FILA; bolinha arrasta pra cima/baixo ou toca. */
+#vsw{display:none}
+@media (max-width:759px){body.app-on #vsw{display:flex}}
+@media (min-width:760px){body.app-on.top-menu #vsw{display:flex}}
+#vsw{position:fixed;z-index:45;right:8px;bottom:calc(40vh - 191px);flex-direction:column;width:42px;height:94px;padding:4px;box-sizing:border-box;border-radius:999px;border:1px solid transparent;background:linear-gradient(#0c0814,#0c0814) padding-box,linear-gradient(180deg,#67e8f9,#c084fc 50%,#f472b6) border-box;box-shadow:0 0 14px rgba(192,132,252,.35),0 10px 26px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);touch-action:none;-webkit-touch-callout:none;cursor:pointer;isolation:isolate;transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+#vsw .vsw-th{position:absolute;z-index:0;left:4px;right:4px;top:4px;height:42px;border-radius:999px;background:linear-gradient(160deg,rgba(236,72,153,.92),rgba(168,85,247,.66)),#14061a;box-shadow:0 0 0 1px #f5d0fe,0 0 14px rgba(217,70,239,.6),inset 0 1px 0 rgba(255,255,255,.3);transform:translateY(42px);transition:transform .34s cubic-bezier(.22,1,.36,1),background .34s,box-shadow .34s}
+#vsw.is-jobs .vsw-th{transform:translateY(0);background:linear-gradient(160deg,var(--jA),var(--jB)),var(--jBg);box-shadow:0 0 0 1px var(--jL),0 0 14px rgba(var(--jG),.65),inset 0 1px 0 rgba(255,255,255,.3)}
+#vsw.arrasta .vsw-th{transition:background .34s,box-shadow .34s;scale:1.06}
+#vsw .vsw-o{position:relative;z-index:1;flex:1 1 0;display:grid;place-items:center;color:rgba(255,255,255,.45);transition:color .3s}
+#vsw .vsw-o svg{width:18px;height:18px}
+#vsw:not(.is-jobs) .o-fila,#vsw.is-jobs .o-jobs{color:#fff}
+#vsw:not(.is-jobs) .o-fila svg,#vsw.is-jobs .o-jobs svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.6))}
+#vsw .vsw-o em{position:absolute;top:-1px;left:-9px;display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;font:800 9px/1 Inter,system-ui,sans-serif;font-style:normal;color:#fff;background:linear-gradient(160deg,#FF6B35,#c2410c);border:1px solid #ffd2bf}
+#vsw .vsw-o em[hidden]{display:none}
+body.dock-on #vsw{transform:translateY(14px)}
+body:has(.sheet.open) #vsw,body:has(.cfm.show) #vsw,body.menu-on #vsw,body.aupick-on #vsw,body.sel-on #vsw{opacity:0;pointer-events:none}
 </style>
 <script>
 (function(){
@@ -4454,7 +4478,8 @@ function setKey(){ const j=on(), np=(($q('#c-pend')||{}).textContent||'').trim()
 const bdg=v=>v&&v!=='0'&&v!=='·'?`<b class="mdb">${E(String(v))}</b>`:'';
 /* v177: troca FILA ↔ JOBS vira CHAVE (estilo tema claro/escuro): bolinha colorida desliza entre FILA (rosa → roxo) e JOBS (laranja). Celular = 1º item do menu; PC = chave só-ícone na barra do topo. Segurar o AU = seletor (arrastar o dedo escolhe). */
 const mkSw=(el,pc)=>{ el.classList.add('msw'); el.setAttribute('role','switch'); el.innerHTML=`<i class="msw-th" aria-hidden="true"></i><span class="msw-o o-fila">${sv('posts',2.2)}<span>FILA</span><em></em></span><span class="msw-o o-jobs">${sv('kanban',2.2)}<span>JOBS</span><em></em></span>`; };
-const mmM=document.createElement('button'); mmM.id='mmModo'; mmM.type='button'; mmM.className='hbtn hmodo'; mkSw(mmM); const mmEl=$q('#mmenu'); if(mmEl) mmEl.insertBefore(mmM,mmEl.firstChild);
+/* v178: no celular a chave saiu do menu → CHAVE EM PÉ na tela, embaixo da alça do DOCK (em cima JOBS, embaixo FILA; arrasta a bolinha ou toca) */
+const mmM=document.createElement('div'); mmM.id='vsw'; mmM.setAttribute('role','switch'); mmM.tabIndex=0; mmM.innerHTML=`<i class="vsw-th" aria-hidden="true"></i><span class="vsw-o o-jobs">${sv('kanban',2.2)}<em></em></span><span class="vsw-o o-fila">${sv('posts',2.2)}<em></em></span>`; document.body.appendChild(mmM);
 const pcM=document.createElement('button'); pcM.id='btnModo'; pcM.type='button'; pcM.className='hbtn hmodo so-ic'; mkSw(pcM,true); const hor=$q('#btnHor'); if(hor) hor.parentNode.insertBefore(pcM,hor);
 const pick=document.createElement('div'); pick.id='auPick'; pick.setAttribute('role','menu'); document.body.appendChild(pick);
 pick.innerHTML=`<span class="aup-t">TROCAR</span><button type="button" data-m="fila" class="ap-fila"><span class="ap-ic">${sv('posts',2.2)}</span><span class="ap-n">FILA</span><i>posts</i><em>✓</em></button><button type="button" data-m="jobs" class="ap-jobs"><span class="ap-ic">${sv('kanban',2.2)}</span><span class="ap-n">JOBS</span><i>trabalhos</i><em>✓</em></button>`;
@@ -4464,9 +4489,20 @@ function modoSync(j,np,nu){ const nb=v=>v&&v!=='0'&&v!=='·'?String(v):'';
     const a=el.querySelector('.o-fila em'), b=el.querySelector('.o-jobs em'); if(a){ a.textContent=nb(np); a.hidden=!nb(np); } if(b){ b.textContent=nb(nu); b.hidden=!nb(nu); }
     el.title=j?'JOBS ligado · toca pra voltar pra FILA DE POSTS':'FILA ligada · toca pra abrir os JOBS'; el.setAttribute('aria-label','Trocar entre FILA e JOBS'); }
   for(const b of pick.querySelectorAll('button[data-m]')) b.classList.toggle('on',(b.dataset.m==='jobs')===j); }
-const troca=el=>{ const v=!on(); swAnim=1; for(const x of [mmM,pcM]) x.classList.toggle('is-jobs',v); if(navigator.vibrate) navigator.vibrate(10);
-  setTimeout(()=>{ swAnim=0; jobsOn(v); },300); if(el===mmM&&window.menuAbre) setTimeout(()=>{ try{ menuAbre(false); }catch(_){ } },460); };
-mmM.addEventListener('click',()=>troca(mmM)); pcM.addEventListener('click',()=>troca(pcM));
+const troca=(el,qual)=>{ const v=qual===undefined?!on():qual; swAnim=1; for(const x of [mmM,pcM]) x.classList.toggle('is-jobs',v); if(navigator.vibrate) navigator.vibrate(10);
+  setTimeout(()=>{ swAnim=0; jobsOn(v); },300); };
+pcM.addEventListener('click',()=>troca(pcM));
+{ const th=mmM.querySelector('.vsw-th'); let g=null;
+  const vai=v=>{ if(v===on()){ mmM.classList.toggle('is-jobs',v); return; } troca(mmM,v); };
+  mmM.addEventListener('pointerdown',e=>{ if(e.button>0) return; const r=mmM.getBoundingClientRect(); g={id:e.pointerId,y0:e.clientY,r,ini:on(),mov:false}; try{ mmM.setPointerCapture(e.pointerId); }catch(_){ } });
+  mmM.addEventListener('pointermove',e=>{ if(!g||e.pointerId!==g.id) return; const dy=e.clientY-g.y0; if(!g.mov&&Math.abs(dy)<5) return; g.mov=true; mmM.classList.add('arrasta');
+    const curso=mmM.clientHeight-8-th.offsetHeight, base=g.ini?0:curso, y=Math.max(0,Math.min(curso,base+dy)); th.style.transform=`translateY(${y}px)`; g.y=y; g.curso=curso; });
+  const fim=e=>{ if(!g||e.pointerId!==g.id) return; const x=g; g=null; mmM.classList.remove('arrasta'); th.style.transform='';
+    if(e.type==='pointercancel') return;
+    if(x.mov) vai(x.y<x.curso/2); else vai(e.clientY<x.r.top+x.r.height/2?true:false); };
+  mmM.addEventListener('pointerup',fim); mmM.addEventListener('pointercancel',fim);
+  mmM.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); vai(!on()); } });
+  mmM.addEventListener('contextmenu',e=>e.preventDefault()); }
 const fechaPick=()=>{ document.body.classList.remove('aupick-on'); pick.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov')); };
 const escolhe=b=>{ const q=b.dataset.m==='jobs'; b.classList.add('hov','esc'); if(navigator.vibrate) navigator.vibrate(14); setTimeout(()=>{ fechaPick(); b.classList.remove('esc'); if(q!==on()) jobsOn(q); },170); };
 pick.addEventListener('click',e=>{ const b=e.target.closest('button[data-m]'); if(b) escolhe(b); });
