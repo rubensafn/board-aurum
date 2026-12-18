@@ -4328,6 +4328,47 @@ body.aupick-on #auPick button.ap-fila{transition-delay:.05s,.05s,0s,0s,0s}body.a
 #vsw .vsw-o em[hidden]{display:none}
 body.dock-on #vsw{transform:translateY(14px)}
 body:has(.sheet.open) #vsw,body:has(.cfm.show) #vsw,body.menu-on #vsw,body.aupick-on #vsw,body.sel-on #vsw{opacity:0;pointer-events:none}
+
+/* v179: cores próprias dos 2 modos (nenhuma das cores que já têm significado): FILA = GRADIENTE DA MARCA (ouro → rosa → roxo → ciano) · JOBS = BRANCO / PRATA (vidro claro). No JOBS a barra do topo vira VIDRO BRANCO. */
+:root{--fA:linear-gradient(140deg,rgba(243,217,119,.95),rgba(251,113,133,.9) 36%,rgba(167,139,250,.9) 68%,rgba(103,232,249,.92));--fL:#fff1d6;--fG:251,113,133;
+  --jW:linear-gradient(160deg,rgba(255,255,255,.96),rgba(214,222,235,.78) 55%,rgba(170,182,204,.7));--jL:#ffffff;--jG:255,255,255;--jInk:#14121c}
+.msw .msw-th{background:var(--fA),#120a18!important;box-shadow:0 0 0 1px var(--fL),0 0 14px rgba(var(--fG),.55),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.msw.is-jobs .msw-th{background:var(--jW),#1a1d24!important;box-shadow:0 0 0 1px #fff,0 0 16px rgba(255,255,255,.45),inset 0 1px 0 #fff!important}
+.msw.is-jobs .o-jobs{color:var(--jInk)!important}
+.msw.is-jobs .o-jobs svg{filter:none!important}
+#auPick button.ap-fila{border-color:rgba(255,241,214,.5)!important;background:linear-gradient(140deg,rgba(243,217,119,.16),rgba(251,113,133,.14) 40%,rgba(167,139,250,.12) 70%,rgba(103,232,249,.1))!important}
+#auPick button.ap-fila .ap-ic{background:var(--fA),#120a18!important;box-shadow:0 0 0 1px var(--fL),0 0 10px rgba(var(--fG),.45)!important}
+#auPick button.ap-fila.on{border-color:var(--fL)!important;background:linear-gradient(140deg,rgba(243,217,119,.32),rgba(251,113,133,.28) 40%,rgba(167,139,250,.26) 70%,rgba(103,232,249,.22))!important;box-shadow:0 0 14px rgba(var(--fG),.4)!important}
+#auPick button.ap-fila.hov{border-color:#fff!important;background:linear-gradient(140deg,rgba(243,217,119,.55),rgba(251,113,133,.5) 40%,rgba(167,139,250,.48) 70%,rgba(103,232,249,.45))!important;box-shadow:0 0 22px rgba(var(--fG),.7)!important}
+#auPick button.ap-jobs{border-color:rgba(255,255,255,.4)!important;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04))!important}
+#auPick button.ap-jobs .ap-ic{background:var(--jW),#1a1d24!important;box-shadow:0 0 0 1px #fff,0 0 10px rgba(255,255,255,.4)!important}
+#auPick button.ap-jobs .ap-ic svg{stroke:var(--jInk)!important}
+#auPick button.ap-jobs.on{border-color:#fff!important;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.1))!important;box-shadow:0 0 14px rgba(255,255,255,.35)!important}
+#auPick button.ap-jobs.hov{border-color:#fff!important;background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.2))!important;box-shadow:0 0 22px rgba(255,255,255,.6)!important}
+/* JOBS: barra do topo em VIDRO BRANCO (celular e PC) */
+body.jobs-on .top .bar.glass{background:linear-gradient(160deg,rgba(255,255,255,.27),rgba(255,255,255,.1))!important;-webkit-backdrop-filter:blur(26px) saturate(1.6)!important;backdrop-filter:blur(26px) saturate(1.6)!important;box-shadow:0 0 22px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.45)!important;transition:background .35s,box-shadow .35s}
+body.jobs-on .top .bar::after{background:linear-gradient(100deg,rgba(255,255,255,.95),rgba(226,232,240,.45) 45%,rgba(255,255,255,.9))!important}
+/* v179: a chave EM PÉ (v178) saiu → ALÇA DA ESQUERDA no celular (e no PC quando a barra vira menu) */
+#vsw{display:none!important}
+#ealca{display:none}
+@media (max-width:759px){body.app-on #ealca{display:block}}
+@media (min-width:760px){body.app-on.top-menu #ealca{display:block}}
+#ealca{--dx:0px;position:fixed;z-index:45;left:0;bottom:calc(40vh - 28px);width:calc(26px + var(--dx));height:56px;touch-action:none;-webkit-touch-callout:none;cursor:grab;transition:width .32s cubic-bezier(.22,1,.36,1),opacity .25s}
+#ealca.puxa{transition:none}
+#ealca .ea-fill{position:absolute;inset:0;border-radius:0 28px 28px 0;border:1px solid var(--fL);border-left:0;background:var(--fA),#120a18;box-shadow:0 0 16px rgba(var(--fG),.5),inset 0 1px 0 rgba(255,255,255,.35);animation:eaPul 3s ease-in-out infinite}
+body:not(.jobs-on) #ealca .ea-fill{background:var(--jW),#1a1d24;border-color:#fff;box-shadow:0 0 16px rgba(255,255,255,.4),inset 0 1px 0 #fff}
+#ealca .ea-ic{position:absolute;top:50%;right:5px;width:17px;height:17px;margin-top:-8.5px;display:none;color:#fff}
+#ealca .ea-ic svg{width:17px;height:17px;display:block}
+body:not(.jobs-on) #ealca .o-jobs{display:block;color:var(--jInk)}
+body.jobs-on #ealca .o-fila{display:block;filter:drop-shadow(0 0 4px rgba(0,0,0,.45))}
+#ealca .ea-lab{position:absolute;top:50%;left:12px;transform:translateY(-50%);font:700 11px/1 var(--display);letter-spacing:.14em;white-space:nowrap;opacity:0;transition:opacity .2s;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.5)}
+body:not(.jobs-on) #ealca .ea-lab{color:var(--jInk);text-shadow:none}
+#ealca.puxa .ea-lab{opacity:var(--o,0)}
+#ealca.pronto .ea-fill{box-shadow:0 0 26px rgba(255,255,255,.7),inset 0 1px 0 #fff}
+#ealca.dica{animation:eaDica .55s cubic-bezier(.22,1,.36,1)}
+@keyframes eaDica{0%,100%{width:26px}40%{width:44px}}
+@keyframes eaPul{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+body:has(.sheet.open) #ealca,body:has(.cfm.show) #ealca,body.menu-on #ealca,body.aupick-on #ealca,body.sel-on #ealca{opacity:0;pointer-events:none}
 </style>
 <script>
 (function(){
@@ -4478,8 +4519,8 @@ function setKey(){ const j=on(), np=(($q('#c-pend')||{}).textContent||'').trim()
 const bdg=v=>v&&v!=='0'&&v!=='·'?`<b class="mdb">${E(String(v))}</b>`:'';
 /* v177: troca FILA ↔ JOBS vira CHAVE (estilo tema claro/escuro): bolinha colorida desliza entre FILA (rosa → roxo) e JOBS (laranja). Celular = 1º item do menu; PC = chave só-ícone na barra do topo. Segurar o AU = seletor (arrastar o dedo escolhe). */
 const mkSw=(el,pc)=>{ el.classList.add('msw'); el.setAttribute('role','switch'); el.innerHTML=`<i class="msw-th" aria-hidden="true"></i><span class="msw-o o-fila">${sv('posts',2.2)}<span>FILA</span><em></em></span><span class="msw-o o-jobs">${sv('kanban',2.2)}<span>JOBS</span><em></em></span>`; };
-/* v178: no celular a chave saiu do menu → CHAVE EM PÉ na tela, embaixo da alça do DOCK (em cima JOBS, embaixo FILA; arrasta a bolinha ou toca) */
-const mmM=document.createElement('div'); mmM.id='vsw'; mmM.setAttribute('role','switch'); mmM.tabIndex=0; mmM.innerHTML=`<i class="vsw-th" aria-hidden="true"></i><span class="vsw-o o-jobs">${sv('kanban',2.2)}<em></em></span><span class="vsw-o o-fila">${sv('posts',2.2)}<em></em></span>`; document.body.appendChild(mmM);
+/* v179: troca no celular = ALÇA DA ESQUERDA (espelho da alça do DOCK): puxar pra direita troca FILA ↔ JOBS. Mostra o ícone e a cor de PRA ONDE vai. */
+const mmM=document.createElement('div'); mmM.id='ealca'; mmM.setAttribute('role','button'); mmM.innerHTML=`<i class="ea-fill" aria-hidden="true"></i><span class="ea-ic o-jobs">${sv('kanban',2.2)}</span><span class="ea-ic o-fila">${sv('posts',2.2)}</span><b class="ea-lab"></b>`; document.body.appendChild(mmM);
 const pcM=document.createElement('button'); pcM.id='btnModo'; pcM.type='button'; pcM.className='hbtn hmodo so-ic'; mkSw(pcM,true); const hor=$q('#btnHor'); if(hor) hor.parentNode.insertBefore(pcM,hor);
 const pick=document.createElement('div'); pick.id='auPick'; pick.setAttribute('role','menu'); document.body.appendChild(pick);
 pick.innerHTML=`<span class="aup-t">TROCAR</span><button type="button" data-m="fila" class="ap-fila"><span class="ap-ic">${sv('posts',2.2)}</span><span class="ap-n">FILA</span><i>posts</i><em>✓</em></button><button type="button" data-m="jobs" class="ap-jobs"><span class="ap-ic">${sv('kanban',2.2)}</span><span class="ap-n">JOBS</span><i>trabalhos</i><em>✓</em></button>`;
@@ -4492,16 +4533,16 @@ function modoSync(j,np,nu){ const nb=v=>v&&v!=='0'&&v!=='·'?String(v):'';
 const troca=(el,qual)=>{ const v=qual===undefined?!on():qual; swAnim=1; for(const x of [mmM,pcM]) x.classList.toggle('is-jobs',v); if(navigator.vibrate) navigator.vibrate(10);
   setTimeout(()=>{ swAnim=0; jobsOn(v); },300); };
 pcM.addEventListener('click',()=>troca(pcM));
-{ const th=mmM.querySelector('.vsw-th'); let g=null;
-  const vai=v=>{ if(v===on()){ mmM.classList.toggle('is-jobs',v); return; } troca(mmM,v); };
-  mmM.addEventListener('pointerdown',e=>{ if(e.button>0) return; const r=mmM.getBoundingClientRect(); g={id:e.pointerId,y0:e.clientY,r,ini:on(),mov:false}; try{ mmM.setPointerCapture(e.pointerId); }catch(_){ } });
-  mmM.addEventListener('pointermove',e=>{ if(!g||e.pointerId!==g.id) return; const dy=e.clientY-g.y0; if(!g.mov&&Math.abs(dy)<5) return; g.mov=true; mmM.classList.add('arrasta');
-    const curso=mmM.clientHeight-8-th.offsetHeight, base=g.ini?0:curso, y=Math.max(0,Math.min(curso,base+dy)); th.style.transform=`translateY(${y}px)`; g.y=y; g.curso=curso; });
-  const fim=e=>{ if(!g||e.pointerId!==g.id) return; const x=g; g=null; mmM.classList.remove('arrasta'); th.style.transform='';
+{ let g=null; const MAX=118, VAI=58;
+  const lab=()=>{ mmM.querySelector('.ea-lab').textContent=on()?'FILA':'JOBS'; };
+  mmM.addEventListener('pointerdown',e=>{ if(e.button>0) return; g={id:e.pointerId,x0:e.clientX,dx:0,mov:false}; lab(); try{ mmM.setPointerCapture(e.pointerId); }catch(_){ } });
+  mmM.addEventListener('pointermove',e=>{ if(!g||e.pointerId!==g.id) return; const dx=Math.max(0,Math.min(MAX,e.clientX-g.x0)); if(!g.mov&&dx<4) return;
+    g.mov=true; mmM.classList.add('puxa'); const ant=g.dx>=VAI; g.dx=dx; mmM.style.setProperty('--dx',dx+'px'); mmM.style.setProperty('--o',Math.max(0,Math.min(1,(dx-30)/28)).toFixed(2)); mmM.classList.toggle('pronto',dx>=VAI); if(ant!==dx>=VAI&&navigator.vibrate) navigator.vibrate(dx>=VAI?14:6); });
+  const fim=e=>{ if(!g||e.pointerId!==g.id) return; const x=g; g=null; mmM.classList.remove('puxa','pronto'); mmM.style.setProperty('--dx','0px');
     if(e.type==='pointercancel') return;
-    if(x.mov) vai(x.y<x.curso/2); else vai(e.clientY<x.r.top+x.r.height/2?true:false); };
+    if(x.mov&&x.dx>=VAI) troca(mmM); else if(!x.mov){ mmM.classList.remove('dica'); void mmM.offsetWidth; mmM.classList.add('dica'); } };
   mmM.addEventListener('pointerup',fim); mmM.addEventListener('pointercancel',fim);
-  mmM.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); vai(!on()); } });
+  mmM.addEventListener('animationend',()=>mmM.classList.remove('dica'));
   mmM.addEventListener('contextmenu',e=>e.preventDefault()); }
 const fechaPick=()=>{ document.body.classList.remove('aupick-on'); pick.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov')); };
 const escolhe=b=>{ const q=b.dataset.m==='jobs'; b.classList.add('hov','esc'); if(navigator.vibrate) navigator.vibrate(14); setTimeout(()=>{ fechaPick(); b.classList.remove('esc'); if(q!==on()) jobsOn(q); },170); };
