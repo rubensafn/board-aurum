@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (17/12/2026). O PRINCIPAL é `claude/BOARD-VISUAL.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
+<!-- CÓPIA de segurança (18/12/2026). O PRINCIPAL é `claude/BOARD-VISUAL.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
 # BOARD-VISUAL — padrão visual do board (LER ANTES DE QUALQUER COISA VISUAL)
 
 **Pra que serve:** as MEDIDAS e RECEITAS fixas do visual do board.aurumcinema.com.br. Tudo que o Rubão já definiu e não pode ser pedido de novo. Vale pra QUALQUER elemento novo: pop-up, painel que cresce, gaveta, modal, nova sessão, botão, pílula, etiqueta, linha de lista.
@@ -65,7 +65,7 @@ Roxo `#a78bfa` = ação sua (APROVAR; único roxo com avião) · laranja `#FF9F1
 - Capa do card: largura toda do card, 118 px (celular) / 104 px (PC), raio 13/11, contorno 1 px branco 14%, `object-fit: cover`; vídeo com ▶ branco 38 px no meio.
 - Lista FILTRO: desce do botão da barra, alinhada com a esquerda dele (270 px, raio 18, contorno ciano, fundo OPACO `#0a0812`), grupos PRAZO/TIPO, opção 40 px com contagem e ✓ ciano.
 - Contorno de quadradinho/ícone = `border` de verdade (1 px; degradê por `background` padding-box/border-box) — NUNCA máscara com `::before` e 1,5 px (fica com espessura diferente em cada lado na escala do Windows).
-- Chave FILA/JOBS: abinha 30×54 px colada na borda direita (cantos da esquerda 16 px), acima da alça do DOCK, sempre visível; com o DOCK ABERTO ela sobe (0,3 s) e fica 10 px ACIMA do box, nunca por cima do + NOVO (celular: `bottom: calc(40vh + 92px)` com `body.dock-on`); FILA = vidro rosa → roxo com ícone de quadro; JOBS = vidro laranja com ícone de cards empilhados; bolinha de número 18 px no canto de cima à esquerda.
+- Troca FILA/JOBS (sem abinha na borda): item do menu da grade (pílula 44 px como os outros, 1º da lista; JOBS = vidro laranja + quadro, FILA = vidro rosa → roxo + cards; bolinha de número 18 px laranja-avermelhada depois do texto) · seletor do AU (caixa 190 px, raio 18, fundo `#0a0812`, contorno lilás, título TROCAR, 2 opções 44 px com ✓ ciano e contorno ciano no atual; abre embaixo do AU) · PC: botão 38 px só-ícone na barra, antes de HORÁRIOS, bolinha no canto de cima à direita.
 - Card do job = mesmo vidro/raio 20 dos cards, pílulas PADRÃO 24 px, botões 40 px (mover = largo, microfone laranja, lixeira vermelha).
 - Pop-up JOB: escolha nunca em fileira de chips espalhada — botão compacto que mostra o escolhido e abre a lista/calendário/grade NO LUGAR (animação 0,25 s), fecha ao escolher. Data e horário = 2 botões lado a lado, 42 px. Calendário e grade em caixa com contorno lilás; escolhido = vidro ciano; hoje = contorno laranja.
 - Texto com acento dentro de caixa com `overflow` precisa `line-height` ≥ 1.3 (senão o til some).

@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (04/12/2026). O PRINCIPAL é `claude/BOARD-ARTES.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
+<!-- CÓPIA de segurança (18/12/2026). O PRINCIPAL é `claude/BOARD-ARTES.md` no projeto AURUM EDITS (claude.ai). Editar sempre lá. -->
 # BOARD-ARTES — selo AU, tamanho, destino, capa e legenda dos posts
 
 **Pra que serve:** como fica cada post que vai pro board — selo AU, tamanho, feed/story, capa do Reels e legenda. Vale pros posts das produtoras, artes do PC, posts que o Rubão sobe e post feito do zero pro AURUM.
@@ -72,7 +72,8 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 
 ### Capa do Reels
 - Todo vídeo de feed tem capa escolhida: frame do PRÓPRIO vídeo, uma CENA que mostre que é o filme (personagem/momento marcante). Nunca a cartela com nome/data; evitar gente correndo, borrada ou cortada.
-- Capa com selo = frame da cena (do vídeo SEM selo) + selo AU estático MAIS PRA CIMA (o grid corta o meio 3:4), JPG 1080x1920. Vai como imagem separada (`"capa"` no post do `lote.json` → `cover_url`). Sem capa pronta, vale o `capa_ms` (thumb_offset).
+- **TODO Reels de feed (produtora ou nosso) sai com CAPA JPG COM SELO AU — sempre, sem exceção.** Nunca subir só com `capa_ms` (frame sem selo): quem entra no perfil vê a grade e tem que ver o selo. Capa = frame da cena (do vídeo SEM selo) + selo AU estático (tamanho de IMAGEM: 92 px, AU 72 px, mesma cor/vidro do filme), JPG 1080x1920. **O selo fica DENTRO da área que a grade mostra** (o recorte 3:4 do meio = y 240 a 1680): nunca acima de y 260 nem abaixo de y 1560, no respiro da cena, sem tampar rosto nem texto. Vai como imagem separada (`"capa"` no post do `lote.json` → `cover_url`). Antes de subir, conferir a capa no recorte 3:4.
+- O Rubão pode trocar a capa no board (pop-up CAPA: anexar imagem ou escolher um frame); o que ele escolheu manda.
 - Vídeo deitado: capa sempre separada.
 - Arte de capa desenhada: NÃO (gasta token), só se o Rubão pedir.
 - **Peça animada NOSSA que tem versão feed (1080x1440) e story (1080x1920):** sobe UM post só, com o vídeo 1080x1920 (REELS + STORY, `destino` NULL) e a CAPA = a ESTÁTICA 1080x1440 da mesma peça (`"capa"` no lote.json), que fica no tamanho certo da grade do perfil. NÃO subir o vídeo 1080x1440 (na tela cheia do Reels ele fica com espaço preto em cima e embaixo) nem um post de story separado. O arquivo de vídeo NÃO pode ter `STORY_` no nome (o board trava o card em SÓ STORY): renomear pra `REELS_…_1080X1920.mp4`.
