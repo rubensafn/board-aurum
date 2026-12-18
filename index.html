@@ -4259,6 +4259,51 @@ body.aupick-on #auPick{opacity:1;transform:none;pointer-events:auto}
 .fr-t{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .fr-t b{font:800 15px/1 Inter,system-ui,sans-serif;color:#fff}.fr-t span{font-size:11.5px;color:rgba(255,255,255,.55)}
 html body #sheet .sh-acts .act.cp-fr{color:#fff!important;border:1px solid rgba(255,63,210,.6)!important;background:rgba(255,63,210,.1)!important}
+
+/* v177: nada de selecionar texto ao SEGURAR (iPhone marcava o texto dos cards e abria Copiar/Pesquisar). Texto só seleciona em campo e na legenda inteira. */
+html,body{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable],[contenteditable] *,.captext{-webkit-user-select:text;user-select:text}
+.top,.mmenu,#auPick,.dock,.row .acts,button{-webkit-touch-callout:none}
+/* v177: CHAVE FILA ↔ JOBS (estilo tema claro/escuro). Bolinha colorida desliza: FILA rosa → roxo · JOBS laranja. */
+html body .mmenu .hbtn.hmodo.msw,html body .top #btnModo.msw{position:relative;align-items:stretch;gap:0!important;padding:4px!important;border-radius:999px!important;color:#fff!important;border:1px solid transparent!important;background:linear-gradient(#0c0814,#0c0814) padding-box,linear-gradient(120deg,#f472b6,#c084fc 50%,#67e8f9) border-box!important;box-shadow:0 0 14px rgba(192,132,252,.35),0 10px 28px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)!important;overflow:hidden;isolation:isolate}
+html body .mmenu .hbtn.hmodo.msw{display:inline-flex!important;height:46px!important;width:188px!important}
+@media (min-width:760px){html body:not(.top-menu) .top #btnModo.msw{display:inline-flex!important}}
+html body .top #btnModo.msw{height:38px!important;width:64px!important;padding:3px!important}
+.msw .msw-th{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(160deg,rgba(236,72,153,.92),rgba(168,85,247,.66)),#14061a;box-shadow:0 0 0 1px #f5d0fe,0 0 14px rgba(217,70,239,.6),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .34s cubic-bezier(.22,1,.36,1),background .34s,box-shadow .34s}
+#btnModo.msw .msw-th{top:3px;bottom:3px;left:3px;width:calc(50% - 3px)}
+.msw.is-jobs .msw-th{transform:translateX(100%);background:linear-gradient(160deg,rgba(255,170,40,.92),rgba(255,92,0,.64)),#170a02;box-shadow:0 0 0 1px #FFD1A3,0 0 14px rgba(255,140,0,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+html body .msw .msw-o,html body .top #btnModo.so-ic.msw .msw-o{position:relative;z-index:1;flex:1 1 0;min-width:0;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.5);transition:color .3s}
+.msw .msw-o span{display:inline!important}
+html body .mmenu .hbtn.hmodo.msw .msw-o svg,html body .top #btnModo.msw .msw-o svg{width:17px!important;height:17px!important;stroke:currentColor!important;color:inherit!important;filter:none!important;transition:filter .3s}
+.msw:not(.is-jobs) .o-fila,.msw.is-jobs .o-jobs{color:#fff}
+.msw:not(.is-jobs) .o-fila svg,.msw.is-jobs .o-jobs svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.55))!important}
+.msw .msw-o em{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;font:800 9.5px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:0;color:#fff;background:linear-gradient(160deg,#FF6B35,#c2410c);border:1px solid #ffd2bf}
+.msw .msw-o em[hidden]{display:none}
+#btnModo.msw .msw-o span{display:none!important}
+#btnModo.msw .msw-o em{position:absolute;top:-2px;right:-3px;min-width:15px;height:15px;font-size:8.5px;padding:0 3px}
+#btnModo.msw .msw-o svg{width:15px!important;height:15px!important}
+/* v177: seletor do AU (segurar o AU): abre crescendo do AU, cantos arredondados, cor de cada modo; segurando, arrastar o dedo marca e soltar escolhe */
+#auPick{min-width:214px!important;padding:12px!important;gap:8px!important;border-radius:24px!important;border:1px solid transparent!important;background:linear-gradient(#0a0812,#0a0812) padding-box,linear-gradient(140deg,#f472b6,#c084fc 50%,#67e8f9) border-box!important;box-shadow:0 22px 50px rgba(0,0,0,.75),0 0 22px rgba(192,132,252,.3)!important;transform:translate(-4px,-10px) scale(.55)!important;transform-origin:22px 0!important;opacity:0;transition:opacity .2s,transform .36s cubic-bezier(.22,1,.36,1)!important}
+body.aupick-on #auPick{opacity:1;transform:none!important}
+#auPick .aup-t{padding:2px 8px 2px!important}
+#auPick button{height:52px!important;padding:0 14px 0 8px!important;gap:10px!important;border-radius:18px!important;font-size:13.5px!important;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1),box-shadow .2s,background .2s,scale .18s}
+body.aupick-on #auPick button{opacity:1;transform:none}
+body.aupick-on #auPick button.ap-fila{transition-delay:.05s,.05s,0s,0s,0s}body.aupick-on #auPick button.ap-jobs{transition-delay:.1s,.1s,0s,0s,0s}
+#auPick .ap-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;flex:none}
+#auPick .ap-ic svg{width:18px;height:18px;stroke:#fff}
+#auPick .ap-n{color:#fff}
+#auPick button.ap-fila{border:1px solid rgba(240,171,252,.55)!important;background:linear-gradient(160deg,rgba(236,72,153,.26),rgba(168,85,247,.08))!important}
+#auPick button.ap-fila .ap-ic{background:linear-gradient(160deg,rgba(236,72,153,.92),rgba(168,85,247,.66)),#14061a;box-shadow:0 0 0 1px #f5d0fe,0 0 10px rgba(217,70,239,.5)}
+#auPick button.ap-jobs{border:1px solid rgba(255,209,163,.55)!important;background:linear-gradient(160deg,rgba(255,170,40,.26),rgba(255,92,0,.08))!important}
+#auPick button.ap-jobs .ap-ic{background:linear-gradient(160deg,rgba(255,170,40,.92),rgba(255,92,0,.64)),#170a02;box-shadow:0 0 0 1px #FFD1A3,0 0 10px rgba(255,140,0,.5)}
+#auPick button em{display:none;color:#fff!important;filter:drop-shadow(0 0 5px rgba(255,255,255,.7))}
+#auPick button.on em{display:inline}
+#auPick button.ap-fila.on{border-color:#f5d0fe!important;background:linear-gradient(160deg,rgba(236,72,153,.5),rgba(168,85,247,.2))!important;box-shadow:0 0 14px rgba(217,70,239,.45)}
+#auPick button.ap-jobs.on{border-color:#FFD1A3!important;background:linear-gradient(160deg,rgba(255,170,40,.5),rgba(255,92,0,.2))!important;box-shadow:0 0 14px rgba(255,140,0,.45)}
+#auPick button.hov{scale:1.025}
+#auPick button.ap-fila.hov{border-color:#fff!important;background:linear-gradient(160deg,rgba(236,72,153,.78),rgba(168,85,247,.45))!important;box-shadow:0 0 22px rgba(217,70,239,.75)}
+#auPick button.ap-jobs.hov{border-color:#fff!important;background:linear-gradient(160deg,rgba(255,170,40,.78),rgba(255,92,0,.45))!important;box-shadow:0 0 22px rgba(255,140,0,.75)}
+#auPick button.esc{scale:.97}
 </style>
 <script>
 (function(){
@@ -4407,22 +4452,37 @@ function setKey(){ const j=on(), np=(($q('#c-pend')||{}).textContent||'').trim()
   k.innerHTML=j?`${sv('posts',2.2)}${np&&np!=='0'&&np!=='·'?`<b>${E(np)}</b>`:''}`:`${sv('kanban',2.2)}${nu?`<b>${nu}</b>`:''}`; modoSync(j,np,nu); }
 /* v176: troca FILA ↔ JOBS saiu da abinha da direita → MENU (celular: 1º item da grade; PC: botão na barra do topo) + SEGURAR O AU (seletor). FILA = fila de posts (sistema geral) · JOBS = quadro de trabalhos */
 const bdg=v=>v&&v!=='0'&&v!=='·'?`<b class="mdb">${E(String(v))}</b>`:'';
-const mmM=document.createElement('button'); mmM.id='mmModo'; mmM.type='button'; mmM.className='hbtn hmodo'; const mmEl=$q('#mmenu'); if(mmEl) mmEl.insertBefore(mmM,mmEl.firstChild);
-const pcM=document.createElement('button'); pcM.id='btnModo'; pcM.type='button'; pcM.className='hbtn hmodo so-ic'; const hor=$q('#btnHor'); if(hor) hor.parentNode.insertBefore(pcM,hor);
+/* v177: troca FILA ↔ JOBS vira CHAVE (estilo tema claro/escuro): bolinha colorida desliza entre FILA (rosa → roxo) e JOBS (laranja). Celular = 1º item do menu; PC = chave só-ícone na barra do topo. Segurar o AU = seletor (arrastar o dedo escolhe). */
+const mkSw=(el,pc)=>{ el.classList.add('msw'); el.setAttribute('role','switch'); el.innerHTML=`<i class="msw-th" aria-hidden="true"></i><span class="msw-o o-fila">${sv('posts',2.2)}<span>FILA</span><em></em></span><span class="msw-o o-jobs">${sv('kanban',2.2)}<span>JOBS</span><em></em></span>`; };
+const mmM=document.createElement('button'); mmM.id='mmModo'; mmM.type='button'; mmM.className='hbtn hmodo'; mkSw(mmM); const mmEl=$q('#mmenu'); if(mmEl) mmEl.insertBefore(mmM,mmEl.firstChild);
+const pcM=document.createElement('button'); pcM.id='btnModo'; pcM.type='button'; pcM.className='hbtn hmodo so-ic'; mkSw(pcM,true); const hor=$q('#btnHor'); if(hor) hor.parentNode.insertBefore(pcM,hor);
 const pick=document.createElement('div'); pick.id='auPick'; pick.setAttribute('role','menu'); document.body.appendChild(pick);
-function modoSync(j,np,nu){ const lab=j?'FILA':'JOBS', ic=j?sv('posts',2.2):sv('kanban',2.2), b=j?bdg(np):bdg(nu);
-  for(const el of [mmM,pcM]){ el.innerHTML=`${ic}<span>${lab}</span>${b}`; el.classList.toggle('vai-fila',j); el.title=j?'Voltar pra FILA DE POSTS':'Abrir JOBS (quadro de trabalhos)'; el.setAttribute('aria-label',el.title); }
-  pick.innerHTML=`<span class="aup-t">TROCAR</span><button type="button" data-m="fila" class="${j?'':'on'}">${sv('posts',2.2)}<span>FILA</span><i>posts</i>${!j?'<em>✓</em>':''}</button><button type="button" data-m="jobs" class="${j?'on':''}">${sv('kanban',2.2)}<span>JOBS</span><i>trabalhos</i>${j?'<em>✓</em>':''}</button>`; }
-const troca=()=>{ if(window.menuAbre) try{ menuAbre(false); }catch(_){ } jobsOn(!on()); };
-mmM.addEventListener('click',troca); pcM.addEventListener('click',troca);
-const fechaPick=()=>{ document.body.classList.remove('aupick-on'); };
-pick.addEventListener('click',e=>{ const b=e.target.closest('button[data-m]'); if(!b) return; fechaPick(); const q=b.dataset.m==='jobs'; if(q!==on()) jobsOn(q); });
-document.addEventListener('pointerdown',e=>{ if(document.body.classList.contains('aupick-on')&&!e.target.closest('#auPick')) fechaPick(); },true);
-const logo=$q('#logo'); let lpT=null, lpOk=false;
-if(logo){ logo.addEventListener('pointerdown',()=>{ lpOk=false; clearTimeout(lpT); lpT=setTimeout(()=>{ lpOk=true; if(navigator.vibrate) navigator.vibrate(12); const r=logo.getBoundingClientRect(); pick.style.left=Math.round(r.left)+'px'; pick.style.top=Math.round(r.bottom+10)+'px'; document.body.classList.add('aupick-on'); },480); });
-  for(const ev of ['pointerup','pointercancel','pointerleave']) logo.addEventListener(ev,()=>clearTimeout(lpT));
-  logo.addEventListener('click',e=>{ if(lpOk){ e.stopImmediatePropagation(); e.preventDefault(); lpOk=false; } },true);
-  logo.addEventListener('contextmenu',e=>e.preventDefault()); logo.style.webkitTouchCallout='none'; logo.style.userSelect='none'; }
+pick.innerHTML=`<span class="aup-t">TROCAR</span><button type="button" data-m="fila" class="ap-fila"><span class="ap-ic">${sv('posts',2.2)}</span><span class="ap-n">FILA</span><i>posts</i><em>✓</em></button><button type="button" data-m="jobs" class="ap-jobs"><span class="ap-ic">${sv('kanban',2.2)}</span><span class="ap-n">JOBS</span><i>trabalhos</i><em>✓</em></button>`;
+let swAnim=0;
+function modoSync(j,np,nu){ const nb=v=>v&&v!=='0'&&v!=='·'?String(v):'';
+  for(const el of [mmM,pcM]){ if(!swAnim) el.classList.toggle('is-jobs',j); el.setAttribute('aria-checked',j?'true':'false'); el.classList.toggle('vai-fila',j);
+    const a=el.querySelector('.o-fila em'), b=el.querySelector('.o-jobs em'); if(a){ a.textContent=nb(np); a.hidden=!nb(np); } if(b){ b.textContent=nb(nu); b.hidden=!nb(nu); }
+    el.title=j?'JOBS ligado · toca pra voltar pra FILA DE POSTS':'FILA ligada · toca pra abrir os JOBS'; el.setAttribute('aria-label','Trocar entre FILA e JOBS'); }
+  for(const b of pick.querySelectorAll('button[data-m]')) b.classList.toggle('on',(b.dataset.m==='jobs')===j); }
+const troca=el=>{ const v=!on(); swAnim=1; for(const x of [mmM,pcM]) x.classList.toggle('is-jobs',v); if(navigator.vibrate) navigator.vibrate(10);
+  setTimeout(()=>{ swAnim=0; jobsOn(v); },300); if(el===mmM&&window.menuAbre) setTimeout(()=>{ try{ menuAbre(false); }catch(_){ } },460); };
+mmM.addEventListener('click',()=>troca(mmM)); pcM.addEventListener('click',()=>troca(pcM));
+const fechaPick=()=>{ document.body.classList.remove('aupick-on'); pick.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov')); };
+const escolhe=b=>{ const q=b.dataset.m==='jobs'; b.classList.add('hov','esc'); if(navigator.vibrate) navigator.vibrate(14); setTimeout(()=>{ fechaPick(); b.classList.remove('esc'); if(q!==on()) jobsOn(q); },170); };
+pick.addEventListener('click',e=>{ const b=e.target.closest('button[data-m]'); if(b) escolhe(b); });
+document.addEventListener('pointerdown',e=>{ if(document.body.classList.contains('aupick-on')&&!e.target.closest('#auPick')&&!e.target.closest('#logo')) fechaPick(); },true);
+const logo=$q('#logo'); let lpT=null, lpOk=false, segura=null;
+if(logo){ logo.style.touchAction='none';
+  const abre=()=>{ lpOk=true; if(navigator.vibrate) navigator.vibrate(12); const r=logo.getBoundingClientRect(); pick.style.left=Math.round(Math.max(8,r.left-2))+'px'; pick.style.top=Math.round(r.bottom+10)+'px'; document.body.classList.add('aupick-on'); if(segura) segura.aberto=true; };
+  logo.addEventListener('pointerdown',e=>{ lpOk=false; clearTimeout(lpT); segura={id:e.pointerId,x:e.clientX,y:e.clientY,aberto:document.body.classList.contains('aupick-on'),hov:null}; try{ logo.setPointerCapture(e.pointerId); }catch(_){ } lpT=setTimeout(abre,420); });
+  logo.addEventListener('pointermove',e=>{ const s=segura; if(!s||e.pointerId!==s.id) return;
+    if(!s.aberto){ if(Math.hypot(e.clientX-s.x,e.clientY-s.y)>10){ clearTimeout(lpT); segura=null; } return; }
+    const el=document.elementFromPoint(e.clientX,e.clientY), b=el&&el.closest('#auPick button[data-m]');
+    if(b!==s.hov){ if(s.hov) s.hov.classList.remove('hov'); if(b){ b.classList.add('hov'); if(navigator.vibrate) navigator.vibrate(8); } s.hov=b; } });
+  const solta=e=>{ clearTimeout(lpT); const s=segura; segura=null; if(!s||e.pointerId!==s.id) return; if(s.aberto&&s.hov&&e.type==='pointerup') escolhe(s.hov); else if(s.hov) s.hov.classList.remove('hov'); };
+  logo.addEventListener('pointerup',solta); logo.addEventListener('pointercancel',solta);
+  logo.addEventListener('click',e=>{ if(lpOk){ e.stopImmediatePropagation(); e.preventDefault(); lpOk=false; } else if(document.body.classList.contains('aupick-on')) fechaPick(); },true);
+  logo.addEventListener('contextmenu',e=>e.preventDefault()); logo.style.webkitTouchCallout='none'; logo.style.userSelect='none'; logo.style.webkitUserSelect='none'; }
 async function carregar(){ if(!pin()) return; try{ const r=await call('fila_jobs_quadro'); J.list=Array.isArray(r&&r.jobs)?r.jobs:[]; J.cols=Array.isArray(r&&r.colunas)&&r.colunas.length?r.colunas:DEFCOLS; J.ok=true; }catch(e){ if(on()) toast('Não carregou os jobs. Tenta de novo.'); } render(); setKey(); }
 function jobsOn(v){ document.body.classList.toggle('jobs-on',v); try{localStorage.setItem('fila_modo',v?'jobs':'fila')}catch(_){} setKey(); if(v){ render(); carregar(); } else requestAnimationFrame(()=>requestAnimationFrame(()=>{ try{ moveInd(); }catch(_){ } })); scrollTo(0,0); }
 window.jobsOn=jobsOn; addEventListener('resize',()=>{ if(on()) altura(); }); if(document.fonts) document.fonts.ready.then(()=>{ if(on()) altura(); });
