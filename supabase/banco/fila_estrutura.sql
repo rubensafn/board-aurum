@@ -87,8 +87,8 @@ create table if not exists public.fila_vistos (
   caption text,
   quero boolean not null default false,
   quero_em timestamp with time zone,
-  quero_pedido text
-  quero_anexos jsonb, -- v183: anexos do PEDIR ALTERAÇÃO da RESV
+  quero_pedido text,
+  quero_anexos jsonb -- v183: anexos do PEDIR ALTERAÇÃO da RESV
 );
 
 CREATE OR REPLACE FUNCTION public.fila_ok(p_pin text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public', 'extensions'
