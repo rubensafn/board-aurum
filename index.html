@@ -2154,7 +2154,7 @@ body:not(.app-on) .daysbar{display:none!important}
 <body>
 <span class="envtag" id="envtag" hidden>DEV</span>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="augold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e08e"/><stop offset=".55" stop-color="#d9b855"/><stop offset="1" stop-color="#a98742"/></linearGradient><linearGradient id="dkgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset=".5" stop-color="#c084fc"/><stop offset="1" stop-color="#67e8f9"/></linearGradient><linearGradient id="aucolor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d977"/><stop offset=".35" stop-color="#fb7185"/><stop offset=".7" stop-color="#a78bfa"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs></svg>
-<div class="bg" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"></div><div class="bg bgj" aria-hidden="true"></div>
 <header class="top" id="top" hidden>
   <div class="bar glass">
     <div class="brand"><button type="button" class="au" id="logo" aria-label="Voltar pro topo" title="Voltar pro topo"></button></div>
@@ -4374,6 +4374,39 @@ body.jobs-on .top .bar::after{background:linear-gradient(100deg,rgba(255,255,255
   html body #dke #dkeTagFill{filter:drop-shadow(0 0 8px rgba(255,255,255,.45))!important}
   html body #dke .dke-alca i{border-color:#fff!important;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px rgba(255,255,255,.9))!important}
 }
+
+/* v181 (PC): chave FILA | JOBS MAIOR e viva (ícone + nome) e botões da barra mais compactos pra caber (cores iguais). Barra que vira menu: a chave continua NA BARRA (só ícones). */
+@media (min-width:760px){
+  html body .top #btnModo.so-ic.msw{width:78px!important;height:38px!important;padding:3px!important}
+  html body .top #btnModo.so-ic.msw .msw-o svg{width:17px!important;height:17px!important}
+  html body.top-menu .top #btnModo.so-ic.msw{display:inline-flex!important}
+  html body .top #btnModo.msw .msw-th{transition:transform .42s cubic-bezier(.34,1.36,.64,1),background .34s,box-shadow .34s!important}
+  html body .top #btnModo.msw:hover .msw-th{filter:brightness(1.12)}
+  html body .top #btnModo.msw:hover{box-shadow:0 0 20px rgba(192,132,252,.5),0 10px 28px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.1)!important}
+}
+@media (min-width:1260px){
+  html body:not(.top-menu) .top .bar{gap:6px!important}
+  html body:not(.top-menu) .top .hbtn:not(.hmenu):not(.hagm):not(.msw){padding-left:9px!important;padding-right:9px!important;gap:5px!important;font-size:9.5px!important;letter-spacing:.08em!important}
+  html body:not(.top-menu) .top .hbtn:not(.msw) svg{width:15px!important;height:15px!important}
+  html body:not(.top-menu) .top .seg .tab{padding-left:8px!important;padding-right:8px!important;letter-spacing:.08em!important}
+  html body:not(.top-menu) .top #btnModo.so-ic.msw{width:156px!important}
+  html body:not(.top-menu) .top #btnModo.so-ic.msw .msw-o{gap:7px!important;font-size:10.5px!important;letter-spacing:.14em!important}
+  html body:not(.top-menu) .top #btnModo.so-ic.msw .msw-o span{display:inline!important}
+  html body:not(.top-menu) .top #btnModo.so-ic.msw .msw-o em{position:static!important;min-width:16px;height:16px;font-size:9px}
+}
+
+html body .msw:not(.is-jobs) .o-fila{color:#fff!important;text-shadow:0 1px 2px rgba(20,6,30,.75),0 0 8px rgba(20,6,30,.45)}
+html body .msw:not(.is-jobs) .o-fila svg{filter:drop-shadow(0 1px 2px rgba(20,6,30,.75))!important}
+html body .msw.is-jobs .o-jobs{color:var(--jInk)!important;text-shadow:none}
+
+/* v181: FUNDO PRÓPRIO DO JOBS — grafite frio com luz difusa BRANCA/PRATA (mesmo grão e vinheta); troca com fade */
+.bg.bgj{opacity:0;transition:opacity .55s ease;background:
+  radial-gradient(60vmax 50vmax at 8% -6%,rgba(226,232,240,.20),transparent 62%),
+  radial-gradient(55vmax 45vmax at 100% 18%,rgba(148,163,184,.20),transparent 60%),
+  radial-gradient(60vmax 50vmax at 70% 110%,rgba(203,213,225,.16),transparent 62%),
+  radial-gradient(45vmax 40vmax at -10% 85%,rgba(100,116,139,.22),transparent 60%),
+  linear-gradient(180deg,#14161b,#0d0f13)}
+body.jobs-on .bg.bgj{opacity:1}
 </style>
 <script>
 (function(){
