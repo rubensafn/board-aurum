@@ -4348,27 +4348,32 @@ body:has(.sheet.open) #vsw,body:has(.cfm.show) #vsw,body.menu-on #vsw,body.aupic
 /* JOBS: barra do topo em VIDRO BRANCO (celular e PC) */
 body.jobs-on .top .bar.glass{background:linear-gradient(160deg,rgba(255,255,255,.27),rgba(255,255,255,.1))!important;-webkit-backdrop-filter:blur(26px) saturate(1.6)!important;backdrop-filter:blur(26px) saturate(1.6)!important;box-shadow:0 0 22px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.45)!important;transition:background .35s,box-shadow .35s}
 body.jobs-on .top .bar::after{background:linear-gradient(100deg,rgba(255,255,255,.95),rgba(226,232,240,.45) 45%,rgba(255,255,255,.9))!important}
-/* v179: a chave EM PÉ (v178) saiu → ALÇA DA ESQUERDA no celular (e no PC quando a barra vira menu) */
-#vsw{display:none!important}
-#ealca{display:none}
-@media (max-width:759px){body.app-on #ealca{display:block}}
-@media (min-width:760px){body.app-on.top-menu #ealca{display:block}}
-#ealca{--dx:0px;position:fixed;z-index:45;left:0;bottom:calc(40vh - 28px);width:calc(26px + var(--dx));height:56px;touch-action:none;-webkit-touch-callout:none;cursor:grab;transition:width .32s cubic-bezier(.22,1,.36,1),opacity .25s}
-#ealca.puxa{transition:none}
-#ealca .ea-fill{position:absolute;inset:0;border-radius:0 28px 28px 0;border:1px solid var(--fL);border-left:0;background:var(--fA),#120a18;box-shadow:0 0 16px rgba(var(--fG),.5),inset 0 1px 0 rgba(255,255,255,.35);animation:eaPul 3s ease-in-out infinite}
-body:not(.jobs-on) #ealca .ea-fill{background:var(--jW),#1a1d24;border-color:#fff;box-shadow:0 0 16px rgba(255,255,255,.4),inset 0 1px 0 #fff}
-#ealca .ea-ic{position:absolute;top:50%;right:5px;width:17px;height:17px;margin-top:-8.5px;display:none;color:#fff}
-#ealca .ea-ic svg{width:17px;height:17px;display:block}
-body:not(.jobs-on) #ealca .o-jobs{display:block;color:var(--jInk)}
-body.jobs-on #ealca .o-fila{display:block;filter:drop-shadow(0 0 4px rgba(0,0,0,.45))}
-#ealca .ea-lab{position:absolute;top:50%;left:12px;transform:translateY(-50%);font:700 11px/1 var(--display);letter-spacing:.14em;white-space:nowrap;opacity:0;transition:opacity .2s;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.5)}
-body:not(.jobs-on) #ealca .ea-lab{color:var(--jInk);text-shadow:none}
-#ealca.puxa .ea-lab{opacity:var(--o,0)}
-#ealca.pronto .ea-fill{box-shadow:0 0 26px rgba(255,255,255,.7),inset 0 1px 0 #fff}
-#ealca.dica{animation:eaDica .55s cubic-bezier(.22,1,.36,1)}
-@keyframes eaDica{0%,100%{width:26px}40%{width:44px}}
-@keyframes eaPul{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
-body:has(.sheet.open) #ealca,body:has(.cfm.show) #ealca,body.menu-on #ealca,body.aupick-on #ealca,body.sel-on #ealca{opacity:0;pointer-events:none}
+
+/* v180: GAVETA DA ESQUERDA (celular) = cópia ESPELHADA do DOCK (mesmo shape, vidro, contorno, alça meia-lua, altura e animação; só arrastando). Dentro: a CHAVE EM PÉ (JOBS em cima, FILA embaixo). Os estilos do DOCK são copiados pro #dke no JS (dkeCss). */
+#dke{display:none}
+@media (max-width:759px){
+  body.app-on #dke{display:flex!important;left:0!important;right:auto!important;transform:scaleX(-1) translateX(calc((1 - var(--p)) * var(--off)))!important}
+  #dkeBox>*{transform:scaleX(-1)}
+  #dkeBox{justify-content:center;align-items:center}
+  #dke #vsw{display:flex!important;position:relative!important;right:auto!important;bottom:auto!important;transform:scaleX(-1)!important;opacity:1!important;pointer-events:auto!important;box-shadow:0 0 12px rgba(192,132,252,.3),inset 0 1px 0 rgba(255,255,255,.08)!important}
+  body:has(.sheet.open) #dke,body:has(.cfm.show) #dke,body.menu-on #dke,body.aupick-on #dke,body.sel-on #dke{opacity:0!important;pointer-events:none!important}
+}
+#vsw:not(.is-jobs) .vsw-th{background:var(--fA),#120a18!important;box-shadow:0 0 0 1px var(--fL),0 0 14px rgba(var(--fG),.55),inset 0 1px 0 rgba(255,255,255,.35)!important}
+#vsw.is-jobs .vsw-th{background:var(--jW),#1a1d24!important;box-shadow:0 0 0 1px #fff,0 0 16px rgba(255,255,255,.45),inset 0 1px 0 #fff!important}
+#vsw.is-jobs .o-jobs{color:var(--jInk)!important}#vsw.is-jobs .o-jobs svg{filter:none!important}
+#dke #vsw .vsw-o em{left:auto!important;right:-10px!important}
+
+/* v180: a gaveta da esquerda copia SÓ o shape (alça meia-lua + côncavas): box do tamanho da chave (12 px em cima/embaixo) e contorno BRANCO vivo, alça em vidro branco */
+@media (max-width:759px){
+  html body #dke .dke-box{min-height:0!important;padding-top:12px!important;padding-bottom:12px!important}
+  html body #dke{bottom:calc(40vh - 59px)!important}
+  html body #dke .dk-line{stroke:#fff!important;stroke-width:2!important;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px rgba(255,255,255,.8)) drop-shadow(0 0 16px rgba(255,255,255,.4))!important}
+  html body #dke .dk-s1{stop-color:#ffffff!important;stop-opacity:.5!important}
+  html body #dke .dk-s2{stop-color:#e2e8f0!important;stop-opacity:.2!important}
+  html body #dke .dk-s3{stop-color:#cbd5e1!important;stop-opacity:.12!important}
+  html body #dke #dkeTagFill{filter:drop-shadow(0 0 8px rgba(255,255,255,.45))!important}
+  html body #dke .dke-alca i{border-color:#fff!important;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px rgba(255,255,255,.9))!important}
+}
 </style>
 <script>
 (function(){
@@ -4519,8 +4524,8 @@ function setKey(){ const j=on(), np=(($q('#c-pend')||{}).textContent||'').trim()
 const bdg=v=>v&&v!=='0'&&v!=='·'?`<b class="mdb">${E(String(v))}</b>`:'';
 /* v177: troca FILA ↔ JOBS vira CHAVE (estilo tema claro/escuro): bolinha colorida desliza entre FILA (rosa → roxo) e JOBS (laranja). Celular = 1º item do menu; PC = chave só-ícone na barra do topo. Segurar o AU = seletor (arrastar o dedo escolhe). */
 const mkSw=(el,pc)=>{ el.classList.add('msw'); el.setAttribute('role','switch'); el.innerHTML=`<i class="msw-th" aria-hidden="true"></i><span class="msw-o o-fila">${sv('posts',2.2)}<span>FILA</span><em></em></span><span class="msw-o o-jobs">${sv('kanban',2.2)}<span>JOBS</span><em></em></span>`; };
-/* v179: troca no celular = ALÇA DA ESQUERDA (espelho da alça do DOCK): puxar pra direita troca FILA ↔ JOBS. Mostra o ícone e a cor de PRA ONDE vai. */
-const mmM=document.createElement('div'); mmM.id='ealca'; mmM.setAttribute('role','button'); mmM.innerHTML=`<i class="ea-fill" aria-hidden="true"></i><span class="ea-ic o-jobs">${sv('kanban',2.2)}</span><span class="ea-ic o-fila">${sv('posts',2.2)}</span><b class="ea-lab"></b>`; document.body.appendChild(mmM);
+/* v178: no celular a chave saiu do menu → CHAVE EM PÉ na tela, embaixo da alça do DOCK (em cima JOBS, embaixo FILA; arrasta a bolinha ou toca) */
+const mmM=document.createElement('div'); mmM.id='vsw'; mmM.setAttribute('role','switch'); mmM.tabIndex=0; mmM.innerHTML=`<i class="vsw-th" aria-hidden="true"></i><span class="vsw-o o-jobs">${sv('kanban',2.2)}<em></em></span><span class="vsw-o o-fila">${sv('posts',2.2)}<em></em></span>`; document.body.appendChild(mmM); /* v180: vai pra dentro da GAVETA DA ESQUERDA (#dke) */
 const pcM=document.createElement('button'); pcM.id='btnModo'; pcM.type='button'; pcM.className='hbtn hmodo so-ic'; mkSw(pcM,true); const hor=$q('#btnHor'); if(hor) hor.parentNode.insertBefore(pcM,hor);
 const pick=document.createElement('div'); pick.id='auPick'; pick.setAttribute('role','menu'); document.body.appendChild(pick);
 pick.innerHTML=`<span class="aup-t">TROCAR</span><button type="button" data-m="fila" class="ap-fila"><span class="ap-ic">${sv('posts',2.2)}</span><span class="ap-n">FILA</span><i>posts</i><em>✓</em></button><button type="button" data-m="jobs" class="ap-jobs"><span class="ap-ic">${sv('kanban',2.2)}</span><span class="ap-n">JOBS</span><i>trabalhos</i><em>✓</em></button>`;
@@ -4533,16 +4538,16 @@ function modoSync(j,np,nu){ const nb=v=>v&&v!=='0'&&v!=='·'?String(v):'';
 const troca=(el,qual)=>{ const v=qual===undefined?!on():qual; swAnim=1; for(const x of [mmM,pcM]) x.classList.toggle('is-jobs',v); if(navigator.vibrate) navigator.vibrate(10);
   setTimeout(()=>{ swAnim=0; jobsOn(v); },300); };
 pcM.addEventListener('click',()=>troca(pcM));
-{ let g=null; const MAX=118, VAI=58;
-  const lab=()=>{ mmM.querySelector('.ea-lab').textContent=on()?'FILA':'JOBS'; };
-  mmM.addEventListener('pointerdown',e=>{ if(e.button>0) return; g={id:e.pointerId,x0:e.clientX,dx:0,mov:false}; lab(); try{ mmM.setPointerCapture(e.pointerId); }catch(_){ } });
-  mmM.addEventListener('pointermove',e=>{ if(!g||e.pointerId!==g.id) return; const dx=Math.max(0,Math.min(MAX,e.clientX-g.x0)); if(!g.mov&&dx<4) return;
-    g.mov=true; mmM.classList.add('puxa'); const ant=g.dx>=VAI; g.dx=dx; mmM.style.setProperty('--dx',dx+'px'); mmM.style.setProperty('--o',Math.max(0,Math.min(1,(dx-30)/28)).toFixed(2)); mmM.classList.toggle('pronto',dx>=VAI); if(ant!==dx>=VAI&&navigator.vibrate) navigator.vibrate(dx>=VAI?14:6); });
-  const fim=e=>{ if(!g||e.pointerId!==g.id) return; const x=g; g=null; mmM.classList.remove('puxa','pronto'); mmM.style.setProperty('--dx','0px');
+{ const th=mmM.querySelector('.vsw-th'); let g=null;
+  const vai=v=>{ if(v===on()){ mmM.classList.toggle('is-jobs',v); return; } troca(mmM,v); };
+  mmM.addEventListener('pointerdown',e=>{ if(e.button>0) return; const r=mmM.getBoundingClientRect(); g={id:e.pointerId,y0:e.clientY,r,ini:on(),mov:false}; try{ mmM.setPointerCapture(e.pointerId); }catch(_){ } });
+  mmM.addEventListener('pointermove',e=>{ if(!g||e.pointerId!==g.id) return; const dy=e.clientY-g.y0; if(!g.mov&&Math.abs(dy)<5) return; g.mov=true; mmM.classList.add('arrasta');
+    const curso=mmM.clientHeight-8-th.offsetHeight, base=g.ini?0:curso, y=Math.max(0,Math.min(curso,base+dy)); th.style.transform=`translateY(${y}px)`; g.y=y; g.curso=curso; });
+  const fim=e=>{ if(!g||e.pointerId!==g.id) return; const x=g; g=null; mmM.classList.remove('arrasta'); th.style.transform='';
     if(e.type==='pointercancel') return;
-    if(x.mov&&x.dx>=VAI) troca(mmM); else if(!x.mov){ mmM.classList.remove('dica'); void mmM.offsetWidth; mmM.classList.add('dica'); } };
+    if(x.mov) vai(x.y<x.curso/2); else vai(e.clientY<x.r.top+x.r.height/2?true:false); };
   mmM.addEventListener('pointerup',fim); mmM.addEventListener('pointercancel',fim);
-  mmM.addEventListener('animationend',()=>mmM.classList.remove('dica'));
+  mmM.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); vai(!on()); } });
   mmM.addEventListener('contextmenu',e=>e.preventDefault()); }
 const fechaPick=()=>{ document.body.classList.remove('aupick-on'); pick.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov')); };
 const escolhe=b=>{ const q=b.dataset.m==='jobs'; b.classList.add('hov','esc'); if(navigator.vibrate) navigator.vibrate(14); setTimeout(()=>{ fechaPick(); b.classList.remove('esc'); if(q!==on()) jobsOn(q); },170); };
@@ -4560,6 +4565,44 @@ if(logo){ logo.style.touchAction='none';
   logo.addEventListener('pointerup',solta); logo.addEventListener('pointercancel',solta);
   logo.addEventListener('click',e=>{ if(lpOk){ e.stopImmediatePropagation(); e.preventDefault(); lpOk=false; } else if(document.body.classList.contains('aupick-on')) fechaPick(); },true);
   logo.addEventListener('contextmenu',e=>e.preventDefault()); logo.style.webkitTouchCallout='none'; logo.style.userSelect='none'; logo.style.webkitUserSelect='none'; }
+/* v180: GAVETA DA ESQUERDA — cópia espelhada do DOCK com a chave em pé dentro */
+(function(){ const src=$('#dock'), vsw=$('#vsw'); if(!src||!vsw) return;
+  const MAP=[[/#dockTab(?![\w-])/g,'#dkeTab'],[/#dockBox(?![\w-])/g,'#dkeBox'],[/#dockBg(?![\w-])/g,'#dkeBg'],[/#dockSh(?![\w-])/g,'#dkeSh'],[/#dockLinha(?![\w-])/g,'#dkeLinha'],[/#dockTagG(?![\w-])/g,'#dkeTagG'],[/#dkTagFill(?![\w-])/g,'#dkeTagFill'],[/#dkTagLine(?![\w-])/g,'#dkeTagLine'],[/#dkBoxLine(?![\w-])/g,'#dkeBoxLine'],[/#dock(?![\w-])/g,'#dke'],[/\.dock-(alca|bg|box|linha|sh)(?![\w-])/g,'.dke-$1'],[/\.dock(?![\w-])/g,'.dke'],[/dock-on(?![\w-])/g,'dke-on']];
+  const tem=t=>/#dock|\.dock|dock-on|#dkTag|#dkBox/.test(t), troca=t=>MAP.reduce((x,[r,v])=>x.replace(r,v),t);
+  let out=''; const anda=rs=>{ let o=''; for(const r of rs){ if(r.cssRules&&r.media){ const d=anda(r.cssRules); if(d) o+=`@media ${r.media.mediaText}{${d}}`; } else if(r.cssRules&&r.conditionText!==undefined){ const d=anda(r.cssRules); if(d) o+=`@supports ${r.conditionText}{${d}}`; } else if(r.selectorText&&tem(r.selectorText)){ o+=troca(r.cssText); } } return o; };
+  try{ for(const sh of document.styleSheets){ try{ out+=anda(sh.cssRules); }catch(_){ } } }catch(_){ }
+  const st=document.createElement('style'); st.id='dkeCss'; st.textContent=out; document.head.appendChild(st);
+  /* a regra do #dke que vale por último (espelho) já está no CSS v180 com !important */
+  const dk=document.createElement('div'); dk.className='dke'; dk.id='dke';
+  dk.innerHTML=troca(src.innerHTML).replace(/id="dock(Tab|Sh|Bg|Box|Linha|TagG)"/g,'id="dke$1"').replace(/id="dk(TagFill|TagLine|BoxLine)"/g,'id="dke$1"').replace(/url\(#dockTagG\)/g,'url(#dkeTagG)').replace(/class="dock-/g,'class="dke-');
+  document.body.appendChild(dk); const al=dk.querySelector('#dkeTab'), box=dk.querySelector('#dkeBox'); box.innerHTML=''; box.appendChild(vsw);
+  al.setAttribute('aria-label','Arrasta pra abrir a troca FILA / JOBS'); const bb=al.querySelector('b'); if(bb) bb.remove();
+  function linha(){ const sv=dk.querySelector('#dkeLinha'); if(!sv) return; const t=24, W=box.offsetWidth, H=box.offsetHeight, h=al.offsetHeight||46, f=8; if(!W||!H) return;
+    const r=Math.min(26,W/2,H/2), y1=(H-h)/2, y2=y1+h, ry=h/2, ym=y1+ry, rx=t, i=.75;
+    const sn=f/rx, dy=ry*Math.sqrt(1-sn*sn), yT=ym-dy, yB=ym+dy;
+    sv.setAttribute('width',t+W); sv.setAttribute('height',H); sv.setAttribute('viewBox',`0 0 ${t+W} ${H}`);
+    const forma=k=>{ const R=r-k, X=t+k; return `M${X} ${r}A${R} ${R} 0 0 1 ${t+r} ${k}L${t+W+2} ${k}L${t+W+2} ${H-k}L${t+r} ${H-k}A${R} ${R} 0 0 1 ${X} ${H-r}L${X} ${y2+f}Q${X} ${y2-k} ${t-f} ${yB-k}A${rx-k} ${ry-k} 0 0 1 ${t-f} ${yT+k}Q${X} ${y1+k} ${X} ${y1-f}Z`; };
+    const lua=k=>`M${t+k} ${y2+f}Q${t+k} ${y2-k} ${t-f} ${yB-k}A${rx-k} ${ry-k} 0 0 1 ${t-f} ${yT+k}Q${t+k} ${y1+k} ${t+k} ${y1-f}`;
+    const gg=dk.querySelector('#dkeTagG'), d=forma(0);
+    const bg=dk.querySelector('#dkeBg'); if(bg){ bg.style.width=(t+W)+'px'; bg.style.height=H+'px'; bg.style.clipPath=`path('${d}')`; bg.style.webkitClipPath=`path('${d}')`; }
+    const sh=dk.querySelector('#dkeSh'); if(sh){ sh.setAttribute('width',t+W); sh.setAttribute('height',H); sh.setAttribute('viewBox',`0 0 ${t+W} ${H}`); sh.innerHTML=`<path d="${d}"/>`; }
+    dk.querySelector('#dkeTagFill').setAttribute('d',d); if(gg){ gg.setAttribute('x1',0); gg.setAttribute('y1',0); gg.setAttribute('x2',t+W); gg.setAttribute('y2',0); }
+    dk.querySelector('#dkeTagLine').setAttribute('d',lua(i)); dk.querySelector('#dkeBoxLine').setAttribute('d',forma(i)); }
+  const off=()=>{ linha(); const v=(box.offsetWidth||60)+2; dk.style.setProperty('--off',v+'px'); return v; };
+  const aberto=()=>document.body.classList.contains('dke-on');
+  const abre=on=>{ dk.style.removeProperty('--p'); document.body.classList.toggle('dke-on',on); if(on&&window.dockAbre&&document.body.classList.contains('dock-on')) dockAbre(false); };
+  window.dkeAbre=abre;
+  let x0=null, base=0, mov=false, W=84;
+  const ini=e=>{ if(e.target.closest('#vsw')) { x0=null; return; } W=off(); x0=e.touches[0].clientX; base=aberto()?1:0; mov=false; };
+  const mexe=e=>{ if(x0==null) return; const dx=e.touches[0].clientX-x0; if(!mov&&Math.abs(dx)>5){ mov=true; dk.classList.add('arrasta'); } if(!mov) return; e.preventDefault(); const p=Math.max(0,Math.min(1,base+dx/W)); dk.style.setProperty('--p',p); };
+  const fim=()=>{ if(x0==null) return; x0=null; dk.classList.remove('arrasta'); if(!mov) return; const p=parseFloat(dk.style.getPropertyValue('--p'))||0; abre(p>.5); };
+  [al,box].forEach(el=>{ el.addEventListener('touchstart',ini,{passive:true}); el.addEventListener('touchmove',mexe,{passive:false}); el.addEventListener('touchend',fim); el.addEventListener('touchcancel',fim); });
+  vsw.addEventListener('pointerup',()=>setTimeout(()=>{ if(aberto()) abre(false); },650));
+  let sy=scrollY; addEventListener('scroll',()=>{ if(aberto()&&Math.abs(scrollY-sy)>30) abre(false); if(!aberto()) sy=scrollY; },{passive:true});
+  /* abrir um fecha o outro */
+  new MutationObserver(()=>{ if(document.body.classList.contains('dock-on')&&aberto()) abre(false); }).observe(document.body,{attributes:true,attributeFilter:['class']});
+  setTimeout(off,500); if(window.ResizeObserver) new ResizeObserver(()=>off()).observe(box);
+})();
 async function carregar(){ if(!pin()) return; try{ const r=await call('fila_jobs_quadro'); J.list=Array.isArray(r&&r.jobs)?r.jobs:[]; J.cols=Array.isArray(r&&r.colunas)&&r.colunas.length?r.colunas:DEFCOLS; J.ok=true; }catch(e){ if(on()) toast('Não carregou os jobs. Tenta de novo.'); } render(); setKey(); }
 function jobsOn(v){ document.body.classList.toggle('jobs-on',v); try{localStorage.setItem('fila_modo',v?'jobs':'fila')}catch(_){} setKey(); if(v){ render(); carregar(); } else requestAnimationFrame(()=>requestAnimationFrame(()=>{ try{ moveInd(); }catch(_){ } })); scrollTo(0,0); }
 window.jobsOn=jobsOn; addEventListener('resize',()=>{ if(on()) altura(); }); if(document.fonts) document.fonts.ready.then(()=>{ if(on()) altura(); });
