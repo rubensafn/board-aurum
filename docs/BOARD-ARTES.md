@@ -13,6 +13,16 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 - Nunca AU e logo AURUM CINEMA juntos na mesma peça.
 - Ordem: primeiro adapta o tamanho, depois aplica o selo.
 
+### Letreiro do filme em PT-BR (trocar logo em inglês, NOTÍCIA, qualquer peça que precise do letreiro)
+- Nunca escrever o nome com fonte. Falta o letreiro: BUSCAR SOZINHA, sem perguntar, nesta ordem:
+  1. **Arquivo que o Rubão anexou no pedido** (quando o card tiver anexo) ou **arquivo do projeto** (Projects `project_info` → lista de arquivos; `project_read` baixa o PNG). Hoje: Vingadores: Doutor Destino = `avengersfundo_b666d350.png`.
+  2. **TMDB em português:** id do filme = `curl -sL -A "Mozilla/5.0" "https://www.themoviedb.org/search/movie?query=<nome em inglês>&language=pt-BR" | grep -oE 'href="/movie/[0-9]+'`; letreiros = `curl -sL -A "Mozilla/5.0" "https://www.themoviedb.org/movie/<id>/images/logos?image_language=pt" | grep -oE 'image\.tmdb\.org/t/p/original/[^" ]*\.png'` (PNG sem fundo). Abrir e escolher o letreiro oficial do pôster nacional.
+  3. **Recortar do pôster nacional** (post da distribuidora BR ou pôster pt do TMDB): máscara por luminância, fundo transparente.
+  4. **Busca na web** por PNG oficial do letreiro BR: só vale se for o oficial e nítido.
+- Conferir antes de usar: é o letreiro BR oficial, nítido, sem fundo (com fundo → recortar). Nunca pixelado.
+- Só perguntar ao Rubão se os 4 passos falharem, dizendo na resposta o que tentou.
+- **Trocar o letreiro numa arte:** apagar o original sem deixar fantasma (inpaint / expansão generativa, mantendo a textura e a luz em volta), pôr o BR no mesmo lugar e na mesma proporção, e manter o resto da arte (selo, data, créditos) como estava.
+
 ### Tamanho
 - **Nunca pôr faixa preta dentro do arquivo.** Se não dá pra adaptar sem cortar ou riscar, posta no tamanho ORIGINAL (o Instagram põe a borda sozinho).
 - FEED: 1080x1440 é a prioridade. Story e Reels: 1080x1920.
