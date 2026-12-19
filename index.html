@@ -3256,8 +3256,8 @@ async function setCapa(id,url){ const p=find(id); if(!p) return; const f=files(p
   try{ await rpc('fila_set_capa',{p_pin:S.pin,p_id:id,p_capa:url}); S.sig=''; toast(url?'Capa trocada':'Capa tirada · vai um frame do vídeo'); }
   catch(_){ if(antes) f.capa=antes; else delete f.capa; patchRow(id); if(S.sheet&&S.sheet.id===id) openSheet(id,'capa'); toast('Não salvou a capa. Tenta de novo.'); } }
 /* ---- v182: ANEXOS (imagens que vão junto do pedido: letreiro, referência, pôster) — 'aj' = PEDIR AJUSTE, 'nv' = A FAZER do link ---- */
-const ANX={_aj:null,aj:[]};
-function anxL(c){ if(c==='nv'){ if(!S.nv) return []; return S.nv.anx||(S.nv.anx=[]); } return ANX.aj||(ANX.aj=[]); }
+const ANX={_aj:null,aj:[],rq:[]}; /* v183: 'rq' = PEDIR ALTERAÇÃO da RESV */
+function anxL(c){ if(c==='nv'){ if(!S.nv) return []; return S.nv.anx||(S.nv.anx=[]); } if(c==='rq') return ANX.rq||(ANX.rq=[]); return ANX.aj||(ANX.aj=[]); }
 const anxVal=c=>anxL(c).filter(a=>!a.busy&&a.url).map(a=>({url:a.url,path:a.path,nome:a.nome}));
 const anxBusy=c=>anxL(c).some(a=>a.busy);
 const anxN=l=>{ const n=Array.isArray(l)?l.length:0; return n?' · '+n+(n>1?' anexos':' anexo'):''; };
@@ -3414,7 +3414,7 @@ function resvRow(r){
       <div class="meta"><span class="ml1">${r.postado_distribuidora?`<span class="rdata"><span title="Quando a produtora postou">${I.clap}<b>${dmh(r.postado_distribuidora)}</b></span></span>`:''}<span class="pill fmt">${reel?'REELS':'POST'}</span></span>${r.quero?`<span class="ml3"><span class="pill rok">${I.check} QUERO</span></span>`:''}</div>
       <button class="capprev" data-act="rver" data-sc="${sc}"><span class="clamp">${r.caption?esc(r.caption):'<i>Sem legenda</i>'}</span><span class="more">VER NO INSTAGRAM ›</span></button>
       ${r.quero
-        ?`<div class="aprov ok rqok"><span>${I.check} QUERO<i class="apl"> · SAI NA PRÓXIMA VARREDURA</i></span><span class="aprov-bts"><button data-act="rdesq" data-sc="${sc}" aria-label="Desfazer QUERO ESSA" title="Desfazer">${I.undo}</button></span></div>${r.quero_pedido?`<button class="rqped" data-act="rped" data-sc="${sc}">${I.wand}<span><b>ALTERAÇÃO PEDIDA:</b> “${esc(r.quero_pedido)}”</span></button>`:''}`
+        ?`<div class="aprov ok rqok"><span>${I.check} QUERO<i class="apl"> · SAI NA PRÓXIMA VARREDURA</i></span><span class="aprov-bts"><button data-act="rdesq" data-sc="${sc}" aria-label="Desfazer QUERO ESSA" title="Desfazer">${I.undo}</button></span></div>${r.quero_pedido?`<button class="rqped" data-act="rped" data-sc="${sc}">${I.wand}<span><b>ALTERAÇÃO PEDIDA:</b> “${esc(r.quero_pedido)}”${anxN(r.quero_anexos)}</span></button>`:''}`
         :`<button class="aprov rq" data-act="rquero" data-sc="${sc}">${I.plus} QUERO ESSA</button>`}
       <div class="acts"><button class="ib cyan" data-act="rver" data-sc="${sc}" aria-label="Ver no Instagram" title="Ver no Instagram">${I.ig}</button>
         <button class="ib vio${r.quero_pedido?' ajon':''}" data-act="rped" data-sc="${sc}" aria-label="Pedir alteração na peça" title="Pedir alteração na peça (já marca QUERO ESSA)">${I.wand}</button>
@@ -3432,7 +3432,7 @@ function resvHTML(){
 }
 async function setQuero(sc,v){
   const r=findR(sc); if(!r) return; r.quero=v; $('#list').innerHTML=resvHTML();
-  if(!v) r.quero_pedido=null;
+  if(!v){ r.quero_pedido=null; r.quero_anexos=null; }
   toast(v?'Marcada · sai na varredura '+proxRodada():'Desmarcada', v?'DESFAZER':'', v?()=>setQuero(sc,false):null);
   try{ await rpc('fila_reserva_quero',{p_pin:S.pin,p_shortcode:sc,p_quero:v}); }catch(_){ r.quero=!v; if(S.view==='resv') $('#list').innerHTML=resvHTML(); toast('Não salvou. Tenta de novo.'); }
 }
@@ -3441,9 +3441,10 @@ function rpedHTML(r){ return `<div class="sh-body pn-body">${rpedInner(r)}</div>
 function rpedInner(r){ const sc=esc(r.shortcode);
   return `<div class="capnote">O QUE MUDAR NA PEÇA?</div>
     <div class="nv-micw"><textarea class="nv-ta" id="rpedta" placeholder="Fala ou escreve. Ex.: trocar “26 de novembro nos cinemas” por “hoje nos cinemas”." aria-label="O que mudar na peça">${esc(S.rped??r.quero_pedido??'')}</textarea><button class="nv-mic${S.rec?' on':''}" data-act="rpedmic" data-sc="${sc}" aria-label="${S.rec?'Parar gravação':'Gravar voz'}">${I.mic}</button></div>
+    ${anxHTML('rq')}
     <div class="capinfo">${I.clock}<span>A varredura ${proxRodada()} baixa a peça, faz a mudança e põe em PENDENTES. Se ficar dúvida, ela avisa no card e na notificação.</span></div>
     <div class="sh-acts">${r.quero_pedido?`<button class="act" data-act="rpedrm" data-sc="${sc}">${I.x} TIRAR PEDIDO</button>`:`<button class="act" data-act="pclose">${I.x} VOLTAR</button>`}<button class="act primary" data-act="rpedok" data-sc="${sc}">${I.check} ${r.quero_pedido?'ATUALIZAR':'SALVAR PEDIDO'}</button></div>`; }
-function abrirRped(sc){ const r=findR(sc); if(!r) return; S.rped=null; openPanel('rped',panelHead('PEDIR ALTERAÇÃO',esc(r.filme||'Sem filme'))+rpedHTML(r)); }
+function abrirRped(sc){ const r=findR(sc); if(!r) return; S.rped=null; ANX.rq=(Array.isArray(r.quero_anexos)?r.quero_anexos:[]).map(a=>({...a})); openPanel('rped',panelHead('PEDIR ALTERAÇÃO',esc(r.filme||'Sem filme'))+rpedHTML(r)); }
 function micEm(btn,taId){ if(!SR){ toast('Sem gravação neste navegador. Usa o microfone do teclado.'); return; }
   if(S.rec){ try{S.rec.stop();}catch(_){} return; }
   const ta=$('#'+taId); if(!ta) return; const base=(ta.value||'').trim();
@@ -3456,9 +3457,11 @@ function micEm(btn,taId){ if(!SR){ toast('Sem gravação neste navegador. Usa o 
 async function rpedSalvar(sc,tirar){
   const r=findR(sc); if(!r) return; const ped=tirar?'':((($('#rpedta')||{}).value)||'').trim();
   if(!tirar&&!ped){ toast('Escreve ou fala o que mudar'); const t=$('#rpedta'); if(t) t.focus(); return; }
+  if(!tirar&&anxBusy('rq')){ toast('Espera o anexo terminar de subir'); return; }
+  const anx=tirar?[]:anxVal('rq');
   if(S.rec){ try{S.rec.stop();}catch(_){} }
-  try{ await rpc('fila_reserva_pedido',{p_pin:S.pin,p_shortcode:sc,p_pedido:ped});
-    r.quero=true; r.quero_pedido=ped||null; S.rped=null; closePanel(); if(S.view==='resv') $('#list').innerHTML=resvHTML();
+  try{ await rpc('fila_reserva_pedido',{p_pin:S.pin,p_shortcode:sc,p_pedido:ped,p_anexos:anx.length?anx:null});
+    r.quero=true; r.quero_pedido=ped||null; r.quero_anexos=ped&&anx.length?anx:null; ANX.rq=[]; S.rped=null; closePanel(); if(S.view==='resv') $('#list').innerHTML=resvHTML();
     toast(tirar?'Pedido tirado · sai do jeito que está':'Pedido salvo · sai na varredura '+proxRodada()); }
   catch(e){ if(e.code==='28000'){closePanel();logout('Senha inválida');return;} toast('Não salvou. Tenta de novo.'); } }
 function excluirTodasResv(){

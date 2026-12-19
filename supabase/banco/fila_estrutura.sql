@@ -88,6 +88,7 @@ create table if not exists public.fila_vistos (
   quero boolean not null default false,
   quero_em timestamp with time zone,
   quero_pedido text
+  quero_anexos jsonb, -- v183: anexos do PEDIR ALTERAÇÃO da RESV
 );
 
 CREATE OR REPLACE FUNCTION public.fila_ok(p_pin text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public', 'extensions'
@@ -323,15 +324,21 @@ AS $function$
 begin
   if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode = '28000'; end if;
   update public.fila_vistos set quero = p_quero, quero_em = case when p_quero then now() else null end,
-    quero_pedido = case when p_quero then quero_pedido else null end
+    quero_pedido = case when p_quero then quero_pedido else null end,
+    quero_anexos = case when p_quero then quero_anexos else null end
    where shortcode = p_shortcode and status = 'reserva';
 end $function$;
 
-CREATE OR REPLACE FUNCTION public.fila_reserva_pedido(p_pin text, p_shortcode text, p_pedido text) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions'
+-- v183: p_anexos (anexos do PEDIR ALTERAÇÃO). Antes: sem p_anexos (DROP + CREATE).
+CREATE OR REPLACE FUNCTION public.fila_reserva_pedido(p_pin text, p_shortcode text, p_pedido text, p_anexos jsonb DEFAULT NULL) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions'
 AS $function$
+declare v text := nullif(btrim(coalesce(p_pedido,'')), '');
+  a jsonb := case when jsonb_typeof(p_anexos)='array' and jsonb_array_length(p_anexos)>0 then p_anexos else null end;
 begin
   if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode = '28000'; end if;
-  update public.fila_vistos set quero = true, quero_em = coalesce(quero_em, now()), quero_pedido = nullif(btrim(coalesce(p_pedido,'')), '')
+  if a is not null and jsonb_array_length(a) > 10 then raise exception 'no maximo 10 anexos' using errcode = 'P0001'; end if;
+  update public.fila_vistos set quero = true, quero_em = coalesce(quero_em, now()), quero_pedido = v,
+    quero_anexos = case when v is null then null else a end
    where shortcode = p_shortcode and status = 'reserva';
 end $function$;
 
@@ -352,11 +359,12 @@ begin
   return n;
 end $function$;
 
-CREATE OR REPLACE FUNCTION public.fila_reservas_list(p_pin text) RETURNS TABLE(shortcode text, conta text, permalink text, filme text, motivo text, caption text, postado_distribuidora timestamp with time zone, visto_em timestamp with time zone, quero boolean, quero_em timestamp with time zone, quero_pedido text) LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public', 'extensions'
+-- v183: devolve também quero_anexos (DROP + CREATE: mudou o retorno).
+CREATE OR REPLACE FUNCTION public.fila_reservas_list(p_pin text) RETURNS TABLE(shortcode text, conta text, permalink text, filme text, motivo text, caption text, postado_distribuidora timestamp with time zone, visto_em timestamp with time zone, quero boolean, quero_em timestamp with time zone, quero_pedido text, quero_anexos jsonb) LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public', 'extensions'
 AS $function$
 begin
   if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode = '28000'; end if;
-  return query select v.shortcode, v.conta, v.permalink, v.filme, v.motivo, v.caption, v.postado_distribuidora, v.visto_em, v.quero, v.quero_em, v.quero_pedido
+  return query select v.shortcode, v.conta, v.permalink, v.filme, v.motivo, v.caption, v.postado_distribuidora, v.visto_em, v.quero, v.quero_em, v.quero_pedido, v.quero_anexos
     from public.fila_vistos v where v.status = 'reserva' order by v.quero desc, v.postado_distribuidora desc nulls last limit 80;
 end $function$;
 
