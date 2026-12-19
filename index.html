@@ -1156,6 +1156,21 @@ body:has(.cfm.show) .fchip{opacity:0;pointer-events:none}
 .aviso.afz a{color:#a5f3fc;font-weight:700;white-space:nowrap}
 .nv-modo .chip{display:inline-flex;align-items:center;gap:7px}.nv-modo .chip svg{width:15px;height:15px}
 .nv-micw{position:relative}.nv-micw .nv-ta{padding-right:58px}
+/* v182: ANEXOS no PEDIR AJUSTE (magenta = arte) e no A FAZER do link (ciano) */
+.anx{margin:12px 0 0;--ac:#FF3FD2}.anx.nv{--ac:#67e8f9}
+.anx-t{font-family:var(--display);font-weight:700;font-size:10px;letter-spacing:.16em;color:var(--mute);margin:0 2px 8px;display:flex;align-items:center;gap:6px;line-height:1.3}
+.anx-t svg{width:13px;height:13px;stroke:var(--ac);flex:none}.anx-t i{font-family:var(--body);font-style:normal;font-weight:600;letter-spacing:0;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anx-l{display:flex;flex-wrap:wrap;gap:8px}
+.anx-l .rf{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);flex:none}
+.anx-l .rf img{width:100%;height:100%;object-fit:cover;display:block}
+.anx-l .rf.busy img{opacity:.45}.anx-l .rf.busy:after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2.5px solid rgba(255,255,255,.25);border-top-color:#fff;animation:anxs .8s linear infinite}
+.anx-l .rf button{position:absolute;top:4px;right:4px;width:22px;height:22px;padding:0;border-radius:999px;display:grid;place-items:center;background:rgba(255,59,59,.85);border:1px solid #ffd0d0;cursor:pointer}
+.anx-l .rf button svg{width:12px;height:12px;stroke:#fff}
+.anx-l .add{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;border:1.5px dashed var(--ac);background:none;cursor:pointer;color:var(--ac);flex:none}
+.anx-l .add svg{width:22px;height:22px;stroke:currentColor}
+@keyframes anxs{to{transform:rotate(360deg)}}
+/* v182: ATUALIZAR PEDIDO nunca quebra em 2 linhas (cabe em 1 a partir de 360 px) */
+.sh-acts .act[data-act="ajsend"]{white-space:nowrap}
 .nv-mic{position:absolute;right:8px;top:8px;width:42px;height:42px;border-radius:999px;display:grid;place-items:center;color:#f5f3ff;
   background:linear-gradient(160deg,rgba(167,139,250,.6),rgba(124,58,237,.38)),#110c1a;box-shadow:0 0 0 1px rgba(196,181,253,.9),0 0 12px rgba(167,139,250,.45)}
 .nv-mic svg{width:19px;height:19px}
@@ -2371,8 +2386,8 @@ function rowHTML(p){
       <div class="fname">${esc(p.nome||'')}</div>
       <div class="meta">${(prodP||destPills)?`<span class="ml1">${prodP}${destPills}</span>`:''}<span class="dhrow">${dayPill}${horaPill?`<span class="hrow">${horaPill}${hq&&hq.pb?hq.pb:''}</span>`:''}</span>${tags?`<span class="ml3">${tags}</span>`:''}</div>
       ${Array.isArray(p.opcoes)&&p.opcoes.length>1&&!p.postado?`<div class="opc"><span class="opc-t">${I.wand} ESCOLHE A VERSÃO</span><div class="opc-r">${p.opcoes.map((o,i)=>{ const f=(o.arquivos||[])[0]||{}; return `<div class="opc-w"><button class="opc-b${(p.opcao??0)===i?' on':''}" data-act="opc" data-id="${esc(p.id)}" data-i="${i}" aria-pressed="${(p.opcao??0)===i}"><img src="${esc(f.poster||f.url||'')}" alt="" loading="lazy"><b>${esc(o.nome||('VERSÃO '+(i+1)))}</b></button><button class="opc-z" data-act="opcz" data-id="${esc(p.id)}" data-i="${i}" aria-label="Ver em tela cheia">${I.expand||'⤢'}</button></div>`; }).join('')}</div></div>`:''}
-      ${p.a_fazer?`<div class="aviso aj afz">${I.link}<span><b>A FAZER · </b>a próxima varredura (11h, 15h ou 18h) baixa o link e faz${p.seguir_padrao?' no nosso padrão':''}${p.pedido_arte?': “'+esc(p.pedido_arte)+'”':'.'} <a href="${esc(p.link_origem||'')}" target="_blank" rel="noopener">ABRIR LINK ›</a></span></div>`:''}
-      ${p.ajuste_pedido&&!p.postado?`<div class="aviso aj">${I.wand}<span><b>Ajuste pedido:</b> “${esc(p.ajuste_pedido)}” · sai na próxima varredura (11h, 15h ou 18h).</span></div>`:p.ajuste_resposta&&!p.postado?`<div class="aviso aj">${I.wand}<span>${esc(p.ajuste_resposta)}</span></div>`:''}
+      ${p.a_fazer?`<div class="aviso aj afz">${I.link}<span><b>A FAZER · </b>a próxima varredura (11h, 15h ou 18h) baixa o link e faz${p.seguir_padrao?' no nosso padrão':''}${p.pedido_arte?': “'+esc(p.pedido_arte)+'”':'.'}${anxN(p.pedido_anexos)} <a href="${esc(p.link_origem||'')}" target="_blank" rel="noopener">ABRIR LINK ›</a></span></div>`:''}
+      ${p.ajuste_pedido&&!p.postado?`<div class="aviso aj">${I.wand}<span><b>Ajuste pedido:</b> “${esc(p.ajuste_pedido)}”${anxN(p.ajuste_anexos)} · sai na próxima varredura (11h, 15h ou 18h).</span></div>`:p.ajuste_resposta&&!p.postado?`<div class="aviso aj">${I.wand}<span>${esc(p.ajuste_resposta)}</span></div>`:''}
       ${p.aviso&&!p.postado?`<div class="aviso">${I.hand}<span>${esc(p.aviso)}</span></div>`:p.selo_pendente&&!p.postado?`<div class="aviso">${I.hand}<span>Selo AU pedido: entra na próxima varredura (11h, 15h ou 18h). Se o post sair antes, vai sem selo.</span></div>`:longo(p)&&!p.postado?`<div class="aviso hot">${I.hand}<span><i class="lg">Vídeo de ${durTxt(durOf(p.arquivos[0]))}: vai só no FEED. O Story não aceita +60 s, encaminha à mão.</i><i class="sm">Só FEED · story à mão</i></span></div>`:''}
       ${p.a_fazer?'':fixoEf(p)==='story'&&!c?`<div class="capprev vazio"><span class="clamp"><i>Story · não leva legenda</i></span></div>`:p.ig_status==='erro'&&!p.postado?'':`<button class="capprev" data-act="cap" data-id="${esc(p.id)}"><span class="clamp">${c?esc(c):'<i>Sem legenda</i>'}</span><span class="more">VER LEGENDA ›</span></button>`}
       ${erroBox}${erroActs}${aprov}<div class="acts">${p.a_fazer?`<button class="ib red" data-act="del" data-id="${esc(p.id)}" aria-label="Apagar post" title="Apagar">${I.trash}</button>`:acts}</div>
@@ -2645,9 +2660,11 @@ async function capPedir(id,cancelar){
 async function ajPedir(id,cancelar){
   const p=find(id); if(!p) return; const ped=cancelar?null:(($('#ajped')||{}).value||'').trim();
   if(!cancelar&&!ped){ toast('Escreve o que mudar'); const t=$('#ajped'); if(t) t.focus(); return; }
+  if(!cancelar&&anxBusy('aj')){ toast('Espera o anexo terminar de subir'); return; }
+  const anx=cancelar?null:anxVal('aj');
   const eraAprov=p.aprovado;
-  try{ await rpc('fila_pedir_ajuste',{p_pin:S.pin,p_id:id,p_pedido:ped});
-    p.ajuste_pedido=cancelar?null:ped; p.ajuste_em=cancelar?null:new Date().toISOString();
+  try{ await rpc('fila_pedir_ajuste',{p_pin:S.pin,p_id:id,p_pedido:ped,p_anexos:anx&&anx.length?anx:null});
+    p.ajuste_pedido=cancelar?null:ped; p.ajuste_anexos=anx&&anx.length?anx:null; ANX._aj=null; p.ajuste_em=cancelar?null:new Date().toISOString();
     if(!cancelar){ p.ajuste_resposta=null; p.aprovado=false; p.aprovado_em=null; }
     S.sig=''; closeSheet(); render();
     toast(cancelar?'Pedido cancelado':eraAprov?'Ajuste pedido · voltou pra PENDENTES':'Ajuste pedido · sai na próxima varredura'); }
@@ -2910,10 +2927,12 @@ function openSheet(id,mode){
       <textarea class="captext capin" id="capin" aria-label="Legenda">${esc(capOf(p))}</textarea>
       <div class="sh-acts"><button class="act" data-act="cap" data-id="${esc(p.id)}">${I.x} CANCELAR</button><button class="act primary" data-act="capsave" data-id="${esc(p.id)}">${I.check} SALVAR LEGENDA</button></div>`;
   } else if(mode==='ajuste'){
+    if(ANX._aj!==id){ ANX._aj=id; ANX.aj=(Array.isArray(p.ajuste_anexos)?p.ajuste_anexos:[]).map(a=>({...a})); }
     body=`<div class="capnote">PEDIR AJUSTE NA ARTE</div>
       ${p.ajuste_pedido?`<div class="capinfo pedida">${I.wand}<span><b>AJUSTE PEDIDO.</b> Sai na próxima varredura (11h, 15h ou 18h). Pedido: “${esc(p.ajuste_pedido)}”</span><button data-act="ajcancel" data-id="${esc(p.id)}">CANCELAR</button></div>`:''}
       ${p.ajuste_resposta&&!p.ajuste_pedido?`<div class="capinfo pedida">${I.wand}<span>${esc(p.ajuste_resposta)}</span></div>`:''}
       <div class="nv-micw"><textarea class="captext capin pedido" id="ajped" placeholder="Fala ou escreve o que mudar. Ex.: selo em cima do logo da Marvel, trocar a ordem, pôr o Destino primeiro, trocar o vídeo por um mais novo…" aria-label="O que mudar no post">${esc(p.ajuste_pedido||'')}</textarea><button class="nv-mic" data-act="ajmic" aria-label="Gravar voz">${I.mic}</button></div>
+      ${anxHTML('aj')}
       <div class="capinfo">${I.clock}<span>A próxima varredura (11h, 15h ou 18h) faz o ajuste e troca a peça neste mesmo card. Se ficar dúvida, ela pergunta na notificação.${p.aprovado?' <b>Este post está aprovado:</b> ao pedir, ele volta pra PENDENTES pra não sair a versão antiga. Aprova de novo quando o ajuste chegar.':''}</span></div>
       <div class="sh-acts"><button class="act" data-act="close">${I.x} VOLTAR</button><button class="act primary" data-act="ajsend" data-id="${esc(p.id)}">${I.send} ${p.ajuste_pedido?'ATUALIZAR PEDIDO':'PEDIR AJUSTE'}</button></div>`;
   } else if(mode==='capnova'){
@@ -2945,7 +2964,7 @@ function slideUI(tr){ const n=tr.children.length, i=Math.round(tr.scrollLeft/tr.
   pl.querySelector('.prev').hidden=i<=0; pl.querySelector('.next').hidden=i>=n-1; const c=pl.querySelector('.cnt'); if(c) c.textContent=(i+1)+'/'+n;
   tr.querySelectorAll('video').forEach((v,k)=>{ if(k!==i) v.pause(); }); }
 function closeSheet(){
-  if(!S.sheet) return; const v=$('#sheet video'); if(v) v.pause();
+  if(!S.sheet) return; ANX._aj=null; const v=$('#sheet video'); if(v) v.pause();
   if(S.agVolta){ const w=S.agVolta, sid=S.sheet.id; S.agVolta=false; S.sheet=null; patchRow(sid); agTroca(()=>{ if(w.startsWith('det:')) agDetalhe(w.slice(4)); else abrirAgenda(); }); return; }
   $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); lockScroll(false);
   const id=S.sheet.id; S.sheet=null; setTimeout(()=>{ if(!S.sheet) $('#sheet').innerHTML=''; },320); patchRow(id);
@@ -3182,6 +3201,7 @@ function novoHTML(){
   const topo=lk?`<div class="pn-sec">LINK DO POST</div><input class="nv-in" id="nvlink" type="url" inputmode="url" placeholder="https://www.instagram.com/p/…" value="${esc(n.link)}" aria-label="Link do post do Instagram" autocomplete="off">
     <div class="pn-sec">O QUE QUERO NESSE POST <i>(ideia e direção de arte)</i></div>
     <div class="nv-micw"><textarea class="nv-ta" id="nvped2" placeholder="Fala ou escreve: o que fazer, texto, estilo… (em branco = nosso padrão)" aria-label="O que quero">${esc(n.ped2)}</textarea><button class="nv-mic${S.rec?' on':''}" data-act="nvmic" aria-label="${S.rec?'Parar gravação':'Gravar voz'}">${I.mic}</button></div>
+    ${anxHTML('nv')}
     <button class="nv-gerar${n.padrao?' on':''}" data-act="nvpadrao"><span class="ck">${n.padrao?I.check:''}</span><span><b>SEGUIR NOSSO PADRÃO</b><small>Selo AU, tamanho e legenda como sempre fazemos</small></span></button>`:'';
   const dest2=lk?n.destino:dest;
   return `${modo}${topo}${lk?'':((n.files.length?`<div class="nv-files">${n.files.map((f,i)=>`<div class="nv-f${f.bad?' bad':''}">${f.thumb?`<img src="${esc(f.thumb)}" alt="">`:'<img alt="">'}${f.kind==='video'?'<span class="vd">VÍDEO</span>':''}<button class="rm" data-act="nvrm" data-i="${i}" aria-label="Tirar arquivo">${I.x}</button>${n.files.length>1?`<span class="ord">${i+1}</span><div class="mv"><button data-act="nvmv" data-i="${i}" data-d="-1" ${i?'':'disabled'} aria-label="Mais pra frente">‹</button><button data-act="nvmv" data-i="${i}" data-d="1" ${i<n.files.length-1?'':'disabled'} aria-label="Mais pra trás">›</button></div>`:''}<span>${f.bad?'ACIMA DE 50 MB':esc(mb(f.file.size))}</span></div>`).join('')}</div>${nvFixo()==='story'&&n.files.length>1?`<p class="nv-seq">${n.files.length} STORIES EM SEQUÊNCIA: saem um depois do outro, nessa ordem (1 → ${n.files.length}). Usa ‹ › pra mudar a ordem.</p>`:''}`:'')+`
@@ -3235,6 +3255,23 @@ async function setCapa(id,url){ const p=find(id); if(!p) return; const f=files(p
   if(url) f.capa=url; else delete f.capa; patchRow(id); if(S.sheet&&S.sheet.id===id) openSheet(id,'capa');
   try{ await rpc('fila_set_capa',{p_pin:S.pin,p_id:id,p_capa:url}); S.sig=''; toast(url?'Capa trocada':'Capa tirada · vai um frame do vídeo'); }
   catch(_){ if(antes) f.capa=antes; else delete f.capa; patchRow(id); if(S.sheet&&S.sheet.id===id) openSheet(id,'capa'); toast('Não salvou a capa. Tenta de novo.'); } }
+/* ---- v182: ANEXOS (imagens que vão junto do pedido: letreiro, referência, pôster) — 'aj' = PEDIR AJUSTE, 'nv' = A FAZER do link ---- */
+const ANX={_aj:null,aj:[]};
+function anxL(c){ if(c==='nv'){ if(!S.nv) return []; return S.nv.anx||(S.nv.anx=[]); } return ANX.aj||(ANX.aj=[]); }
+const anxVal=c=>anxL(c).filter(a=>!a.busy&&a.url).map(a=>({url:a.url,path:a.path,nome:a.nome}));
+const anxBusy=c=>anxL(c).some(a=>a.busy);
+const anxN=l=>{ const n=Array.isArray(l)?l.length:0; return n?' · '+n+(n>1?' anexos':' anexo'):''; };
+function anxItens(c){ const L=anxL(c); return L.map((a,i)=>`<div class="rf${a.busy?' busy':''}"><img src="${esc(a.thumb||a.url)}" alt="">${a.busy?'':`<button data-act="anxrm" data-c="${c}" data-i="${i}" aria-label="Tirar anexo">${I.x}</button>`}</div>`).join('')+(L.length<10?`<label class="add" for="anxF-${c}" aria-label="Anexar imagem">${I.plus}</label>`:''); }
+function anxHTML(c){ return `<div class="anx ${c}"><div class="anx-t">${I.img}<span>ANEXOS</span><i>(opcional · letreiro, referência, pôster)</i></div><div class="anx-l" id="anx-${c}">${anxItens(c)}</div><input type="file" id="anxF-${c}" accept="image/jpeg,image/png,image/webp" multiple hidden></div>`; }
+function anxPaint(c){ const el=$('#anx-'+c); if(el) el.innerHTML=anxItens(c); }
+async function anxSubir(c,lista){ const L=anxL(c), todos=[...lista], ok=todos.filter(f=>/^image\//.test(f.type)&&f.size<=50*1048576).slice(0,Math.max(0,10-L.length));
+  if(ok.length<todos.length) toast('Só imagem (JPG, PNG), até 50 MB, no máximo 10.'); if(!ok.length) return;
+  const itens=ok.map(f=>({busy:true,thumb:URL.createObjectURL(f),f})); L.push(...itens); anxPaint(c);
+  try{ const sg=await edge({action:'upload_sign',pin:S.pin,nomes:itens.map(it=>'ANEXO_'+(it.f.name||'imagem.jpg'))});
+    await Promise.all(itens.map(async(it,k)=>{ const u=sg.urls&&sg.urls[k]; if(!u||u.error) throw new Error('assinatura'); await putArquivo(u.signedUrl,it.f,it.f.type,()=>{}); it.url=u.url; it.path=u.path; it.nome=it.f.name||u.path.split('/').pop(); it.busy=false; delete it.f; })); }
+  catch(e){ if(e.code==='28000'){logout('Senha inválida');return;} toast('Não subiu o anexo. Tenta de novo.'); for(const it of itens) if(it.busy){ const j=L.indexOf(it); if(j>=0) L.splice(j,1); } }
+  anxPaint(c); }
+document.addEventListener('change',e=>{ const t=e.target; if(t&&t.id&&t.id.startsWith('anxF-')&&t.files&&t.files.length){ anxSubir(t.id.slice(5),t.files); t.value=''; } });
 async function subirCapa(id,file){ if(!file) return; if(!/^image\//.test(file.type)){ toast('Não é imagem. Escolhe JPG ou PNG.'); return; } if(file.size>50*1048576){ toast('Não pode passar de 50 MB.'); return; }
   const lb=$('#sheet .cp-up'); if(lb){ lb.classList.add('busy'); lb.innerHTML=I.up+' SUBINDO…'; }
   try{ const ext=(file.type.split('/')[1]||'jpg').replace('jpeg','jpg'), nome='CAPA_'+id.replace(/[^0-9A-Za-z_-]/g,'')+'_'+Date.now().toString(36)+'.'+ext;
@@ -3315,10 +3352,11 @@ function envConfere(){ const e=envLer(); if(!e) return;
 async function nvSubirLink(){
   const n=S.nv; n.tentou=true; const falta=nvFalta(); if(falta.length){ nvRender(); toast('Falta: '+falta.join(', ')); return; }
   if(linkNaFila(n.link)){ toast('Esse link já está na fila · está em PENDENTES'); return; }
+  if(anxBusy('nv')){ toast('Espera o anexo terminar de subir'); return; }
   const e0=envLer(); if(e0&&linkKey(e0.link)===linkKey(n.link)){ toast('Esse link já está EM ANDAMENTO · não precisa mandar de novo'); return; }
   n.busy=true; nvRender();
   const env={link:n.link.trim(),filme:n.filme.trim(),em:Date.now()};
-  const pedido=rpc('fila_novo_link',{p_pin:S.pin,p_link:n.link.trim(),p_filme:n.filme.trim(),p_pedido:n.ped2||null,p_padrao:n.padrao,p_destino:n.destino||null,p_dia:n.dia||null,p_hora:n.hora||null,p_legenda:n.destino==='story'||n.gerar?null:n.leg,p_pedir_legenda:n.destino!=='story'&&n.gerar,p_pedido_legenda:n.gerar?n.pedido:null});
+  const pedido=rpc('fila_novo_link',{p_pin:S.pin,p_link:n.link.trim(),p_filme:n.filme.trim(),p_pedido:n.ped2||null,p_padrao:n.padrao,p_destino:n.destino||null,p_dia:n.dia||null,p_hora:n.hora||null,p_legenda:n.destino==='story'||n.gerar?null:n.leg,p_pedir_legenda:n.destino!=='story'&&n.gerar,p_pedido_legenda:n.gerar?n.pedido:null,p_anexos:anxVal('nv').length?anxVal('nv'):null});
   const fim=()=>{ S.sig=''; if(S.view!=='pend') goView('pend'); else render(); setTimeout(load,350); };
   let virou=false; const t=setTimeout(()=>{ virou=true; S.envVivo=true; envGravar(env); S.nv=null; closePanel(); fim(); toast('Internet caiu · ficou EM ANDAMENTO. Termina sozinho quando voltar.'); },20000);
   try{ await pedido; clearTimeout(t); S.envVivo=false;
@@ -3485,6 +3523,7 @@ document.addEventListener('click',e=>{
   else if(a==='capcancel') capPedir(id,true);
   else if(a==='ajuste') openSheet(id,'ajuste');
   else if(a==='ajsend') ajPedir(id,false);
+  else if(a==='anxrm'){ const c=b.dataset.c, L=anxL(c); L.splice(+b.dataset.i,1); anxPaint(c); }
   else if(a==='ajcancel') ajPedir(id,true);
   else if(a==='close') closeSheet();
   else if(a==='ver'){ S.ver[id]=b.dataset.v; openSheet(id,'cap'); }

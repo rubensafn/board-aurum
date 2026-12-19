@@ -42,6 +42,12 @@ Fundo tingido da cor (degradê 34% → 12%), contorno 1 px na cor, brilho leve, 
 - REELS | STORY = 2 botões colados de 24 px (raio 8 só nas pontas), REELS ciano `#67e8f9`, STORY magenta `#FF3FD2`, receita da pílula padrão; desligado = cinza tracejado, palavra riscada, ✕.
 - Chip selecionado dentro de pop-up (`.chip.on`) precisa `position:relative` no próprio chip (sem isso o contorno vira uma elipse do tamanho do pop-up).
 
+## 3c. ANEXOS (PEDIR AJUSTE e A FAZER do link)
+- Embaixo do campo de texto, 12 px acima. Rótulo: ícone de imagem 13 px na cor + "ANEXOS" (Cinzel 10 px, cor `--mute`) + "(opcional · letreiro, referência, pôster)" Inter 11 px.
+- Miniaturas 64 × 64 px, raio 12, contorno 1 px branco 18%, 8 px entre elas, quebram de linha (nunca rolam pro lado). Subindo = imagem a 45% + rodinha branca 22 px no meio. ✕ = bolinha vermelha 22 px no canto de cima (4 px).
+- + = 64 × 64 tracejado 1,5 px: MAGENTA `#FF3FD2` no PEDIR AJUSTE (arte), CIANO `#67e8f9` no A FAZER. Some com 10 anexos.
+- Botões do pé do PEDIR AJUSTE: ATUALIZAR PEDIDO nunca quebra em 2 linhas (`white-space:nowrap`; cabe a partir de 360 px).
+
 ## 4. Cores fixas
 Roxo `#a78bfa` = ação sua (APROVAR; único roxo com avião) · laranja `#FF9F1C` = PENDENTE/HOJE/voltar · laranja-avermelhado `#FF6B35` = atenção · vermelho `#FF3B3B` = apagar/erro/fechar · verde `#4ade80` = ok · ciano `#67e8f9` = info/baixar · magenta `#FF3FD2` = arte. Receita de vidro com texto CLARO; nunca amarelo com texto preto; dourado evitado.
 

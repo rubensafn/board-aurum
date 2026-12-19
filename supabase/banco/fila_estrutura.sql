@@ -66,6 +66,8 @@ create table if not exists public.fila_posts (
   ajuste_pedido text,
   ajuste_em timestamp with time zone,
   ajuste_resposta text,
+  ajuste_anexos jsonb, -- v182: anexos do PEDIR AJUSTE [{url,path,nome}]
+  pedido_anexos jsonb, -- v182: anexos do A FAZER (link) [{url,path,nome}]
   a_fazer boolean not null default false,
   link_origem text,
   pedido_arte text,
@@ -188,20 +190,23 @@ begin
   update public.fila_vistos set status = 'reserva', post_id = null, motivo = 'voltou pra reserva pelo board', quero = false, quero_em = null where post_id = p_id;
 end $function$;
 
-CREATE OR REPLACE FUNCTION public.fila_novo_link(p_pin text, p_link text, p_filme text, p_pedido text, p_padrao boolean, p_destino text, p_dia date, p_hora text, p_legenda text, p_pedir_legenda boolean, p_pedido_legenda text) RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions'
+-- v182: p_anexos (anexos do A FAZER). Antes: sem p_anexos (DROP + CREATE).
+CREATE OR REPLACE FUNCTION public.fila_novo_link(p_pin text, p_link text, p_filme text, p_pedido text, p_padrao boolean, p_destino text, p_dia date, p_hora text, p_legenda text, p_pedir_legenda boolean, p_pedido_legenda text, p_anexos jsonb DEFAULT NULL) RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions'
 AS $function$
 declare v_lote text := to_char(now() at time zone 'America/Sao_Paulo','DD.MM'); v_id text; v_num int;
+  a jsonb := case when jsonb_typeof(p_anexos)='array' and jsonb_array_length(p_anexos)>0 then p_anexos else null end;
 begin
   if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode = '28000'; end if;
   if p_link is null or p_link !~* '^https?://(www\.)?instagram\.com/(p|reel|reels|tv)/[A-Za-z0-9_-]+' then raise exception 'link' using errcode = 'P0001'; end if;
   if p_destino is not null and p_destino not in ('feed','story','feed_story') then raise exception 'destino' using errcode = 'P0001'; end if;
   if p_hora is not null and p_hora !~ '^([01]\d|2[0-3]):[0-5]\d$' then raise exception 'hora' using errcode = 'P0001'; end if;
+  if a is not null and jsonb_array_length(a) > 10 then raise exception 'no maximo 10 anexos' using errcode = 'P0001'; end if;
   v_num := public.fila_num_livre(v_lote);
   v_id := replace(v_lote,'.','-') || '_L' || to_char(clock_timestamp(),'HH24MISSMS');
-  insert into public.fila_posts(id, num, nome, filme, tipo, lote, legenda_celular, legenda_pc, arquivos, destino, dia, hora, subido, selo_pendente, legenda_refazer, legenda_pedido, a_fazer, link_origem, pedido_arte, seguir_padrao)
+  insert into public.fila_posts(id, num, nome, filme, tipo, lote, legenda_celular, legenda_pc, arquivos, destino, dia, hora, subido, selo_pendente, legenda_refazer, legenda_pedido, a_fazer, link_origem, pedido_arte, seguir_padrao, pedido_anexos)
   values (v_id, v_num, 'LINK', nullif(trim(p_filme),''), 'POST', v_lote, nullif(p_legenda,''), nullif(p_legenda,''), '[]'::jsonb, p_destino, p_dia, p_hora, true, false,
           coalesce(p_pedir_legenda,false) or nullif(p_legenda,'') is null, case when coalesce(p_pedir_legenda,false) then nullif(trim(coalesce(p_pedido_legenda,'')),'') end,
-          true, trim(p_link), nullif(trim(coalesce(p_pedido,'')),''), coalesce(p_padrao, true));
+          true, trim(p_link), nullif(trim(coalesce(p_pedido,'')),''), coalesce(p_padrao, true), a);
   return v_id;
 end $function$;
 
@@ -225,18 +230,21 @@ begin
   return v_id;
 end $function$;
 
-CREATE OR REPLACE FUNCTION public.fila_pedir_ajuste(p_pin text, p_id text, p_pedido text) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions'
+-- v182: p_anexos (anexos do PEDIR AJUSTE). Antes: sem p_anexos (DROP + CREATE).
+CREATE OR REPLACE FUNCTION public.fila_pedir_ajuste(p_pin text, p_id text, p_pedido text, p_anexos jsonb DEFAULT NULL) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions'
 AS $function$
 declare v text := nullif(trim(coalesce(p_pedido,'')),'');
+  a jsonb := case when jsonb_typeof(p_anexos)='array' and jsonb_array_length(p_anexos)>0 then p_anexos else null end;
 begin
   if not public.fila_ok(p_pin) then raise exception 'senha invalida' using errcode = '28000'; end if;
   if exists(select 1 from public.fila_posts where id = p_id and (postado or coalesce(ig_status,'') in ('criando','publicado'))) then
     raise exception 'post ja esta indo pro instagram' using errcode = 'P0001';
   end if;
+  if a is not null and jsonb_array_length(a) > 10 then raise exception 'no maximo 10 anexos' using errcode = 'P0001'; end if;
   if v is null then
-    update public.fila_posts set ajuste_pedido = null, ajuste_em = null where id = p_id;
+    update public.fila_posts set ajuste_pedido = null, ajuste_em = null, ajuste_anexos = null where id = p_id;
   else
-    update public.fila_posts set ajuste_pedido = v, ajuste_em = now(), ajuste_resposta = null, aprovado = false, aprovado_em = null where id = p_id;
+    update public.fila_posts set ajuste_pedido = v, ajuste_anexos = a, ajuste_em = now(), ajuste_resposta = null, aprovado = false, aprovado_em = null where id = p_id;
   end if;
 end $function$;
 
