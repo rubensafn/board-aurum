@@ -39,6 +39,7 @@ Fundo tingido da cor (degradê 34% → 12%), contorno 1 px na cor, brilho leve, 
 
 ## 3b. Blocos do fim de PENDENTES e pílula REELS/STORY
 - GUARDADOS e BIBLIOTECA = barra 52 px, raio 18, largura toda da lista: ícone + título Cinzel 13 px + contagem (pílula 24 px) + texto curto + › que gira 90° aberto. GUARDADOS ciano (caixa), BIBLIOTECA magenta `#FF3FD2` (livro). Botão USAR = largura do APROVAR, vidro magenta.
+- PASTAS da BIBLIOTECA: barra 52 px, raio 18, tingida na COR DA PASTA (20% → 5%), ícone de pasta + nome Cinzel 12,5 px + contagem 24 px + › (gira 90°) + bolinha ⋯ 36 px. + NOVA PASTA = 46 px, tracejado magenta. Botão da pasta no card = vidro AZUL `#4f8bff`. Cores possíveis: laranja, verde vivo, magenta, ciano, azul, roxo, branco. Bandeja de arrastar: fixa embaixo, raio 24, contorno magenta, casas de 54 px em 2 colunas; a casa embaixo do dedo acende em branco; a miniatura arrastada (210 px) fica ACIMA do dedo pra não tampar o nome.
 - REELS | STORY = 2 botões colados de 24 px (raio 8 só nas pontas), REELS ciano `#67e8f9`, STORY magenta `#FF3FD2`, receita da pílula padrão; desligado = cinza tracejado, palavra riscada, ✕.
 - Chip selecionado dentro de pop-up (`.chip.on`) precisa `position:relative` no próprio chip (sem isso o contorno vira uma elipse do tamanho do pop-up).
 
