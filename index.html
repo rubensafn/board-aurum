@@ -2324,9 +2324,11 @@ function fmtInfo(p,fixo){ const fs=p.arquivos||[], n=fs.length, f=fs[0]; if(!n) 
   if(f.kind!=='video') return fixo==='story'?{t:'STORY',st:1}:{t:'ESTÁTICO'};
   if(fixo==='story') return {t:'STORY',st:1}; if(fixo==='feed') return {t:'REELS'};
   return {t:'REELS',tg:1}; }
-function fmtPill(p,fixo,trava){ const x=fmtInfo(p,fixo); if(!x) return '';
+const ondeTxt=p=>{ const d=destEf(p), v=(p.arquivos||[])[0], n=v&&v.kind==='video'&&(p.arquivos||[]).length===1?'REELS':'FEED'; return d==='story'?'STORY':d==='feed'?n:n+' + STORY'; };
+function fmtPill(p,fixo,trava,ap){ const x=fmtInfo(p,fixo); if(!x) return '';
   if(p.biblioteca) return `<span class="pill fmt">${podeDividir(p)?'VÍDEO':x.h||x.t}</span>`; /* BIBLIOTECA: onde posta escolhe no USAR */
-  if(podeDividir(p)){ const d=destEf(p), r=d!=='story', st=d!=='feed', dis=trava?'disabled':'';
+  if(podeDividir(p)){ const d=destEf(p), r=d!=='story', st=d!=='feed', dis=trava&&!ap?'disabled':'';
+    if(ap) return `<span class="pill fmt fdv" title="Toca pra mudar onde posta"><button class="fdv-r${r?' on':''}" data-act="editar" data-id="${esc(p.id)}" aria-label="Reels ${r?'ligado':'desligado'}, tocar pra editar">${r?I.check:I.x}<b>REELS</b></button><button class="fdv-s${st?' on':''}" data-act="editar" data-id="${esc(p.id)}" aria-label="Story ${st?'ligado':'desligado'}, tocar pra editar">${st?I.check:I.x}<b>STORY</b></button></span>`;
     return `<span class="pill fmt fdv"><button class="fdv-r${r?' on':''}" data-act="fmtre" data-id="${esc(p.id)}" ${dis} aria-pressed="${r}" title="${r?'Sai no REELS · toca pra tirar':'Não sai no REELS · toca pra pôr'}">${r?I.check:I.x}<b>REELS</b></button><button class="fdv-s${st?' on':''}" data-act="fmtst" data-id="${esc(p.id)}" ${dis} aria-pressed="${st}" title="${st?'Sai no STORY · toca pra tirar':'Não sai no STORY · toca pra pôr'}">${st?I.check:I.x}<b>STORY</b></button></span>`; }
   if(!x.tg) return `<span class="pill fmt${x.st?' fst':''}">${x.h||x.t}</span>`;
   const on=p.destino!=='feed'; /* padrão = REELS + STORY */
@@ -2352,7 +2354,7 @@ function rowHTML(p){
   const dFeed=p.destino==='feed'||p.destino==='feed_story', dStory=p.destino==='story'||p.destino==='feed_story', travaDest=trava||p.aprovado||p.postado;
   const fixo=fixoEf(p);
   /* v78: FORMATO no lugar do FEED/STORY — destino sai do formato; só Reels 9:16 até 60 s tem o "+ STORY" (toque liga/desliga) */
-  const destPills = fmtPill(p,fixo,travaDest);
+  const destPills = fmtPill(p,fixo,travaDest,p.aprovado&&!trava&&!p.postado&&!p.manual);
   const quando = p.dia&&p.hora ? dayText(p.dia)+' '+p.hora : '';
   const erroBox = !p.postado&&p.ig_status==='erro' ? `<div class="aviso erro" data-act="erroler" data-id="${esc(p.id)}" title="${esc(p.ig_erro||'')}">${I.warn}<span><b>NÃO POSTOU · </b>${esc(motivoErro(p.ig_erro))}${p.ig_refeito?' Já tentei de novo sozinho 1x.':''}<small>${esc(p.ig_erro||'')}</small></span><i class="mais">${S.erroAberto.has(p.id)?'FECHAR':'LER'}</i></div>`
     : p.postado&&p.ig_story_status==='erro' ? `<div class="aviso erro" title="${esc(p.ig_story_erro||'')}">${I.warn}<span><b>STORY NÃO SAIU · </b>O feed saiu, o Story não. ${esc(motivoErro(p.ig_story_erro))}<small>${esc(p.ig_story_erro||'')}</small></span></div>` : '';
@@ -2361,7 +2363,7 @@ function rowHTML(p){
   const aprov = p.biblioteca ? `<button class="aprov bib" data-act="usar" data-id="${esc(p.id)}">${I.send} USAR</button>` : p.a_fazer ? `<button class="aprov" disabled>${I.clock} AGUARDANDO A VARREDURA</button>` : p.postado||trava ? '' : p.ig_status==='erro'&&p.aprovado ? '' : p.manual
     ? `<button class="aprov man" data-act="posted" data-id="${esc(p.id)}">${I.check} JÁ POSTEI</button>`
     : p.aprovado
-    ? `<div class="aprov ok"><span>${I.check} <i class="apl">APROVADO · </i>${esc(quando)}${p.destino==='feed_story'?' · FEED+STORY':p.destino==='story'?' · STORY':''}</span><span class="aprov-bts"><button data-act="editar" data-id="${esc(p.id)}" aria-label="Editar dia e horário" title="Editar dia e horário">${I.pen}</button><button data-act="desaprovar" data-id="${esc(p.id)}" aria-label="Desfazer aprovação" title="Desfazer aprovação">${I.undo}</button></span></div>`
+    ? `<div class="aprov ok apx"><span class="apx-t">${I.check}<span><b>${esc(quando)}</b><small>${ondeTxt(p)}</small></span></span><button class="apx-b ed" data-act="editar" data-id="${esc(p.id)}" aria-label="Editar dia, horário e onde posta" title="Editar dia, horário e onde posta">${I.pen}</button><button class="apx-b un" data-act="desaprovar" data-id="${esc(p.id)}" aria-label="Desfazer aprovação" title="Desfazer aprovação">${I.undo}</button></div>`
     : `<button class="aprov" data-act="aprovar" data-id="${esc(p.id)}">${I.send} ${p.ig_status==='erro'?'TENTAR DE NOVO':'APROVAR'}${quando?' · '+esc(quando):''}</button>`;
   const acts = `<button class="ib gold" data-act="copy" data-id="${esc(p.id)}" aria-label="Copiar legenda" title="Copiar legenda" ${c?'':'disabled'}>${I.copy}</button>
        <button class="ib cyan" data-act="go" data-id="${esc(p.id)}" aria-label="Baixar e copiar legenda" title="Baixar e copiar legenda" ${fs.length&&!S.busy.has(p.id)?'':'disabled'}>${I.dl}</button>
@@ -2824,7 +2826,7 @@ function daySheetHTML(p){
 function editSheetHTML(p){
   const e=S.ed, opts=[], hd=hdOf(p), tags=HORAS.map(h=>hTag(hd,h)), best=Math.max(...tags.map(t=>t.v??-99)); for(let i=0;i<5;i++){ const d=new Date(); d.setDate(d.getDate()+i); const k=iso(d), pp=parts(k);
     opts.push({k,w:i===0?'HOJE':i===1?'AMANHÃ':pp.w,n:pp.d,tn:i===0?'today':i===1?'tomorrow':''}); }
-  return `<div class="edw"><span class="ed-sec">DIA</span>
+  return `<div class="edw">${e.onde&&!e.usar?`<span class="ed-sec">ONDE POSTA</span><div class="chips cwrap ed-onde">${ondeOps(p).map(o=>`<button class="chip d st${e.onde===o[0]?' on':''}" data-act="edonde" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>${edFaltaHTML(p)}`:''}<span class="ed-sec">DIA</span>
     <div class="dpick">${opts.map(o=>`<button class="dtile glass${e.dia===o.k?' on':''}" ${o.tn?`data-tone="${o.tn}"`:''} data-act="eday" data-d="${o.k}"><span class="w">${o.w}</span><span class="n">${o.n}</span></button>`).join('')}</div>
     <label class="act dother">${I.cal} OUTRA DATA<input type="date" id="edate" value="${esc(e.dia||'')}" aria-label="Outra data"></label>
     <span class="ed-sec">HORÁRIO</span>
@@ -2832,7 +2834,7 @@ function editSheetHTML(p){
     <div class="hother"><span>${I.clock} OUTRO HORÁRIO</span><input class="field" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" data-h24="1" id="ehin" data-hd="${esc(p.id)}" value="${esc(e.hora||'')}" aria-label="Outro horário"></div>
     <div class="hval" id="ehinv">${HORAS.includes(e.hora)||!e.hora?hDica(hd):hInfo(hd,e.hora)}</div>
     ${e.usar?`<span class="ed-sec">ONDE POSTA</span><div class="chips cwrap ed-onde">${ondeOps(p).map(o=>`<button class="chip d st${e.onde===o[0]?' on':''}" data-act="edonde" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`:''}
-    ${podeRepetir(p)&&!e.usar?`<span class="ed-sec">REPETIR EM MAIS DIAS <i>(story vira série)</i></span>${edRepHTML()}`:''}
+    ${podeRepetir(p)&&!e.usar&&(!e.onde||e.onde==='story')?`<span class="ed-sec">REPETIR EM MAIS DIAS <i>(story vira série)</i></span>${edRepHTML()}`:''}
     <div class="ed-res" id="edres">POSTA ${esc(dayText(e.dia))} ÀS ${esc(e.hora)}${(e.rep||[]).length?' + '+e.rep.length+' DIA'+(e.rep.length>1?'S':''):''}</div>
     ${hdataHTML(hd)}</div>`;
 }
@@ -2847,21 +2849,30 @@ async function edRepetir(id,dias,hora){ const p=find(id); if(!p||!dias.length) r
   let erro=0; try{ serieMerge(await rpc('fila_serie_copiar',{p_pin:S.pin,p_src:id,p_serie:k,p_dias:dias,p_hora:hora||p.hora})); }catch(_){ erro=dias.length; }
   S.sig=''; render(); setTimeout(load,300);
   const ok=dias.length-erro; toast(erro?(ok?ok+' dia'+(ok>1?'s':'')+' criado'+(ok>1?'s':'')+', '+erro+' não. Abre EDITAR da série pra pôr de novo.':'Não criou os dias. Tenta de novo.'):'Série criada · '+(dias.length+1)+' dias em PENDENTES'); }
+/* v187: ligou o REELS num post que era só Story — a legenda e a capa vêm do original da BIBLIOTECA; se não tiver, avisa antes de gravar */
+function edFalta(p){ const o=S.ed&&S.ed.onde, f=(p.arquivos||[])[0]||{}; if(!o||o==='story') return {falta:[],puxa:[]}; const b=p.biblioteca_de&&(S.bib||[]).find(x=>x.id===p.biblioteca_de), bf=b&&(b.arquivos||[])[0]||{}, falta=[], puxa=[];
+  if(!(p.legenda_pc||p.legenda_celular)&&!p.legenda_refazer) (b&&(b.legenda_pc||b.legenda_celular)?puxa:falta).push('legenda'); if(!f.capa&&p.capa_ms==null) (bf.capa||(b&&b.capa_ms!=null)?puxa:falta).push('capa'); return {falta,puxa}; }
+function edFaltaHTML(p){ const x=edFalta(p); return (x.puxa.length?`<p class="ed-av ok">${I.check}<span>${x.puxa.length>1?'Legenda e capa vêm':x.puxa[0]==='capa'?'A capa vem':'A legenda vem'} do original da BIBLIOTECA.</span></p>`:'')+(x.falta.length?`<p class="ed-av">${I.warn}<span>Pro Reels falta ${x.falta.join(' e ')}.</span></p>`:''); }
 function edRefresh(){ const p=find(S.sheet&&S.sheet.id); if(!p) return; $('#sheet .sh-body').innerHTML=editSheetHTML(p); }
-async function edSalvar(id,agoraOk){
+async function edSalvar(id,agoraOk,faltaOk){
   const p=find(id); if(!p) return; const h=($('#ehin')||{}).value||S.ed.hora, d=S.ed.dia, rep=((S.ed.rep)||[]).filter(x=>x!==d);
   if(!d||!h24ok(h)){ toast('Escolhe o dia e o horário (24 h, ex.: 18:45)'); return; }
   const quando=new Date(d+'T'+h+':00');
-  if(!agoraOk&&quando.getTime()<=Date.now()+5*60e3){ confirmar(quando<Date.now()?'ESSE HORÁRIO JÁ PASSOU':'FALTA MENOS DE 5 MIN',(quando<Date.now()?'O horário '+h+' já passou.':'Fica marcado pra '+h+'.')+' Salvando, o post vai pro Instagram em 1 minutos.','POSTAR AGORA',()=>edSalvar(id,true)); return; }
+  if(!agoraOk&&quando.getTime()<=Date.now()+5*60e3){ confirmar(quando<Date.now()?'ESSE HORÁRIO JÁ PASSOU':'FALTA MENOS DE 5 MIN',(quando<Date.now()?'O horário '+h+' já passou.':'Fica marcado pra '+h+'.')+' Salvando, o post vai pro Instagram em 1 minutos.','POSTAR AGORA',()=>edSalvar(id,true,faltaOk)); return; }
+  const onde=S.ed.onde&&S.ed.onde!==destEf(p)?S.ed.onde:null, fal=onde?edFalta(p).falta:[];
+  if(fal.length&&!faltaOk){ confirmar('REELS SEM '+fal.join(' E SEM ').toUpperCase(),'Se salvar assim, sai no Reels sem '+fal.join(' e sem ')+'. Dá pra pôr no card antes do horário.','SALVAR ASSIM',()=>edSalvar(id,agoraOk,true)); return; }
   /* v150: o dado muda NA TELA antes de fechar — a AGENDA (e o detalhe) são redesenhados ao fechar e mostravam o dia/horário velho. Se não gravar, volta. */
-  const antes={dia:p.dia,hora:p.hora};
+  const antes={dia:p.dia,hora:p.hora,destino:p.destino};
   const redesenha=()=>{ S.posts.sort(order); S.sig=''; render(); agRefaz(); };
-  p.dia=d; p.hora=h; S.posts.sort(order); closeSheet(); render(); agRefaz();
-  try{ if(d!==antes.dia) await rpc('fila_set_dia',{p_pin:S.pin,p_id:id,p_dia:d}); if(h!==antes.hora) await rpc('fila_set_hora',{p_pin:S.pin,p_id:id,p_hora:h});
+  p.dia=d; p.hora=h; if(onde) p.destino=onde; S.posts.sort(order); closeSheet(); render(); agRefaz();
+  S.destN=(S.destN||0)+1;
+  try{ if(onde){ const n=await rpc('fila_set_onde',{p_pin:S.pin,p_id:id,p_destino:onde}); [p,find(id)].forEach(x=>{ if(x&&n) Object.assign(x,n); }); }
+    if(d!==antes.dia) await rpc('fila_set_dia',{p_pin:S.pin,p_id:id,p_dia:d}); if(h!==antes.hora) await rpc('fila_set_hora',{p_pin:S.pin,p_id:id,p_hora:h});
     if(p.ig_status==='erro'){ await rpc('fila_set_aprovado',{p_pin:S.pin,p_id:id,p_aprovado:true}); p.ig_status=null; p.ig_erro=null; p.ig_refeito=false; }
-    const q=find(id); if(q){ q.dia=d; q.hora=h; } redesenha(); toast('Alteração salva · posta '+dayText(d)+' às '+h);
+    const q=find(id); if(q){ q.dia=d; q.hora=h; } redesenha(); toast('Alteração salva · posta '+dayText(d)+' às '+h+(onde?' · '+ondeTxt(q||p):''));
     if(rep.length) edRepetir(id,rep,h); }
-  catch(_){ p.dia=antes.dia; p.hora=antes.hora; redesenha(); toast('Não salvou. Tenta de novo.'); load(); }
+  catch(_){ p.dia=antes.dia; p.hora=antes.hora; p.destino=antes.destino; redesenha(); toast('Não salvou. Tenta de novo.'); }
+  finally{ S.destN--; S.sig=''; if(!S.destN) load(); }
 }
 
 /* ---- seletor rápido de horário ---- */
@@ -2884,7 +2895,7 @@ function aplicarHorarios(h){ if(!h||!h.reels||!h.estatico) return; S.horarios=h;
   HDADOS.reels.ph=ph(h.reels); HDADOS.est.ph=ph(h.estatico); }
 /* v186: a tabela segue ONDE POSTA, não só o arquivo: só Story = sem % (não existe dado de story por horário) */
 const HSTORY={story:true,t:'Story',fx:[],n:''}, HSD='Story: sem dado de alcance por horário', hDica=d=>d.story?'Digita um horário quebrado (ex.: 12:01) se precisar.':'Digita um horário pra ver o alcance dele.';
-function hdOf(p){ if(S.ed&&S.ed.usar&&S.sheet&&S.sheet.mode==='usar'&&S.sheet.id===p.id?S.ed.onde==='story':ehStory(p)) return HSTORY; const f=(p.arquivos||[])[0]; return f&&f.kind==='video'?HDADOS.reels:HDADOS.est; }
+function hdOf(p){ if(S.ed&&S.ed.onde&&S.sheet&&['usar','edit'].includes(S.sheet.mode)&&S.sheet.id===p.id?S.ed.onde==='story':ehStory(p)) return HSTORY; const f=(p.arquivos||[])[0]; return f&&f.kind==='video'?HDADOS.reels:HDADOS.est; }
 const HMERC='Estudos 2026: no Brasil o pico de uso do Instagram é 18h–22h (Metricool: 19h–21h; Sociality: 20h–0h). No @aurum.cinema tem poucos posts à noite: 20:30 e 21:30 são TESTE (21:30 = quem está em casa decidindo o cinema de amanhã).';
 function hTag(d,h){ if(h==='21:30') return {t:'TESTE',c:'tst'}; const r=d.fx.find(x=>x[2].split(' ').includes(h)); if(!r) return {t:'SEM DADO',c:''}; const v=Math.round((r[1]-1)*100); return {t:v>0?'+'+v+'%<i class="xl"> ALCANCE</i>':v<0?v+'%<i class="xl"> ALCANCE</i>':'NA MÉDIA',c:v>0?'up':'',v}; }
 /* v50: alcance de QUALQUER horário (digitado ou botão): acha a faixa da tabela pela hora cheia */
@@ -2974,7 +2985,7 @@ function openSheet(id,mode){
     <div class="hother"><span>${I.clock} OUTRO HORÁRIO</span><input class="field" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" data-h24="1" id="hin" data-hd="${esc(p.id)}" value="${esc(p.hora||'')}" aria-label="Outro horário"></div>
     <div class="hval" id="hinv">${HORAS.includes(p.hora)||!p.hora?'Digita um horário quebrado (ex.: 12:01) se precisar.':hInfo(hdOf(p),p.hora)}</div><div class="pn-sec">DIAS <i>(toca pra pôr ou tirar)</i></div>${seDiasHTML()}`;
   } else if(mode==='edit'){
-    S.ed={dia:p.dia,hora:p.hora,rep:[]}; body=editSheetHTML(p);
+    S.ed={dia:p.dia,hora:p.hora,rep:[],onde:podeDividir(p)&&!p.biblioteca&&!p.a_fazer&&!p.manual?destEf(p):null}; body=editSheetHTML(p);
   } else if(mode==='bibhist'){
     body=`<div class="bh-top"><span class="bh-c r">REELS <b>${p.u_reels||0}×</b></span><span class="bh-c s">STORY <b>${p.u_story||0}×</b></span></div><p class="bh-nota">Conta o que já saiu e o que está agendado. Pendente rejeitado não conta.</p>${bibHistHTML(p)}`;
   } else if(mode==='pasta'){
@@ -3632,6 +3643,7 @@ document.addEventListener('click',e=>{
   else if(a==='bpok') bpSalvar();
   else if(a==='usar'){ S.usarDia=null; openSheet(id,'usar'); }
   else if(a==='bibpor') bibPor(id);
+  else if(a==='edonde'&&S.sheet&&S.sheet.mode==='edit'){ if(S.ed){ S.ed.onde=b.dataset.v; if(S.ed.onde!=='story') S.ed.rep=[]; const h=($('#ehin')||{}).value; if(h24ok(h)) S.ed.hora=h; const y=$('#sheet .sh-body'), g=$('#sheet .hpk-g'), t=[y&&y.scrollTop,g&&g.scrollTop]; edRefresh(); const g2=$('#sheet .hpk-g'); if(y) y.scrollTop=t[0]; if(g2) g2.scrollTop=t[1]; } }
   else if(a==='edonde'){ if(S.ed){ S.ed.onde=b.dataset.v; document.querySelectorAll('#sheet [data-act=edonde]').forEach(x=>x.classList.toggle('on',x===b)); const id=S.sheet&&S.sheet.id, p=id&&find(id); if(p){ hpkSet('ed',S.ed.hora||'',id); const d=hdOf(p), o=$('#ehinv'), g=$('#sheet .edw .hdata'); if(o) o.innerHTML=HORAS.includes(S.ed.hora)||!S.ed.hora?hDica(d):hInfo(d,S.ed.hora); if(g) g.outerHTML=hdataHTML(d); } } }
   else if(a==='usave') usSalvar(id);
   else if(a==='agbib') agBibUsar(id);
@@ -4572,6 +4584,15 @@ body.jobs-on .bg.bgj{opacity:1}
 .bp-tl{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:40vh;overflow-y:auto;scrollbar-width:none;padding:2px}.bp-tl::-webkit-scrollbar{display:none}
 .bp-z{display:flex;align-items:center;gap:7px;min-height:54px;padding:0 10px;border-radius:14px;color:#fff;border:1px solid color-mix(in srgb,var(--c) 65%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 28%,transparent),color-mix(in srgb,var(--c) 8%,transparent))}
 .bp-z svg{flex:none;width:17px;height:17px;color:var(--c)}.bp-z span{min-width:0;font:700 10.5px/1.35 var(--display);letter-spacing:.03em;white-space:nowrap}.bp-z.nv{border-style:dashed}.bp-z.at{opacity:.4}
+/* v187: APROVADO — EDITAR e DESFAZER viram 2 botões de verdade, separados (antes eram 2 ícones colados: errava o toque) */
+.aprov.ok.apx{display:flex;align-items:center;gap:10px;height:auto;min-height:56px;margin-bottom:6px;padding:7px 8px 7px 12px;overflow:visible}
+.aprov.ok.apx .apx-t{flex:1;min-width:0;display:flex;align-items:center;gap:8px;overflow:visible}.apx-t>svg{flex:none;width:15px;height:15px}
+.aprov.ok.apx .apx-t>span{display:flex;flex-direction:column;align-items:flex-start;gap:3px;overflow:visible}.apx-t b{font:700 10.5px/1.3 var(--display);letter-spacing:.03em;color:#ff8fa3}.apx-t small{font:700 9.5px/1.3 var(--display);letter-spacing:.04em;color:#ffc2cd}
+.aprov.ok.apx .apx-b{--tc:#67e8f9;flex:none;width:42px;height:42px;padding:0;border-radius:13px;display:grid;place-items:center;color:#fff;border:1px solid color-mix(in srgb,var(--tc) 55%,#fff);background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 58%,transparent),color-mix(in srgb,var(--tc) 30%,transparent)),#0b0a14;box-shadow:0 0 12px color-mix(in srgb,var(--tc) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.2)}
+.aprov.ok.apx .apx-b svg{width:18px;height:18px}.aprov.ok.apx .apx-b.un{--tc:#FF9F1C}.aprov.ok.apx .apx-b:active{transform:scale(.94)}
+@media (max-width:420px){.aprov.ok.apx .apx-t b{letter-spacing:0;font-size:10px}.aprov.ok.apx .apx-t{gap:6px}}
+@media (max-width:380px){.aprov.ok.apx .apx-t>svg{display:none}.aprov.ok.apx{gap:8px;padding-left:9px}.aprov.ok.apx .apx-t{gap:6px}.aprov.ok.apx .apx-b{width:38px;height:40px}.apx-t b{font-size:9.5px;letter-spacing:0}.apx-t small{font-size:9px;letter-spacing:.02em}}
+.ed-av{display:flex;align-items:center;gap:8px;margin:0;padding:9px 12px;border-radius:12px;font:500 12px/1.4 Inter,system-ui,sans-serif;color:#fff;border:1px solid #FF6B35;background:linear-gradient(160deg,rgba(255,107,53,.28),rgba(255,107,53,.1))}.ed-av svg{flex:none;width:15px;height:15px;color:#FF6B35}.ed-av.ok{border-color:#4ade80;background:linear-gradient(160deg,rgba(74,222,128,.24),rgba(74,222,128,.08))}.ed-av.ok svg{color:#4ade80}
 /* v185: SUBPASTAS — gancho curto ligando pasta → biblioteca e subpasta → pasta */
 .list{--vao:10px}@media (min-width:760px){.list{--vao:16px}}
 .bp-h,.bp-n1{--rec:12px;position:relative;margin-left:var(--rec)}.bp-h.bp-sub,.bp-nova.bp-nsub{--rec:24px;position:relative;margin-left:var(--rec)}
