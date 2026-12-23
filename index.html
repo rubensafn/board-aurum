@@ -2631,51 +2631,58 @@ S.bp=[]; S.bpE=null; S.bpDrag=null; S.bpAnim=null;
 S.bpOn=new Set((()=>{ try{ return JSON.parse(localStorage.getItem('fila_bp')||'[]'); }catch(_){ return []; } })());
 const BPCOR=['#FF9F1C','#22ff88','#FF3FD2','#67e8f9','#4f8bff','#a78bfa','#F2F0FF'];
 const bpOrd=()=>S.bp.slice().sort((a,b)=>(a.ordem??0)-(b.ordem??0)), bpDe=id=>S.bp.find(x=>x.id===id);
+/* v185: SUBPASTAS — só 2 níveis: BIBLIOTECA → pasta → subpasta (`pai`) */
+const bpPai=x=>x&&x.pai?bpDe(x.pai)||null:null, bpRaiz=()=>bpOrd().filter(x=>!bpPai(x)), bpSubs=id=>bpOrd().filter(x=>x.pai===id), bpIrm=x=>bpPai(x)?bpSubs(x.pai):bpRaiz(), bpArv=()=>bpRaiz().flatMap(x=>[x,...bpSubs(x.id)]);
 const bpGuarda=()=>{ try{ localStorage.setItem('fila_bp',JSON.stringify([...S.bpOn])); }catch(_){ } };
-function bpGrupos(b){ const g=bpOrd().map(x=>({id:x.id,nome:x.nome,cor:x.cor,l:b.filter(p=>p.pasta===x.id)})).filter(x=>x.l.length), sem=b.filter(p=>!p.pasta||!bpDe(p.pasta)); if(sem.length) g.push({id:'',nome:'SEM PASTA',cor:'#b9b3d6',l:sem}); return g; }
+function bpGrupos(b){ const de=id=>b.filter(p=>p.pasta===id), g=bpRaiz().flatMap(x=>{ const l=de(x.id), ss=bpSubs(x.id).map(y=>({id:y.id,nome:y.nome,cor:y.cor,sub:true,l:de(y.id)})).filter(y=>y.l.length); return l.length||ss.length?[{id:x.id,nome:x.nome,cor:x.cor,l},...ss]:[]; }), sem=b.filter(p=>!p.pasta||!bpDe(p.pasta)); if(sem.length) g.push({id:'',nome:'SEM PASTA',cor:'#b9b3d6',l:sem}); return g; }
 async function bpCarrega(){ try{ const r=await rpc('fila_bib_pastas_list',{p_pin:S.pin}), n=r||[]; S.bpOk=true; if(JSON.stringify(n)===JSON.stringify(S.bp)||S.bpDrag) return; S.bp=n; if(!S.sheet&&!S.panel) render(); }catch(_){ } }
 { const _l=load; load=async function(){ if(!S.bpOk&&S.pin) await bpCarrega(); const r=await _l(); if(S.bpOk&&(S.bib||[]).some(p=>p.pasta&&!bpDe(p.pasta))) bpCarrega(); return r; }; }
-function bpHTML(b){ const sem=b.filter(p=>!p.pasta||!bpDe(p.pasta));
-  return bpOrd().map(x=>{ const l=b.filter(p=>p.pasta===x.id), on=S.bpOn.has(x.id), an=S.bpAnim===x.id;
-    return `<div class="bp-h${on?' on-bp':''}" data-bp="${esc(x.id)}" style="--c:${esc(x.cor)}"><button class="bp-b" data-act="bptog" data-p="${esc(x.id)}" aria-expanded="${on}"><span class="bp-ic">${I.pasta}</span><span class="bp-t">${esc(x.nome)}</span><span class="bp-n">${l.length}</span><span class="bp-ch">›</span></button><button class="bp-e" data-act="bpedit" data-p="${esc(x.id)}" aria-label="Editar a pasta ${esc(x.nome)}" title="Nome, cor, ordem ou apagar">${I.dots3}</button></div>`
-      +(on?(l.length?l.map((p,i)=>an?rowHTML(p).replace('<article class="row','<article style="--i:'+Math.min(i,8)+'" class="bp-in row'):rowHTML(p)).join(''):`<div class="bp-vz">Pasta vazia. Arrasta uma arte pra cá ou usa o botão da pasta no card.</div>`):''); }).join('')
-    +`<button class="bp-nova" data-act="bpnova">${I.pastan}<span>NOVA PASTA</span></button>`
+function bpHTML(b){ const sem=b.filter(p=>!p.pasta||!bpDe(p.pasta)), de=id=>b.filter(p=>p.pasta===id);
+  const cards=(l,an)=>l.map((p,i)=>an?rowHTML(p).replace('<article class="row','<article style="--i:'+Math.min(i,8)+'" class="bp-in row'):rowHTML(p)).join('');
+  const barra=(x,n,sub,an,i)=>{ const on=S.bpOn.has(x.id), pc=sub?bpPai(x).cor:'#FF3FD2'; return `<div class="bp-h${sub?' bp-sub':''}${on?' on-bp':''}${an?' bp-in':''}" data-bp="${esc(x.id)}" style="--c:${esc(x.cor)};--pc:${esc(pc)};--i:${i||0}"><button class="bp-b" data-act="bptog" data-p="${esc(x.id)}" aria-expanded="${on}"><span class="bp-ic">${I.pasta}</span><span class="bp-t">${esc(x.nome)}</span><span class="bp-n">${n}</span><span class="bp-ch">›</span></button><button class="bp-e" data-act="bpedit" data-p="${esc(x.id)}" aria-label="Editar a ${sub?'subpasta':'pasta'} ${esc(x.nome)}" title="Nome, cor, lugar, ordem ou apagar">${I.dots3}</button></div>`; };
+  const vazia='<div class="bp-vz">Pasta vazia. Arrasta uma arte pra cá ou usa o botão da pasta no card.</div>';
+  return bpRaiz().map(x=>{ const l=de(x.id), ss=bpSubs(x.id), on=S.bpOn.has(x.id), an=S.bpAnim===x.id, tot=l.length+ss.reduce((n,y)=>n+de(y.id).length,0);
+    return barra(x,tot,false)+(on?ss.map((y,i)=>{ const m=de(y.id); return barra(y,m.length,true,an,i)+(S.bpOn.has(y.id)?(m.length?cards(m,an||S.bpAnim===y.id):vazia):''); }).join('')
+      +`<button class="bp-nova bp-nsub${an?' bp-in':''}" data-act="bpnova" data-pai="${esc(x.id)}" style="--pc:${esc(x.cor)};--i:${ss.length}">${I.pastan}<span>SUBPASTA</span></button>`
+      +(l.length?(ss.length?`<div class="bp-sem">SEM SUBPASTA <b>${l.length}</b></div>`:'')+cards(l,an):ss.length?'':vazia):''); }).join('')
+    +`<button class="bp-nova bp-n1" data-act="bpnova">${I.pastan}<span>NOVA PASTA</span></button>`
     +(sem.length?(S.bp.length?`<div class="bp-sem">SEM PASTA <b>${sem.length}</b></div>`:'')+sem.map(rowHTML).join(''):''); }
 function bpToggle(k){ const on=!S.bpOn.has(k); on?S.bpOn.add(k):S.bpOn.delete(k); bpGuarda(); S.bpAnim=on?k:null; render(); S.bpAnim=null; }
-function bpEscolheHTML(p){ const at=p.pasta&&bpDe(p.pasta)?p.pasta:''; const it=(id,nome,cor,ic)=>`<button class="bp-o${at===id?' sel':''}" data-act="bpset" data-id="${esc(p.id)}" data-p="${esc(id)}" style="--c:${esc(cor)}">${ic}<span>${esc(nome)}</span>${at===id?I.check:''}</button>`;
-  return `<div class="pn-sec">MOVER PRA PASTA</div><div class="bp-os">${bpOrd().map(x=>it(x.id,x.nome,x.cor,I.pasta)).join('')}${it('','SEM PASTA','#b9b3d6',I.lib)}<button class="bp-nova" data-act="bpnova" data-id="${esc(p.id)}">${I.pastan}<span>NOVA PASTA</span></button></div>`; }
+function bpEscolheHTML(p){ const at=p.pasta&&bpDe(p.pasta)?p.pasta:''; const it=(id,nome,cor,ic,pc)=>`<button class="bp-o${pc?' bp-osub':''}${at===id?' sel':''}" data-act="bpset" data-id="${esc(p.id)}" data-p="${esc(id)}" style="--c:${esc(cor)};--pc:${esc(pc||cor)}">${ic}<span>${esc(nome)}</span>${at===id?I.check:''}</button>`;
+  return `<div class="pn-sec">MOVER PRA PASTA</div><div class="bp-os">${bpArv().map(x=>it(x.id,x.nome,x.cor,I.pasta,(bpPai(x)||{}).cor)).join('')}${it('','SEM PASTA','#b9b3d6',I.lib)}<button class="bp-nova" data-act="bpnova" data-id="${esc(p.id)}">${I.pastan}<span>NOVA PASTA</span></button></div>`; }
 async function bpMover(id,pasta){ const p=find(id); if(!p||!p.biblioteca) return; const ant=p.pasta||null; if((pasta||null)===ant) return;
   const pinta=v=>{ p.pasta=v; S.sig=''; render(); }; pinta(pasta||null); const x=pasta&&bpDe(pasta);
-  try{ await rpc('fila_bib_mover',{p_pin:S.pin,p_id:id,p_pasta:pasta||null}); const q=find(id); if(q&&q!==p){ q.pasta=pasta||null; render(); } toast(x?'Foi pra '+x.nome:'Saiu da pasta','DESFAZER',()=>bpMover(id,ant)); }
+  try{ await rpc('fila_bib_mover',{p_pin:S.pin,p_id:id,p_pasta:pasta||null}); const q=find(id); if(q&&q!==p){ q.pasta=pasta||null; render(); } toast(x?'Foi pra '+(bpPai(x)?bpPai(x).nome+' › ':'')+x.nome:'Saiu da pasta','DESFAZER',()=>bpMover(id,ant)); }
   catch(_){ pinta(ant); toast('Não moveu. Tenta de novo.'); } }
 /* pop-up da pasta: nome, cor, ordem, apagar (as artes ficam na BIBLIOTECA, sem pasta) */
-function bpEditar(id,mover){ const x=id?bpDe(id):null; if(S.sheet){ S.sheet=null; } S.bpE={id:id||'',nome:x?x.nome:'',cor:x?x.cor:BPCOR[S.bp.length%BPCOR.length],mover:mover||null};
-  openPanel('bpasta',`<div class="grab"></div><div class="sh-head" data-h="post"><span class="hd-ic">${I.pasta}</span><span class="film">${x?'PASTA':'NOVA PASTA'}</span><button class="icon-btn glass" data-act="pclose" aria-label="Fechar">${I.x}</button></div><div class="sh-body jed" id="bpEd"></div><div class="sh-foot"><button class="sf-x" data-act="pclose" aria-label="Descartar">${I.x}</button><button class="sf-ok" data-act="bpok" aria-label="Salvar">${I.check}</button></div>`);
+function bpEditar(id,mover,pai){ const x=id?bpDe(id):null, dp=!x&&pai?bpDe(pai):null, sub=!!(dp||bpPai(x)); if(S.sheet){ S.sheet=null; } S.bpE={id:id||'',nome:x?x.nome:'',cor:x?x.cor:dp?dp.cor:BPCOR[bpRaiz().length%BPCOR.length],pai:x?(bpPai(x)?x.pai:''):dp?dp.id:'',mao:!!x,mover:mover||null};
+  openPanel('bpasta',`<div class="grab"></div><div class="sh-head" data-h="post"><span class="hd-ic">${I.pasta}</span><span class="film">${(x?'':'NOVA ')+(sub?'SUBPASTA':'PASTA')}</span><button class="icon-btn glass" data-act="pclose" aria-label="Fechar">${I.x}</button></div><div class="sh-body jed" id="bpEd"></div><div class="sh-foot"><button class="sf-x" data-act="pclose" aria-label="Descartar">${I.x}</button><button class="sf-ok" data-act="bpok" aria-label="Salvar">${I.check}</button></div>`);
   bpUI(); if(!x) setTimeout(()=>{ const n=$('#bpN'); if(n) n.focus(); },60); }
-function bpUI(){ const el=$('#bpEd'), e=S.bpE; if(!el||!e) return; const o=bpOrd(), i=o.findIndex(x=>x.id===e.id);
-  el.innerHTML=`<div><label for="bpN">NOME</label><input type="text" id="bpN" class="jtt" maxlength="16" value="${esc(e.nome)}" placeholder="Ex.: MATINÊ" autocomplete="off" oninput="S.bpE.nome=this.value"></div>
+function bpUI(){ const el=$('#bpEd'), e=S.bpE; if(!el||!e) return; const x=e.id?bpDe(e.id):null, o=x?bpIrm(x):[], i=o.findIndex(y=>y.id===e.id), rz=bpRaiz().filter(y=>y.id!==e.id), tem=x&&bpSubs(x.id).length, t=$('#sheet .sh-head .film'); if(t) t.textContent=(x?'':'NOVA ')+(e.pai?'SUBPASTA':'PASTA');
+  el.innerHTML=`<div><label for="bpN">NOME</label><input type="text" id="bpN" class="jtt" maxlength="16" value="${esc(e.nome)}" placeholder="${e.pai?'Ex.: PÓS-CRÉDITOS':'Ex.: MATINÊ'}" autocomplete="off" oninput="S.bpE.nome=this.value"></div>
    <div><label>COR</label><div class="jcor">${BPCOR.map(c=>`<button type="button" class="${c===e.cor?'sel':''}" data-act="bpcor" data-v="${c}" style="--tc:${c}" aria-label="Cor ${c}"></button>`).join('')}</div></div>
+   ${rz.length&&!tem?`<div><label>FICA DENTRO DE</label><div class="bp-dd">${[{id:'',nome:'BIBLIOTECA',cor:'#FF3FD2'},...rz].map(y=>`<button type="button" class="bp-d${e.pai===y.id?' sel':''}" data-act="bppai" data-v="${esc(y.id)}" style="--c:${esc(y.cor)}">${y.id?I.pasta:I.lib}<span>${esc(y.nome)}</span></button>`).join('')}</div></div>`:''}
    ${e.id&&o.length>1?`<div><label>ORDEM</label><div class="jdt"><button type="button" class="jdb" data-act="bppos" data-v="-1" ${i<=0?'disabled':''} style="--tc:#67e8f9"><span>SUBIR</span></button><button type="button" class="jdb" data-act="bppos" data-v="1" ${i>=o.length-1?'disabled':''} style="--tc:#67e8f9"><span>DESCER</span></button></div></div>`:''}
-   ${e.id?`<div class="jcdel"><label>APAGAR PASTA</label><p>As artes não são apagadas: ficam na BIBLIOTECA, sem pasta.</p><button type="button" class="jcx" data-act="bpdel">${I.trash}APAGAR PASTA</button></div>`:''}`; }
+   ${e.id?`<div class="jcdel"><label>APAGAR ${bpPai(x)?'SUBPASTA':'PASTA'}</label><p>${bpPai(x)?'As artes não são apagadas: voltam pra pasta '+esc(bpPai(x).nome)+'.':'As artes não são apagadas: ficam na BIBLIOTECA, sem pasta.'+(tem?' As subpastas dela saem junto.':'')}</p><button type="button" class="jcx" data-act="bpdel">${I.trash}APAGAR ${bpPai(x)?'SUBPASTA':'PASTA'}</button></div>`:''}`; }
 async function bpSalvar(){ const e=S.bpE; if(!e) return; const nome=(e.nome||'').trim().toUpperCase(); if(!nome){ toast('Escreve o nome da pasta'); return; }
-  if(S.bp.some(x=>x.id!==e.id&&x.nome===nome)){ toast('Já existe uma pasta com esse nome'); return; }
+  if(S.bp.some(x=>x.id!==e.id&&x.nome===nome&&((bpPai(x)||{}).id||'')===e.pai)){ toast('Já existe uma pasta com esse nome aí'); return; }
   const ok=$('#sheet .sf-ok'); if(ok) ok.disabled=true;
-  try{ const r=await rpc('fila_bib_pasta_salvar',{p_pin:S.pin,p_pasta:{id:e.id||null,nome,cor:e.cor}}), n=Array.isArray(r)?r[0]:r; const k=S.bp.findIndex(x=>x.id===n.id); k>=0?S.bp[k]=n:S.bp.push(n);
-    S.bpE=null; closePanel(); render(); if(e.mover) await bpMover(e.mover,n.id); else toast(e.id?'Pasta salva':'Pasta criada'); }
+  try{ const r=await rpc('fila_bib_pasta_salvar',{p_pin:S.pin,p_pasta:{id:e.id||null,nome,cor:e.cor,pai:e.pai||''}}), n=Array.isArray(r)?r[0]:r; const k=S.bp.findIndex(x=>x.id===n.id); k>=0?S.bp[k]=n:S.bp.push(n);
+    if(n.pai&&!S.bpOn.has(n.pai)){ S.bpOn.add(n.pai); bpGuarda(); } S.bpE=null; closePanel(); render(); if(e.mover) await bpMover(e.mover,n.id); else toast((n.pai?'Subpasta ':'Pasta ')+(e.id?'salva':'criada')); }
   catch(_){ if(ok) ok.disabled=false; toast('Não salvou. Tenta de novo.'); } }
-async function bpPos(d){ const e=S.bpE; if(!e) return; const o=bpOrd(), i=o.findIndex(x=>x.id===e.id), j=i+d; if(i<0||j<0||j>=o.length) return; const ant=S.bp.map(x=>({...x}));
+async function bpPos(d){ const e=S.bpE; if(!e||!bpDe(e.id)) return; const o=bpIrm(bpDe(e.id)), i=o.findIndex(x=>x.id===e.id), j=i+d; if(i<0||j<0||j>=o.length) return; const ant=S.bp.map(x=>({...x}));
   [o[i],o[j]]=[o[j],o[i]]; o.forEach((x,n)=>x.ordem=n); render(); bpUI();
   try{ await rpc('fila_bib_pastas_ordem',{p_pin:S.pin,p_ids:o.map(x=>x.id)}); }catch(_){ S.bp=ant; render(); bpUI(); toast('Não mudou a ordem. Tenta de novo.'); } }
-function bpApagar(){ const e=S.bpE, x=e&&bpDe(e.id); if(!x) return; const n=(S.bib||[]).filter(p=>p.pasta===x.id).length;
-  confirmar('APAGAR A PASTA?','"'+x.nome+'" sai da BIBLIOTECA.'+(n?' '+(n>1?'As '+n+' artes ficam':'A arte fica')+' sem pasta; nada é apagado.':''),'APAGAR',async()=>{
-    try{ await rpc('fila_bib_pasta_apagar',{p_pin:S.pin,p_id:x.id}); S.bp=S.bp.filter(y=>y.id!==x.id); (S.bib||[]).forEach(p=>{ if(p.pasta===x.id) p.pasta=null; }); S.bpOn.delete(x.id); bpGuarda(); S.bpE=null; closePanel(); S.sig=''; render(); toast('Pasta apagada'); }
+function bpApagar(){ const e=S.bpE, x=e&&bpDe(e.id); if(!x) return; const pai=bpPai(x), ids=[x.id,...bpSubs(x.id).map(y=>y.id)], ns=ids.length-1, n=(S.bib||[]).filter(p=>ids.includes(p.pasta)).length;
+  confirmar(pai?'APAGAR A SUBPASTA?':'APAGAR A PASTA?','"'+x.nome+'" sai da BIBLIOTECA'+(ns?' com '+(ns>1?'as '+ns+' subpastas':'a subpasta')+' dela':'')+'.'+(n?' '+(n>1?'As '+n+' artes ':'A arte ')+(pai?(n>1?'voltam':'volta')+' pra '+pai.nome:(n>1?'ficam':'fica')+' sem pasta')+'; nada é apagado.':''),'APAGAR',async()=>{
+    try{ await rpc('fila_bib_pasta_apagar',{p_pin:S.pin,p_id:x.id}); S.bp=S.bp.filter(y=>!ids.includes(y.id)); (S.bib||[]).forEach(p=>{ if(ids.includes(p.pasta)) p.pasta=pai?pai.id:null; }); ids.forEach(k=>S.bpOn.delete(k)); bpGuarda(); S.bpE=null; closePanel(); S.sig=''; render(); toast(pai?'Subpasta apagada':'Pasta apagada'); }
     catch(_){ toast('Não apagou. Tenta de novo.'); } },true); }
 /* arrastar o card da BIBLIOTECA: fantasma pequeno no dedo + bandeja fixa embaixo com as pastas (a barra da pasta na lista também recebe) */
 (()=>{ let d=null, fim=0; const alvo=(x,y)=>{ const el=document.elementFromPoint(x,y); return el&&el.closest('[data-bpd],.bp-h[data-bp]'); };
   const limpa=()=>document.querySelectorAll('.bp-hot').forEach(x=>x.classList.remove('bp-hot'));
   function start(){ const p=find(d.id); if(!p){ d=null; return; } d.on=true; S.bpDrag=d.id; const f=files(p)[0]||{}, at=p.pasta&&bpDe(p.pasta)?p.pasta:'';
     const g=document.createElement('div'); g.className='bp-ghost'; g.innerHTML=`${f.poster||f.capa?`<img src="${esc(f.poster||f.capa)}" alt="">`:''}<span>${esc(p.nome||p.filme||'')}</span>`; document.body.appendChild(g); d.g=g;
-    const t=document.createElement('div'); t.className='bp-tray'; t.innerHTML=`<span class="bp-tt">SOLTA NA PASTA</span><div class="bp-tl">${bpOrd().map(x=>`<div class="bp-z${x.id===at?' at':''}" data-bpd="${esc(x.id)}" style="--c:${esc(x.cor)}">${I.pasta}<span>${esc(x.nome)}</span></div>`).join('')}${at?`<div class="bp-z" data-bpd="" style="--c:#b9b3d6">${I.lib}<span>SEM PASTA</span></div>`:''}<div class="bp-z nv" data-bpd="+" style="--c:#FF3FD2">${I.pastan}<span>NOVA PASTA</span></div></div>`; document.body.appendChild(t); d.t=t;
+    const t=document.createElement('div'); t.className='bp-tray'; t.innerHTML=`<span class="bp-tt">SOLTA NA PASTA</span><div class="bp-tl">${bpRaiz().map(x=>{ const ss=bpSubs(x.id), z=(y,c)=>`<div class="bp-z${c}${y.id===at?' at':''}" data-bpd="${esc(y.id)}" style="--c:${esc(y.cor)}">${c===' zs'?'':I.pasta}<span>${esc(y.nome)}</span></div>`; return ss.length?`<div class="bp-zg" style="--c:${esc(x.cor)}">${z(x,' zp')}${ss.map(y=>z(y,' zs')).join('')}</div>`:z(x,''); }).join('')}${at?`<div class="bp-z" data-bpd="" style="--c:#b9b3d6">${I.lib}<span>SEM PASTA</span></div>`:''}<div class="bp-z nv" data-bpd="+" style="--c:#FF3FD2">${I.pastan}<span>NOVA PASTA</span></div></div>`; document.body.appendChild(t); d.t=t;
     d.el.classList.add('bp-sai'); document.body.classList.add('bpdrag'); try{ navigator.vibrate&&navigator.vibrate(12); }catch(_){ } move(d.x,d.y); d.loop=requestAnimationFrame(auto); }
   function move(x,y){ d.x=x; d.y=y; d.g.style.transform=`translate(${Math.max(8,Math.min(innerWidth-218,x-105))}px,${y-(d.touch?104:70)}px) rotate(2deg)`; limpa(); const a=alvo(x,y); d.a=a||null; if(a) a.classList.add('bp-hot'); }
   function auto(){ if(!d||!d.on) return; const r=d.t.getBoundingClientRect(), l=d.t.querySelector('.bp-tl');
@@ -3617,9 +3624,10 @@ document.addEventListener('click',e=>{
   else if(a==='bptog') bpToggle(b.dataset.p);
   else if(a==='bpmover') openSheet(id,'pasta');
   else if(a==='bpset'){ closeSheet(); bpMover(id,b.dataset.p||null); }
-  else if(a==='bpnova') bpEditar(null,id||null);
+  else if(a==='bpnova') bpEditar(null,id||null,b.dataset.pai||'');
+  else if(a==='bppai'){ const e=S.bpE; if(e){ e.pai=b.dataset.v; if(!e.mao) e.cor=e.pai?bpDe(e.pai).cor:BPCOR[bpRaiz().length%BPCOR.length]; bpUI(); } }
   else if(a==='bpedit') bpEditar(b.dataset.p);
-  else if(a==='bpcor'){ if(S.bpE){ S.bpE.cor=b.dataset.v; bpUI(); } }
+  else if(a==='bpcor'){ if(S.bpE){ S.bpE.cor=b.dataset.v; S.bpE.mao=true; bpUI(); } }
   else if(a==='bppos') bpPos(+b.dataset.v);
   else if(a==='bpdel') bpApagar();
   else if(a==='bpok') bpSalvar();
@@ -3958,7 +3966,7 @@ function agPullHTML(){ const t=today(), pc=matchMedia('(min-width:760px)').match
   const q=parts(alvo), nome=alvo===t?'HOJE':alvo===iso(new Date(Date.now()+864e5))?'AMANHÃ':q.w+' '+q.d;
   const chips=fixo?'':`<div class="agp-ds">${ds.map(d=>{const z=parts(d);return `<button class="agp-d${d===alvo?' sel':''}" data-act="agpd" data-d="${d}">${d===t?'HOJE':z.w} ${z.d}</button>`;}).join('')}</div>`;
   const biI=p=>{ const f=files(p)[0]; return `<div class="agp-i"><span class="agp-im">${f?`<img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="" onerror="this.remove()">`:''}</span><span class="agp-t"><b><em>${I.lib}</em>${esc(agSigla(p.filme||p.nome))}</b><small>${p.usos?'USADO '+p.usos+'×':'NUNCA USADO'}${p.usado_em?' · ÚLT. '+dm(p.usado_em):''}</small></span><button class="agp-b agp-bib" data-act="agbib" data-id="${esc(p.id)}">${I.lib} USAR</button></div>`; };
-  const bi=bpGrupos(S.bib||[]).map(g=>(S.bp.length?`<span class="agp-pt" style="--c:${esc(g.cor)}">${I.pasta} ${esc(g.nome)}</span>`:'')+g.l.map(biI).join('')).join('');
+  const bi=bpGrupos(S.bib||[]).map(g=>(S.bp.length?`<span class="agp-pt${g.sub?' sub':''}" style="--c:${esc(g.cor)}">${I.pasta} ${esc(g.nome)}</span>`:'')+g.l.map(biI).join('')).join('');
   const it=lista.map(p=>{ const f=files(p)[0]; return `<div class="agp-i"><span class="agp-im">${f&&!p.arquivos_apagados?`<img src="${esc(f.poster||(f.kind==='video'?'':f.url))}" alt="" onerror="this.remove()">`:''}</span><span class="agp-t"><b><em>${esc(numTxt(p))}</em>${esc(agSigla(p.filme||p.nome))}</b><small>${esc(p.dia?dayText(p.dia):'SEM DIA')} · ${esc(p.hora||'SEM HORÁRIO')}</small></span><button class="agp-b" data-act="agpuxa" data-id="${esc(p.id)}">${I.cal} PUXAR</button></div>`; }).join('');
   return `<div class="sh-head agp-h" data-h="post"><span class="hd-ic">${I.cal}</span><span class="film">PUXAR PRA ${nome}<small class="fname sh">${lista.length} pendente${lista.length===1?'':'s'} em outros dias</small></span><button class="icon-btn glass" data-act="agpull" aria-label="Fechar">${I.x}</button></div>${chips}<div class="agp-l">${it||'<span class="ag-vazio">nenhum pendente em outros dias</span>'}${bi?`<span class="agp-sec">${I.lib} BIBLIOTECA</span>${bi}`:''}</div>`; }
 function agBibUsar(id){ const p=find(id); if(!p) return; S.usarDia=agPullAlvo(); if(S.panel==='agenda'){ agGuarda(); agEmpilha(); } S.agVolta='agenda'; agTroca(()=>openSheet(id,'usar')); }
@@ -4565,6 +4573,19 @@ body.jobs-on .bg.bgj{opacity:1}
 .bp-tl{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:40vh;overflow-y:auto;scrollbar-width:none;padding:2px}.bp-tl::-webkit-scrollbar{display:none}
 .bp-z{display:flex;align-items:center;gap:7px;min-height:54px;padding:0 10px;border-radius:14px;color:#fff;border:1px solid color-mix(in srgb,var(--c) 65%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 28%,transparent),color-mix(in srgb,var(--c) 8%,transparent))}
 .bp-z svg{flex:none;width:17px;height:17px;color:var(--c)}.bp-z span{min-width:0;font:700 10.5px/1.35 var(--display);letter-spacing:.03em;white-space:nowrap}.bp-z.nv{border-style:dashed}.bp-z.at{opacity:.4}
+/* v185: SUBPASTAS — gancho curto ligando pasta → biblioteca e subpasta → pasta */
+.list{--vao:10px}@media (min-width:760px){.list{--vao:16px}}
+.bp-h,.bp-n1{--rec:12px;position:relative;margin-left:var(--rec)}.bp-h.bp-sub,.bp-nova.bp-nsub{--rec:24px;position:relative;margin-left:var(--rec)}
+.bp-nova.bp-n1,.bp-nova.bp-nsub{width:calc(100% - var(--rec))}
+.bp-h::before,.bp-n1::before,.bp-nsub::before{content:"";position:absolute;left:-9px;top:calc(-1*var(--vao));width:8px;height:calc(50% + var(--vao));box-sizing:border-box;border-left:1.5px solid var(--pc,#FF3FD2);border-bottom:1.5px solid var(--pc,#FF3FD2);border-bottom-left-radius:8px;opacity:.75;pointer-events:none}
+.bp-h.bp-sub{min-height:46px;border-radius:16px}.bp-sub .bp-b{height:44px;padding:0 8px 0 12px;gap:8px}.bp-sub .bp-t{font-size:11px;letter-spacing:.05em}.bp-sub .bp-ic svg{width:16px;height:16px}
+.bp-nova.bp-nsub{height:40px;border-radius:14px;border-color:color-mix(in srgb,var(--pc) 60%,transparent);background:color-mix(in srgb,var(--pc) 6%,transparent);color:#fff;font-size:10.5px}.bp-nova.bp-nsub svg{width:15px;height:15px;color:var(--pc)}
+.bp-h.bp-in,.bp-nova.bp-in{animation:bpin .34s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*32ms)}
+.bp-o.bp-osub{position:relative;width:calc(100% - 16px);margin-left:16px;min-height:44px}.bp-osub::before{content:"";position:absolute;left:-10px;top:-8px;width:8px;height:calc(50% + 8px);box-sizing:border-box;border-left:1.5px solid var(--pc);border-bottom:1.5px solid var(--pc);border-bottom-left-radius:8px;opacity:.75}
+.bp-dd{display:flex;flex-wrap:wrap;gap:8px}.bp-d{display:flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:12px;color:#fff;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 7%,transparent);opacity:.72}.bp-d svg{width:15px;height:15px;color:var(--c)}.bp-d span{font:700 10.5px/1.35 var(--display);letter-spacing:.05em;white-space:nowrap}
+.bp-d.sel{opacity:1;border-color:var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 34%,transparent),color-mix(in srgb,var(--c) 12%,transparent));box-shadow:0 0 12px color-mix(in srgb,var(--c) 30%,transparent)}
+.bp-zg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}.bp-z.zp{grid-column:1/-1;min-height:46px}.bp-z.zs{min-height:46px;justify-content:center;padding:0 4px}.bp-z.zs span{font-size:9.5px;letter-spacing:0}
+.agp-pt.sub{margin-left:14px;opacity:.9}
 body.bpdrag{cursor:grabbing}body.bpdrag #dock,body.bpdrag #dke{opacity:0;pointer-events:none}
 </style>
 <script>
