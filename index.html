@@ -2830,7 +2830,7 @@ function editSheetHTML(p){
     <span class="ed-sec">HORÁRIO</span>
     ${hpkHTML('ed',hd,e.hora,p.id)}
     <div class="hother"><span>${I.clock} OUTRO HORÁRIO</span><input class="field" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" data-h24="1" id="ehin" data-hd="${esc(p.id)}" value="${esc(e.hora||'')}" aria-label="Outro horário"></div>
-    <div class="hval" id="ehinv">${HORAS.includes(e.hora)||!e.hora?'Digita um horário pra ver o alcance dele.':hInfo(hd,e.hora)}</div>
+    <div class="hval" id="ehinv">${HORAS.includes(e.hora)||!e.hora?hDica(hd):hInfo(hd,e.hora)}</div>
     ${e.usar?`<span class="ed-sec">ONDE POSTA</span><div class="chips cwrap ed-onde">${ondeOps(p).map(o=>`<button class="chip d st${e.onde===o[0]?' on':''}" data-act="edonde" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`:''}
     ${podeRepetir(p)&&!e.usar?`<span class="ed-sec">REPETIR EM MAIS DIAS <i>(story vira série)</i></span>${edRepHTML()}`:''}
     <div class="ed-res" id="edres">POSTA ${esc(dayText(e.dia))} ÀS ${esc(e.hora)}${(e.rep||[]).length?' + '+e.rep.length+' DIA'+(e.rep.length>1?'S':''):''}</div>
@@ -2882,17 +2882,19 @@ function aplicarHorarios(h){ if(!h||!h.reels||!h.estatico) return; S.horarios=h;
   /* v71: por hora (9h–22h), com ESTIMATIVA nas faixas de pouco dado (est_alcance/est_inter da edge v21) */
   const ph=g=>{ const o={}; (g.faixas||[]).forEach(f=>{ const est=f.pouco&&f.est_alcance!=null; o[f.h]={a:est?f.est_alcance:f.alcance,i:est?f.est_inter:f.inter,n:f.n,est,pouco:f.pouco}; }); return o; };
   HDADOS.reels.ph=ph(h.reels); HDADOS.est.ph=ph(h.estatico); }
-function hdOf(p){ const f=(p.arquivos||[])[0]; return f&&f.kind==='video'?HDADOS.reels:HDADOS.est; }
+/* v186: a tabela segue ONDE POSTA, não só o arquivo: só Story = sem % (não existe dado de story por horário) */
+const HSTORY={story:true,t:'Story',fx:[],n:''}, HSD='Story: sem dado de alcance por horário', hDica=d=>d.story?'Digita um horário quebrado (ex.: 12:01) se precisar.':'Digita um horário pra ver o alcance dele.';
+function hdOf(p){ if(S.ed&&S.ed.usar&&S.sheet&&S.sheet.mode==='usar'&&S.sheet.id===p.id?S.ed.onde==='story':ehStory(p)) return HSTORY; const f=(p.arquivos||[])[0]; return f&&f.kind==='video'?HDADOS.reels:HDADOS.est; }
 const HMERC='Estudos 2026: no Brasil o pico de uso do Instagram é 18h–22h (Metricool: 19h–21h; Sociality: 20h–0h). No @aurum.cinema tem poucos posts à noite: 20:30 e 21:30 são TESTE (21:30 = quem está em casa decidindo o cinema de amanhã).';
 function hTag(d,h){ if(h==='21:30') return {t:'TESTE',c:'tst'}; const r=d.fx.find(x=>x[2].split(' ').includes(h)); if(!r) return {t:'SEM DADO',c:''}; const v=Math.round((r[1]-1)*100); return {t:v>0?'+'+v+'%<i class="xl"> ALCANCE</i>':v<0?v+'%<i class="xl"> ALCANCE</i>':'NA MÉDIA',c:v>0?'up':'',v}; }
 /* v50: alcance de QUALQUER horário (digitado ou botão): acha a faixa da tabela pela hora cheia */
 function faixa(x){ const m=x.match(/(\d+)h(?:[–-](\d+)h)?/); return m?[+m[1],+(m[2]||m[1])]:null; }
-function hInfo(d,h){ if(!/^\d{2}:\d{2}$/.test(h||'')) return '';
+function hInfo(d,h){ if(!/^\d{2}:\d{2}$/.test(h||'')) return ''; if(d.story) return `<b>${h}</b> · story`;
   const hh=+h.slice(0,2), r=d.fx.find(x=>{ const f=faixa(x[0]); return f&&hh>=f[0]&&hh<=f[1]; });
   if(!r) return `<b>${h}</b> · SEM DADO nesse horário (${d.t.toLowerCase()})`;
   const v=Math.round((r[1]-1)*100), t=v>0?'+'+v+'% de alcance':v<0?v+'% de alcance':'na média de alcance';
   return `<b>${h}</b> · <span class="${v>0?'up':v<0?'dn':''}">${t}</span> · faixa ${r[0]} · ${d.t.toLowerCase()}${hh>=20?' · <i>noite em teste</i>':''}`; }
-function hdataHTML(d){ const mx=Math.max(...d.fx.map(x=>x[1]));
+function hdataHTML(d){ if(d.story) return '<div class="hdata" style="display:none"></div>'; const mx=Math.max(...d.fx.map(x=>x[1]));
   return `<div class="hdata glass"><span class="ht">ALCANCE x MÉDIA · ${d.t} · ${d.per||'ÚLTIMOS 300 POSTS'}</span>
       ${d.fx.map(x=>{const v=Math.round((x[1]-1)*100);return `<div class="hr ${v>0?'up':v<0?'dn':''}"${x[3]?' style="opacity:.45"':''}><span>${x[0]}</span><b style="width:${Math.round(x[1]/mx*100)}%"></b><span>${v>0?'+':''}${v}%</span></div>`}).join('')}
       <span class="hn">${d.n}</span><span class="hn">${HMERC}</span></div>`; }
@@ -2905,12 +2907,12 @@ const pct=x=>{ const v=Math.round((x-1)*100); return (v>0?'+':v<0?'−':'')+Math
 function hpkHTML(ctx,d,sel,id){
   const vs=HGRADE.map(h=>hv(d,h)), firmes=vs.filter(x=>x&&!x.est).map(x=>x.a).sort((a,b)=>b-a), corte=firmes[Math.min(2,firmes.length-1)]??99;
   const tiles=HGRADE.map((h,i)=>{ const x=vs[i]; const c=!x?'':x.a>=1.05?'up':x.a<=.95?'dn':'';
-    return `<button class="hpt${sel===h?' on':''}${x&&!x.est&&x.a>=corte&&x.a>1?' best':''}" data-act="hpk" data-ctx="${ctx}" data-h="${h}"${id?` data-id="${esc(id)}"`:''}><b>${h}</b><i class="${c}${x&&x.est?' est':''}">${x?pct(x.a)+(x.est?'<s>EST</s>':''):'—'}</i></button>`; }).join('');
-  const x=hv(d,sel), info=!sel?'<span class="hpk-dica">Toca num horário pra ver o alcance dele. Só grava quando confirmar.</span>'
+    return `<button class="hpt${sel===h?' on':''}${x&&!x.est&&x.a>=corte&&x.a>1?' best':''}" data-act="hpk" data-ctx="${ctx}" data-h="${h}"${id?` data-id="${esc(id)}"`:''}><b>${h}</b>${d.story?'':`<i class="${c}${x&&x.est?' est':''}">${x?pct(x.a)+(x.est?'<s>EST</s>':''):'—'}</i>`}</button>`; }).join('');
+  const x=hv(d,sel), info=d.story?`${sel?`<b>${sel}</b> · `:''}${HSD}`:!sel?'<span class="hpk-dica">Toca num horário pra ver o alcance dele. Só grava quando confirmar.</span>'
     :!x?`<b>${sel}</b> · sem dado nesse horário`
     :`<b>${sel}</b> · <span class="${x.a>=1.05?'up':x.a<=.95?'dn':''}">${pct(x.a)} de alcance</span>${x.i!=null?` · ${pct(x.i)} de interações`:''} · ${d.t.toLowerCase()}<br><small>${x.est?`ESTIMATIVA: ${x.n?`só ${x.n} post${x.n>1?'s':''}`:'nenhum post'} nessa hora. Conta com os horários vizinhos e o padrão de uso do Instagram no Brasil.`:`média de ${x.n??'vários'} posts nessa hora (× média do perfil).`}</small>`;
   const passo=ctx!=='nv'&&sel?`<div class="hpk-pas"><button class="act" data-act="hstep" data-ctx="${ctx}" data-v="-30"${id?` data-id="${esc(id)}"`:''} aria-label="30 minutos antes">‹ 30 MIN</button><span></span><button class="act" data-act="hstep" data-ctx="${ctx}" data-v="30"${id?` data-id="${esc(id)}"`:''} aria-label="30 minutos depois">30 MIN ›</button></div>`:'';
-  return `<div class="hpk" id="hpk-${ctx}"><span class="hpk-t">↕ ROLA NA CAIXA · 09:00–22:00 · <i>EST</i> = ESTIMATIVA</span><div class="hpk-g">${tiles}</div><div class="hpk-info">${info}</div>${passo}</div>`;
+  return `<div class="hpk" id="hpk-${ctx}"><span class="hpk-t">↕ ROLA NA CAIXA · 09:00–22:00${d.story?'':' · <i>EST</i> = ESTIMATIVA'}</span><div class="hpk-g">${tiles}</div><div class="hpk-info">${info}</div>${passo}</div>`;
 }
 function hpkSel(ctx){ return ctx==='sh'?S.hsel:ctx==='ed'?(S.ed&&S.ed.hora):(S.nv&&S.nv.hora); }
 function hpkSet(ctx,h,id){
@@ -2920,7 +2922,7 @@ function hpkSet(ctx,h,id){
   const p=id?find(id):null, d=ctx==='nv'?nvHd():p?hdOf(p):HDADOS.est;
   box.outerHTML=hpkHTML(ctx,d,hpkSel(ctx),id); const g2=$('#hpk-'+ctx+' .hpk-g'); if(g2) g2.scrollTop=top;
 }
-function nvHd(){ const f=S.nv&&S.nv.files[0]; return f&&f.kind==='video'?HDADOS.reels:HDADOS.est; }
+function nvHd(){ if(S.nv&&S.nv.destino==='story') return HSTORY; const f=S.nv&&S.nv.files[0]; return f&&f.kind==='video'?HDADOS.reels:HDADOS.est; }
 function hpkRolar(){ document.querySelectorAll('.hpk-g').forEach(g=>{ const on=g.querySelector('.hpt.on')||g.querySelector('.hpt.best'); if(!on) return; const passo=g.children[4]?g.children[4].offsetTop-g.children[0].offsetTop:59; g.scrollTop=Math.max(0,on.offsetTop-g.children[0].offsetTop-passo); }); }
 /* v72: % do horário em TODA pílula de horário do card; LARANJA (atenção) quando: abaixo de −10%, estimativa (EST) ou a menos de 1 h de outro post de feed do mesmo dia */
 const ehStory=p=>fixoEf(p)==='story';
@@ -2935,14 +2937,11 @@ function horaQual(p){ if(ehStory(p)) return null; /* story não usa a tabela do 
   return {t,nivel,est:!!(x&&x.est),pb}; }
 function horaSheetHTML(p){
   const d=hdOf(p), tags=HORAS.map(h=>hTag(d,h)), best=Math.max(...tags.map(t=>t.v??-99));
-  const mx=Math.max(...d.fx.map(x=>x[1]));
   S.hsel=S.hsel||p.hora||'';
   return `${hpkHTML('sh',d,S.hsel,p.id)}
-    <div class="hdata glass"><span class="ht">ALCANCE x MÉDIA · ${d.t} · ${d.per||'ÚLTIMOS 300 POSTS'}</span>
-      ${d.fx.map(x=>{const v=Math.round((x[1]-1)*100);return `<div class="hr ${v>0?'up':v<0?'dn':''}"${x[3]?' style="opacity:.45"':''}><span>${x[0]}</span><b style="width:${Math.round(x[1]/mx*100)}%"></b><span>${v>0?'+':''}${v}%</span></div>`}).join('')}
-      <span class="hn">${d.n}</span><span class="hn">${HMERC}</span></div>
+    ${hdataHTML(d)}
     <div class="hother"><span>${I.clock} OUTRO HORÁRIO</span><input class="field" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" data-h24="1" id="hin" data-hd="${esc(p.id)}" value="${esc(p.hora||'')}" aria-label="Outro horário"></div>
-    <div class="hval" id="hinv">${HORAS.includes(p.hora)||!p.hora?'Digita um horário pra ver o alcance dele.':hInfo(hdOf(p),p.hora)}</div>
+    <div class="hval" id="hinv">${HORAS.includes(p.hora)||!p.hora?hDica(d):hInfo(d,p.hora)}</div>
     ${p.hora?`<button class="act dclear" data-act="sethora" data-h="" data-id="${esc(p.id)}">${I.x} TIRAR O HORÁRIO</button>`:''}`;
 }
 
@@ -3633,7 +3632,7 @@ document.addEventListener('click',e=>{
   else if(a==='bpok') bpSalvar();
   else if(a==='usar'){ S.usarDia=null; openSheet(id,'usar'); }
   else if(a==='bibpor') bibPor(id);
-  else if(a==='edonde'){ if(S.ed){ S.ed.onde=b.dataset.v; document.querySelectorAll('#sheet [data-act=edonde]').forEach(x=>x.classList.toggle('on',x===b)); } }
+  else if(a==='edonde'){ if(S.ed){ S.ed.onde=b.dataset.v; document.querySelectorAll('#sheet [data-act=edonde]').forEach(x=>x.classList.toggle('on',x===b)); const id=S.sheet&&S.sheet.id, p=id&&find(id); if(p){ hpkSet('ed',S.ed.hora||'',id); const d=hdOf(p), o=$('#ehinv'), g=$('#sheet .edw .hdata'); if(o) o.innerHTML=HORAS.includes(S.ed.hora)||!S.ed.hora?hDica(d):hInfo(d,S.ed.hora); if(g) g.outerHTML=hdataHTML(d); } } }
   else if(a==='usave') usSalvar(id);
   else if(a==='agbib') agBibUsar(id);
   else if(a==='gdtog'){ S.gdOpen=!S.gdOpen; try{ localStorage.setItem('fila_gd',S.gdOpen?'1':'0'); }catch(_){ } S.sig=''; render(); }
@@ -3722,7 +3721,7 @@ document.addEventListener('click',e=>{
 function h24(v){ const d=String(v||'').replace(/\D/g,'').slice(0,4); if(d.length<3) return d; return d.slice(0,2)+':'+d.slice(2); }
 function h24ok(v){ return /^([01]\d|2[0-3]):[0-5]\d$/.test(v); }
 document.addEventListener('input',e=>{ const t=e.target; if(t.dataset&&t.dataset.h24){ const v=h24(t.value); if(v!==t.value) t.value=v; } },true);
-document.addEventListener('input',e=>{ const t=e.target; if(t.id==='hin'||t.id==='ehin'){ if(t.value&&!h24ok(t.value)){ const o=$('#'+t.id+'v'); if(o) o.innerHTML=t.value.length<5?'Digita no formato 24 h, ex.: 13:45':'Horário inválido (00:00 a 23:59)'; return; } const p=find(t.dataset.hd), o=$('#'+t.id+'v'); if(p&&o) o.innerHTML=t.value?hInfo(hdOf(p),t.value):'Digita um horário pra ver o alcance dele.'; if(t.id==='ehin'&&S.ed&&/^\d{2}:\d{2}$/.test(t.value)){ S.ed.hora=t.value; const r=$('#edres'); if(r) r.textContent='POSTA '+dayText(S.ed.dia)+' ÀS '+t.value; } return; } /* v50 */
+document.addEventListener('input',e=>{ const t=e.target; if(t.id==='hin'||t.id==='ehin'){ if(t.value&&!h24ok(t.value)){ const o=$('#'+t.id+'v'); if(o) o.innerHTML=t.value.length<5?'Digita no formato 24 h, ex.: 13:45':'Horário inválido (00:00 a 23:59)'; return; } const p=find(t.dataset.hd), o=$('#'+t.id+'v'); if(p&&o) o.innerHTML=t.value?hInfo(hdOf(p),t.value):hDica(hdOf(p)); if(t.id==='ehin'&&S.ed&&/^\d{2}:\d{2}$/.test(t.value)){ S.ed.hora=t.value; const r=$('#edres'); if(r) r.textContent='POSTA '+dayText(S.ed.dia)+' ÀS '+t.value; } return; } /* v50 */
   if(!S.nv) return;
   if(t.id==='nvlink') S.nv.link=t.value; else if(t.id==='nvped2') S.nv.ped2=t.value; else if(t.id==='nvleg') S.nv.leg=t.value; else if(t.id==='nvped') S.nv.pedido=t.value; else if(t.id==='nvfilmein') S.nv.filme=t.value; });
 document.addEventListener('change',e=>{ const t=e.target;
