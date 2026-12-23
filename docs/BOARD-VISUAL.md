@@ -43,7 +43,7 @@ Fundo tingido da cor (degradê 34% → 12%), contorno 1 px na cor, brilho leve, 
 - REELS | STORY = 2 botões colados de 24 px (raio 8 só nas pontas), REELS ciano `#67e8f9`, STORY magenta `#FF3FD2`, receita da pílula padrão; desligado = cinza tracejado, palavra riscada, ✕.
 - Chip selecionado dentro de pop-up (`.chip.on`) precisa `position:relative` no próprio chip (sem isso o contorno vira uma elipse do tamanho do pop-up).
 
-- FAIXA DO APROVADO no card: 56 px de altura, 6 px de folga até a fileira de baixo; à esquerda dia + horário (Cinzel 10,5 px) e embaixo onde sai (9,5 px); à direita EDITAR ciano `#67e8f9` e DESFAZER laranja `#FF9F1C`, 42 × 42 px, raio 13, 10 px entre eles (até 380 px de tela: 38 × 40, 8 px, sem o ✓ da esquerda). Aviso dentro do pop-up (`.ed-av`) = caixa raio 12, verde ok / laranja-avermelhado atenção, texto branco.
+- FAIXA DO APROVADO no card: 56 px de altura, 6 px de folga até a fileira de baixo; à esquerda dia + horário (Cinzel 10,5 px) e embaixo onde sai (9,5 px); à direita EDITAR ciano `#67e8f9` e DESFAZER laranja `#FF9F1C`, 42 × 42 px, raio 13, 6 px entre eles = o MESMO vão que se vê na fileira de baixo (lá são 8 px menos 1 px de contorno de cada lado) (até 380 px de tela: 38 × 40, sem o ✓ da esquerda). Aviso dentro do pop-up (`.ed-av`) = caixa raio 12, verde ok / laranja-avermelhado atenção, texto branco.
 
 ## 3c. ANEXOS (PEDIR AJUSTE, PEDIR ALTERAÇÃO da RESV e A FAZER do link)
 - Embaixo do campo de texto, 12 px acima. Rótulo: ícone de imagem 13 px na cor + "ANEXOS" (Cinzel 10 px, cor `--mute`) + "(opcional · letreiro, referência, pôster)" Inter 11 px.
