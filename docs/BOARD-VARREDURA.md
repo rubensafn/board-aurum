@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (17/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
+<!-- CÓPIA de segurança (23/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
 # BOARD-VARREDURA — o que escolher, quando postar e como subir no board
 
 **Pra que serve:** regras da postagem do @aurum.cinema pelo board — a varredura das produtoras (nuvem) e a tarefa das artes do PC. Também vale quando uma conversa sobe post no board.
@@ -24,15 +24,18 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 
 ### Pendentes × reserva × pulado
 - **Preferência é sempre PENDENTES.** Melhor o Rubão rejeitar ou mandar pra reserva do que ficar sem conteúdo depois (a produtora não posta tanto). O selo pesa pouco em token.
-- **PULADO = só o que não serve e nunca vai servir:** filme fora da aba FILMES · MESMA PEÇA já postada · conteúdo de OUTRA REDE DE CINEMA · reserva com mais de 7 dias. **Peça boa de filme marcado NUNCA é pulada — nem por texto de tempo (ver Prazo do texto).**
+- **PULADO = só o que não serve:** filme fora da aba FILMES (volta se o filme for marcado: ver Filme marcado depois) · MESMA PEÇA já postada · conteúdo de OUTRA REDE DE CINEMA · reserva vencida (7 dias). **Peça boa de filme marcado NUNCA é pulada — nem por texto de tempo (ver Prazo do texto).**
 - **Pendente nunca trava a varredura.** Quantos posts já tem em PENDENTES ou APROVADOS (de hoje ou de outro dia) nunca trava nem diminui o que a rodada puxa — só serve pra encaixar dia/horário e não repetir a mesma peça. O Rubão não precisa aprovar nem descartar: pendente fica lá o tempo que ele quiser. Pendente antigo: não apagar, não trocar sozinho, não mudar o dia.
 - **Peça boa vai pra PENDENTES**, espalhada nos dias (hoje, amanhã, depois) pelos horários livres — pra filme com pouco e com muito material.
 - **RESERVA só quando fica exagerado** de um filme (ex.: 15 peças do mesmo filme pros mesmos dias): as melhores vão pra PENDENTES espalhadas e o excesso fica na RESERVA (sem selo; o Rubão marca QUERO ESSA ou descarta). Reserva nunca é o padrão.
 - Material NOVO da produtora tem prioridade sobre o antigo, mas o antigo bom também entra.
-- **Reserva dura 7 dias** contados de quando a PRODUTORA postou (`postado_distribuidora`). Passou → `pulado` ("reserva com mais de 7 dias"). Antes disso só sai se o filme sair da aba FILMES. Nunca tirar reserva por "o filme já tem pendentes".
+- **Reserva dura 7 dias** contados de quando a PRODUTORA postou (`postado_distribuidora`). Peça que veio da REPESCAGEM: os 7 dias contam do dia em que foi resgatada (`motivo='repescagem DD/MM'`), nunca da data da produtora. Passou → `pulado` ("reserva vencida 7 dias"). Antes disso só sai se o filme sair da aba FILMES. Nunca tirar reserva por "o filme já tem pendentes".
 
 ### Filme marcado depois (repescagem)
-- Filme que não estava marcado (não se sabia se ia passar) e foi marcado agora tem material antigo da produtora gravado como `pulado` "fora da aba FILMES". Toda rodada: reavaliar esses posts dos filmes HOJE marcados, pela regra acima (texto de tempo segue o Prazo do texto: nunca pula).
+- Filme marcado agora: resgatar TODO o material bom dele que ficou `pulado`, **sem limite de idade** (os 7 dias valem só pra reserva, nunca pra repescagem). Toda rodada, rodar a consulta da repescagem (seção 3) pros filmes HOJE marcados: ela procura pelo nome do filme E pela legenda, porque muito post antigo ficou sem filme ou com o nome errado. Texto de tempo segue o Prazo do texto: nunca pula.
+- **Os Reels do filme vêm junto, sempre** (trailer, cena, dublador, personagem): resgatou só imagem = repescagem incompleta.
+- Peça boa → PENDENTES, espalhada nos dias; só o excesso vai pra RESERVA.
+- Cada post reavaliado que continuar fora: gravar `motivo='reavaliado DD/MM: <porquê>'` (não volta na próxima rodada, economiza token).
 - Na 1ª rodada depois de marcar: varrer a conta da produtora/do filme com `limit` 30 (uma vez) pra pegar o que já saiu da janela dos 12.
 - Depois segue o normal (peças novas primeiro).
 
@@ -42,6 +45,11 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - **Filme em alta** (engajamento do nosso perfil + procura do público) ganha mais posts e os MELHORES horários — decidido rodada a rodada pelo engajamento, nunca por lista fixa. Estreia da semana / pré-estreia grande: 2–3 por dia, sem sumir com os outros.
 - **Não seguir o volume da distribuidora** (elas exageram e empurram filme que ainda está longe). O peso vem de: (1) engajamento do NOSSO perfil (API), (2) procura do público (pode pesquisar na web buzz/notícias do filme no Brasil), (3) o que o Rubão falar. Filme que estreia muito longe não ganha espaço só porque a distribuidora está postando.
 - **Pedido fixo do Rubão — Vingadores: Doutor Destino:** grande estreia, post todo dia; perto da estreia, mais que qualquer outro (2–3/dia). Sem material novo: usar reserva; sem reserva: avisar o Rubão pra bolar post próprio (nunca inventar arte). Pré-venda com sessões esgotando → "ÚLTIMOS INGRESSOS" é chamada válida.
+
+### Formato e assunto (o dia sai mesclado)
+- **Reels, carrossel e estático têm o MESMO PESO.** Pôster não é prioridade. O engajamento de cada um é diferente: alternar os três ao longo do dia, sem empilhar o mesmo formato.
+- **Reels bom da produtora nunca fica de fora:** é o mais difícil da gente fazer. Dia sem nenhum Reels disponível → 1 linha na notificação.
+- **Assunto (vale pros três):** primeiro o que é do FILME (cena, trailer, personagem, pôster, arte, dublador/elenco). Evento, boneco em parque e ação promocional por último, só se faltar o resto.
 
 ### Repetição = só a MESMA PEÇA
 - Só pula a mesma arte/vídeo (mesmo que volte com legenda nova).
@@ -118,7 +126,8 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - Peça boa nunca é pulada; preferência é PENDENTES; reserva só pro excesso.
 - Texto de tempo nunca faz pular: legenda da distribuidora só dá a data; "hoje nos cinemas" de filme em cartaz não vence; prazo na peça que passou → troca o texto na peça e sobe.
 - Pendente/aprovado nunca trava nem diminui o que a rodada puxa.
-- Filme marcado depois: repescagem dos pulados "fora da aba FILMES" + varredura de 30 uma vez.
+- Filme marcado depois: repescagem de TODO pulado dele, sem limite de idade, com os Reels junto + varredura de 30 uma vez.
+- Reels, carrossel e estático têm o mesmo peso; conteúdo do filme vem antes de evento.
 - Só pula a MESMA PEÇA; assunto parecido não é repetição.
 - Varredura na NUVEM, separada da tarefa do PC; nunca "exigir este computador".
 - Todo horário é teste (não existe mais "teste da noite" separado).
@@ -141,7 +150,8 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - POST `https://gdtfwmqbvsqtxtccrydv.supabase.co/functions/v1/fila-admin` com o FILA_TOKEN (o token da Meta NUNCA sai do servidor):
   - `{"action":"varrer","token":"…","users":[…],"limit":12}` → `{contas:{arroba:[{permalink,media_type,media_product_type,timestamp,caption,children}]}}` (não traz o arquivo de vídeo; horários em UTC).
   - `{"action":"feed","token":"…","limit":60,"insights":true}` → últimos posts do @aurum.cinema com reach/total_interactions/saved/shares. `insights` vem como texto `{'data':[{name, values:[{value}]}]}` → `ast.literal_eval`.
-- Shortcodes já em `fila_vistos` não são reavaliados, exceto os de status `falha` (tentar baixar de novo) e a repescagem: `select shortcode, conta, permalink, filme, caption, postado_distribuidora from fila_vistos where status='pulado' and (motivo like 'fora da aba FILMES%' or motivo ~* '(vencid|hoje|amanh|prazo)')`.
+- Shortcodes já em `fila_vistos` não são reavaliados, exceto os de status `falha` (tentar baixar de novo) e a repescagem.
+- **Repescagem** (uma consulta só, com os termos de todos os filmes marcados): `select shortcode, conta, permalink, filme, caption, motivo, postado_distribuidora from fila_vistos where status='pulado' and coalesce(motivo,'') !~* '^(reavaliado|reserva vencida|mesma peça|mesma notícia|repetido)|outra rede|parece de fã' and coalesce(filme,'')||' '||coalesce(caption,'') ~* '(<termos>)' order by postado_distribuidora desc`. `<termos>` = por filme: o nome sem número/subtítulo, o título original e as variações (ex.: `angry ?birds|ilha dos pássaros`), diretor, elenco/dubladores e personagens principais. Termo solto demais (ex.: `red`) traz post de outro filme: conferir pela legenda antes de usar. `caption` vazia ou curta não é motivo pra descartar: abrir o post.
 - Contra repetição: feed + `select id, nome, filme, dia, hora, aprovado, postado, arquivado from fila_posts order by id desc limit 80`. Olhar a PEÇA (frame/imagem), não só a legenda.
 
 ### Download
@@ -159,7 +169,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 3b. **Peça com versão FEED + STORY (feita por nós):** subir em PAR, com números seguidos — o FEED (com legenda) e logo embaixo o STORY correspondente (sem legenda, `destino='story'`) —, nunca todos os feeds e depois todos os stories. O Rubão aprova os dois juntos.
 4. Só posts NOVOS — nunca reenviar id existente (exceto PEDIR AJUSTE, troca e alteração de arte: mesmo lote + num + nome = substitui).
 5. Depois, por SQL e só em não aprovados (o push só manda dia/hora no story em vários dias, item 3a): `dia`, `hora` (texto SEMPRE `'HH:MM'`, sem segundos — `'19:00'`, nunca `'19:00:00'`: com segundos o board não acha o horário na tabela e some a % e a cor), `capa_ms`, `aviso`, `destino` fixo quando o formato manda (BOARD-ARTES: feed / story / NULL pro Reels até 60 s); `dur` vai no json do vídeo.
-6. Marcar em `fila_vistos`: `baixado` com o post_id (todo post avaliado TEM que ser gravado: filme, conta, permalink, caption curta, `postado_distribuidora`, `motivo` quando pulado).
+6. Marcar em `fila_vistos`: `baixado` com o post_id (todo post avaliado TEM que ser gravado: filme — escrito IGUAL ao `titulo` da aba FILMES, nunca vazio quando dá pra saber qual é, marcado ou não —, conta, permalink, caption curta, `postado_distribuidora`, `motivo` quando pulado).
 7. Arquivo maior que 50 MB: cópia de ~46 MB com `"comprimido": true`.
 
 ### Tarefa das artes do PC

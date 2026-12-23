@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (18/12/2026). O PRINCIPAL é o texto de cada tarefa agendada no claude.ai (e as regras nos docs do projeto AURUM EDITS). Só as tarefas do BOARD; tokens trocados por <FILA_TOKEN>. -->
+<!-- CÓPIA de segurança (23/12/2026). O PRINCIPAL é o texto de cada tarefa agendada no claude.ai (e as regras nos docs do projeto AURUM EDITS). Só as tarefas do BOARD; tokens trocados por <FILA_TOKEN>. -->
 # Tarefas agendadas do BOARD (sempre SEPARADAS)
 
 | Tarefa | id | Quando | Onde | Modelo |
@@ -25,9 +25,10 @@ VARREDURA AUTOMÁTICA DO AURUM CINEMA (@aurum.cinema) — sessão agendada, ning
 
 5. Limites: só sobe em PENDENTES; NUNCA aprova, marca postado ou apaga. No banco (Supabase gdtfwmqbvsqtxtccrydv, o MESMO das CORTESIAS) só mexe em `fila_posts`, `fila_vistos`, `fila_contas` e na coluna `fila_filmes.cor_selo` (gravar a cor do filme que ainda não tem, como manda o BOARD-ARTES), do jeito que o doc manda. Nunca pg_cron, Edge Functions ou estrutura do banco.
 
-6. DOIS PONTOS QUE MAIS FALHAM (estão nos docs, conferir em TODA rodada antes de terminar):
+6. TRÊS PONTOS QUE MAIS FALHAM (estão nos docs, conferir em TODA rodada antes de terminar):
    a) CAPA: todo Reels de feed que você subir sai com CAPA JPG COM SELO AU (`"capa"` no lote.json), com o selo DENTRO da área 3:4 que a grade mostra (BOARD-ARTES, Capa do Reels). Nunca só `capa_ms`. Antes de responder, confira por SQL que nenhum Reels que você subiu nesta rodada ficou sem `arquivos->0->>'capa'`; se ficou, faça a capa e suba de novo no MESMO id.
    b) BIBLIOTECA e GUARDADOS são do Rubão: posts com `biblioteca=true` ou pendentes SEM dia nunca entram na sua contagem, troca, aviso de texto vencido ou "todo filme todo dia" (sempre `not arquivado and not biblioteca` nas consultas).
+   c) REPESCAGEM E REELS: rode a consulta da repescagem pra todo filme marcado (BOARD-VARREDURA, Filme marcado depois), sem limite de idade, e traga os REELS do filme, não só imagem. Evento e boneco promocional por último. Reels, carrossel e estático têm o mesmo peso: dia mesclado. Todo post gravado no `fila_vistos` leva o nome do filme igual ao da aba FILMES.
 
 7. A resposta final vira push no celular do Rubão: siga a seção "Notificação" do BOARD-VARREDURA. Sem nada pra contar: resposta final "nada novo".
 
