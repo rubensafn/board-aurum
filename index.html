@@ -2620,7 +2620,7 @@ async function usSalvar(id){ const p=find(id); if(!p) return; const h=($('#ehin'
   if(new Date(d+'T'+h+':00').getTime()<=Date.now()+60e3){ toast('Esse horário já passou. Escolhe outro.'); return; }
   const ok=$('#sheet .sf-ok'); if(ok) ok.disabled=true;
   try{ const nid=await rpc('fila_biblioteca_usar',{p_pin:S.pin,p_id:id,p_dia:d,p_hora:h,p_destino:o}); const lb=(ondeOps(p).find(x=>x[0]===o)||[,''])[1];
-    closeSheet(); S.sig=''; await load(); toast('Na fila · '+dayText(d)+' '+h+' · '+lb,'APROVAR',()=>setAprovado(nid,true)); }
+    const leva=!S.agVolta&&S.view==='pend'; closeSheet(); if(leva) pastasFecha(); S.sig=''; await load(); if(leva) setTimeout(()=>irPost(nid),60); toast('Na fila · '+dayText(d)+' '+h+' · '+lb,'APROVAR',()=>setAprovado(nid,true)); }
   catch(_){ if(ok) ok.disabled=false; toast('Não entrou na fila. Tenta de novo.'); } }
 /* v173: GUARDAR PRA DEPOIS — tira dia e horário (RPCs que já existem); sem dia vai pro bloco GUARDADOS no fim de PENDENTES */
 async function guardar(id){ const p=find(id); if(!p) return; const antes={dia:p.dia,hora:p.hora}; p.dia=null; p.hora=null; S.sig=''; render(); renderDays();
@@ -2630,12 +2630,16 @@ async function guardar(id){ const p=find(id); if(!p) return; const antes={dia:p.
     try{ if(antes.dia) await rpc('fila_set_dia',{p_pin:S.pin,p_id:id,p_dia:antes.dia}); if(antes.hora) await rpc('fila_set_hora',{p_pin:S.pin,p_id:id,p_hora:antes.hora}); toast('Voltou pro dia dele'); }catch(_){ toast('Não desfez. Escolhe o dia no card.'); load(); } }); }
 /* ---- v184: PASTAS DA BIBLIOTECA — barra que abre NO LUGAR (várias abertas ao mesmo tempo); mover = botão da pasta no card ou arrastar (celular: segurar ~0,4 s) até a bandeja de baixo ---- */
 S.bp=[]; S.bpE=null; S.bpDrag=null; S.bpAnim=null;
-S.bpOn=new Set((()=>{ try{ return JSON.parse(localStorage.getItem('fila_bp')||'[]'); }catch(_){ return []; } })());
+S.bpOn=new Set(); try{ ['fila_bp','fila_bib','fila_gd'].forEach(k=>localStorage.removeItem(k)); }catch(_){ } /* v188: o board sempre abre com tudo fechado */
 const BPCOR=['#FF9F1C','#22ff88','#FF3FD2','#67e8f9','#4f8bff','#a78bfa','#F2F0FF'];
 const bpOrd=()=>S.bp.slice().sort((a,b)=>(a.ordem??0)-(b.ordem??0)), bpDe=id=>S.bp.find(x=>x.id===id);
 /* v185: SUBPASTAS — só 2 níveis: BIBLIOTECA → pasta → subpasta (`pai`) */
 const bpPai=x=>x&&x.pai?bpDe(x.pai)||null:null, bpRaiz=()=>bpOrd().filter(x=>!bpPai(x)), bpSubs=id=>bpOrd().filter(x=>x.pai===id), bpIrm=x=>bpPai(x)?bpSubs(x.pai):bpRaiz(), bpArv=()=>bpRaiz().flatMap(x=>[x,...bpSubs(x.id)]);
-const bpGuarda=()=>{ try{ localStorage.setItem('fila_bp',JSON.stringify([...S.bpOn])); }catch(_){ } };
+/* v188: UMA ABERTA POR VEZ em cada nível (GUARDADOS × BIBLIOTECA · pasta × pasta · subpasta × subpasta). A barra tocada não sai do lugar da tela */
+function bpAbre(k){ const x=bpDe(k); if(!x) return; bpIrm(x).forEach(y=>{ if(y.id!==k) bpFecha(y.id); }); S.bpOn.add(k); if(x.pai){ bpIrm(bpDe(x.pai)||x).forEach(y=>{ if(y.id!==x.pai&&y.id!==k&&!y.pai) bpFecha(y.id); }); S.bpOn.add(x.pai); } }
+function bpFecha(k){ S.bpOn.delete(k); bpSubs(k).forEach(y=>S.bpOn.delete(y.id)); }
+function pastasFecha(){ S.bpOn.clear(); S.bibOpen=false; S.gdOpen=false; }
+function noLugar(sel,fn){ const a=document.querySelector(sel), t=a&&a.getBoundingClientRect().top; fn(); const b=document.querySelector(sel); if(a&&b){ const d=b.getBoundingClientRect().top-t; if(Math.abs(d)>1) scrollBy(0,d); } }
 function bpGrupos(b){ const de=id=>b.filter(p=>p.pasta===id), g=bpRaiz().flatMap(x=>{ const l=de(x.id), ss=bpSubs(x.id).map(y=>({id:y.id,nome:y.nome,cor:y.cor,sub:true,l:de(y.id)})).filter(y=>y.l.length); return l.length||ss.length?[{id:x.id,nome:x.nome,cor:x.cor,l},...ss]:[]; }), sem=b.filter(p=>!p.pasta||!bpDe(p.pasta)); if(sem.length) g.push({id:'',nome:'SEM PASTA',cor:'#b9b3d6',l:sem}); return g; }
 async function bpCarrega(){ try{ const r=await rpc('fila_bib_pastas_list',{p_pin:S.pin}), n=r||[]; S.bpOk=true; if(JSON.stringify(n)===JSON.stringify(S.bp)||S.bpDrag) return; S.bp=n; if(!S.sheet&&!S.panel) render(); }catch(_){ } }
 { const _l=load; load=async function(){ if(!S.bpOk&&S.pin) await bpCarrega(); const r=await _l(); if(S.bpOk&&(S.bib||[]).some(p=>p.pasta&&!bpDe(p.pasta))) bpCarrega(); return r; }; }
@@ -2649,7 +2653,7 @@ function bpHTML(b){ const sem=b.filter(p=>!p.pasta||!bpDe(p.pasta)), de=id=>b.fi
       +(l.length?(ss.length?`<div class="bp-sem">SEM SUBPASTA <b>${l.length}</b></div>`:'')+cards(l,an):ss.length?'':vazia):''); }).join('')
     +`<button class="bp-nova bp-n1" data-act="bpnova">${I.pastan}<span>NOVA PASTA</span></button>`
     +(sem.length?(S.bp.length?`<div class="bp-sem">SEM PASTA <b>${sem.length}</b></div>`:'')+sem.map(rowHTML).join(''):''); }
-function bpToggle(k){ const on=!S.bpOn.has(k); on?S.bpOn.add(k):S.bpOn.delete(k); bpGuarda(); S.bpAnim=on?k:null; render(); S.bpAnim=null; }
+function bpToggle(k){ const on=!S.bpOn.has(k); on?bpAbre(k):bpFecha(k); S.bpAnim=on?k:null; noLugar('.bp-h[data-bp="'+CSS.escape(k)+'"]',render); S.bpAnim=null; }
 function bpEscolheHTML(p){ const at=p.pasta&&bpDe(p.pasta)?p.pasta:''; const it=(id,nome,cor,ic,pc)=>`<button class="bp-o${pc?' bp-osub':''}${at===id?' sel':''}" data-act="bpset" data-id="${esc(p.id)}" data-p="${esc(id)}" style="--c:${esc(cor)};--pc:${esc(pc||cor)}">${ic}<span>${esc(nome)}</span>${at===id?I.check:''}</button>`;
   return `<div class="pn-sec">MOVER PRA PASTA</div><div class="bp-os">${bpArv().map(x=>it(x.id,x.nome,x.cor,I.pasta,(bpPai(x)||{}).cor)).join('')}${it('','SEM PASTA','#b9b3d6',I.lib)}<button class="bp-nova" data-act="bpnova" data-id="${esc(p.id)}">${I.pastan}<span>NOVA PASTA</span></button></div>`; }
 async function bpMover(id,pasta){ const p=find(id); if(!p||!p.biblioteca) return; const ant=p.pasta||null; if((pasta||null)===ant) return;
@@ -2670,14 +2674,14 @@ async function bpSalvar(){ const e=S.bpE; if(!e) return; const nome=(e.nome||'')
   if(S.bp.some(x=>x.id!==e.id&&x.nome===nome&&((bpPai(x)||{}).id||'')===e.pai)){ toast('Já existe uma pasta com esse nome aí'); return; }
   const ok=$('#sheet .sf-ok'); if(ok) ok.disabled=true;
   try{ const r=await rpc('fila_bib_pasta_salvar',{p_pin:S.pin,p_pasta:{id:e.id||null,nome,cor:e.cor,pai:e.pai||''}}), n=Array.isArray(r)?r[0]:r; const k=S.bp.findIndex(x=>x.id===n.id); k>=0?S.bp[k]=n:S.bp.push(n);
-    if(n.pai&&!S.bpOn.has(n.pai)){ S.bpOn.add(n.pai); bpGuarda(); } S.bpE=null; closePanel(); render(); if(e.mover) await bpMover(e.mover,n.id); else toast((n.pai?'Subpasta ':'Pasta ')+(e.id?'salva':'criada')); }
+    if(n.pai&&!S.bpOn.has(n.pai)) bpAbre(n.pai); S.bpE=null; closePanel(); render(); if(e.mover) await bpMover(e.mover,n.id); else toast((n.pai?'Subpasta ':'Pasta ')+(e.id?'salva':'criada')); }
   catch(_){ if(ok) ok.disabled=false; toast('Não salvou. Tenta de novo.'); } }
 async function bpPos(d){ const e=S.bpE; if(!e||!bpDe(e.id)) return; const o=bpIrm(bpDe(e.id)), i=o.findIndex(x=>x.id===e.id), j=i+d; if(i<0||j<0||j>=o.length) return; const ant=S.bp.map(x=>({...x}));
   [o[i],o[j]]=[o[j],o[i]]; o.forEach((x,n)=>x.ordem=n); render(); bpUI();
   try{ await rpc('fila_bib_pastas_ordem',{p_pin:S.pin,p_ids:o.map(x=>x.id)}); }catch(_){ S.bp=ant; render(); bpUI(); toast('Não mudou a ordem. Tenta de novo.'); } }
 function bpApagar(){ const e=S.bpE, x=e&&bpDe(e.id); if(!x) return; const pai=bpPai(x), ids=[x.id,...bpSubs(x.id).map(y=>y.id)], ns=ids.length-1, n=(S.bib||[]).filter(p=>ids.includes(p.pasta)).length;
   confirmar(pai?'APAGAR A SUBPASTA?':'APAGAR A PASTA?','"'+x.nome+'" sai da BIBLIOTECA'+(ns?' com '+(ns>1?'as '+ns+' subpastas':'a subpasta')+' dela':'')+'.'+(n?' '+(n>1?'As '+n+' artes ':'A arte ')+(pai?(n>1?'voltam':'volta')+' pra '+pai.nome:(n>1?'ficam':'fica')+' sem pasta')+'; nada é apagado.':''),'APAGAR',async()=>{
-    try{ await rpc('fila_bib_pasta_apagar',{p_pin:S.pin,p_id:x.id}); S.bp=S.bp.filter(y=>!ids.includes(y.id)); (S.bib||[]).forEach(p=>{ if(ids.includes(p.pasta)) p.pasta=pai?pai.id:null; }); ids.forEach(k=>S.bpOn.delete(k)); bpGuarda(); S.bpE=null; closePanel(); S.sig=''; render(); toast(pai?'Subpasta apagada':'Pasta apagada'); }
+    try{ await rpc('fila_bib_pasta_apagar',{p_pin:S.pin,p_id:x.id}); S.bp=S.bp.filter(y=>!ids.includes(y.id)); (S.bib||[]).forEach(p=>{ if(ids.includes(p.pasta)) p.pasta=pai?pai.id:null; }); ids.forEach(k=>S.bpOn.delete(k)); S.bpE=null; closePanel(); S.sig=''; render(); toast(pai?'Subpasta apagada':'Pasta apagada'); }
     catch(_){ toast('Não apagou. Tenta de novo.'); } },true); }
 /* arrastar o card da BIBLIOTECA: fantasma pequeno no dedo + bandeja fixa embaixo com as pastas (a barra da pasta na lista também recebe) */
 (()=>{ let d=null, fim=0; const alvo=(x,y)=>{ const el=document.elementFromPoint(x,y); return el&&el.closest('[data-bpd],.bp-h[data-bp]'); };
@@ -2701,10 +2705,10 @@ function bpApagar(){ const e=S.bpE, x=e&&bpDe(e.id); if(!x) return; const pai=bp
   addEventListener('pointercancel',e=>{ if(d&&e.pointerId===d.pid&&!d.on){ clearTimeout(d.tm); d=null; } }); addEventListener('keydown',e=>{ if(e.key==='Escape'&&d) end(false); });
   L.addEventListener('dragstart',e=>{ if(e.target.closest('.row[data-row]')) e.preventDefault(); });
   document.addEventListener('click',e=>{ if(Date.now()-fim<350){ e.preventDefault(); e.stopImmediatePropagation(); } },true); })();
-S.bibOpen=(()=>{ try{ return localStorage.getItem('fila_bib')==='1'; }catch(_){ return false; } })();
+S.bibOpen=false;
 function bibHTML(){ const b=S.bib||[], op=S.bibOpen;
   return `<button class="gd-head bib-head${op?' on-gd':''}" data-act="bibtog" aria-expanded="${op}"><span class="gd-ic">${I.lib}</span><span class="gd-t">BIBLIOTECA</span><span class="gd-n">${b.length}</span><span class="gd-s">pra repetir</span><span class="gd-ch">›</span></button>${op?bpHTML(b):''}`; }
-S.gdOpen=(()=>{ try{ return localStorage.getItem('fila_gd')==='1'; }catch(_){ return false; } })();
+S.gdOpen=false;
 function gdHTML(sem){ const n=sem.length, op=S.gdOpen;
   return `<button class="gd-head${op?' on-gd':''}" data-act="gdtog" aria-expanded="${op}"><span class="gd-ic">${I.box}</span><span class="gd-t">GUARDADOS</span><span class="gd-n">${n}</span><span class="gd-s">sem dia</span><span class="gd-ch">›</span></button>${op?listHTML(sem,false):''}`; }
 async function apagar(id){
@@ -2864,6 +2868,7 @@ async function edSalvar(id,agoraOk,faltaOk){
   /* v150: o dado muda NA TELA antes de fechar — a AGENDA (e o detalhe) são redesenhados ao fechar e mostravam o dia/horário velho. Se não gravar, volta. */
   const antes={dia:p.dia,hora:p.hora,destino:p.destino};
   const redesenha=()=>{ S.posts.sort(order); S.sig=''; render(); agRefaz(); };
+  let leva=!antes.dia&&!p.aprovado&&!S.agVolta&&S.view==='pend'&&!rep.length; if(leva) pastasFecha(); /* v188: saiu dos GUARDADOS → fecha e leva até o card */
   p.dia=d; p.hora=h; if(onde) p.destino=onde; S.posts.sort(order); closeSheet(); render(); agRefaz();
   S.destN=(S.destN||0)+1;
   try{ if(onde){ const n=await rpc('fila_set_onde',{p_pin:S.pin,p_id:id,p_destino:onde}); [p,find(id)].forEach(x=>{ if(x&&n) Object.assign(x,n); }); }
@@ -2871,8 +2876,8 @@ async function edSalvar(id,agoraOk,faltaOk){
     if(p.ig_status==='erro'){ await rpc('fila_set_aprovado',{p_pin:S.pin,p_id:id,p_aprovado:true}); p.ig_status=null; p.ig_erro=null; p.ig_refeito=false; }
     const q=find(id); if(q){ q.dia=d; q.hora=h; } redesenha(); toast('Alteração salva · posta '+dayText(d)+' às '+h+(onde?' · '+ondeTxt(q||p):''));
     if(rep.length) edRepetir(id,rep,h); }
-  catch(_){ p.dia=antes.dia; p.hora=antes.hora; p.destino=antes.destino; redesenha(); toast('Não salvou. Tenta de novo.'); }
-  finally{ S.destN--; S.sig=''; if(!S.destN) load(); }
+  catch(_){ p.dia=antes.dia; p.hora=antes.hora; p.destino=antes.destino; leva=false; redesenha(); toast('Não salvou. Tenta de novo.'); }
+  finally{ S.destN--; S.sig=''; if(!S.destN) load().then(()=>{ if(leva) irPost(id); }); }
 }
 
 /* ---- seletor rápido de horário ---- */
@@ -3629,7 +3634,8 @@ document.addEventListener('click',e=>{
   else if(a==='clearall') pedeApagarTudo();
   else if(a==='clearpop'){ closeFilterSheet(); setTimeout(pedeLimpar,180); }
   else if(a==='del') pedeApagar(id);
-  else if(a==='bibtog'){ S.bibOpen=!S.bibOpen; if(S.bibOpen) bpCarrega(); try{ localStorage.setItem('fila_bib',S.bibOpen?'1':'0'); }catch(_){ } S.sig=''; render(); }
+  else if(a==='bibtog'){ const v=!S.bibOpen; pastasFecha(); S.bibOpen=v; if(v) bpCarrega(); S.sig=''; noLugar('.bib-head',render); }
+  else if(a==='pbir') pbIr(); else if(a==='pbx') pbFecha();
   else if(a==='bibhist') bibHist(id);
   else if(a==='bptog') bpToggle(b.dataset.p);
   else if(a==='bpmover') openSheet(id,'pasta');
@@ -3647,7 +3653,7 @@ document.addEventListener('click',e=>{
   else if(a==='edonde'){ if(S.ed){ S.ed.onde=b.dataset.v; document.querySelectorAll('#sheet [data-act=edonde]').forEach(x=>x.classList.toggle('on',x===b)); const id=S.sheet&&S.sheet.id, p=id&&find(id); if(p){ hpkSet('ed',S.ed.hora||'',id); const d=hdOf(p), o=$('#ehinv'), g=$('#sheet .edw .hdata'); if(o) o.innerHTML=HORAS.includes(S.ed.hora)||!S.ed.hora?hDica(d):hInfo(d,S.ed.hora); if(g) g.outerHTML=hdataHTML(d); } } }
   else if(a==='usave') usSalvar(id);
   else if(a==='agbib') agBibUsar(id);
-  else if(a==='gdtog'){ S.gdOpen=!S.gdOpen; try{ localStorage.setItem('fila_gd',S.gdOpen?'1':'0'); }catch(_){ } S.sig=''; render(); }
+  else if(a==='gdtog'){ const v=!S.gdOpen; pastasFecha(); S.gdOpen=v; S.sig=''; noLugar('.gd-head:not(.bib-head)',render); }
   else if(a==='slide'){ const tr=$('#track'); if(tr) tr.scrollBy({left:tr.clientWidth*(+b.dataset.d),behavior:'smooth'}); }
   else if(a==='hora') openSheet(id,'hora');
   else if(a==='hpk'){ hpkSet(b.dataset.ctx,b.dataset.h,b.dataset.id); }
@@ -3766,6 +3772,26 @@ async function goView(v){
   els.forEach((e,i)=>{ out[i].cancel(); e.animate([{transform:`translateX(${d*56}px)`,opacity:0},{transform:'none',opacity:1}],{duration:200,easing:'cubic-bezier(.16,.84,.3,1)'}); });
 }
 /* v78: tocar no ⏱ 30·06 leva até o post 06 (troca de aba se precisar) e dá um destaque nele */
+/* v188: BARRA DA PASTA — quando a barra da pasta (ou GUARDADOS/BIBLIOTECA) passa por trás do menu, aparece uma menor fixa embaixo dele. Nome = volta pro começo · ✕ = fecha e deixa na barra dela */
+const PB={h:44,vao:8}; { const e=document.createElement('div'); e.id='pbar'; e.innerHTML='<div class="pb-i"></div>'; document.body.appendChild(e); PB.el=e; PB.i=e.firstChild; }
+const pbBar=()=>document.querySelector('.top .bar').getBoundingClientRect();
+function pbCtx(base){ if(S.view!=='pend'||S.bpDrag||(!S.gdOpen&&!S.bibOpen)||document.body.classList.contains('jobs-on')) return null;
+  let blo=null, raiz=null, sub=null, prox=null; for(const e of $('#list').querySelectorAll(':scope>.gd-head,:scope>.bp-h,:scope>.bp-nsub,:scope>.bp-n1,:scope>.bp-sem')){ const q=e.getBoundingClientRect(), cab=e.matches('.gd-head,.bp-h'); if(q.bottom>base+4){ if(cab){ prox=q.top; break; } if(q.top>base+PB.h) continue; continue; }
+    if(e.matches('.gd-head')){ blo=e; raiz=sub=null; } else if(e.matches('.bp-sub')) sub=e; else if(e.matches('.bp-h')){ raiz=e; sub=null; } else if(e.matches('.bp-nsub')) sub=null; else if(e.matches('.bp-n1')) raiz=sub=null; }
+  if(sub&&!S.bpOn.has(sub.dataset.bp)) sub=null; if(raiz&&!S.bpOn.has(raiz.dataset.bp)) raiz=sub=null; if(!blo) return null;
+  const bib=blo.matches('.bib-head'); if(bib?!S.bibOpen:!S.gdOpen) return null; return {k:sub?'s':raiz?'r':bib?'b':'g',e:sub||raiz||blo,id:(sub||raiz||{dataset:{}}).dataset.bp||'',prox}; }
+function pbVe(){ PB.raf=0; const b=pbBar(), c=pbCtx(b.bottom); PB.c=c; if(!c){ PB.el.classList.remove('pb-vis'); return; }
+  const x=c.id&&bpDe(c.id), pai=x&&bpPai(x), cor=x?x.cor:c.k==='b'?'#FF3FD2':'#67e8f9', n=(c.e.querySelector('.bp-n,.gd-n')||{}).textContent||'', sig=[c.k,c.id,n,cor,x&&x.nome,pai&&pai.nome,Math.round(b.width)].join('|');
+  if(sig!==PB.sig){ PB.sig=sig; PB.i.style.setProperty('--c',cor); PB.i.classList.remove('duas');
+    PB.i.innerHTML=`<button class="pb-n" data-act="pbir" title="Ir pro começo" aria-label="Ir pro começo de ${esc(x?x.nome:c.k==='b'?'BIBLIOTECA':'GUARDADOS')}">${x?I.pasta:c.k==='b'?I.lib:I.box}<span class="pb-t">${pai?`<i>${esc(pai.nome)}</i><u>›</u>`:''}<b>${esc(x?x.nome:c.k==='b'?'BIBLIOTECA':'GUARDADOS')}</b></span><span class="bp-n">${esc(n)}</span></button><button class="pb-x" data-act="pbx" aria-label="Fechar ${esc(x?x.nome:c.k==='b'?'BIBLIOTECA':'GUARDADOS')}" title="Fechar"><span>${I.x}</span></button>`;
+    PB.el.style.left=b.left+'px'; PB.el.style.width=b.width+'px'; const t=PB.i.querySelector('.pb-n'); if(pai&&(t.scrollWidth>t.clientWidth+1||PB.i.scrollWidth>PB.i.clientWidth+1)) PB.i.classList.add('duas'); }
+  PB.el.style.left=b.left+'px'; PB.el.style.width=b.width+'px'; const lim=b.bottom+PB.vao+PB.h+6, sobe=c.prox!=null&&c.prox<lim?c.prox-lim:0; PB.el.style.transform=`translateY(${Math.round(b.bottom+PB.vao+Math.max(sobe,-PB.h-PB.vao-6))}px)`; PB.el.classList.add('pb-vis'); }
+const pbAgenda=()=>{ if(!PB.raf) PB.raf=requestAnimationFrame(pbVe); };
+addEventListener('scroll',pbAgenda,{passive:true}); addEventListener('resize',pbAgenda); new MutationObserver(pbAgenda).observe($('#list'),{childList:true}); new MutationObserver(pbAgenda).observe(document.body,{attributes:true,attributeFilter:['class']});
+const pbSel=c=>c.k==='g'?'.gd-head:not(.bib-head)':c.k==='b'?'.bib-head':'.bp-h[data-bp="'+CSS.escape(c.id)+'"]';
+function pbVai(c,suave){ const e=document.querySelector(pbSel(c)); if(!e) return; const y=pbBar().bottom+PB.vao+(c.k==='s'||c.k==='r'?PB.h+10:4); scrollBy({top:e.getBoundingClientRect().top-y,behavior:suave&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'}); }
+function pbIr(){ if(PB.c) pbVai(PB.c,true); }
+function pbFecha(){ const c=PB.c; if(!c) return; if(c.k==='g') S.gdOpen=false; else if(c.k==='b'){ S.bibOpen=false; S.bpOn.clear(); } else bpFecha(c.id); S.sig=''; render(); pbVai(c); pbVe(); }
 async function irPost(id){ const q=find(id); if(!q) return; const v=q.postado?'done':q.aprovado?'apr':'pend';
   if(v!==S.view){ await goView(v); await new Promise(r=>setTimeout(r,220)); }
   let el=document.querySelector(`[data-row="${CSS.escape(id)}"]`);
@@ -4594,6 +4620,16 @@ html body .row .acts .ib.sed{color:#f5f3ff!important;background:linear-gradient(
 @media (max-width:420px){.aprov.ok.apx .apx-t b{letter-spacing:0;font-size:10px}.aprov.ok.apx .apx-t{gap:6px}}
 @media (max-width:380px){.aprov.ok.apx .apx-t>svg{display:none}.aprov.ok.apx{padding-left:9px}.aprov.ok.apx .apx-t{gap:6px}.aprov.ok.apx .apx-b{width:38px;height:40px}.apx-t b{font-size:9.5px;letter-spacing:0}.apx-t small{font-size:9px;letter-spacing:.02em}}
 .ed-av{display:flex;align-items:center;gap:8px;margin:0;padding:9px 12px;border-radius:12px;font:500 12px/1.4 Inter,system-ui,sans-serif;color:#fff;border:1px solid #FF6B35;background:linear-gradient(160deg,rgba(255,107,53,.28),rgba(255,107,53,.1))}.ed-av svg{flex:none;width:15px;height:15px;color:#FF6B35}.ed-av.ok{border-color:#4ade80;background:linear-gradient(160deg,rgba(74,222,128,.24),rgba(74,222,128,.08))}.ed-av.ok svg{color:#4ade80}
+/* v188: BARRA DA PASTA (fixa embaixo do menu; desliza por trás dele quando a próxima pasta chega) */
+#pbar{position:fixed;left:0;top:0;z-index:19;pointer-events:none;visibility:hidden}#pbar.pb-vis{visibility:visible}
+.pb-i{--c:#67e8f9;box-sizing:border-box;display:flex;align-items:center;height:44px;border-radius:16px;border:1px solid var(--c);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 24%,transparent),color-mix(in srgb,var(--c) 8%,transparent)),#0b0d13;box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 14px color-mix(in srgb,var(--c) 22%,transparent);opacity:0;transform:translateY(-10px);transition:opacity .2s,transform .28s cubic-bezier(.22,1,.36,1)}
+#pbar.pb-vis .pb-i{opacity:1;transform:none;pointer-events:auto}
+.pb-n{flex:1;min-width:0;height:42px;display:flex;align-items:center;gap:8px;padding:0 4px 0 13px;color:#fff;text-align:left}.pb-n>svg{flex:none;width:16px;height:16px;color:var(--c)}
+.pb-t{display:flex;align-items:center;gap:7px;white-space:nowrap;font:700 10.5px/1.35 var(--display);letter-spacing:.04em}.pb-t i{font-style:normal;opacity:.7}.pb-t u{text-decoration:none;color:var(--c);font-size:15px;line-height:1}.pb-t b{font-weight:700}
+.pb-i.duas .pb-t{flex-direction:column;align-items:flex-start;gap:0}.pb-i.duas .pb-t u{display:none}.pb-i.duas .pb-t i{font-size:8.5px}
+.pb-n .bp-n{flex:none;min-width:22px;height:22px;font-size:11px}
+.pb-x{flex:none;width:46px;height:44px;display:grid;place-items:center}.pb-x span{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;color:#fff;border:1px solid #ffb3b3;background:linear-gradient(160deg,rgba(255,59,59,.85),rgba(170,0,0,.6)),#170404;box-shadow:0 0 12px rgba(255,59,59,.4)}.pb-x svg{width:14px;height:14px}.pb-x:active span{transform:scale(.92)}
+@media (min-width:760px){.pb-i{width:max-content;max-width:100%}.pb-n{padding-right:14px}}
 /* v185: SUBPASTAS — gancho curto ligando pasta → biblioteca e subpasta → pasta */
 .list{--vao:10px}@media (min-width:760px){.list{--vao:16px}}
 .bp-h,.bp-n1{--rec:12px;position:relative;margin-left:var(--rec)}.bp-h.bp-sub,.bp-nova.bp-nsub{--rec:24px;position:relative;margin-left:var(--rec)}
