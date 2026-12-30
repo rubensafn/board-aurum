@@ -1,9 +1,9 @@
-<!-- CÓPIA de segurança (23/12/2026). O PRINCIPAL é o texto de cada tarefa agendada no claude.ai (e as regras nos docs do projeto AURUM EDITS). Só as tarefas do BOARD; tokens trocados por <FILA_TOKEN>. -->
+<!-- CÓPIA de segurança (29/12/2026). O PRINCIPAL é o texto de cada tarefa agendada no claude.ai (e as regras nos docs do projeto AURUM EDITS). Só as tarefas do BOARD; tokens trocados por <FILA_TOKEN>. -->
 # Tarefas agendadas do BOARD (sempre SEPARADAS)
 
 | Tarefa | id | Quando | Onde | Modelo |
 |---|---|---|---|---|
-| AURUM · varredura das distribuidoras | trig_01TcQLbVPCUExKpeT8kkWntb | 11:22 · 15:22 · 18:22 (America/Sao_Paulo) | nuvem | Sonnet |
+| AURUM · varredura das distribuidoras | trig_01TcQLbVPCUExKpeT8kkWntb | DESLIGADA (o Rubão roda na mão); gravado 11:22 · 15:22 · 18:22 (America/Sao_Paulo) | nuvem | Sonnet |
 | AURUM · artes do PC (manual) | trig_01EyY7DmZ8U9nmnUxv2igSC4 | só quando o Rubão executa | presa ao PC (`D:\AURUM - DSKP`) | Opus |
 | AURUM · engajamento da semana | trig_012NSMUnY3tLYPf2x1Benozg | quinta 8:52 (America/Sao_Paulo) | nuvem, só leitura | Opus |
 
@@ -30,7 +30,7 @@ VARREDURA AUTOMÁTICA DO AURUM CINEMA (@aurum.cinema) — sessão agendada, ning
    b) BIBLIOTECA e GUARDADOS são do Rubão: posts com `biblioteca=true` ou pendentes SEM dia nunca entram na sua contagem, troca, aviso de texto vencido ou "todo filme todo dia" (sempre `not arquivado and not biblioteca` nas consultas).
    c) REPESCAGEM E REELS: rode a consulta da repescagem pra todo filme marcado (BOARD-VARREDURA, Filme marcado depois), sem limite de idade, e traga os REELS do filme, não só imagem. Evento e boneco promocional por último. Reels, carrossel e estático têm o mesmo peso: dia mesclado. Todo post gravado no `fila_vistos` leva o nome do filme igual ao da aba FILMES.
 
-7. A resposta final vira push no celular do Rubão: siga a seção "Notificação" do BOARD-VARREDURA. Sem nada pra contar: resposta final "nada novo".
+7. A resposta final vira push no celular do Rubão: siga a seção "Notificação" do BOARD-VARREDURA. NUNCA responda só "nada novo": se não subiu nada, diga em até 6 linhas o porquê (contas olhadas, posts novos achados, por que ficaram de fora) e, em toda rodada, avise dos filmes desmarcados que estreiam nos próximos 15 dias.
 
 ---
 

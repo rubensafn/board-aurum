@@ -1,4 +1,4 @@
-<!-- CÓPIA de segurança (23/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
+<!-- CÓPIA de segurança (29/12/2026). O PRINCIPAL é `claude/BOARD-VARREDURA.md` no projeto AURUM EDITS (claude.ai) — as tarefas leem de lá, nunca daqui. Editar sempre lá. Tokens trocados por <FILA_TOKEN>. -->
 # BOARD-VARREDURA — o que escolher, quando postar e como subir no board
 
 **Pra que serve:** regras da postagem do @aurum.cinema pelo board — a varredura das produtoras (nuvem) e a tarefa das artes do PC. Também vale quando uma conversa sobe post no board.
@@ -8,7 +8,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 ## 1. Regras
 
 ### As duas tarefas (sempre separadas)
-- **Varredura das produtoras** ("AURUM · varredura das distribuidoras", trig_01TcQLbVPCUExKpeT8kkWntb): NUVEM, todo dia 11:22 · 15:22 · 18:22 (São Paulo). Rodadas 12h/15h/18h/21h só se o Rubão mandar. NUNCA ligar "exigir este computador" (PC desligado = perde a rodada). Não acessa o PC e nunca fala de pasta do PC na notificação.
+- **Varredura das produtoras** ("AURUM · varredura das distribuidoras", trig_01TcQLbVPCUExKpeT8kkWntb): NUVEM. O horário automático fica DESLIGADO por decisão do Rubão: ele roda na mão quando acha melhor. Nunca religar sem ele pedir (horários gravados na tarefa: 11:22 · 15:22 · 18:22, São Paulo). NUNCA ligar "exigir este computador" (PC desligado = perde a rodada). Não acessa o PC e nunca fala de pasta do PC na notificação.
 - **Artes do PC** ("AURUM · artes do PC (manual)", trig_01EyY7DmZ8U9nmnUxv2igSC4): sem horário, só roda quando o Rubão manda. Pega as artes em `D:\AURUM - DSKP` e sobe em PENDENTES, igual à varredura da nuvem.
 - Juntar as duas não funciona.
 - As duas só sobem em PENDENTES: NUNCA aprovam, marcam postado ou apagam. Quem decide no fim é o Rubão — ele aprova olhando também o que o público procura no cinema e o que está vendendo, não só o engajamento.
@@ -19,6 +19,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 
 ### Quais filmes
 - Lista = aba FILMES do board: `fila_filmes where ativo and (no_site or origem='manual')`. Só filme marcado. Desmarcado não entra, nem na reserva.
+- A lista só se atualiza com o site quando o Rubão ABRE a aba FILMES. A varredura não marca filme nenhum: ela avisa (ver Notificação, Filme desmarcado).
 - **Todo filme em cartaz tem post todo dia.** "A gente é um cinema": cada filme em cartaz/pré-estreia precisa de pelo menos 1 peça no dia (no board ou já postada hoje). Filme menos conhecido também ganha o dele (pode ir num horário de menos engajamento). Nem o filme mais forte pode tomar o feed sozinho.
 - Usar o material MAIS RECENTE de cada filme. Sem nada novo nem reserva boa → dizer na notificação ("Cara de Barro: nada novo hoje").
 
@@ -44,7 +45,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - Sem número fixo, mas sem lotar o feed (puxou 30 ≠ postar 30). Cada post a mais precisa se justificar: "compensa? ajuda engajamento/venda ou atrapalha o perfil?". Decidir pela análise da rodada e explicar na notificação quando subir mais que o normal.
 - **Filme em alta** (engajamento do nosso perfil + procura do público) ganha mais posts e os MELHORES horários — decidido rodada a rodada pelo engajamento, nunca por lista fixa. Estreia da semana / pré-estreia grande: 2–3 por dia, sem sumir com os outros.
 - **Não seguir o volume da distribuidora** (elas exageram e empurram filme que ainda está longe). O peso vem de: (1) engajamento do NOSSO perfil (API), (2) procura do público (pode pesquisar na web buzz/notícias do filme no Brasil), (3) o que o Rubão falar. Filme que estreia muito longe não ganha espaço só porque a distribuidora está postando.
-- **Pedido fixo do Rubão — Vingadores: Doutor Destino:** grande estreia, post todo dia; perto da estreia, mais que qualquer outro (2–3/dia). Sem material novo: usar reserva; sem reserva: avisar o Rubão pra bolar post próprio (nunca inventar arte). Pré-venda com sessões esgotando → "ÚLTIMOS INGRESSOS" é chamada válida.
+- **Pedido fixo do Rubão — Vingadores: Doutor Destino:** em cartaz, post todo dia enquanto estiver no cinema. Sem material novo: usar reserva; sem reserva: avisar o Rubão pra bolar post próprio (nunca inventar arte). Sessões esgotando → "ÚLTIMOS INGRESSOS" é chamada válida.
 
 ### Formato e assunto (o dia sai mesclado)
 - **Reels, carrossel e estático têm o MESMO PESO.** Pôster não é prioridade. O engajamento de cada um é diferente: alternar os três ao longo do dia, sem empilhar o mesmo formato.
@@ -78,7 +79,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - Quente entra HOJE, num horário mais tarde (1 h entre posts, até 22:00), mesmo que o filme já tenha posts hoje. Notificação: "POST QUENTE: <qual> pra hoje às HH:MM".
 
 ### Troca nas rodadas seguintes
-- Às 15h/18h: se apareceu peça MAIS NOVA e MAIS INTERESSANTE de um filme que já tem pendente no dia → trocar (só em post NÃO aprovado). Aprovado: não mexer, só avisar. Notificação: "troquei o <filme> das 13:00 pelo post novo".
+- Outra rodada no mesmo dia: se apareceu peça MAIS NOVA e MAIS INTERESSANTE de um filme que já tem pendente no dia → trocar (só em post NÃO aprovado). Aprovado: não mexer, só avisar. Notificação: "troquei o <filme> das 13:00 pelo post novo".
 
 ### Horários
 - De 30 em 30 min. Stories da programação às 09:00 — é o primeiro post do dia (nada de filme antes). Posts de filme das 11:00 às 22:00 (10:00 só em dia cheio). Nunca horário que já passou.
@@ -98,7 +99,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - `buscar` (o Rubão escreveu só o nome): procurar na web o Instagram OFICIAL (produtora ou perfil oficial do filme — nunca fã-clube, fofoca ou ator), conferir com `varrer` (limit 1) que a API enxerga. Achou → `status='confirmar', sugerido='<arroba>', nota=null`. Não achou → `nota='Não achei o Instagram oficial. Cola o @ aqui.'` (fica `buscar`). Nunca varrer antes de o Rubão tocar em É ESSA.
 - **Sugestão automática (1x por filme):** filme marcado SEM material novo nas contas varridas e sem nenhuma linha em `fila_contas` com o `filme_chave` dele (qualquer status, inclusive `recusado`) → procurar na web perfil oficial próprio; achou e a API enxerga → inserir como `confirmar` (origem `varredura`). Recusado = nunca sugerir de novo pra esse filme.
 - Nunca adicionar, ligar, desligar ou apagar conta sozinho (só sugerir).
-- **Contas de NOTÍCIAS (`fila_contas.tipo='noticia'`, seção NOTÍCIAS do PRODUTORAS — ex.: @portal.exibidor):** a varredura LÊ os posts (`varrer` normal, mesmas regras de ligada/`ok`) mas NUNCA baixa nem reposta o post deles. Só interessa notícia de filme MARCADO na aba FILMES (bilheteria, ranking, pré-venda, prêmio, recorde, data). Achou → registra o shortcode em `fila_vistos` (`baixado`, motivo `noticia`) e sobe UM card A FAZER em PENDENTES: `filme` = o filme, `link_origem` = link do post, `pedido_arte` = `NOTÍCIA: <o fato em 1 frase, com o número/posição/data certos>`, `seguir_padrao=true`. A arte é a NOSSA, no molde NOTÍCIA do BOARD-ARTES. Fazer as 3 versões × 2 formatos com o kit do molde NOTÍCIA (BOARD-ARTES) e subir DOIS posts em PENDENTES: um FEED (com legenda) e um STORY (sem legenda), cada um com as 3 versões em `opcoes` (`[{nome:'DESTAQUE',arquivos:[…]},{nome:'FILETES',…},{nome:'ESQUERDA',…}]`, `opcao=0`, `arquivos` = a 1ª). O Rubão escolhe a versão no card. Nesse caso não fica A FAZER: sobe direto. Mesma notícia em outra conta = não repetir.
+- **Contas de NOTÍCIAS (`fila_contas.tipo='noticia'`, seção NOTÍCIAS do PRODUTORAS — ex.: @portal.exibidor):** a varredura LÊ os posts (`varrer` normal, mesmas regras de ligada/`ok`) mas NUNCA baixa nem reposta o post deles. Só interessa notícia de filme MARCADO na aba FILMES (bilheteria, ranking, pré-venda, prêmio, recorde, data). Achou → registra o shortcode em `fila_vistos` (`baixado`, motivo `noticia`) e já sobe a arte PRONTA (nunca como card A FAZER). A arte é a NOSSA, no molde NOTÍCIA do BOARD-ARTES, com o número/posição/data certos do fato. Fazer as 3 versões × 2 formatos com o kit do molde NOTÍCIA (BOARD-ARTES) e subir DOIS posts em PENDENTES: um FEED (com legenda) e um STORY (sem legenda), cada um com as 3 versões em `opcoes` (`[{nome:'DESTAQUE',arquivos:[…]},{nome:'FILETES',…},{nome:'ESQUERDA',…}]`, `opcao=0`, `arquivos` = a 1ª). O Rubão escolhe a versão no card. Mesma notícia em outra conta = não repetir.
 - Contas de base (não dá pra apagar no board, só desligar): @sonypicturesbr · @wbpictures_br · @paramountbrasil · @disneystudiosbr · @marvelbrasil · @parisfilmes · @diamondfilmsbr.
 
 ### Pedidos do board (sempre primeiro)
@@ -113,7 +114,8 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - Post do + NOVO POST marcado `SEM FILME` (conteúdo do AURUM que não é de filme). Legenda e selo dourado: BOARD-ARTES. Não conta no "todo filme todo dia" nem no peso por filme.
 
 ### Notificação (resposta final da rodada = push no celular)
-- Sem nada escolhido: encerra SEM notificar — exceto se algum filme obrigatório ficou sem post (Doutor Destino, ou filme da lista sem nada hoje): 1 aviso curto dizendo qual.
+- **Sempre responder, mesmo sem subir nada, e dizer o PORQUÊ** (só "nada novo" não serve: ele não sabe se rodou). Rodada vazia, até 6 linhas: "Rodei e não subi nada." + quantas contas olhou e quantos posts novos achou + por que ficaram de fora, com número (ex.: "9 de filme desmarcado, 2 repetidos, 1 de outra rede") + filme marcado que ficou sem post hoje.
+- **Filme desmarcado (toda rodada, 1 linha, só avisar, nunca marcar):** (a) filme que estreia nos próximos 15 dias e está desmarcado: `select titulo, estreia from fila_filmes where not ativo and no_site and estreia between current_date and current_date+15 order by estreia`, citando quantos posts novos dele ficaram de fora nesta rodada; (b) filme com sessão em `curl -sL https://aurumcinema.com.br/api/programacao` que não está na lista ou não está marcado. Ex.: "Desmarcados chegando: Jumanji 07/01 (6 posts de fora). Marca na aba FILMES se quiser."
 - Com coisa: "Subi X posts no board (filmes …)" + destaques (engajamento; por que subiu mais de 1 de algum filme; POST QUENTE; horário fraco ou 30 min e por quê; trocas) + 1 linha por ajuste / A FAZER / legenda / selo / novidade no PRODUTORAS / texto vencido / filme sem post + "Dá uma conferida e aprova: board.aurumcinema.com.br". Algo falhou: 1 linha dizendo o quê.
 
 ### Banco
