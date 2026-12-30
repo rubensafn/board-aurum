@@ -19,7 +19,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 
 ### Quais filmes
 - Lista = aba FILMES do board: `fila_filmes where ativo and (no_site or origem='manual')`. Só filme marcado. Desmarcado não entra, nem na reserva.
-- A lista só se atualiza com o site quando o Rubão ABRE a aba FILMES. A varredura não marca filme nenhum: ela avisa (ver Notificação, Filme desmarcado).
+- A lista vem do SITE (filme com sessão). Poucos filmes na lista = poucos filmes no cinema, é normal. Lançamento sem sessão fica desmarcado de propósito: não avisar nem sugerir marcar.
 - **Todo filme em cartaz tem post todo dia.** "A gente é um cinema": cada filme em cartaz/pré-estreia precisa de pelo menos 1 peça no dia (no board ou já postada hoje). Filme menos conhecido também ganha o dele (pode ir num horário de menos engajamento). Nem o filme mais forte pode tomar o feed sozinho.
 - Usar o material MAIS RECENTE de cada filme. Sem nada novo nem reserva boa → dizer na notificação ("Cara de Barro: nada novo hoje").
 
@@ -42,6 +42,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 
 ### Quantidade e peso
 - Base: **1 peça por filme por dia**, obrigatória pra todos. Engajamento só soma peça a mais, nunca tira o mínimo dos outros.
+- **Venda pesa junto com engajamento (meio-termo):** o cinema vende por si só, e quem já segue ver bastante coisa do filme também ajuda. Filme vendendo muito ou esgotando pode ter mais posts no dia, mesmo com o alcance médio por post caindo. Nunca cortar post só porque o alcance médio caiu. O que segura o volume: peça boa, dia mesclado, intervalo dos horários e todo filme com o dele.
 - Sem número fixo, mas sem lotar o feed (puxou 30 ≠ postar 30). Cada post a mais precisa se justificar: "compensa? ajuda engajamento/venda ou atrapalha o perfil?". Decidir pela análise da rodada e explicar na notificação quando subir mais que o normal.
 - **Filme em alta** (engajamento do nosso perfil + procura do público) ganha mais posts e os MELHORES horários — decidido rodada a rodada pelo engajamento, nunca por lista fixa. Estreia da semana / pré-estreia grande: 2–3 por dia, sem sumir com os outros.
 - **Não seguir o volume da distribuidora** (elas exageram e empurram filme que ainda está longe). O peso vem de: (1) engajamento do NOSSO perfil (API), (2) procura do público (pode pesquisar na web buzz/notícias do filme no Brasil), (3) o que o Rubão falar. Filme que estreia muito longe não ganha espaço só porque a distribuidora está postando.
@@ -59,6 +60,11 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 
 ### Outra rede de cinema = pulado
 - Post da produtora feito com outra rede (Cinemark, UCI, Cinépolis, Kinoplex etc. — colaboração, promoção, sala, ingresso deles) não serve pro AURUM (não é o nosso cinema e dá problema de direito autoral). Olhar a legenda E a peça.
+
+### Conta gringa (@marvelstudios, @marvel) = PODE USAR
+- Post em inglês de filme marcado SERVE e segue a curadoria normal. Estar em inglês, ser chamada genérica, ter número dos EUA ou crédito de artista/fotógrafo NÃO é motivo pra pular.
+- **Sempre trazer pro português:** a nossa legenda sai em português (com o crédito do artista, quando o post tiver). Texto em inglês na peça: trocar pro português quando dá sem estragar a arte (letreiro → o BR, ver BOARD-ARTES). Não dá pra mexer → sobe assim mesmo.
+- Continua valendo: mesma peça, outra rede de cinema e filme fora da aba FILMES = pulado. Saiu igual na Marvel Brasil → usar a brasileira.
 
 ### Prazo do texto
 - **Texto de tempo NUNCA faz pular peça boa.** Antes de decidir dia/horário, ler a legenda da distribuidora e o texto da arte procurando referência de tempo.
@@ -114,8 +120,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - Post do + NOVO POST marcado `SEM FILME` (conteúdo do AURUM que não é de filme). Legenda e selo dourado: BOARD-ARTES. Não conta no "todo filme todo dia" nem no peso por filme.
 
 ### Notificação (resposta final da rodada = push no celular)
-- **Sempre responder, mesmo sem subir nada, e dizer o PORQUÊ** (só "nada novo" não serve: ele não sabe se rodou). Rodada vazia, até 6 linhas: "Rodei e não subi nada." + quantas contas olhou e quantos posts novos achou + por que ficaram de fora, com número (ex.: "9 de filme desmarcado, 2 repetidos, 1 de outra rede") + filme marcado que ficou sem post hoje.
-- **Filme desmarcado (toda rodada, 1 linha, só avisar, nunca marcar):** (a) filme que estreia nos próximos 15 dias e está desmarcado: `select titulo, estreia from fila_filmes where not ativo and no_site and estreia between current_date and current_date+15 order by estreia`, citando quantos posts novos dele ficaram de fora nesta rodada; (b) filme com sessão em `curl -sL https://aurumcinema.com.br/api/programacao` que não está na lista ou não está marcado. Ex.: "Desmarcados chegando: Jumanji 07/01 (6 posts de fora). Marca na aba FILMES se quiser."
+- **Sempre responder, mesmo sem subir nada, e dizer o PORQUÊ** (só "nada novo" não serve: ele não sabe se rodou). Rodada vazia, até 6 linhas: "Rodei e não subi nada." + quantas contas olhou e quantos posts novos achou + por que ficaram de fora, com número (ex.: "9 de filme que não está no cinema, 2 repetidos, 1 de outra rede") + filme marcado que ficou sem post hoje.
 - Com coisa: "Subi X posts no board (filmes …)" + destaques (engajamento; por que subiu mais de 1 de algum filme; POST QUENTE; horário fraco ou 30 min e por quê; trocas) + 1 linha por ajuste / A FAZER / legenda / selo / novidade no PRODUTORAS / texto vencido / filme sem post + "Dá uma conferida e aprova: board.aurumcinema.com.br". Algo falhou: 1 linha dizendo o quê.
 
 ### Banco
@@ -131,6 +136,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - Filme marcado depois: repescagem de TODO pulado dele, sem limite de idade, com os Reels junto + varredura de 30 uma vez.
 - Reels, carrossel e estático têm o mesmo peso; conteúdo do filme vem antes de evento.
 - Só pula a MESMA PEÇA; assunto parecido não é repetição.
+- Post em inglês da Marvel gringa não é pulado: traz pro português e sobe.
 - Varredura na NUVEM, separada da tarefa do PC; nunca "exigir este computador".
 - Todo horário é teste (não existe mais "teste da noite" separado).
 - Filme em alta é decidido pelo engajamento de cada rodada, não por lista fixa de filmes.
