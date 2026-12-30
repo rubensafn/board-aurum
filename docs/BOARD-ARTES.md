@@ -8,10 +8,22 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 ## 1. Regras
 
 ### Geral
-- No material da produtora: só adaptar o tamanho e aplicar o selo. Não mexer em corte, cor nem áudio.
+- No material da produtora: só adaptar o tamanho, aplicar o selo e, se tiver inglês, pôr em português (Vídeo em inglês). Não mexer em corte, cor nem áudio.
 - Post feito do zero pro AURUM também leva o selo AU.
 - Nunca AU e logo AURUM CINEMA juntos na mesma peça.
-- Ordem: primeiro adapta o tamanho, depois aplica o selo.
+- Ordem: primeiro adapta o tamanho, depois a legenda em português (vídeo em inglês), por último o selo.
+
+### Vídeo em inglês = SEMPRE legendado em português (dentro do vídeo)
+- **Vídeo com inglês nunca sobe sem português na tela.** A legenda do post não substitui a do vídeo.
+  - Tem legenda em INGLÊS queimada → apagar a inglesa e pôr a nossa no mesmo lugar e no mesmo tempo.
+  - Tem FALA em inglês sem legenda → legendar todas as falas.
+  - Texto/cartela em inglês ("IN THEATERS EVERYWHERE NOW", frase de crítica, frase na tela) → trocar pelo português no mesmo lugar. Letreiro do filme → o BR (seção abaixo).
+- Não legendar: letra de música, nome próprio, texto que faz parte da cena (objeto, placa, balão de quadrinho).
+- **Achar o que tem de inglês, em TODO vídeo de conta gringa:** Whisper (`faster-whisper`, modelo `medium`, `language='en'`) + folha de frames a 2 fps do vídeo INTEIRO (o Whisper perde fala curta e não vê texto na tela).
+- **Tradução:** português do Brasil natural e curto, não ao pé da letra; Doom = Destino. Fala que não deu pra entender: não inventar, usar a leitura mais segura e avisar na notificação.
+- **Visual:** Open Sans SemiBold branca, sombra fina e suave, centralizada, 1 ou 2 linhas. Vertical: 56 px, acima do selo. Deitado: 54 px, embaixo. Selo nunca em cima da legenda.
+- **Como:** `claude/kit-legenda-video/legendar.py` (instruções no topo do arquivo). Conferir um frame de cada legenda antes de subir.
+- Não deu pra legendar: NÃO sobe. Fica na RESERVA e avisa o motivo na notificação.
 
 ### Letreiro do filme em PT-BR (trocar logo em inglês, NOTÍCIA, qualquer peça que precise do letreiro)
 - Nunca escrever o nome com fonte. Falta o letreiro: BUSCAR SOZINHA, sem perguntar, nesta ordem:
@@ -120,6 +132,7 @@ Só o que vale hoje. Regra nova entra aqui e substitui a antiga.
 
 ## 2. NÃO DESFAZER
 - Nada de faixa preta dentro do arquivo.
+- Vídeo em inglês nunca sobe sem português dentro do vídeo.
 - Selo sem sombra preta; vidro de verdade (desfoque), nunca vidro chapado.
 - AU e setinha sempre brancos; carrossel com um tom só.
 - O vidro do selo não muda (transparência e desfoque): em parte branca só a cor escurece.

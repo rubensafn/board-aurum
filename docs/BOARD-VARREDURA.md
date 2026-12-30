@@ -63,7 +63,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 
 ### Conta gringa (@marvelstudios, @marvel) = PODE USAR
 - Post em inglês de filme marcado SERVE e segue a curadoria normal. Estar em inglês, ser chamada genérica, ter número dos EUA ou crédito de artista/fotógrafo NÃO é motivo pra pular.
-- **Sempre trazer pro português:** a nossa legenda sai em português (com o crédito do artista, quando o post tiver). Texto em inglês na peça: trocar pro português quando dá sem estragar a arte (letreiro → o BR, ver BOARD-ARTES). Não dá pra mexer → sobe assim mesmo.
+- **Sempre trazer pro português:** a nossa legenda sai em português (com o crédito do artista, quando o post tiver). **VÍDEO com fala, legenda ou texto em inglês só sobe LEGENDADO em português dentro do vídeo** (BOARD-ARTES, Vídeo em inglês); não conseguiu → RESERVA + aviso na notificação, nunca sobe em inglês. IMAGEM com texto em inglês: trocar pro português quando dá sem estragar a arte (letreiro → o BR, ver BOARD-ARTES); não dá pra mexer → sobe assim mesmo.
 - Continua valendo: mesma peça, outra rede de cinema e filme fora da aba FILMES = pulado. Saiu igual na Marvel Brasil → usar a brasileira.
 
 ### Prazo do texto
@@ -136,7 +136,7 @@ O que não estiver aqui: não inventar — fazer o mais conservador e dizer na n
 - Filme marcado depois: repescagem de TODO pulado dele, sem limite de idade, com os Reels junto + varredura de 30 uma vez.
 - Reels, carrossel e estático têm o mesmo peso; conteúdo do filme vem antes de evento.
 - Só pula a MESMA PEÇA; assunto parecido não é repetição.
-- Post em inglês da Marvel gringa não é pulado: traz pro português e sobe.
+- Post em inglês da Marvel gringa não é pulado: traz pro português e sobe. Vídeo: sempre com legenda em português dentro dele.
 - Varredura na NUVEM, separada da tarefa do PC; nunca "exigir este computador".
 - Todo horário é teste (não existe mais "teste da noite" separado).
 - Filme em alta é decidido pelo engajamento de cada rodada, não por lista fixa de filmes.
